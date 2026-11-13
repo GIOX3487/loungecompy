@@ -1,0 +1,75 @@
+{
+  "app": { "name": "LoungeCompy", "tagline": "Lounge aeroportuali, accesso incluso" },
+  "nav": { "wallet": "Wallet", "settings": "Impostazioni", "home": "Cerca" },
+  "home": {
+    "title": "In quale lounge puoi entrare?",
+    "subtitle": "Cerca un aeroporto: scopri dove entri gratis, quanto paghi davvero e dove non entri.",
+    "searchPlaceholder": "Aeroporto, città o codice IATA",
+    "searchLabel": "Cerca aeroporto",
+    "useLocation": "Usa la mia posizione",
+    "locating": "Cerco l'aeroporto più vicino…",
+    "nearest": "Più vicino: {{name}} · {{km}} km",
+    "locationDenied": "Posizione non consentita. Scrivi l'aeroporto.",
+    "locationError": "Impossibile ottenere la posizione.",
+    "recent": "Ricerche recenti",
+    "results": "Aeroporti",
+    "pilotAirports": "Aeroporti del pilota",
+    "noResults": "Nessun aeroporto trovato. Durante il pilota copriamo FCO, MXP, BGY, NAP e FRA."
+  },
+  "airport": {
+    "lounges": "Lounge",
+    "aiPlaceholder": "Filtra con l'AI: “tranquilla, con docce, gratis con la mia carta”",
+    "aiSoon": "La ricerca AI arriva con la beta.",
+    "emptyTitle": "Dati lounge in verifica",
+    "emptyBody": "Mostriamo solo lounge con accesso e prezzi verificati su una fonte. {{iata}} fa parte del pilota ed è in verifica.",
+    "walletHint": "Aggiungi carte e membership per vedere dove entri gratis.",
+    "walletCta": "Configura il wallet",
+    "noMatch": "Nessuna lounge corrisponde ai filtri.",
+    "notFound": "Aeroporto non trovato."
+  },
+  "filter": {
+    "label": "Filtri",
+    "free": "Gratis per me",
+    "reachable": "Posso entrare",
+    "schengen": "Schengen",
+    "nonSchengen": "Extra-Schengen",
+    "airside": "Airside"
+  },
+  "access": {
+    "free": "Gratis",
+    "paid": "{{price}}",
+    "none": "Non entri",
+    "unknown": "Da verificare",
+    "limited_one": "{{count}} ingresso gratis all'anno",
+    "limited_other": "{{count}} ingressi gratis all'anno",
+    "via": "con {{program}}",
+    "verified": "Verificato il {{date}}",
+    "source": "Fonte"
+  },
+  "lounge": {
+    "area": { "schengen": "Schengen", "non_schengen": "Extra-Schengen", "mixed": "Schengen + extra-Schengen" },
+    "side": { "airside": "Airside", "landside": "Landside" },
+    "operator": "Gestore",
+    "terminal": "Terminal",
+    "location": "Dove si trova",
+    "hours": "Orari",
+    "accessTitle": "Come entri",
+    "notFound": "Lounge non trovata.",
+    "missing": "Non ancora disponibile"
+  },
+  "wallet": {
+    "title": "Il tuo wallet",
+    "intro": "Seleziona cosa hai: carte, conti, membership, status.",
+    "localNotice": "Salvato solo su questo dispositivo. Nulla viene inviato ai nostri server.",
+    "selected_one": "{{count}} selezionato",
+    "selected_other": "{{count}} selezionati",
+    "type": {
+      "card": "Carte",
+      "bank_account": "Conti",
+      "network": "Network lounge",
+      "airline_status": "Status compagnie aeree",
+      "direct": "Acquisto diretto"
+    }
+  },
+  "settings": { "title": "Impostazioni", "language": "Lingua", "about": "Informazioni", "dataPolicy": "Ogni prezzo e regola di accesso mostra la fonte e la data di verifica." }
+}

@@ -1,0 +1,75 @@
+{
+  "app": { "name": "LoungeCompy", "tagline": "Salas VIP de aeropuerto, acceso incluido" },
+  "nav": { "wallet": "Cartera", "settings": "Ajustes", "home": "Buscar" },
+  "home": {
+    "title": "¿En qué sala VIP puedes entrar?",
+    "subtitle": "Busca un aeropuerto: mira dónde entras gratis, cuánto pagas de verdad y dónde no entras.",
+    "searchPlaceholder": "Aeropuerto, ciudad o código IATA",
+    "searchLabel": "Buscar aeropuerto",
+    "useLocation": "Usar mi ubicación",
+    "locating": "Buscando el aeropuerto más cercano…",
+    "nearest": "Más cercano: {{name}} · {{km}} km",
+    "locationDenied": "Ubicación no permitida. Escribe el aeropuerto.",
+    "locationError": "No se pudo obtener tu ubicación.",
+    "recent": "Búsquedas recientes",
+    "results": "Aeropuertos",
+    "pilotAirports": "Aeropuertos del piloto",
+    "noResults": "No se encontró ningún aeropuerto. Durante el piloto cubrimos FCO, MXP, BGY, NAP y FRA."
+  },
+  "airport": {
+    "lounges": "Salas VIP",
+    "aiPlaceholder": "Filtrar con IA: «tranquila, con duchas, gratis con mi tarjeta»",
+    "aiSoon": "La búsqueda con IA llega con la beta.",
+    "emptyTitle": "Datos de salas en verificación",
+    "emptyBody": "Solo mostramos salas cuyo acceso y precios tienen una fuente verificada. {{iata}} forma parte del piloto y está en verificación.",
+    "walletHint": "Añade tus tarjetas y membresías para ver dónde entras gratis.",
+    "walletCta": "Configurar cartera",
+    "noMatch": "Ninguna sala coincide con estos filtros.",
+    "notFound": "Aeropuerto no encontrado."
+  },
+  "filter": {
+    "label": "Filtros",
+    "free": "Gratis para mí",
+    "reachable": "Puedo entrar",
+    "schengen": "Schengen",
+    "nonSchengen": "No Schengen",
+    "airside": "Zona de embarque"
+  },
+  "access": {
+    "free": "Gratis",
+    "paid": "{{price}}",
+    "none": "Sin acceso",
+    "unknown": "Por verificar",
+    "limited_one": "{{count}} entrada gratis al año",
+    "limited_other": "{{count}} entradas gratis al año",
+    "via": "con {{program}}",
+    "verified": "Verificado el {{date}}",
+    "source": "Fuente"
+  },
+  "lounge": {
+    "area": { "schengen": "Schengen", "non_schengen": "No Schengen", "mixed": "Schengen + no Schengen" },
+    "side": { "airside": "Zona de embarque", "landside": "Zona pública" },
+    "operator": "Operador",
+    "terminal": "Terminal",
+    "location": "Ubicación",
+    "hours": "Horario",
+    "accessTitle": "Cómo entras",
+    "notFound": "Sala no encontrada.",
+    "missing": "Aún no disponible"
+  },
+  "wallet": {
+    "title": "Tu cartera",
+    "intro": "Selecciona lo que tienes: tarjetas, cuentas, membresías, estatus.",
+    "localNotice": "Guardado solo en este dispositivo. No se envía nada a nuestros servidores.",
+    "selected_one": "{{count}} seleccionado",
+    "selected_other": "{{count}} seleccionados",
+    "type": {
+      "card": "Tarjetas",
+      "bank_account": "Cuentas bancarias",
+      "network": "Redes de salas",
+      "airline_status": "Estatus de aerolínea",
+      "direct": "Compra directa"
+    }
+  },
+  "settings": { "title": "Ajustes", "language": "Idioma", "about": "Acerca de", "dataPolicy": "Cada precio y regla de acceso muestra su fuente y fecha de verificación." }
+}

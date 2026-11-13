@@ -1,0 +1,75 @@
+{
+  "app": { "name": "LoungeCompy", "tagline": "Airport lounges, access included" },
+  "nav": { "wallet": "Wallet", "settings": "Settings", "home": "Search" },
+  "home": {
+    "title": "Which lounge can you get into?",
+    "subtitle": "Search an airport: see where you get in free, what you really pay, and where you can't.",
+    "searchPlaceholder": "Airport, city or IATA code",
+    "searchLabel": "Search airport",
+    "useLocation": "Use my location",
+    "locating": "Finding the nearest airport…",
+    "nearest": "Nearest: {{name}} · {{km}} km",
+    "locationDenied": "Location not allowed. Type the airport instead.",
+    "locationError": "Couldn't get your position.",
+    "recent": "Recent searches",
+    "results": "Airports",
+    "pilotAirports": "Pilot airports",
+    "noResults": "No airport found. During the pilot we cover FCO, MXP, BGY, NAP and FRA."
+  },
+  "airport": {
+    "lounges": "Lounges",
+    "aiPlaceholder": "Filter with AI: “quiet, with showers, free with my card”",
+    "aiSoon": "AI search arrives with the beta.",
+    "emptyTitle": "Lounge data under verification",
+    "emptyBody": "We only show lounges whose access and prices have a verified source. {{iata}} is part of the pilot and is being checked.",
+    "walletHint": "Add your cards and memberships to see where you get in for free.",
+    "walletCta": "Set up wallet",
+    "noMatch": "No lounge matches these filters.",
+    "notFound": "Airport not found."
+  },
+  "filter": {
+    "label": "Filters",
+    "free": "Free for me",
+    "reachable": "I can get in",
+    "schengen": "Schengen",
+    "nonSchengen": "Non-Schengen",
+    "airside": "Airside"
+  },
+  "access": {
+    "free": "Free",
+    "paid": "{{price}}",
+    "none": "No access",
+    "unknown": "To be verified",
+    "limited_one": "{{count}} free visit per year",
+    "limited_other": "{{count}} free visits per year",
+    "via": "via {{program}}",
+    "verified": "Verified {{date}}",
+    "source": "Source"
+  },
+  "lounge": {
+    "area": { "schengen": "Schengen", "non_schengen": "Non-Schengen", "mixed": "Schengen + non-Schengen" },
+    "side": { "airside": "Airside", "landside": "Landside" },
+    "operator": "Operator",
+    "terminal": "Terminal",
+    "location": "Where it is",
+    "hours": "Opening hours",
+    "accessTitle": "How you get in",
+    "notFound": "Lounge not found.",
+    "missing": "Not available yet"
+  },
+  "wallet": {
+    "title": "Your wallet",
+    "intro": "Select what you have: cards, accounts, memberships, status.",
+    "localNotice": "Saved only on this device. Nothing is sent to our servers.",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "type": {
+      "card": "Cards",
+      "bank_account": "Bank accounts",
+      "network": "Lounge networks",
+      "airline_status": "Airline status",
+      "direct": "Direct purchase"
+    }
+  },
+  "settings": { "title": "Settings", "language": "Language", "about": "About", "dataPolicy": "Every price and access rule shows its source and verification date." }
+}
