@@ -1,0 +1,265 @@
+{
+  "airport": "FCO",
+  "fetched_on": "2026-11-13",
+  "sources": [
+    { "key": "s1", "type": "airport_site", "url": "https://www.adr.it/it/lounge", "note": "ADR, elenco lounge FCO (Prima Vista, Plaza Premium, Primeclass, ITA/Emirates/BA) con aree d'imbarco e link alle schede" },
+    { "key": "s2", "type": "airport_site", "url": "https://www.adr.it/en/web/aeroporti-di-roma-en/lounge", "note": "ADR, versione inglese dell'elenco lounge" },
+    { "key": "s3", "type": "airport_site", "url": "https://www.adr.it/it/prima-vista", "note": "ADR, schede Prima Vista Portus e Domus: aree, orari, prezzi, network accettati" },
+    { "key": "s4", "type": "airport_site", "url": "https://www.adr.it/web/aeroporti-di-roma-en/passenger-lounge", "note": "ADR EN, Prima Vista: prezzi bambini 2-14 anni" },
+    { "key": "s5", "type": "airport_site", "url": "https://www.adr.it/it/plaza-premium-lounge-t3", "note": "ADR, Plaza Premium Lounge T3: area E extra-Schengen, orari, prezzo da 30 €, network" },
+    { "key": "s6", "type": "airport_site", "url": "https://www.adr.it/it/plaza-premium-lounge-t1", "note": "ADR, Plaza Premium Lounge T1: area A Schengen, orari, prezzo promo da 29 €, network" },
+    { "key": "s7", "type": "airport_site", "url": "https://www.adr.it/it/plaza-premium-first-lounge-t1", "note": "ADR, Plaza Premium First Rome T1: area A31-59, orari, prezzi 2 ore, upgrade network" },
+    { "key": "s8", "type": "airport_site", "url": "https://www.adr.it/it/primeclass", "note": "ADR, Primeclass Lounge: airside mezzanino T1, orari, prezzo da 25 €, network" },
+    { "key": "s9", "type": "airport_site", "url": "https://www.adr.it/it/ita-airways-lounge", "note": "ADR, lounge ITA Airways Piazza di Spagna e Hangar: aree, orari, idoneità, accesso a pagamento" },
+    { "key": "s10", "type": "airport_site", "url": "https://www.adr.it/it/british-airways-lounge", "note": "ADR, British Airways Lounge: area E extra-Schengen, orari, accesso non acquistabile" },
+    { "key": "s11", "type": "airport_site", "url": "https://www.adr.it/it/emirates-lounge", "note": "ADR, Emirates Lounge: area E11-24, orari stagionali, prezzi in USD" },
+    { "key": "s12", "type": "airport_site", "url": "https://www.adr.it/web/aeroporti-di-roma-en/vip-lounge", "note": "ADR, pagina prenotazione lounge (Primeclass, Plaza Premium A ed E) con prezzi 'from' senza valuta esplicita" },
+    { "key": "s13", "type": "network", "url": "https://www.prioritypass.com/lounges/italy/rome-fiumicino", "note": "Priority Pass, elenco 5 lounge FCO con terminal e orari" },
+    { "key": "s14", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco6-prima-vista-lounge-portus", "note": "Priority Pass, Prima Vista Portus T3: condizioni" },
+    { "key": "s15", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco2-plaza-premium-lounge", "note": "Priority Pass, Plaza Premium T3: condizioni" },
+    { "key": "s16", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco7-prima-vista-lounge", "note": "Priority Pass, Prima Vista T1 (Domus): condizioni" },
+    { "key": "s17", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco3-tav-primeclass-fco", "note": "Priority Pass, TAV Primeclass T1: condizioni" },
+    { "key": "s18", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco4-plaza-premium-lounge", "note": "Priority Pass, Plaza Premium T1: condizioni" }
+  ],
+  "terminals": [
+    { "code": "T1", "name": null },
+    { "code": "T3", "name": null }
+  ],
+  "lounges": [
+    {
+      "key": "fco-prima-vista-portus",
+      "name": "Prima Vista Portus",
+      "terminal_code": "T3",
+      "operator": "Aviapartner",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Area d'imbarco E51-61, piano terra, dopo controlli di sicurezza e passaporti (terminal e lato da Priority Pass)",
+      "opening_hours_note": "05:45 - 22:45",
+      "status": "active",
+      "source_key": "s3"
+    },
+    {
+      "key": "fco-prima-vista-domus",
+      "name": "Prima Vista Domus",
+      "terminal_code": "T1",
+      "operator": "Aviapartner",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Area d'imbarco A, piano superiore (mezzanino) zona gate A, dopo i controlli (terminal e lato da Priority Pass)",
+      "opening_hours_note": "05:15 - 21:45",
+      "status": "active",
+      "source_key": "s3"
+    },
+    {
+      "key": "fco-plaza-premium-t3",
+      "name": "Plaza Premium Lounge T3",
+      "terminal_code": "T3",
+      "operator": "Plaza Premium",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Area d'imbarco E, piano superiore (Tax Free Mall); dopo controlli di sicurezza e passaporti secondo Priority Pass",
+      "opening_hours_note": "05:00 - 22:30",
+      "status": "active",
+      "source_key": "s5"
+    },
+    {
+      "key": "fco-plaza-premium-t1",
+      "name": "Plaza Premium Lounge T1",
+      "terminal_code": "T1",
+      "operator": "Plaza Premium",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Area imbarco A partenze Schengen, piano superiore (mezzanino)",
+      "opening_hours_note": "04:30 - 21:30 (la pagina di prenotazione ADR indica 04:30-22:00)",
+      "status": "active",
+      "source_key": "s6"
+    },
+    {
+      "key": "fco-plaza-premium-first-t1",
+      "name": "Plaza Premium First Rome",
+      "terminal_code": "T1",
+      "operator": "Plaza Premium",
+      "area": "schengen",
+      "side": null,
+      "location_note": "Area Schengen A 31-59, partenze Terminal 1",
+      "opening_hours_note": "Tutti i giorni dalle 06:00 alle 21:30",
+      "status": "active",
+      "source_key": "s7"
+    },
+    {
+      "key": "fco-primeclass",
+      "name": "Primeclass Lounge",
+      "terminal_code": "T1",
+      "operator": "TAV (Primeclass)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Airside, mezzanino T1, area imbarchi A; Priority Pass indica 'Boarding Area A, Gates 61-83', ascensore dal livello partenze al mezzanino",
+      "opening_hours_note": "05:30 - 22:00",
+      "status": "active",
+      "source_key": "s8"
+    },
+    {
+      "key": "fco-ita-piazza-di-spagna",
+      "name": "ITA Airways Lounge Piazza di Spagna",
+      "terminal_code": null,
+      "operator": "ITA Airways",
+      "area": "non_schengen",
+      "side": null,
+      "location_note": "Area d'imbarco E11-E24",
+      "opening_hours_note": "06:00 - 23:00",
+      "status": "active",
+      "source_key": "s9"
+    },
+    {
+      "key": "fco-ita-hangar",
+      "name": "ITA Airways Hangar Lounge",
+      "terminal_code": null,
+      "operator": "ITA Airways",
+      "area": "schengen",
+      "side": null,
+      "location_note": "Area domestica/Schengen, piano superiore",
+      "opening_hours_note": "06:00 - 23:00",
+      "status": "active",
+      "source_key": "s9"
+    },
+    {
+      "key": "fco-british-airways",
+      "name": "British Airways Lounge",
+      "terminal_code": null,
+      "operator": "British Airways",
+      "area": "non_schengen",
+      "side": null,
+      "location_note": "Area d'imbarco E, Tax Free Mall, piano superiore",
+      "opening_hours_note": "05:30 - 20:30",
+      "status": "active",
+      "source_key": "s10"
+    },
+    {
+      "key": "fco-emirates",
+      "name": "Emirates Lounge",
+      "terminal_code": null,
+      "operator": "Emirates",
+      "area": "non_schengen",
+      "side": null,
+      "location_note": "Area d'imbarco E11-24, piano superiore, con gate d'imbarco interno",
+      "opening_hours_note": "Estate 11:40-15:20 e 18:10-21:50; inverno 11:00-14:30 e 17:00-20:30",
+      "status": "active",
+      "source_key": "s11"
+    }
+  ],
+  "access_rules": [
+    { "lounge_key": "fco-prima-vista-portus", "program_id": "direct-FCO", "cost_eur": 40, "cost_note": "Adulti 40 €; bambini 2-14 anni 20 €; gratis sotto i 2 anni", "guests_allowed": null, "guest_cost_eur": null, "conditions": ["max 3 ore"], "source_key": "s3" },
+    { "lounge_key": "fco-prima-vista-portus", "program_id": "priority-pass", "cost_eur": 0, "cost_note": "Costo reale dipende dalla carta/membership", "guests_allowed": true, "guest_cost_eur": null, "conditions": ["solo voli extra-Schengen", "ingresso da 3 ore prima della partenza", "max 3 ore", "ospiti illimitati per titolare", "bambini sotto 2 anni gratis"], "source_key": "s14" },
+    { "lounge_key": "fco-prima-vista-portus", "program_id": "loungekey", "cost_eur": 0, "cost_note": "Network elencato da ADR; condizioni LoungeKey non verificate", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+    { "lounge_key": "fco-prima-vista-portus", "program_id": "dragonpass", "cost_eur": 0, "cost_note": "Network elencato da ADR; condizioni DragonPass non verificate", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+    { "lounge_key": "fco-prima-vista-portus", "program_id": "diners-club", "cost_eur": 0, "cost_note": "Network elencato da ADR ('Diners')", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+    { "lounge_key": "fco-prima-vista-portus", "program_id": "dreamfolks", "cost_eur": 0, "cost_note": "Network elencato da ADR", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+
+    { "lounge_key": "fco-prima-vista-domus", "program_id": "direct-FCO", "cost_eur": 40, "cost_note": "Adulti 40 €; bambini 2-14 anni 20 € (EN, s4); gratis sotto i 2 anni", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+    { "lounge_key": "fco-prima-vista-domus", "program_id": "priority-pass", "cost_eur": 0, "cost_note": "Costo reale dipende dalla carta/membership", "guests_allowed": true, "guest_cost_eur": null, "conditions": ["solo voli Schengen", "ingresso da 3 ore prima della partenza", "max 3 ore", "ospiti illimitati per titolare", "bambini sotto 2 anni gratis"], "source_key": "s16" },
+    { "lounge_key": "fco-prima-vista-domus", "program_id": "loungekey", "cost_eur": 0, "cost_note": "Network elencato da ADR; condizioni LoungeKey non verificate", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+    { "lounge_key": "fco-prima-vista-domus", "program_id": "dragonpass", "cost_eur": 0, "cost_note": "Network elencato da ADR; condizioni DragonPass non verificate", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+    { "lounge_key": "fco-prima-vista-domus", "program_id": "diners-club", "cost_eur": 0, "cost_note": "Network elencato da ADR ('Diners')", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+    { "lounge_key": "fco-prima-vista-domus", "program_id": "dreamfolks", "cost_eur": 0, "cost_note": "Network elencato da ADR", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s3" },
+
+    { "lounge_key": "fco-plaza-premium-t3", "program_id": "direct-FCO", "cost_eur": 30, "cost_note": "A partire da 30 € per tutti gli ospiti", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s5" },
+    { "lounge_key": "fco-plaza-premium-t3", "program_id": "priority-pass", "cost_eur": 0, "cost_note": "Costo reale dipende dalla carta/membership", "guests_allowed": null, "guest_cost_eur": null, "conditions": ["solo voli extra-Schengen", "carta d'imbarco con viaggio confermato in giornata", "max 2 ore", "bambini sotto 2 anni gratis"], "source_key": "s15" },
+    { "lounge_key": "fco-plaza-premium-t3", "program_id": "dragonpass", "cost_eur": 0, "cost_note": "Network elencato da ADR; condizioni DragonPass non verificate", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s5" },
+    { "lounge_key": "fco-plaza-premium-t3", "program_id": "amex", "cost_eur": 0, "cost_note": "ADR elenca 'American Express' come convenzionata; quali carte Amex non specificato", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s5" },
+
+    { "lounge_key": "fco-plaza-premium-t1", "program_id": "direct-FCO", "cost_eur": 29, "cost_note": "Accesso promozionale per tutti gli ospiti a partire da 29 €", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s6" },
+    { "lounge_key": "fco-plaza-premium-t1", "program_id": "priority-pass", "cost_eur": 0, "cost_note": "Lounge nel network Priority Pass (non elencato nella pagina ADR); costo reale dipende dalla carta", "guests_allowed": true, "guest_cost_eur": null, "conditions": ["max 2 ore", "ospiti illimitati per titolare", "bambini sotto 2 anni gratis"], "source_key": "s18" },
+    { "lounge_key": "fco-plaza-premium-t1", "program_id": "dragonpass", "cost_eur": 0, "cost_note": "Network elencato da ADR; condizioni DragonPass non verificate", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s6" },
+    { "lounge_key": "fco-plaza-premium-t1", "program_id": "amex", "cost_eur": 0, "cost_note": "ADR elenca 'American Express' come convenzionata; quali carte Amex non specificato", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s6" },
+
+    { "lounge_key": "fco-plaza-premium-first-t1", "program_id": "direct-FCO", "cost_eur": 70, "cost_note": "Adulti (oltre 11 anni) 70 € per 2 ore; bambini 2-11 anni 49 €; 0-2 anni gratis", "guests_allowed": null, "guest_cost_eur": null, "conditions": ["prezzo per 2 ore"], "source_key": "s7" },
+    { "lounge_key": "fco-plaza-premium-first-t1", "program_id": "dragonpass", "cost_eur": 33, "cost_note": "Per i network partner upgrade Plaza Premium di 33 € pagato in loco", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s7" },
+    { "lounge_key": "fco-plaza-premium-first-t1", "program_id": "amex", "cost_eur": 33, "cost_note": "ADR elenca 'American Express' tra i network partner; upgrade 33 € pagato in loco; quali carte Amex non specificato", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s7" },
+
+    { "lounge_key": "fco-primeclass", "program_id": "direct-FCO", "cost_eur": 25, "cost_note": "A partire da 25 € per tutti i passeggeri; doccia a pagamento", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s8" },
+    { "lounge_key": "fco-primeclass", "program_id": "priority-pass", "cost_eur": 0, "cost_note": "Costo reale dipende dalla carta/membership", "guests_allowed": true, "guest_cost_eur": null, "conditions": ["max 3 ore", "bambini sotto 2 anni gratis", "ospiti: 'Max Unlimited guests per cardholder' (dicitura ambigua)"], "source_key": "s17" },
+    { "lounge_key": "fco-primeclass", "program_id": "loungekey", "cost_eur": 0, "cost_note": "Network elencato da ADR; condizioni LoungeKey non verificate", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s8" },
+    { "lounge_key": "fco-primeclass", "program_id": "dragonpass", "cost_eur": 0, "cost_note": "Network elencato da ADR; condizioni DragonPass non verificate", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s8" },
+    { "lounge_key": "fco-primeclass", "program_id": "dreamfolks", "cost_eur": 0, "cost_note": "Network elencato da ADR", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s8" },
+
+    { "lounge_key": "fco-ita-piazza-di-spagna", "program_id": "direct-ITA-FCO", "cost_eur": 59, "cost_note": "Da 59 € acquistando in aeroporto; prezzo variabile per tariffa del biglietto ITA, giorno e mese; gratis sotto i 2 anni", "guests_allowed": null, "guest_cost_eur": null, "conditions": ["partenze extra-Schengen", "ingresso singolo possibile da 3 ore prima della partenza"], "source_key": "s9" },
+    { "lounge_key": "fco-ita-piazza-di-spagna", "program_id": "ita-volare-executive", "cost_eur": 0, "cost_note": null, "guests_allowed": null, "guest_cost_eur": null, "conditions": ["partenze extra-Schengen"], "source_key": "s9" },
+    { "lounge_key": "fco-ita-piazza-di-spagna", "program_id": "ita-volare-premium", "cost_eur": 0, "cost_note": null, "guests_allowed": null, "guest_cost_eur": null, "conditions": ["partenze extra-Schengen"], "source_key": "s9" },
+    { "lounge_key": "fco-ita-piazza-di-spagna", "program_id": "skyteam-elite-plus", "cost_eur": 0, "cost_note": null, "guests_allowed": null, "guest_cost_eur": null, "conditions": ["partenze extra-Schengen"], "source_key": "s9" },
+
+    { "lounge_key": "fco-ita-hangar", "program_id": "direct-ITA-FCO", "cost_eur": 49, "cost_note": "Con biglietto ITA o compagnia partner: da 49 € online/Customer Center/agenzie, da 59 € in aeroporto; gratis sotto i 2 anni", "guests_allowed": null, "guest_cost_eur": null, "conditions": ["partenze domestiche/Schengen", "biglietto ITA Airways o compagnia partner"], "source_key": "s9" },
+    { "lounge_key": "fco-ita-hangar", "program_id": "ita-volare-executive", "cost_eur": 0, "cost_note": null, "guests_allowed": null, "guest_cost_eur": null, "conditions": ["partenze domestiche/Schengen"], "source_key": "s9" },
+    { "lounge_key": "fco-ita-hangar", "program_id": "ita-volare-premium", "cost_eur": 0, "cost_note": null, "guests_allowed": null, "guest_cost_eur": null, "conditions": ["partenze domestiche/Schengen"], "source_key": "s9" },
+    { "lounge_key": "fco-ita-hangar", "program_id": "skyteam-elite-plus", "cost_eur": 0, "cost_note": null, "guests_allowed": null, "guest_cost_eur": null, "conditions": ["partenze domestiche/Schengen"], "source_key": "s9" },
+
+    { "lounge_key": "fco-emirates", "program_id": "emirates-paid-access", "cost_eur": null, "cost_note": "Prezzi solo in USD: membri Skywards 125 USD; Economy Emirates e Qantas 155 USD", "guests_allowed": null, "guest_cost_eur": null, "conditions": [], "source_key": "s11" }
+  ],
+  "new_programs": [
+    { "id": "direct-FCO", "type": "direct", "name": "Acquisto diretto FCO", "issuer": "ADR / gestore lounge", "network": "none" },
+    { "id": "direct-ITA-FCO", "type": "direct", "name": "Accesso a pagamento lounge ITA Airways FCO", "issuer": "ITA Airways", "network": "own" },
+    { "id": "diners-club", "type": "card", "name": "Diners Club", "issuer": "Diners Club", "network": "own" },
+    { "id": "dreamfolks", "type": "network", "name": "DreamFolks", "issuer": "DreamFolks", "network": "own" },
+    { "id": "amex", "type": "card", "name": "American Express (carte idonee non specificate)", "issuer": "American Express", "network": "own" },
+    { "id": "ita-volare-executive", "type": "airline_status", "name": "ITA Airways Volare Executive", "issuer": "ITA Airways", "network": "own" },
+    { "id": "ita-volare-premium", "type": "airline_status", "name": "ITA Airways Volare Premium", "issuer": "ITA Airways", "network": "own" },
+    { "id": "skyteam-elite-plus", "type": "airline_status", "name": "SkyTeam Elite Plus", "issuer": "SkyTeam", "network": "own" },
+    { "id": "emirates-paid-access", "type": "direct", "name": "Accesso a pagamento Emirates Lounge", "issuer": "Emirates", "network": "own" }
+  ],
+  "links": [
+    { "lounge_key": "fco-prima-vista-portus", "type": "official", "url": "https://www.adr.it/it/prima-vista", "publisher": "ADR" },
+    { "lounge_key": "fco-prima-vista-portus", "type": "official", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco6-prima-vista-lounge-portus", "publisher": "Priority Pass" },
+    { "lounge_key": "fco-prima-vista-domus", "type": "official", "url": "https://www.adr.it/it/prima-vista", "publisher": "ADR" },
+    { "lounge_key": "fco-prima-vista-domus", "type": "official", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco7-prima-vista-lounge", "publisher": "Priority Pass" },
+    { "lounge_key": "fco-plaza-premium-t3", "type": "official", "url": "https://www.adr.it/it/plaza-premium-lounge-t3", "publisher": "ADR" },
+    { "lounge_key": "fco-plaza-premium-t3", "type": "booking", "url": "https://www.adr.it/vip-lounge", "publisher": "ADR" },
+    { "lounge_key": "fco-plaza-premium-t3", "type": "official", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco2-plaza-premium-lounge", "publisher": "Priority Pass" },
+    { "lounge_key": "fco-plaza-premium-t1", "type": "official", "url": "https://www.adr.it/it/plaza-premium-lounge-t1", "publisher": "ADR" },
+    { "lounge_key": "fco-plaza-premium-t1", "type": "booking", "url": "https://www.adr.it/vip-lounge", "publisher": "ADR" },
+    { "lounge_key": "fco-plaza-premium-t1", "type": "maps", "url": "https://www.adr.it/documents/10157/27990901/Mappa+Mezzanino+T1+-+Area+imbarchi+A.pdf", "publisher": "ADR" },
+    { "lounge_key": "fco-plaza-premium-t1", "type": "official", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco4-plaza-premium-lounge", "publisher": "Priority Pass" },
+    { "lounge_key": "fco-plaza-premium-first-t1", "type": "official", "url": "https://www.adr.it/it/plaza-premium-first-lounge-t1", "publisher": "ADR" },
+    { "lounge_key": "fco-primeclass", "type": "official", "url": "https://www.adr.it/it/primeclass", "publisher": "ADR" },
+    { "lounge_key": "fco-primeclass", "type": "booking", "url": "https://www.adr.it/vip-lounge", "publisher": "ADR" },
+    { "lounge_key": "fco-primeclass", "type": "official", "url": "https://www.prioritypass.com/en-GB/lounges/italy/leonardo-da-vinci-fiumicino/fco3-tav-primeclass-fco", "publisher": "Priority Pass" },
+    { "lounge_key": "fco-ita-piazza-di-spagna", "type": "official", "url": "https://www.adr.it/it/ita-airways-lounge", "publisher": "ADR" },
+    { "lounge_key": "fco-ita-piazza-di-spagna", "type": "official", "url": "https://www.ita-airways.com/it_it/fly-ita/airports/lounges.html", "publisher": "ITA Airways" },
+    { "lounge_key": "fco-ita-hangar", "type": "official", "url": "https://www.adr.it/it/ita-airways-lounge", "publisher": "ADR" },
+    { "lounge_key": "fco-ita-hangar", "type": "official", "url": "https://www.ita-airways.com/it_it/fly-ita/airports/lounges.html", "publisher": "ITA Airways" },
+    { "lounge_key": "fco-british-airways", "type": "official", "url": "https://www.adr.it/it/british-airways-lounge", "publisher": "ADR" },
+    { "lounge_key": "fco-british-airways", "type": "official", "url": "https://www.oneworld.com/airport-lounges", "publisher": "oneworld" },
+    { "lounge_key": "fco-emirates", "type": "official", "url": "https://www.adr.it/it/emirates-lounge", "publisher": "ADR" },
+    { "lounge_key": "fco-emirates", "type": "booking", "url": "https://www.emirates.com/it/italian/experience/our-lounges/paid-lounge-access/", "publisher": "Emirates" }
+  ],
+  "notes": {
+    "reliable_sources": [
+      "adr.it: schede lounge singole (Prima Vista, Plaza Premium T1/T3/First, Primeclass, ITA, BA, Emirates) con orari, prezzi e network",
+      "prioritypass.com: elenco FCO e schede singole con terminal, airside, condizioni (durata, ospiti, Schengen)"
+    ],
+    "unreliable_sources": [
+      "adr.it pagina prenotazione (vip-lounge): prezzi 'from' senza valuta e orari Plaza Premium A (04:30-22:00) in conflitto con la scheda (04:30-21:30)",
+      "Aggregatori terzi (loungepair, layoverindex, airtravelgenius, lotusmileslounges): non usati per dati, informazioni in conflitto tra loro"
+    ],
+    "blocked": [
+      "ita-airways.com/it_it/fly-ita/airports/lounges.html: HTTP 403",
+      "airport.mastercard.com lounge-finder (LoungeKey): HTTP 403",
+      "loungekey.com: URL tentati (/en/lounges/italy/rome-fiumicino, /en/find-a-lounge, /en/airport-lounges/italy/rome-fiumicino) HTTP 404, nessuna pagina FCO trovata",
+      "dragonpass.com.cn/en/airport/FCO: HTTP 404; nessuna pagina DragonPass ufficiale trovata via ricerca",
+      "adr.it HelloSky (/hellosky, /it/hellosky, /web/aeroporti-di-roma-en/hellosky, /en/...): HTTP 404"
+    ],
+    "open_questions": [
+      "HelloSky (area landside vicino al parcheggio ABCD, citata da ADR nei risultati di ricerca) non inclusa: tutte le pagine ADR rispondono 404 e la pagina lounge ADR non la elenca; verificare se è ancora operativa",
+      "Terminal delle lounge ITA, BA ed Emirates non indicato nelle pagine lette (aree E11-24 / E / Schengen); non assegnato",
+      "Accesso LoungeKey e DragonPass basato solo sugli elenchi ADR; nessuna conferma dalle pagine dei network (bloccate/non trovate)",
+      "Plaza Premium T1: Priority Pass la elenca, ma la scheda ADR non cita Priority Pass tra i network",
+      "Prima Vista: ADR elenca anche Lounge Pass, Lounge Club, TAV, Lounge Me, Parkvia, Alpitour, On Pass; Plaza Premium: HSBC, CIMB, My Bank, GetYourGuide, On Pass; Primeclass: TAV Passport, LoungeMe, Mileonair. Non modellati come regole: decidere se servono programmi dedicati",
+      "Primeclass: Priority Pass indica 'Gates 61-83' area A, ADR non indica gate; da verificare",
+      "Prima Vista Domus: la pagina IT dice bambini 'sopra i 14 anni' 20 €, la EN dice 2-14 anni; usata la EN",
+      "Lounge ITA: idoneità anche per passeggeri Business Class (non modellata come programma)",
+      "British Airways Lounge: accesso per passeggeri BA classe C iscritti al programma frequent flyer e 'passeggeri selezionati' oneworld; non acquistabile, nessun accordo con carte/VIP. Nessuna regola inserita perché i criteri oneworld non sono chiari",
+      "Emirates Lounge: prezzi solo in USD, cost_eur lasciato null",
+      "ITA Airways 'Lounge Fantasia' (T1, minori non accompagnati) esclusa: non è una lounge accessibile ai passeggeri comuni",
+      "Plaza Premium First: lato (airside/landside) non indicato; accesso Priority Pass non menzionato"
+    ]
+  },
+  "effort": { "pages_fetched": 30 }
+}

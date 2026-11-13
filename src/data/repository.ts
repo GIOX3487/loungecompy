@@ -2,9 +2,13 @@ import airportsJson from '../../data/airports.json';
 import programsJson from '../../data/programs.json';
 import { supabase } from '@/lib/supabase';
 import type { Airport, Lounge, Program } from '@/domain/types';
+import { pilotLounges, pilotPrograms } from './pilot';
+import { pilotRaw } from './pilotData';
 
 const localAirports = airportsJson as Airport[];
-const localPrograms = programsJson as Program[];
+// Senza Supabase: dati del pilota (data/pilot/raw), ognuno con fonte e data di verifica.
+const localPrograms = pilotPrograms(pilotRaw, programsJson as Program[]);
+const localLounges = pilotLounges(pilotRaw, localPrograms);
 
 export async function getAirports(): Promise<Airport[]> {
   if (!supabase) return localAirports;
@@ -22,7 +26,10 @@ export async function getPrograms(): Promise<Program[]> {
 
 /** Lounge di uno scalo con le regole di accesso (fonte + verified_at sempre inclusi). */
 export async function getLounges(iata: string): Promise<Lounge[]> {
-  if (!supabase) return [];
+  if (!supabase)
+    return localLounges
+      .filter((l) => l.airportIata === iata && l.status !== 'closed')
+      .sort((a, b) => a.name.localeCompare(b.name));
   const { data, error } = await supabase
     .from('lounges')
     .select(
@@ -41,7 +48,7 @@ export async function getLounges(iata: string): Promise<Lounge[]> {
 }
 
 export async function getLounge(id: string): Promise<Lounge | null> {
-  if (!supabase) return null;
+  if (!supabase) return localLounges.find((l) => l.id === id) ?? null;
   const { data, error } = await supabase
     .from('lounges')
     .select(

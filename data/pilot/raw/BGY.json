@@ -1,0 +1,132 @@
+{
+  "airport": "BGY",
+  "fetched_on": "2026-11-13",
+  "sources": [
+    { "key": "s1", "type": "network", "url": "https://www.prioritypass.com/lounges/italy/milan-bergamo-orio-al-serio/bgy-landside-vip-lounge", "note": "Priority Pass: Landside VIP Lounge, Main Terminal, landside before security opposite ticket desk, 04:30-20:00 daily, max 3h, children under 2 free, access may be restricted for space" },
+    { "key": "s2", "type": "network", "url": "https://www.prioritypass.com/lounges/italy/milan-bergamo-orio-al-serio/bgy2-hellosky-milan-bergamo-lounge", "note": "Priority Pass: HelloSky Milan Bergamo Lounge, Main Terminal, after security, follow signs to B Gates, right hand side before Passport Control, 05:00-23:00 Mon-Sun, closed 25 Dec, max 3h, children under 2 free, unlimited guests per cardholder, smart casual" },
+    { "key": "s3", "type": "network", "url": "https://www.dragonpass.com/explore/airport/A10371", "note": "DragonPass airport page: 2 lounges at BGY (HelloSky VIP Lounge, VIP Lounge and Fast Track), Main Terminal" },
+    { "key": "s4", "type": "network", "url": "https://www.dragonpass.com/explore/lounge/A10371/N00602", "note": "DragonPass: HelloSky VIP Lounge, airside, before passport control after security check, near boarding area A15, 05:00-23:00 daily, children under 2 free, shower chargeable" },
+    { "key": "s5", "type": "network", "url": "https://www.dragonpass.com/explore/lounge/A10371/N00603", "note": "DragonPass: VIP Lounge and Fast Track, landside before security opposite ticket desk, next to security control, 04:30-21:30 Mon-Sun, security fast track and private check-in included, hot meals paid, children under 2 free" },
+    { "key": "s6", "type": "operator_site", "url": "https://www.americanexpress.com/en-gb/travel/lounges/the-platinum-card/BGY/HelloSky-Milan-Bergamo---TJkx42SWID/", "note": "Amex UK lounge finder: HelloSky Milan Bergamo Lounge eligible for The Platinum Card (UK); max 3h; access subject to space; smart casual; children under 2 free; closed 25 Dec; hours field broken (InvalidDateTime); access/guest fields blank. Card issuer page, not lounge operator" },
+    { "key": "s7", "type": "blog", "url": "https://moodiedavittreport.com/tav-operation-services-subsidiary-inaugurates-hellosky-lounge-at-milan-bergamo-airport", "note": "Trade press, 10 June 2021: HelloSky Bergamo operated by GIS, division of TAV Operation Services; airside, close to passport control area of 2020 terminal extension" }
+  ],
+  "terminals": [ { "code": "MAIN", "name": "Main Terminal" } ],
+  "lounges": [
+    {
+      "key": "bgy-landside-vip",
+      "name": "Landside VIP Lounge",
+      "terminal_code": "MAIN",
+      "operator": null,
+      "area": null,
+      "side": "landside",
+      "location_note": "Before security checks, opposite the ticket desk (Priority Pass); next to security control (DragonPass). DragonPass lists it as 'VIP Lounge and Fast Track' with security fast track and private check-in included.",
+      "opening_hours_note": "04:30-20:00 daily (Priority Pass, s1); 04:30-21:30 Mon-Sun (DragonPass, s5) - sources conflict",
+      "status": "active",
+      "source_key": "s1"
+    },
+    {
+      "key": "bgy-hellosky",
+      "name": "HelloSky Milan Bergamo Lounge",
+      "terminal_code": "MAIN",
+      "operator": "GIS (TAV Operation Services)",
+      "area": null,
+      "side": "airside",
+      "location_note": "After security, follow signs to B Gates; right hand side before Passport Control (Priority Pass); near boarding area A15 (DragonPass)",
+      "opening_hours_note": "05:00-23:00 Mon-Sun, closed 25 Dec, hours subject to change (Priority Pass, s2); 05:00-23:00 daily (DragonPass, s4)",
+      "status": "active",
+      "source_key": "s2"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "bgy-landside-vip",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": "Lounge listed in Priority Pass network; real cost depends on user's card/plan",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["max 3 ore", "bambini sotto i 2 anni gratis", "accesso soggetto a disponibilità di spazio"],
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bgy-hellosky",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": "Lounge listed in Priority Pass network; real cost depends on user's card/plan",
+      "guests_allowed": true,
+      "guest_cost_eur": null,
+      "conditions": ["max 3 ore", "bambini sotto i 2 anni gratis", "ospiti illimitati per titolare", "smart casual", "chiusa 25 dicembre", "accesso a discrezione del gestore se piena"],
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "bgy-landside-vip",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": "Lounge listed in DragonPass network (as 'VIP Lounge and Fast Track'); real cost depends on user's card/plan",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["bambini sotto i 2 anni gratis", "fast track sicurezza e check-in privato inclusi", "pasti caldi a pagamento"],
+      "source_key": "s5"
+    },
+    {
+      "lounge_key": "bgy-hellosky",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": "Lounge listed in DragonPass network (as 'HelloSky VIP Lounge'); real cost depends on user's card/plan",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["bambini sotto i 2 anni gratis", "doccia a pagamento"],
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "bgy-hellosky",
+      "program_id": "amex-platinum-uk",
+      "cost_eur": 0,
+      "cost_note": "Listed as eligible for The Platinum Card (UK) on Amex lounge finder; access/guest fields blank on page. Validity for Amex Platinum Italia not verified",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["max 3 ore", "accesso soggetto a disponibilità", "smart casual", "bambini sotto i 2 anni gratis"],
+      "source_key": "s6"
+    }
+  ],
+  "new_programs": [
+    { "id": "amex-platinum-uk", "type": "card", "name": "The Platinum Card (UK)", "issuer": "American Express", "network": null }
+  ],
+  "links": [
+    { "lounge_key": "bgy-landside-vip", "type": "official", "url": "https://www.prioritypass.com/lounges/italy/milan-bergamo-orio-al-serio/bgy-landside-vip-lounge", "publisher": "Priority Pass" },
+    { "lounge_key": "bgy-landside-vip", "type": "official", "url": "https://www.dragonpass.com/explore/lounge/A10371/N00603", "publisher": "DragonPass" },
+    { "lounge_key": "bgy-hellosky", "type": "official", "url": "https://www.prioritypass.com/lounges/italy/milan-bergamo-orio-al-serio/bgy2-hellosky-milan-bergamo-lounge", "publisher": "Priority Pass" },
+    { "lounge_key": "bgy-hellosky", "type": "official", "url": "https://www.dragonpass.com/explore/lounge/A10371/N00602", "publisher": "DragonPass" },
+    { "lounge_key": "bgy-hellosky", "type": "official", "url": "https://www.americanexpress.com/en-gb/travel/lounges/the-platinum-card/BGY/HelloSky-Milan-Bergamo---TJkx42SWID/", "publisher": "American Express" }
+  ],
+  "notes": {
+    "reliable_sources": [
+      "prioritypass.com lounge pages (complete: location, hours, conditions)",
+      "dragonpass.com/explore airport and lounge pages (location, hours, inclusions)"
+    ],
+    "unreliable_sources": [
+      "americanexpress.com lounge finder: hours field broken (InvalidDateTime), access/guest fields blank",
+      "ecommerce.milanbergamoairport.it: homepage fetched but returned only the title (JS-rendered), no products/prices",
+      "SACBO PDFs on milanbergamoairport.it/rfile/ (Carta dei Servizi 2026 and a Dec 2025 document): downloaded but text not extractable (compressed/CID fonts)",
+      "Aggregators (aeropuertosdelmundo.net, airportsdata.net, viplounges.com, sleepinginairports.net) and theflightclub.it reviews: seen only in search results, not used; they quote prices (25/35 EUR) that are not from a fetched official page"
+    ],
+    "blocked": [
+      "www.milanbergamoairport.it: HTTP 403 on homepage, /it/servizi/vip-lounge/, /it/vip-lounges/, /en/news/422-... (official direct-sale prices NOT collected)",
+      "airport.mastercard.com/en/lounge-finder (LoungeKey/Mastercard): HTTP 403",
+      "www.loungekey.com/en/lounge-finder: HTTP 404; LoungeKey participation at BGY not verified",
+      "www.dragonpass.com.cn/en/lounges: HTTP 404 (used dragonpass.com/explore instead)"
+    ],
+    "open_questions": [
+      "direct-BGY: SACBO sells lounge access directly (official page https://www.milanbergamoairport.it/it/vip-lounges/ exists per search index) but the site returns 403 to automated requests; no price captured, so no direct-BGY rule recorded. Search-engine snippets (NOT fetched, NOT usable) suggested ~23/25 EUR Landside lounge and ~32/35 EUR HelloSky, plus 5-entry packs: verify manually",
+      "Landside lounge name: Priority Pass 'Landside VIP Lounge' vs DragonPass 'VIP Lounge and Fast Track'; official SACBO name unknown (search snippet suggests 'Check-in Lounge', unverified)",
+      "Landside lounge closing time conflicts: 20:00 (Priority Pass) vs 21:30 (DragonPass)",
+      "Landside lounge operator unknown (likely SACBO, not verified on fetched page)",
+      "HelloSky area (schengen/non_schengen/mixed): sources say 'before Passport Control' after security, implying access for Schengen and non-Schengen departures before passport check; not stated explicitly, left null",
+      "LoungeKey: not verified at BGY (Mastercard lounge finder 403)",
+      "Amex Platinum Italia: only UK Platinum page fetched",
+      "flight_status_url: not found on any fetched page (official site blocked)",
+      "SACBO 'BGY TOP' meet & greet service (vip lounge + check-in + fast track) exists per search snippet at https://www.milanbergamoairport.it/it/bgy-top/; not fetched (site blocks)"
+    ]
+  },
+  "effort": { "pages_fetched": 10 }
+}

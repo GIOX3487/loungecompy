@@ -43,15 +43,45 @@ Giorno assente = non noto; array vuoto = chiuso.
 - [ ] Prezzi in valute non EUR (scali UK/CH, fase 4): aggiungere `price_currency`?
 - [ ] Affidabilità delle pagine network rispetto ai siti aeroporto quando divergono.
 
-## Affidabilità fonti (da compilare)
+## Esito prima raccolta (2026-11-13)
 
-| Scalo | Affidabili | Inaffidabili / obsolete | Note |
-|---|---|---|---|
-| FCO | | | |
-| MXP | | | |
-| BGY | | | |
-| NAP | | | |
-| FRA | | | |
+Raccolta automatica con la [specifica di ricerca](research-spec.md); dati in `data/pilot/raw/<IATA>.json`, validati da `npm test`.
+Ogni file contiene anche `notes.open_questions` e `notes.blocked`: **sono la lista di lavoro per la verifica umana.**
+
+| Scalo | Lounge | Regole accesso | Con prezzo € | Pagine lette | Note principali |
+|---|---|---|---|---|---|
+| FCO | 10 | 37 | 10 | ~30 | adr.it ottimo (prezzi per lounge); lounge ITA senza terminal |
+| MXP | 7 | 12 | 0 | ~41 | prezzi SEA visibili solo dopo ricerca data/ora (serve browser); Monteverdi forse fuori da Priority Pass |
+| BGY | 2 | 5 | 0 | ~25 | sito aeroporto blocca tutto (403): prezzi diretti e pagina partenze da fare a mano |
+| NAP | 1 | 1 | 1 (scaduto) | 19 | prezzo 44 € valido "fino al 31/10/2026": va richiesto alla lounge |
+| FRA | 19 | 14 | 3 | ~46 | lista Fraport caricata via JavaScript; 13 lounge Lufthansa senza regole |
+
+## Affidabilità fonti
+
+| Fonte | Esito |
+|---|---|
+| Siti aeroporto (adr.it, aeroportodinapoli.it, frankfurt-airport.com) | **Affidabili** per prezzi e posizione; a volte non aggiornati (NAP) |
+| milanairports-shop.com (SEA) | Affidabile per orari/gate, prezzi solo via browser |
+| milanbergamoairport.it | **Bloccato** (403) |
+| prioritypass.com | Affidabile per appartenenza al network e condizioni (ore max, ospiti); a volte pagine solo JavaScript |
+| dragonpass.com | Affidabile per appartenenza al network |
+| loungekey.com / airport.mastercard.com | **Non accessibili** (404/403): LoungeKey va verificato a mano |
+| Blog/terzi (LoungePair, airportloungelist, Milesopedia) | Solo note, mai prezzi |
+
+## Lezioni per lo schema
+- **Validità dei prezzi:** le fonti scrivono "fino al…" → usato `valid_to`; prezzo scaduto = "da verificare" in app.
+- **Prezzi "a partire da" e promo** (FCO): servono un flag `price_is_from` e la durata (es. "70 € / 2 ore").
+- **Valute non EUR** (Emirates FCO in USD): serve `price_currency`.
+- **Priority Pass ≠ gratis per tutti:** dipende dal piano/carta; modellare carta → network → costo per visita.
+- **Programmi minori** (Lounge Club, TAV, LoungeMe, HSBC…): decidere se modellarli; ora il wallet mostra solo quelli trovati con regole.
+- **Wallet:** voci vaghe come "American Express (carte idonee non specificate)" vanno ripulite prima della beta.
+
+## Prossimi passi (verifica umana)
+1. Telefonare/scrivere a NAP Pearl Lounge e BGY per i prezzi attuali.
+2. Prezzi SEA MXP dal sito shop con browser.
+3. LoungeKey: verificare a mano le lounge dichiarate dagli aeroporti.
+4. Rileggere `location_note`: alcune contengono ancora note di ricerca.
+5. Ripetere la raccolta tra 30 giorni e misurare quante regole cambiano (costo di manutenzione).
 
 ## Esito (da compilare a fine pilota)
 

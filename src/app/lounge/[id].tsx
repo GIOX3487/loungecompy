@@ -26,7 +26,8 @@ export default function LoungeScreen() {
       </Screen>
     );
 
-  const access = computeAccess(lounge.rules, { programIds: walletIds });
+  const today = new Date().toISOString().slice(0, 10);
+  const access = computeAccess(lounge.rules, { programIds: walletIds }, today);
   const missing = t('lounge.missing');
 
   return (
@@ -50,10 +51,17 @@ export default function LoungeScreen() {
         </Card>
 
         <SectionTitle>{t('lounge.accessTitle')}</SectionTitle>
-        {lounge.rules.map((r) => (
+        {lounge.rules.map((r) => {
+          const expired = r.validTo !== null && r.validTo < today;
+          return (
           <Card key={`${r.programId}-${r.verifiedAt}`}>
             <Text variant="heading">{r.programName}</Text>
-            <Text>
+            {expired && (
+              <Text variant="label" style={{ color: colors.access.unknown.fg }}>
+                {t('access.expired', { date: formatDate(r.validTo!, i18n.language) })}
+              </Text>
+            )}
+            <Text style={expired && { textDecorationLine: 'line-through', color: colors.textMuted }}>
               {r.costEur === null ? t('access.unknown') : r.costEur === 0 ? t('access.free') : formatPrice(r.costEur, i18n.language)}
               {r.includedVisitsPerYear !== null ? ` · ${t('access.limited', { count: r.includedVisitsPerYear })}` : ''}
             </Text>
@@ -75,7 +83,8 @@ export default function LoungeScreen() {
               )}
             </View>
           </Card>
-        ))}
+          );
+        })}
 
         {lounge.links.length > 0 && (
           <>

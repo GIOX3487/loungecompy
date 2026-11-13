@@ -53,7 +53,8 @@
     "limited_other": "{{count}} ingressi gratis all'anno",
     "via": "con {{program}}",
     "verified": "Verificato il {{date}}",
-    "source": "Fonte"
+    "source": "Fonte",
+    "expired": "Prezzo scaduto il {{date}}: da verificare"
   },
   "lounge": {
     "area": {

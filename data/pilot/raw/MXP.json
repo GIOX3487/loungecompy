@@ -1,0 +1,288 @@
+{
+  "airport": "MXP",
+  "fetched_on": "2026-11-13",
+  "sources": [
+    { "key": "s1", "type": "airport_site", "url": "https://www.milanomalpensa-airport.com/en/airport/vip-lounge", "note": "Elenco ufficiale SEA: 5 lounge (Gae Aulenti Premium, Montale Exclusive, Pergolesi Classic, Monteverdi Classic, Alda Merini Classic) con area Schengen/Extra Schengen; pulsanti BUY NOW verso lo shop. Nessun orario/prezzo." },
+    { "key": "s2", "type": "airport_site", "url": "https://www.milanairports-shop.com/en/vip-lounge", "note": "Shop ufficiale SEA: terminal, area, gate, orari per lounge; ingresso solo con carta d'imbarco, permanenza illimitata, bambini 0-2 non compiuti gratis. Prezzi NON visibili (compaiono solo nei risultati di ricerca per data/ora)." },
+    { "key": "s3", "type": "airport_site", "url": "https://www.milanairports-shop.com/it/vip-lounge", "note": "Versione IT dello shop: conferma condizioni (carta d'imbarco, permanenza illimitata, e-ticket via e-mail, bambini 0-2 gratis); nessun prezzo." },
+    { "key": "s4", "type": "airport_site", "url": "https://www.milanomalpensa-airport.com/en/assistance/news/new-alda-merini-classic-lounge", "note": "News 2024-06-03: Alda Merini unica lounge del T2, area imbarchi Schengen vicino ai filtri passaporti." },
+    { "key": "s5", "type": "airport_site", "url": "https://www.milanomalpensa-airport.com/en/assistance/news/new-pergolesi-classic-lounge", "note": "News 2024-05-30: Pergolesi al mezzanino del T1, 'reserved to Club SEA members' (dato 2024)." },
+    { "key": "s6", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/milan-malpensa/mxp3-alda-merini-classic-lounge", "note": "Priority Pass: Alda Merini T2, orari, max 2 ore, ospiti; elenca solo 3 lounge MXP (Alda Merini, Pergolesi, Montale)." },
+    { "key": "s7", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/milan-malpensa/mxp2-montale-exclusive-lounge", "note": "Priority Pass: Montale T1, satellite nord, gate B50-B59, max 2 ore, accesso limitabile nei picchi." },
+    { "key": "s8", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/milan-malpensa/milp-pergolesi-classic-lounge", "note": "Priority Pass: Pergolesi T1, satellite centrale non-Schengen, 06:00-22:00, max 2 ore." },
+    { "key": "s9", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/italy/milan-malpensa/milm-monteverdi-classic-lounge", "note": "Priority Pass: pagina Monteverdi senza contenuto lounge (non più elencata); Monteverdi assente anche dagli elenchi MXP in s6/s7/s8." },
+    { "key": "s10", "type": "network", "url": "https://www.dragonpass.com/explore/airport/A10249", "note": "DragonPass: 4 lounge MXP (Monteverdi, Montale, Pergolesi T1; Alda Merini T2) + fast track T1/T2." },
+    { "key": "s11", "type": "network", "url": "https://www.dragonpass.com/explore/lounge/A10249/N00607", "note": "DragonPass: Montale, airside non-Schengen vicino area B, 06:00-22:00." },
+    { "key": "s12", "type": "network", "url": "https://www.dragonpass.com/explore/lounge/A10249/N04718", "note": "DragonPass: Pergolesi, airside gate B71-B83, 05:30-22:00." },
+    { "key": "s13", "type": "network", "url": "https://www.dragonpass.com/explore/lounge/A10249/N04609", "note": "DragonPass: Alda Merini T2, airside dopo controlli, vicino gate D22, 05:00-22:00." },
+    { "key": "s14", "type": "network", "url": "https://www.dragonpass.com/explore/lounge/A10249/N00606", "note": "DragonPass: Monteverdi T1, airside Schengen gate A01-A10, 06:00-21:30; lavori di ampliamento dal 23/09/2026 con capienza ridotta, accesso non garantito." },
+    { "key": "s15", "type": "blog", "url": "https://www.varesenews.it/2025/09/emirates-inaugura-la-lounge-rinnovata-a-malpensa-design-moderno-e-203-posti-a-sedere/2329966/", "note": "VareseNews 2025-09-02: lounge Emirates rinnovata, T1 Satellite B 3-3, 203 posti, orari legati ai voli A380." },
+    { "key": "s16", "type": "blog", "url": "https://milesopedia.com/avis/salon/avis-salon-lufthansa-lounge-milan-malpensa/", "note": "Milesopedia (rec. 2022, agg. 2026-10-17): Lufthansa Lounge T1 area Schengen vicino gate A24-A30, orari. Prezzi citati NON usati (fonte blog)." },
+    { "key": "s17", "type": "airport_site", "url": "https://www.milanomalpensa-airport.com/en/airport/vip-lounge/monteverdi", "note": "Pagina ufficiale Monteverdi: 'Dedicated Service by Club SEA'; nessun dato operativo." }
+  ],
+  "terminals": [
+    { "code": "T1", "name": null },
+    { "code": "T2", "name": null }
+  ],
+  "lounges": [
+    {
+      "key": "mxp-gae-aulenti",
+      "name": "Gae Aulenti Premium Lounge",
+      "terminal_code": "T1",
+      "operator": "SEA (Club SEA)",
+      "area": "non_schengen",
+      "side": null,
+      "location_note": "Boarding Area B (Gates B50-B59)",
+      "opening_hours_note": "05.30 - 22.00",
+      "status": "active",
+      "source_key": "s2"
+    },
+    {
+      "key": "mxp-montale",
+      "name": "Montale Exclusive Lounge",
+      "terminal_code": "T1",
+      "operator": "SEA (Club SEA)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Airside - Non-Schengen Area, North Satellite, near Gates B50 - B59",
+      "opening_hours_note": "6.00 - 22.00 (shop SEA); 06:00 - 22:00 tutti i giorni (Priority Pass, DragonPass)",
+      "status": "active",
+      "source_key": "s2"
+    },
+    {
+      "key": "mxp-pergolesi",
+      "name": "Pergolesi Classic Lounge",
+      "terminal_code": "T1",
+      "operator": "SEA (Club SEA)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Boarding Area B (Gates B71-B83); mezzanino del T1 (news SEA); 'Central Satellite' secondo Priority Pass",
+      "opening_hours_note": "5.30 - 22.00 (shop SEA e DragonPass); 06:00 - 22:00 secondo Priority Pass",
+      "status": "active",
+      "source_key": "s2"
+    },
+    {
+      "key": "mxp-monteverdi",
+      "name": "Monteverdi Classic Lounge",
+      "terminal_code": "T1",
+      "operator": "SEA (Club SEA)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Boarding Area A (Gates A1-A10)",
+      "opening_hours_note": "06.00 - 21.30",
+      "status": "active",
+      "source_key": "s2"
+    },
+    {
+      "key": "mxp-alda-merini",
+      "name": "Alda Merini Classic Lounge",
+      "terminal_code": "T2",
+      "operator": "SEA (Club SEA)",
+      "area": "mixed",
+      "side": "airside",
+      "location_note": "Gates D20-D22; vicino ai filtri passaporti (fonti discordi: PP 'before Passport Control', DragonPass 'after passport control')",
+      "opening_hours_note": "05.00 - 22.00",
+      "status": "active",
+      "source_key": "s2"
+    },
+    {
+      "key": "mxp-emirates",
+      "name": "Emirates Lounge",
+      "terminal_code": "T1",
+      "operator": "Emirates",
+      "area": null,
+      "side": null,
+      "location_note": "Satellite B 3-3 (fonte: news locale, non ufficiale)",
+      "opening_hours_note": "10:00-16:10 e 18:20-22:20, legati ai voli A380 (fonte news 2025-09)",
+      "status": "active",
+      "source_key": "s15"
+    },
+    {
+      "key": "mxp-lufthansa",
+      "name": "Lufthansa Lounge",
+      "terminal_code": "T1",
+      "operator": "Lufthansa",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Area Schengen dopo i controlli, vicino ai gate A24-A30 (fonte blog)",
+      "opening_hours_note": "Lun-Ven 4:30-21:30; Sab 4:45-20:30; Dom 4:45-21:30 (fonte blog)",
+      "status": "active",
+      "source_key": "s16"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "mxp-gae-aulenti",
+      "program_id": "direct-MXP",
+      "cost_eur": null,
+      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["ingresso solo con carta d'imbarco", "permanenza illimitata", "bambini 0-2 anni non compiuti gratis", "e-ticket ricevuto via e-mail da mostrare all'ingresso"],
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mxp-montale",
+      "program_id": "direct-MXP",
+      "cost_eur": null,
+      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["ingresso solo con carta d'imbarco", "permanenza illimitata", "bambini 0-2 anni non compiuti gratis", "e-ticket ricevuto via e-mail da mostrare all'ingresso"],
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mxp-pergolesi",
+      "program_id": "direct-MXP",
+      "cost_eur": null,
+      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["ingresso solo con carta d'imbarco", "permanenza illimitata", "bambini 0-2 anni non compiuti gratis", "e-ticket ricevuto via e-mail da mostrare all'ingresso"],
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mxp-monteverdi",
+      "program_id": "direct-MXP",
+      "cost_eur": null,
+      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["ingresso solo con carta d'imbarco", "permanenza illimitata", "bambini 0-2 anni non compiuti gratis", "e-ticket ricevuto via e-mail da mostrare all'ingresso"],
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mxp-alda-merini",
+      "program_id": "direct-MXP",
+      "cost_eur": null,
+      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["ingresso solo con carta d'imbarco", "permanenza illimitata", "bambini 0-2 anni non compiuti gratis", "e-ticket ricevuto via e-mail da mostrare all'ingresso"],
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mxp-alda-merini",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": "Lounge nel network; costo reale dipende dalla carta/piano",
+      "guests_allowed": true,
+      "guest_cost_eur": null,
+      "conditions": ["max 2 ore", "bambini sotto 2 anni gratis", "ospiti: 'Max Unlimited guests per cardholder'"],
+      "source_key": "s6"
+    },
+    {
+      "lounge_key": "mxp-montale",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": "Lounge nel network; costo reale dipende dalla carta/piano",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["max 2 ore", "bambini sotto 2 anni gratis", "solo voli non-Schengen", "accesso limitabile nei periodi di picco per spazio"],
+      "source_key": "s7"
+    },
+    {
+      "lounge_key": "mxp-pergolesi",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": "Lounge nel network; costo reale dipende dalla carta/piano",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["max 2 ore", "bambini sotto 2 anni gratis"],
+      "source_key": "s8"
+    },
+    {
+      "lounge_key": "mxp-montale",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": "Lounge nel network; costo reale dipende dalla carta/piano",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["bambini sotto 2 anni gratis", "kit doccia a pagamento in lounge (doccia gratuita)"],
+      "source_key": "s11"
+    },
+    {
+      "lounge_key": "mxp-pergolesi",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": "Lounge nel network; costo reale dipende dalla carta/piano",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["bambini sotto 2 anni gratis"],
+      "source_key": "s12"
+    },
+    {
+      "lounge_key": "mxp-alda-merini",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": "Lounge nel network; costo reale dipende dalla carta/piano",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["bambini sotto 2 anni gratis"],
+      "source_key": "s13"
+    },
+    {
+      "lounge_key": "mxp-monteverdi",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": "Lounge nel network; costo reale dipende dalla carta/piano",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": ["bambini sotto 2 anni gratis", "lavori di ampliamento dal 23/09/2026: capienza ridotta, accesso non garantito"],
+      "source_key": "s14"
+    }
+  ],
+  "new_programs": [
+    { "id": "direct-MXP", "type": "direct", "name": "Acquisto diretto MXP (shop SEA)", "issuer": "SEA", "network": "none" },
+    { "id": "club-sea", "type": "direct", "name": "Club SEA membership", "issuer": "SEA", "network": "own" }
+  ],
+  "links": [
+    { "lounge_key": "mxp-gae-aulenti", "type": "official", "url": "https://www.milanomalpensa-airport.com/en/airport/vip-lounge/premium-lounge", "publisher": "SEA" },
+    { "lounge_key": "mxp-montale", "type": "official", "url": "https://www.milanomalpensa-airport.com/en/airport/vip-lounges/montale", "publisher": "SEA" },
+    { "lounge_key": "mxp-pergolesi", "type": "official", "url": "https://milanomalpensa-airport.com/en/airport/vip-lounge/pergolesi-lounge", "publisher": "SEA" },
+    { "lounge_key": "mxp-monteverdi", "type": "official", "url": "https://www.milanomalpensa-airport.com/en/airport/vip-lounge/monteverdi", "publisher": "SEA" },
+    { "lounge_key": "mxp-alda-merini", "type": "official", "url": "https://www.milanomalpensa-airport.com/en/airport/vip-lounge/merini-lounge", "publisher": "SEA" },
+    { "lounge_key": "mxp-gae-aulenti", "type": "booking", "url": "https://www.milanairports-shop.com/en/vip-lounge", "publisher": "SEA" },
+    { "lounge_key": "mxp-montale", "type": "booking", "url": "https://www.milanairports-shop.com/en/vip-lounge", "publisher": "SEA" },
+    { "lounge_key": "mxp-pergolesi", "type": "booking", "url": "https://www.milanairports-shop.com/en/vip-lounge", "publisher": "SEA" },
+    { "lounge_key": "mxp-monteverdi", "type": "booking", "url": "https://www.milanairports-shop.com/en/vip-lounge", "publisher": "SEA" },
+    { "lounge_key": "mxp-alda-merini", "type": "booking", "url": "https://www.milanairports-shop.com/en/vip-lounge", "publisher": "SEA" },
+    { "lounge_key": "mxp-emirates", "type": "review", "url": "https://www.varesenews.it/2025/09/emirates-inaugura-la-lounge-rinnovata-a-malpensa-design-moderno-e-203-posti-a-sedere/2329966/", "publisher": "VareseNews" },
+    { "lounge_key": "mxp-lufthansa", "type": "review", "url": "https://milesopedia.com/avis/salon/avis-salon-lufthansa-lounge-milan-malpensa/", "publisher": "Milesopedia" }
+  ],
+  "notes": {
+    "reliable_sources": [
+      "milanairports-shop.com (shop SEA): unica fonte ufficiale con terminal, gate e orari per lounge; leggibile via fetch",
+      "prioritypass.com pagine lounge en-GB (my.prioritypass.com reindirizza a www)",
+      "dragonpass.com/explore (pagina aeroporto A10249 + pagine lounge)"
+    ],
+    "unreliable_sources": [
+      "milanomalpensa-airport.com: pagine lounge quasi vuote (contenuto in JS), solo nome e area Schengen/Extra Schengen; la versione /it/aeroporto/vip-lounge dà 404",
+      "Blog/news (VareseNews, Milesopedia): usati solo per esistenza/posizione lounge di compagnia, mai per prezzi"
+    ],
+    "blocked": [
+      "milanomalpensa-airport.com via curl: 'Request Rejected' (WAF); WebFetch funziona ma con contenuto minimo",
+      "theflightclub.it: 403",
+      "airport.mastercard.com (LoungeKey/Mastercard lounge finder): 403",
+      "loungekey.com: URL tentati 404, nessuna pagina MXP letta",
+      "plazapremiumlounge.com: 403",
+      "lufthansa.com (lounges, lounge-companions): 403",
+      "emirates.com paid-lounge-access: timeout",
+      "loungereview.com: 402 Payment Required",
+      "next.loungebuddy.com: solo redirect"
+    ],
+    "open_questions": [
+      "Prezzi direct-MXP: lo shop SEA mostra i prezzi solo dopo ricerca data/ora (serve browser/JS); nessun prezzo registrato",
+      "Monteverdi non compare più su Priority Pass (pagina vuota, assente dagli elenchi MXP del network); news di ottobre 2026 (theflightclub, bloccata) riportano sospensione PP e LoungeKey: da confermare",
+      "LoungeKey: nessuna pagina ufficiale letta, nessuna regola inserita",
+      "Gae Aulenti: non presente su Priority Pass né DragonPass nelle pagine lette; accesso solo diretto/Club SEA?",
+      "Pergolesi: orari discordi (05:30 shop/DragonPass vs 06:00 Priority Pass); news SEA 2024 la diceva 'reserved to Club SEA members' ma oggi è venduta sullo shop",
+      "Alda Merini: area Schengen (news SEA 2024) vs Schengen + Non-Schengen (shop) -> registrata come mixed; posizione rispetto al controllo passaporti discorde tra PP e DragonPass",
+      "Permanenza: shop SEA 'illimitata' vs Priority Pass 'max 2 ore' (verosimilmente regola diversa per canale)",
+      "Club SEA: membership con 'Unlimited access to all VIP Lounges' citata sul sito aeroporto, ma prezzo e condizioni non pubblicati su clubsea.it -> nessuna regola inserita",
+      "Emirates e Lufthansa: nessuna pagina ufficiale della compagnia letta (403/timeout) -> nessuna regola di accesso; area Emirates (Satellite B, probabilmente non-Schengen) lasciata null",
+      "Altre lounge di compagnia a MXP non verificate"
+    ]
+  },
+  "effort": { "pages_fetched": 41 }
+}

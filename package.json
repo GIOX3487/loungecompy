@@ -39,7 +39,8 @@
     "web": "expo start --web",
     "test": "node --test src/domain/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "pilot:index": "node scripts/gen-pilot-index.mjs"
   },
   "private": true
 }
