@@ -1,5 +1,7 @@
-import { ActivityIndicator, Linking, Pressable, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import type { LoungeLinkType } from '@/domain/types';
 import { useTranslation } from 'react-i18next';
 import { AccessBadge } from '@/components/AccessBadge';
 import { Card, SectionTitle, Screen, Text } from '@/components/ui';
@@ -74,10 +76,54 @@ export default function LoungeScreen() {
             </View>
           </Card>
         ))}
+
+        {lounge.links.length > 0 && (
+          <>
+            <SectionTitle>{t('lounge.links')}</SectionTitle>
+            <Card style={{ padding: 0, gap: 0 }}>
+              {lounge.links.map((l, i) => (
+                <Pressable
+                  key={l.url}
+                  accessibilityRole="link"
+                  onPress={() => Linking.openURL(l.url)}
+                  style={({ pressed }) => [
+                    styles.linkRow,
+                    i < lounge.links.length - 1 && styles.divider,
+                    pressed && { backgroundColor: colors.bg },
+                  ]}
+                >
+                  <Ionicons name={LINK_ICON[l.type]} size={20} color={colors.navy} />
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text variant="heading">{t(`lounge.linkType.${l.type}`)}</Text>
+                    <Text variant="caption" muted numberOfLines={1}>
+                      {l.rating !== null && l.publisher
+                        ? t('lounge.rating', { rating: l.rating, publisher: l.publisher, count: l.ratingCount ?? 0 })
+                        : (l.publisher ?? l.title ?? l.url)}
+                    </Text>
+                  </View>
+                  <Ionicons name="open-outline" size={18} color={colors.textMuted} />
+                </Pressable>
+              ))}
+            </Card>
+          </>
+        )}
       </Screen>
     </>
   );
 }
+
+const LINK_ICON: Record<LoungeLinkType, keyof typeof Ionicons.glyphMap> = {
+  official: 'globe-outline',
+  photos: 'images-outline',
+  review: 'reader-outline',
+  maps: 'map-outline',
+  booking: 'ticket-outline',
+};
+
+const styles = StyleSheet.create({
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.lg, minHeight: 56 },
+  divider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+});
 
 function Info({ label, value }: { label: string; value: string }) {
   return (

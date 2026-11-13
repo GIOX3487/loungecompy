@@ -1,6 +1,13 @@
 {
-  "app": { "name": "LoungeCompy", "tagline": "Airport lounges, access included" },
-  "nav": { "wallet": "Wallet", "settings": "Settings", "home": "Search" },
+  "app": {
+    "name": "LoungeCompy",
+    "tagline": "Airport lounges, access included"
+  },
+  "nav": {
+    "wallet": "Wallet",
+    "settings": "Settings",
+    "home": "Search"
+  },
   "home": {
     "title": "Which lounge can you get into?",
     "subtitle": "Search an airport: see where you get in free, what you really pay, and where you can't.",
@@ -25,7 +32,9 @@
     "walletHint": "Add your cards and memberships to see where you get in for free.",
     "walletCta": "Set up wallet",
     "noMatch": "No lounge matches these filters.",
-    "notFound": "Airport not found."
+    "notFound": "Airport not found.",
+    "flightStatus": "Check gate and flight status",
+    "flightStatusHint": "Opens the airport's official departures page"
   },
   "filter": {
     "label": "Filters",
@@ -47,15 +56,31 @@
     "source": "Source"
   },
   "lounge": {
-    "area": { "schengen": "Schengen", "non_schengen": "Non-Schengen", "mixed": "Schengen + non-Schengen" },
-    "side": { "airside": "Airside", "landside": "Landside" },
+    "area": {
+      "schengen": "Schengen",
+      "non_schengen": "Non-Schengen",
+      "mixed": "Schengen + non-Schengen"
+    },
+    "side": {
+      "airside": "Airside",
+      "landside": "Landside"
+    },
     "operator": "Operator",
     "terminal": "Terminal",
     "location": "Where it is",
     "hours": "Opening hours",
     "accessTitle": "How you get in",
     "notFound": "Lounge not found.",
-    "missing": "Not available yet"
+    "missing": "Not available yet",
+    "links": "Useful links",
+    "rating": "{{rating}}/5 on {{publisher}} ({{count}})",
+    "linkType": {
+      "official": "Official page",
+      "photos": "Photos",
+      "review": "Review",
+      "maps": "Map and reviews",
+      "booking": "Buy entry"
+    }
   },
   "wallet": {
     "title": "Your wallet",
@@ -71,5 +96,10 @@
       "direct": "Direct purchase"
     }
   },
-  "settings": { "title": "Settings", "language": "Language", "about": "About", "dataPolicy": "Every price and access rule shows its source and verification date." }
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "about": "About",
+    "dataPolicy": "Every price and access rule shows its source and verification date."
+  }
 }

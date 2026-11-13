@@ -30,7 +30,8 @@ export async function getLounges(iata: string): Promise<Lounge[]> {
        terminals ( code ),
        access_rules ( program_id, cost_eur, included_visits_per_year, cost_after_allowance_eur, conditions,
                       valid_from, valid_to, source_id, verified_at,
-                      programs ( type, name ), sources ( url ) )`,
+                      programs ( type, name ), sources ( url ) ),
+       lounge_links ( type, url, publisher, title, rating, rating_count )`,
     )
     .eq('airport_iata', iata)
     .neq('status', 'closed')
@@ -48,7 +49,8 @@ export async function getLounge(id: string): Promise<Lounge | null> {
        terminals ( code ),
        access_rules ( program_id, cost_eur, included_visits_per_year, cost_after_allowance_eur, conditions,
                       valid_from, valid_to, source_id, verified_at,
-                      programs ( type, name ), sources ( url ) )`,
+                      programs ( type, name ), sources ( url ) ),
+       lounge_links ( type, url, publisher, title, rating, rating_count )`,
     )
     .eq('id', id)
     .maybeSingle();
@@ -84,6 +86,15 @@ function mapLounge(row: any): Lounge {
       sourceId: r.source_id,
       sourceUrl: r.sources?.url ?? null,
       verifiedAt: r.verified_at,
+    })),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    links: (row.lounge_links ?? []).map((l: any) => ({
+      type: l.type,
+      url: l.url,
+      publisher: l.publisher,
+      title: l.title,
+      rating: l.rating === null ? null : Number(l.rating),
+      ratingCount: l.rating_count,
     })),
   };
 }

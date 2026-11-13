@@ -9,6 +9,20 @@ export interface Airport {
   lat: number;
   lon: number;
   timezone: string;
+  /** pagina partenze ufficiale dell'aeroporto (gate e stato voli): niente API voli */
+  flight_status_url: string | null;
+}
+
+export type LoungeLinkType = 'official' | 'photos' | 'review' | 'maps' | 'booking';
+
+/** Link esterno: mai contenuti di terzi copiati, solo rimandi con attribuzione. */
+export interface LoungeLink {
+  type: LoungeLinkType;
+  url: string;
+  publisher: string | null;
+  title: string | null;
+  rating: number | null;
+  ratingCount: number | null;
 }
 
 export interface Program {
@@ -35,4 +49,5 @@ export interface Lounge {
   status: 'active' | 'closed' | 'temp_closed';
   lastVerifiedAt: string | null;
   rules: (AccessRule & { programName: string; sourceUrl: string | null })[];
+  links: LoungeLink[];
 }

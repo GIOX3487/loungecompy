@@ -1,6 +1,13 @@
 {
-  "app": { "name": "LoungeCompy", "tagline": "Salas VIP de aeropuerto, acceso incluido" },
-  "nav": { "wallet": "Cartera", "settings": "Ajustes", "home": "Buscar" },
+  "app": {
+    "name": "LoungeCompy",
+    "tagline": "Salas VIP de aeropuerto, acceso incluido"
+  },
+  "nav": {
+    "wallet": "Cartera",
+    "settings": "Ajustes",
+    "home": "Buscar"
+  },
   "home": {
     "title": "¿En qué sala VIP puedes entrar?",
     "subtitle": "Busca un aeropuerto: mira dónde entras gratis, cuánto pagas de verdad y dónde no entras.",
@@ -25,7 +32,9 @@
     "walletHint": "Añade tus tarjetas y membresías para ver dónde entras gratis.",
     "walletCta": "Configurar cartera",
     "noMatch": "Ninguna sala coincide con estos filtros.",
-    "notFound": "Aeropuerto no encontrado."
+    "notFound": "Aeropuerto no encontrado.",
+    "flightStatus": "Consultar puerta y estado del vuelo",
+    "flightStatusHint": "Abre la página oficial de salidas del aeropuerto"
   },
   "filter": {
     "label": "Filtros",
@@ -47,15 +56,31 @@
     "source": "Fuente"
   },
   "lounge": {
-    "area": { "schengen": "Schengen", "non_schengen": "No Schengen", "mixed": "Schengen + no Schengen" },
-    "side": { "airside": "Zona de embarque", "landside": "Zona pública" },
+    "area": {
+      "schengen": "Schengen",
+      "non_schengen": "No Schengen",
+      "mixed": "Schengen + no Schengen"
+    },
+    "side": {
+      "airside": "Zona de embarque",
+      "landside": "Zona pública"
+    },
     "operator": "Operador",
     "terminal": "Terminal",
     "location": "Ubicación",
     "hours": "Horario",
     "accessTitle": "Cómo entras",
     "notFound": "Sala no encontrada.",
-    "missing": "Aún no disponible"
+    "missing": "Aún no disponible",
+    "links": "Enlaces útiles",
+    "rating": "{{rating}}/5 en {{publisher}} ({{count}})",
+    "linkType": {
+      "official": "Página oficial",
+      "photos": "Fotos",
+      "review": "Reseña",
+      "maps": "Mapa y reseñas",
+      "booking": "Comprar la entrada"
+    }
   },
   "wallet": {
     "title": "Tu cartera",
@@ -71,5 +96,10 @@
       "direct": "Compra directa"
     }
   },
-  "settings": { "title": "Ajustes", "language": "Idioma", "about": "Acerca de", "dataPolicy": "Cada precio y regla de acceso muestra su fuente y fecha de verificación." }
+  "settings": {
+    "title": "Ajustes",
+    "language": "Idioma",
+    "about": "Acerca de",
+    "dataPolicy": "Cada precio y regla de acceso muestra su fuente y fecha de verificación."
+  }
 }

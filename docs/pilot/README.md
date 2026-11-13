@@ -21,7 +21,10 @@
    `cost_eur`: `0` = gratis, vuoto = non noto. `source_id` e `verified_at` **obbligatori**.
    Vendita diretta dell'aeroporto (es. NAP, BGY) → `program_id = direct-<iata>` (aggiungere riga in `programs` con `type = direct`).
 3. **Dettaglio** (stadio 2) — `amenities.csv`, estratto da foto/recensioni. Annotare il modello usato e i token in `cost_log.csv`.
-4. Cronometrare ogni scheda (inizio/fine) in `cost_log.csv`.
+4. **Link** — `lounge_links.csv`: pagina ufficiale, galleria foto, recensioni di blog, scheda Maps.
+   Solo link (+ voto aggregato con attribuzione). **Mai copiare testi di recensioni o foto di terzi**: i fatti utili (doccia sì/no, birra alla spina…) vanno in `amenities.csv` con la fonte.
+   Pagina partenze dell'aeroporto in `airports_links.csv` (BGY da compilare: il sito blocca le richieste automatiche).
+5. Cronometrare ogni scheda (inizio/fine) in `cost_log.csv`.
 
 ## Formato `opening_hours`
 

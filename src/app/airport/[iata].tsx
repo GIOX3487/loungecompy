@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -70,6 +70,18 @@ export default function AirportScreen() {
           <Text variant="caption" muted>
             {airport.name}
           </Text>
+        )}
+
+        {/* Niente API voli: rimandiamo alla pagina partenze ufficiale dell'aeroporto */}
+        {airport?.flight_status_url && (
+          <Button
+            kind="secondary"
+            label={t('airport.flightStatus')}
+            accessibilityRole="link"
+            accessibilityHint={t('airport.flightStatusHint')}
+            onPress={() => Linking.openURL(airport.flight_status_url!)}
+            icon={<Ionicons name="airplane-outline" size={18} color={colors.navy} />}
+          />
         )}
 
         {/* Ricerca AI in linguaggio naturale: arriva in Fase 3 */}

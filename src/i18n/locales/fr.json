@@ -1,6 +1,13 @@
 {
-  "app": { "name": "LoungeCompy", "tagline": "Salons d'aéroport, accès compris" },
-  "nav": { "wallet": "Portefeuille", "settings": "Réglages", "home": "Rechercher" },
+  "app": {
+    "name": "LoungeCompy",
+    "tagline": "Salons d'aéroport, accès compris"
+  },
+  "nav": {
+    "wallet": "Portefeuille",
+    "settings": "Réglages",
+    "home": "Rechercher"
+  },
   "home": {
     "title": "Dans quel salon pouvez-vous entrer ?",
     "subtitle": "Cherchez un aéroport : voyez où vous entrez gratuitement, ce que vous payez vraiment et où vous n'entrez pas.",
@@ -25,7 +32,9 @@
     "walletHint": "Ajoutez vos cartes et abonnements pour voir où vous entrez gratuitement.",
     "walletCta": "Configurer le portefeuille",
     "noMatch": "Aucun salon ne correspond à ces filtres.",
-    "notFound": "Aéroport introuvable."
+    "notFound": "Aéroport introuvable.",
+    "flightStatus": "Vérifier la porte et l'état du vol",
+    "flightStatusHint": "Ouvre la page officielle des départs de l'aéroport"
   },
   "filter": {
     "label": "Filtres",
@@ -47,15 +56,31 @@
     "source": "Source"
   },
   "lounge": {
-    "area": { "schengen": "Schengen", "non_schengen": "Hors Schengen", "mixed": "Schengen + hors Schengen" },
-    "side": { "airside": "Côté piste", "landside": "Côté ville" },
+    "area": {
+      "schengen": "Schengen",
+      "non_schengen": "Hors Schengen",
+      "mixed": "Schengen + hors Schengen"
+    },
+    "side": {
+      "airside": "Côté piste",
+      "landside": "Côté ville"
+    },
     "operator": "Exploitant",
     "terminal": "Terminal",
     "location": "Emplacement",
     "hours": "Horaires",
     "accessTitle": "Comment entrer",
     "notFound": "Salon introuvable.",
-    "missing": "Pas encore disponible"
+    "missing": "Pas encore disponible",
+    "links": "Liens utiles",
+    "rating": "{{rating}}/5 sur {{publisher}} ({{count}})",
+    "linkType": {
+      "official": "Page officielle",
+      "photos": "Photos",
+      "review": "Avis",
+      "maps": "Carte et avis",
+      "booking": "Acheter l'entrée"
+    }
   },
   "wallet": {
     "title": "Votre portefeuille",
@@ -71,5 +96,10 @@
       "direct": "Achat direct"
     }
   },
-  "settings": { "title": "Réglages", "language": "Langue", "about": "À propos", "dataPolicy": "Chaque prix et règle d'accès indique sa source et sa date de vérification." }
+  "settings": {
+    "title": "Réglages",
+    "language": "Langue",
+    "about": "À propos",
+    "dataPolicy": "Chaque prix et règle d'accès indique sa source et sa date de vérification."
+  }
 }

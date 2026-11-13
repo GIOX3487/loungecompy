@@ -1,6 +1,13 @@
 {
-  "app": { "name": "LoungeCompy", "tagline": "Flughafen-Lounges, Zugang inklusive" },
-  "nav": { "wallet": "Wallet", "settings": "Einstellungen", "home": "Suchen" },
+  "app": {
+    "name": "LoungeCompy",
+    "tagline": "Flughafen-Lounges, Zugang inklusive"
+  },
+  "nav": {
+    "wallet": "Wallet",
+    "settings": "Einstellungen",
+    "home": "Suchen"
+  },
   "home": {
     "title": "In welche Lounge kommst du?",
     "subtitle": "Such einen Flughafen: Sieh, wo du kostenlos reinkommst, was du wirklich zahlst und wo nicht.",
@@ -25,7 +32,9 @@
     "walletHint": "Füge deine Karten und Mitgliedschaften hinzu, um zu sehen, wo du gratis reinkommst.",
     "walletCta": "Wallet einrichten",
     "noMatch": "Keine Lounge passt zu diesen Filtern.",
-    "notFound": "Flughafen nicht gefunden."
+    "notFound": "Flughafen nicht gefunden.",
+    "flightStatus": "Gate und Flugstatus prüfen",
+    "flightStatusHint": "Öffnet die offizielle Abflugseite des Flughafens"
   },
   "filter": {
     "label": "Filter",
@@ -47,15 +56,31 @@
     "source": "Quelle"
   },
   "lounge": {
-    "area": { "schengen": "Schengen", "non_schengen": "Non-Schengen", "mixed": "Schengen + Non-Schengen" },
-    "side": { "airside": "Airside", "landside": "Landside" },
+    "area": {
+      "schengen": "Schengen",
+      "non_schengen": "Non-Schengen",
+      "mixed": "Schengen + Non-Schengen"
+    },
+    "side": {
+      "airside": "Airside",
+      "landside": "Landside"
+    },
     "operator": "Betreiber",
     "terminal": "Terminal",
     "location": "Lage",
     "hours": "Öffnungszeiten",
     "accessTitle": "So kommst du rein",
     "notFound": "Lounge nicht gefunden.",
-    "missing": "Noch nicht verfügbar"
+    "missing": "Noch nicht verfügbar",
+    "links": "Nützliche Links",
+    "rating": "{{rating}}/5 auf {{publisher}} ({{count}})",
+    "linkType": {
+      "official": "Offizielle Seite",
+      "photos": "Fotos",
+      "review": "Bewertung",
+      "maps": "Karte und Bewertungen",
+      "booking": "Eintritt kaufen"
+    }
   },
   "wallet": {
     "title": "Dein Wallet",
@@ -71,5 +96,10 @@
       "direct": "Direktkauf"
     }
   },
-  "settings": { "title": "Einstellungen", "language": "Sprache", "about": "Info", "dataPolicy": "Jeder Preis und jede Zugangsregel zeigt Quelle und Prüfdatum." }
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "about": "Info",
+    "dataPolicy": "Jeder Preis und jede Zugangsregel zeigt Quelle und Prüfdatum."
+  }
 }

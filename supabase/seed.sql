@@ -19,3 +19,9 @@ insert into programs (id, type, name, issuer, network) values
   ('n26-metal',     'bank_account', 'N26 Metal',     'N26',        null),
   ('hype-premium',  'bank_account', 'HYPE Premium',  'HYPE',       null)
 on conflict (id) do nothing;
+
+-- Pagine partenze ufficiali (verificate 2026-11-13). BGY: da compilare nel pilota (il sito blocca le richieste automatiche).
+update airports set flight_status_url = 'https://www.adr.it/pax-fco-voli-in-tempo-reale' where iata = 'FCO';
+update airports set flight_status_url = 'https://www.milanomalpensa-airport.com/it/voli/partenze' where iata = 'MXP';
+update airports set flight_status_url = 'https://www.aeroportodinapoli.it/it/partenze' where iata = 'NAP';
+update airports set flight_status_url = 'https://www.frankfurt-airport.com/en/flights-and-transfer/departures.html' where iata = 'FRA';
