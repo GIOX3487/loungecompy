@@ -1,0 +1,32 @@
+[
+ {
+  "id": "pp",
+  "g": "Membership",
+  "name": "Priority Pass",
+  "sub": "Membership o inclusa nella carta"
+ },
+ {
+  "id": "lk",
+  "g": "Membership",
+  "name": "LoungeKey",
+  "sub": "Tramite carte Mastercard e Visa abilitate"
+ },
+ {
+  "id": "dp",
+  "g": "Membership",
+  "name": "DragonPass",
+  "sub": "Membership o inclusa nel conto"
+ },
+ {
+  "id": "amex",
+  "g": "Carte",
+  "name": "Amex Platinum",
+  "sub": "Accesso diretto o con la Priority Pass inclusa"
+ },
+ {
+  "id": "diners",
+  "g": "Carte",
+  "name": "Diners Club",
+  "sub": "Lounge del programma Diners"
+ }
+]

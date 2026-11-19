@@ -1,0 +1,354 @@
+{
+  "adr.it": {
+    "type": "airport_site",
+    "url": "https://www.adr.it"
+  },
+  "aena.es": {
+    "type": "airport_site",
+    "url": "https://www.aena.es"
+  },
+  "serviciosvip.aena.es": {
+    "type": "airport_site",
+    "url": "https://serviciosvip.aena.es"
+  },
+  "milanbergamoairport.it": {
+    "type": "airport_site",
+    "url": "https://www.milanbergamoairport.it"
+  },
+  "milanairports-shop.com": {
+    "type": "airport_site",
+    "url": "https://www.milanairports-shop.com"
+  },
+  "frankfurt-airport.com": {
+    "type": "airport_site",
+    "url": "https://www.frankfurt-airport.com"
+  },
+  "munich-airport.com": {
+    "type": "airport_site",
+    "url": "https://www.munich-airport.com"
+  },
+  "munich-airport.de": {
+    "type": "airport_site",
+    "url": "https://www.munich-airport.de"
+  },
+  "ber.berlin-airport.de": {
+    "type": "airport_site",
+    "url": "https://ber.berlin-airport.de"
+  },
+  "BER.Berlin-Airport.de": {
+    "type": "airport_site",
+    "url": "https://ber.berlin-airport.de"
+  },
+  "brusselsairport.be": {
+    "type": "airport_site",
+    "url": "https://www.brusselsairport.be"
+  },
+  "gva.ch": {
+    "type": "airport_site",
+    "url": "https://www.gva.ch"
+  },
+  "flughafen-zuerich.ch": {
+    "type": "airport_site",
+    "url": "https://www.flughafen-zuerich.ch"
+  },
+  "cph.dk": {
+    "type": "airport_site",
+    "url": "https://www.cph.dk"
+  },
+  "avinor.no": {
+    "type": "airport_site",
+    "url": "https://avinor.no"
+  },
+  "swedavia.com": {
+    "type": "airport_site",
+    "url": "https://www.swedavia.com"
+  },
+  "finavia.fi": {
+    "type": "airport_site",
+    "url": "https://www.finavia.fi"
+  },
+  "aia.gr": {
+    "type": "airport_site",
+    "url": "https://www.aia.gr"
+  },
+  "prg.aero": {
+    "type": "airport_site",
+    "url": "https://www.prg.aero"
+  },
+  "parkolo.bud.hu": {
+    "type": "airport_site",
+    "url": "https://parkolo.bud.hu"
+  },
+  "extime.com": {
+    "type": "airport_site",
+    "url": "https://www.extime.com"
+  },
+  "aeroportoporto.pt": {
+    "type": "airport_site",
+    "url": "https://www.aeroportoporto.pt"
+  },
+  "dus.com, pagina lounge": {
+    "type": "airport_site",
+    "url": "https://www.dus.com"
+  },
+  "dus.com, pagina Emirates Lounge": {
+    "type": "airport_site",
+    "url": "https://www.dus.com"
+  },
+  "Flughafen Wien AG, Business Lounges & Services": {
+    "type": "airport_site",
+    "url": "https://www.viennaairport.com"
+  },
+  "prioritypass.com": {
+    "type": "network",
+    "url": "https://www.prioritypass.com"
+  },
+  "Priority Pass, lista DUS": {
+    "type": "network",
+    "url": "https://www.prioritypass.com"
+  },
+  "Priority Pass, lista VIE": {
+    "type": "network",
+    "url": "https://www.prioritypass.com"
+  },
+  "dragonpass.com": {
+    "type": "network",
+    "url": "https://www.dragonpass.com"
+  },
+  "DragonPass, elenco aeroporti Germania (DUS assente)": {
+    "type": "network",
+    "url": "https://www.dragonpass.com"
+  },
+  "airport.mastercard.com": {
+    "type": "network",
+    "url": "https://airport.mastercard.com"
+  },
+  "LoungeKey (airport.mastercard.com), lista DUS": {
+    "type": "network",
+    "url": "https://airport.mastercard.com"
+  },
+  "americanexpress.com": {
+    "type": "network",
+    "url": "https://www.americanexpress.com"
+  },
+  "Amex Platinum": {
+    "type": "network",
+    "url": "https://www.americanexpress.com"
+  },
+  "Amex Platinum, lista DUS": {
+    "type": "network",
+    "url": "https://www.americanexpress.com"
+  },
+  "americanexpress.ch": {
+    "type": "network",
+    "url": "https://www.americanexpress.ch"
+  },
+  "Amex Svizzera": {
+    "type": "network",
+    "url": "https://www.americanexpress.ch"
+  },
+  "lufthansa.com, directory lounge e regole di accesso": {
+    "type": "operator_site",
+    "url": "https://www.lufthansa.com"
+  },
+  "iberia.com": {
+    "type": "operator_site",
+    "url": "https://www.iberia.com"
+  },
+  "ita-airways.com": {
+    "type": "operator_site",
+    "url": "https://www.ita-airways.com"
+  },
+  "flycorsair.com": {
+    "type": "operator_site",
+    "url": "https://www.flycorsair.com"
+  },
+  "plazapremiumlounge.com": {
+    "type": "operator_site",
+    "url": "https://www.plazapremiumlounge.com"
+  },
+  "Menzies Aviation": {
+    "type": "operator_site",
+    "url": "https://www.menziesaviation.com"
+  },
+  "Menzies Aviation, gestore della lounge": {
+    "type": "operator_site",
+    "url": "https://www.menziesaviation.com"
+  },
+  "Emirates, comunicato stampa 19/12/2023": {
+    "type": "operator_site",
+    "url": "https://www.emirates.com"
+  },
+  "aeropuertosdelmundo.net (fonte secondaria)": {
+    "type": "review",
+    "url": "https://aeropuertosdelmundo.net"
+  },
+  "Aeropuertos del Mundo": {
+    "type": "review",
+    "url": "https://aeropuertosdelmundo.net"
+  },
+  "airplus.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://airplus.com"
+  },
+  "airtravelgenius.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://airtravelgenius.com"
+  },
+  "amsterdamtips.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://amsterdamtips.com"
+  },
+  "amsterdamtourism.org (fonte secondaria)": {
+    "type": "review",
+    "url": "https://amsterdamtourism.org"
+  },
+  "avvenire.it (fonte secondaria)": {
+    "type": "review",
+    "url": "https://avvenire.it"
+  },
+  "awardwallet.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://awardwallet.com"
+  },
+  "bestekredittkortet.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://bestekredittkortet.com"
+  },
+  "borderlyai.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://borderlyai.com"
+  },
+  "expedia.com (rivenditore)": {
+    "type": "review",
+    "url": "https://expedia.com"
+  },
+  "finnoytravel.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://finnoytravel.com"
+  },
+  "frankfurtflyer.de (fonte secondaria)": {
+    "type": "review",
+    "url": "https://frankfurtflyer.de"
+  },
+  "insideflyer.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://insideflyer.com"
+  },
+  "internationalairportreview.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://internationalairportreview.com"
+  },
+  "kb.cz (fonte secondaria)": {
+    "type": "review",
+    "url": "https://kb.cz"
+  },
+  "kredittkortlisten.no (fonte secondaria)": {
+    "type": "review",
+    "url": "https://kredittkortlisten.no"
+  },
+  "LayoverIndex": {
+    "type": "review",
+    "url": "https://layoverindex.com"
+  },
+  "layoverindex.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://layoverindex.com"
+  },
+  "layoverindex.pages.dev (fonte secondaria)": {
+    "type": "review",
+    "url": "https://layoverindex.pages.dev"
+  },
+  "lotusmileslounges.vietnamairlines.com (rivenditore)": {
+    "type": "review",
+    "url": "https://lotusmileslounges.vietnamairlines.com"
+  },
+  "LoungePair": {
+    "type": "review",
+    "url": "https://loungepair.com"
+  },
+  "loungepair.com (rivenditore)": {
+    "type": "review",
+    "url": "https://loungepair.com"
+  },
+  "LoungeReview": {
+    "type": "review",
+    "url": "https://loungereview.com"
+  },
+  "loungereview.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://loungereview.com"
+  },
+  "www2.loungereview.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://www2.loungereview.com"
+  },
+  "meilenoptimieren.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://meilenoptimieren.com"
+  },
+  "paliparan.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://paliparan.com"
+  },
+  "passageirodeprimeira.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://passageirodeprimeira.com"
+  },
+  "pressreader.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://pressreader.com"
+  },
+  "race.es (fonte secondaria)": {
+    "type": "review",
+    "url": "https://race.es"
+  },
+  "reisetopia.de (fonte secondaria)": {
+    "type": "review",
+    "url": "https://reisetopia.de"
+  },
+  "routesonline.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://routesonline.com"
+  },
+  "sleepinginairports.net (fonte secondaria)": {
+    "type": "review",
+    "url": "https://sleepinginairports.net"
+  },
+  "The Flight Club (tornelli)": {
+    "type": "review",
+    "url": "https://www.theflightclub.it"
+  },
+  "theflightclub.it (fonte secondaria)": {
+    "type": "review",
+    "url": "https://theflightclub.it"
+  },
+  "travelingformiles.com (fonte secondaria)": {
+    "type": "review",
+    "url": "https://travelingformiles.com"
+  },
+  "varesenews.it (fonte secondaria)": {
+    "type": "review",
+    "url": "https://varesenews.it"
+  },
+  "viplounges.com (rivenditore)": {
+    "type": "review",
+    "url": "https://viplounges.com"
+  },
+  "wandernundmehr.at (fonte secondaria)": {
+    "type": "review",
+    "url": "https://wandernundmehr.at"
+  },
+  "Barcelona.com su dati Aena": {
+    "type": "review",
+    "url": "https://www.barcelona.com"
+  },
+  "AirConnect": {
+    "type": null,
+    "url": null
+  },
+  "a.storyblok.com": {
+    "type": null,
+    "url": null
+  }
+}
