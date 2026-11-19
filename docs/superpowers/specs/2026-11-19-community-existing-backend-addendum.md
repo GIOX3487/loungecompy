@@ -51,6 +51,10 @@ Decisione di Giovanni: **«Solo codice»**. Sostituisce tutto ciò che in questo
 - Il codice vale un'ora; «Invia di nuovo il codice» dopo 60 secondi; i limiti di invio dipendono da Authentication → Rate Limits e dall'SMTP del progetto.
 - **Superati** dove riguardano password o link: Task V3 (account con password) e V7 (recupero password) del piano `2026-11-19-community-existing-backend.md`, i ritocchi A1–A9 relativi a password, recupero e link di ritorno, e il Task 2 del piano originale (parsing dei link di ritorno).
 
+## Eliminazione dell'account (requisito di pubblicazione)
+
+Il backend non ha una funzione di eliminazione. L'app chiama `rpc('delete_my_account')` (errori solo come codici: `network`, `notAvailable` se la funzione manca — PGRST202/404 —, `unknown`); a successo esce in locale (`signOut({ scope: 'local' })`, anche se fallisce) e azzera lo stato. La migrazione per il proprietario è `docs/backend/delete-my-account.sql` (SECURITY DEFINER, solo `authenticated`; elimina `ratings`, `checkins`, `reports`, `profiles`, `auth.users` dell'utente; **non** `user_wallet`). **Va applicata prima della pubblicazione sugli store**; prova manuale in `docs/community-setup.md` §7. Il nome pubblico si può cambiare dalla schermata Account (aggiornamento della propria riga `profiles.display_name`, consentito dalla policy «aggiorna solo il proprio»).
+
 ## Non-obiettivi (invariati, più)
 
 Foto (c'è già la tabella `photos`, con regole: dopo un check-in, massimo 10 al giorno, approvazione admin: sarà il passo successivo), preferiti, sincronizzazione del wallet, eventi, voli, notifiche, chat e incontri, login Google/Apple. Il recupero password non esiste più (non ci sono password: vedi «Accesso con codice»).

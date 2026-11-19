@@ -27,7 +27,15 @@ L'app non usa password né link: si accede e ci si registra **solo con il codice
 
 Per l'app **non c'è niente da configurare** in Authentication → URL Configuration (né Redirect URLs né Site URL) e non serve toccare **Confirm email**: l'app non apre link di ritorno e non legge mai token dall'indirizzo (`detectSessionInUrl: false`). «Accedi» non crea mai un utente: un indirizzo sconosciuto riceve la stessa risposta neutra («Se l'indirizzo è registrato, ti abbiamo mandato un codice»), così il modulo non rivela chi è registrato.
 
-Da verificare su Supabase (sola lettura): **Authentication → Rate Limits** (quante e-mail all'ora il progetto può inviare) e **Authentication → SMTP Settings**. Con il server e-mail predefinito di Supabase il limite è molto basso e i codici possono non arrivare durante le prove: per l'uso reale serve un SMTP proprio.
+Da verificare su Supabase (sola lettura), checklist:
+
+- [ ] **Allow new users to sign up** deve essere **attivo** (Authentication → Sign In / Providers): senza, «Registrati» non crea nessun utente.
+- [ ] **Email OTP Length**: consigliato **8** cifre (l'app accetta da 6 a 10).
+- [ ] **Email OTP Expiration**: consigliata breve, per esempio **10 minuti** (l'app dice «entro un'ora» solo se resta il valore predefinito: aggiornare il testo se si cambia).
+- [ ] **Rate Limits → Token verifications**: limite dei tentativi di verifica del codice, per frenare chi prova i codici a caso.
+- [ ] **Authentication → Rate Limits** e **SMTP Settings**: vedi sotto.
+
+**Authentication → Rate Limits** (quante e-mail all'ora il progetto può inviare) e **Authentication → SMTP Settings**. Con il server e-mail predefinito di Supabase il limite è molto basso e i codici possono non arrivare durante le prove: per l'uso reale serve un SMTP proprio.
 
 ## 3. Diventare admin per provare i check-in ovunque
 
@@ -71,5 +79,19 @@ Non li abbiamo toccati; sono osservazioni sul progetto esistente:
 5. **La policy di UPDATE su `profiles` («aggiorna solo il proprio») potrebbe permettere a un utente di cambiare il proprio `role`** (per esempio `update profiles set role = 'admin' where id = <me>`), diventando admin. Da verificare e, se serve, limitare le colonne aggiornabili (permesso di colonna solo su `display_name`/`avatar_url`, oppure un trigger che rifiuta i cambi di `role`). Verificare anche che l'autore non possa impostare `hidden` sui propri voti.
 6. **I `WITH CHECK` di `ratings` e `reports` dovrebbero fissare `user_id = auth.uid()`**. Le colonne `ratings.user_id` e `reports.user_id` hanno già come valore predefinito `auth.uid()` (l'app non invia `user_id`), ma un controllo esplicito impedisce di scrivere a nome di altri.
 7. **`reports` non ha né vincolo di unicità né limite di frequenza**: la stessa persona può segnalare lo stesso voto all'infinito. Consigliati un vincolo unico su `(user_id, target_type, target_ref)` e un limite di segnalazioni per utente.
-8. **Non esiste una funzione per eliminare l'account**. È **obbligatoria prima della pubblicazione sull'App Store** (linea guida 5.1.1(v): chi può creare un account deve poterlo eliminare dall'app) ed è richiesta dal GDPR (diritto alla cancellazione). Serve una funzione lato server (per esempio una Edge Function con la chiave `service_role`, mai nell'app) che elimini l'utente e i suoi dati.
-9. **I vecchi file `supabase/migrations/20261113*` e `supabase/seed.sql` nel repository non sono usati e non vanno applicati al progetto condiviso** (niente `supabase db push` / `db reset` verso questo progetto): descrivono un database diverso da quello esistente.
+8. **Non esiste una funzione per eliminare l'account**. È **obbligatoria prima della pubblicazione sull'App Store** (linea guida 5.1.1(v): chi può creare un account deve poterlo eliminare dall'app) ed è richiesta dal GDPR (diritto alla cancellazione). Vedi «Eliminazione dell'account» qui sotto: la migrazione pronta è `docs/backend/delete-my-account.sql`.
+9. **Squatting del nome pubblico**: «Registrati» accetta qualunque indirizzo e-mail e il nome pubblico non è univoco, quindi si può registrare l'e-mail di un'altra persona (o scegliere il nome di un altro) per occupare un nome. Mitigazione consigliata: codici a **8 cifre** e scadenza breve, più il limite sulle verifiche.
+10. **I vecchi file `supabase/migrations/20261113*` e `supabase/seed.sql` nel repository non sono usati e non vanno applicati al progetto condiviso** (niente `supabase db push` / `db reset` verso questo progetto): descrivono un database diverso da quello esistente.
+
+## 7. Eliminazione dell'account
+
+L'app ha «Elimina account» (schermata Account, da collegati) che chiama la funzione `public.delete_my_account()` sul server. La funzione **non esiste ancora** sul progetto: è pronta in `docs/backend/delete-my-account.sql`, da **revisionare e applicare a cura del proprietario del backend** (noi non modifichiamo il progetto condiviso). Elimina i voti, i check-in e le segnalazioni dell'utente, il profilo e l'utente di autenticazione; non tocca `user_wallet`.
+
+**Va applicata prima della pubblicazione sugli store** (App Store 5.1.1(v), GDPR). Finché manca, l'app risponde «Funzione non ancora attiva sul server.» e non elimina nulla.
+
+Prova manuale (dopo l'applicazione, su un utente di prova):
+1. Registrati con un'e-mail di prova, fai un check-in e un voto con commento.
+2. Account → **Elimina account** → conferma. L'app torna alla vista «ospite».
+3. Su Supabase verifica che sparisca la riga in `auth.users`, `profiles`, `ratings`, `checkins`, `reports` per quell'utente.
+4. Prova «Accedi» con la stessa e-mail: non deve più entrare (risposta neutra) e il vecchio nome non compare più nei voti.
+5. Senza la funzione applicata: il pulsante deve mostrare «Funzione non ancora attiva sul server.» e l'utente restare collegato.

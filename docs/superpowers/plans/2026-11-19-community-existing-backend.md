@@ -151,7 +151,7 @@ Come il Task 8 del piano originale (`sendPasswordReset`, `updatePassword`, scher
 ### Task V9: Verifica finale e revisioni
 
 - [ ] **Step 1:** `npm test`, `npm run typecheck`, `npx expo lint` (0 errori).
-- [ ] **Step 2:** revisione di sicurezza (skill `ecc:security-review`) su `src/state/auth.tsx`, `src/data/community.ts`, `src/lib/authLinks.ts`, `src/components/CheckinSheet.tsx`: nessun segreto, nessuna coordinata o email nei log, input validati.
+- [ ] **Step 2:** revisione di sicurezza (skill `ecc:security-review`) su `src/state/auth.tsx`, `src/data/community.ts`, `src/lib/authErrors.ts`, `src/components/CheckinSheet.tsx`: nessun segreto, nessuna coordinata o email nei log, input validati.
 - [ ] **Step 3:** controllo nel browser senza credenziali (stati «non attiva» e «non disponibile»), mobile 375 px e desktop.
 - [ ] **Step 4: checklist manuale con il backend reale** (da fare con Giovanni, account admin invitato prima): registrazione → email di conferma → rientro → check-in (admin ovunque) → voto con commento → compare in lista → modifica → segnala da un secondo account → l'admin la vede in `reports` → l'admin mette `hidden=true` → l'autore vede «in revisione», gli altri non lo vedono e la media non lo conta.
 - [ ] **Step 5:** apri la pull request con `gh pr create`.
