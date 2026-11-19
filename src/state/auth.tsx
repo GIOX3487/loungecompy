@@ -7,7 +7,7 @@ import * as Linking from 'expo-linking';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 import { validateEmail, validateNickname, validatePassword } from '@/domain/community';
-import { mapAuthError, type AuthErrorCode } from '@/lib/authErrors';
+import { mapAuthError, resetRequestOutcome, type AuthErrorCode } from '@/lib/authErrors';
 import { parseAuthUrl, type AuthLink } from '@/lib/authLinks';
 import { communityAvailable, supabase } from '@/lib/supabase';
 
@@ -31,7 +31,7 @@ interface AuthState {
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   resendConfirmation: (email: string) => Promise<void>;
-  /** Invia l'e-mail di recupero. Non rivela se l'indirizzo esiste: lancia solo 'network' o 'rateLimited'. */
+  /** Invia l'e-mail di recupero. Non rivela se l'indirizzo esiste: lancia solo 'network'. */
   sendPasswordReset: (email: string) => Promise<void>;
   updatePassword: (newPassword: string) => Promise<void>;
   handleAuthUrl: (url: string) => Promise<AuthLink>;
@@ -49,15 +49,15 @@ function toCodeError(e: unknown): Error {
   return new Error(mapAuthError(e as { message?: string; status?: number; code?: string }));
 }
 
-function redirectUrl(): string {
-  if (Platform.OS === 'web') return typeof window !== 'undefined' ? window.location.origin : '';
+/** Indirizzo di ritorno del solo recupero password: sul web porta direttamente a /account. */
+function resetRedirectUrl(): string {
+  if (Platform.OS === 'web') return typeof window !== 'undefined' ? `${window.location.origin}/account` : '';
   return Linking.createURL('account');
 }
 
-/** Sul web, il link di recupero arriva con type=recovery nel frammento o nella query (prima che Supabase lo consumi). */
-function webUrlIsRecovery(): boolean {
-  if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
-  return /[#?&]type=recovery(&|$)/.test(window.location.hash + window.location.search);
+function redirectUrl(): string {
+  if (Platform.OS === 'web') return typeof window !== 'undefined' ? window.location.origin : '';
+  return Linking.createURL('account');
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -67,7 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [nickname, setNickname] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [linkError, setLinkError] = useState(false);
-  const [recovery, setRecovery] = useState<boolean>(() => communityAvailable && webUrlIsRecovery());
+  const [recovery, setRecovery] = useState(false);
 
   // Sessione all'avvio + cambi di stato.
   useEffect(() => {
@@ -123,6 +123,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const link = parseAuthUrl(url);
     if (!link || !supabase) return link;
     if (link.kind === 'error') {
+      setRecovery(false);
       setLinkError(true);
       return link;
     }
@@ -210,12 +211,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!supabase) return fail('unknown');
     if (validateEmail(mail) !== null) return;
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(mail.trim(), { redirectTo: redirectUrl() });
+      const { error } = await supabase.auth.resetPasswordForEmail(mail.trim(), { redirectTo: resetRedirectUrl() });
       if (error) throw error;
     } catch (e) {
-      // Solo rete e limite di richieste sono visibili: ogni altro esito (anche «utente non trovato») resta neutro.
+      // Solo la rete è visibile; limite di richieste e «utente non trovato» restano neutri (vedi resetRequestOutcome).
       const code = mapAuthError(e as { message?: string; status?: number; code?: string });
-      if (code === 'network' || code === 'rateLimited') throw new Error(code);
+      if (resetRequestOutcome(code) === 'network') throw new Error('network');
     }
   }, []);
 

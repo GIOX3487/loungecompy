@@ -1,7 +1,7 @@
 import '@/i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { Stack } from 'expo-router';
+import { Stack, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import {
@@ -14,9 +14,18 @@ import {
 } from '@expo-google-fonts/jost';
 import { Splash } from '@/components/Splash';
 import { restoreLanguage } from '@/i18n';
-import { AuthProvider } from '@/state/auth';
+import { AuthProvider, useAuth } from '@/state/auth';
 import { LocalStateProvider } from '@/state/local';
 import { colors } from '@/theme/tokens';
+
+/** Quando parte il recupero password porta a /account, dovunque sia atterrato l'utente. Non imposta stato. */
+function RecoveryRedirect() {
+  const { recovery } = useAuth();
+  useEffect(() => {
+    if (recovery) router.replace('/account');
+  }, [recovery]);
+  return null;
+}
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -47,6 +56,7 @@ export default function RootLayout() {
     <LocalStateProvider>
       <AuthProvider>
       <StatusBar style="dark" />
+        <RecoveryRedirect />
         <View style={{ flex: 1, backgroundColor: colors.bg }}>
           {/* Ogni schermata disegna la propria barra superiore (TopBar), quindi niente header nativo. */}
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>

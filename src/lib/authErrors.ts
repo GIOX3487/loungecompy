@@ -36,3 +36,14 @@ export function mapAuthError(
   if (message.includes('failed to fetch') || message.includes('network')) return 'network';
   return 'unknown';
 }
+
+/**
+ * Esito visibile di una richiesta di recupero password.
+ * ANTI-ENUMERAZIONE, non «correggere»: Supabase applica il limite per indirizzo solo agli utenti
+ * esistenti, quindi mostrare «troppi tentativi» rivelerebbe che l'indirizzo è registrato.
+ * Limite di richieste, utente inesistente e ogni altro errore sono quindi trattati come invio riuscito;
+ * solo un vero errore di rete resta visibile.
+ */
+export function resetRequestOutcome(code: string | null): 'sent' | 'network' {
+  return code === 'network' ? 'network' : 'sent';
+}

@@ -2,7 +2,7 @@
 // Run: npm test  (node:test con type stripping nativo di Node ≥ 22.6)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mapAuthError } from './authErrors.ts';
+import { mapAuthError, resetRequestOutcome } from './authErrors.ts';
 
 test('mapAuthError: credenziali non valide (case-insensitive)', () => {
   assert.equal(mapAuthError({ message: 'Invalid login credentials' }), 'invalidCredentials');
@@ -59,4 +59,12 @@ test('mapAuthError: input assenti o senza messaggio -> unknown', () => {
   assert.equal(mapAuthError({}), 'unknown');
   assert.equal(mapAuthError({ status: 500 }), 'unknown');
   assert.equal(mapAuthError({ message: 'qualcosa di strano' }), 'unknown');
+});
+
+test('resetRequestOutcome: solo la rete è visibile, tutto il resto è neutro (anti-enumerazione)', () => {
+  assert.equal(resetRequestOutcome(null), 'sent');
+  assert.equal(resetRequestOutcome('rateLimited'), 'sent');
+  assert.equal(resetRequestOutcome('unknown'), 'sent');
+  assert.equal(resetRequestOutcome('userNotFound'), 'sent');
+  assert.equal(resetRequestOutcome('network'), 'network');
 });
