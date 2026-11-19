@@ -102,7 +102,7 @@ Non li abbiamo toccati; sono osservazioni sul progetto esistente:
 
 ## 7. Eliminazione dell'account
 
-L'app ha «Elimina account» (schermata Account, da collegati) che chiama la funzione `public.delete_my_account()` sul server. La funzione **non esiste ancora** sul progetto: è pronta in `docs/backend/delete-my-account.sql`, da **revisionare e applicare a cura del proprietario del backend** (noi non modifichiamo il progetto condiviso). Elimina i voti, i check-in e le segnalazioni dell'utente, il profilo e l'utente di autenticazione; non tocca `user_wallet`.
+L'app ha «Elimina account» (schermata Account, da collegati) che chiama la funzione `public.delete_my_account()` sul server. La funzione **non esiste ancora** sul progetto: è pronta in `docs/backend/delete-my-account.sql`, da **revisionare e applicare a cura del proprietario del backend** (noi non modifichiamo il progetto condiviso). Elimina i voti, i check-in, le segnalazioni, le foto, i preferiti, il wallet sincronizzato (`user_wallet`), i voli e le iscrizioni push dell'utente, rende anonimi gli eventi (`events.user_id` = null), poi il profilo e l'utente di autenticazione. I **file** nel bucket `lounge-photos` non si cancellano da SQL: prima di chiamare la funzione l'app elimina i file della cartella `<user-id>/` del bucket e le proprie righe di `photos`, `favorites` e `user_wallet` (best effort: un errore in questi passi non blocca l'eliminazione; se la funzione stessa fallisce, l'utente vede l'errore e l'account resta). La migrazione non è applicata da noi.
 
 **Va applicata prima della pubblicazione sugli store** (App Store 5.1.1(v), GDPR). Finché manca, l'app risponde «Funzione non ancora attiva sul server.» e non elimina nulla.
 
@@ -147,7 +147,7 @@ Privacy e Termini sono le pagine già pubblicate dal sito: `https://lounge-compy
 
 ## 11. Sincronizzazione del wallet con l'account
 
-Usa la tabella esistente `public.user_wallet` (`user_id` con predefinito `auth.uid()`, `items text[]`, `updated_at`; RLS «il mio wallet»: solo la propria riga). **Non si crea né modifica nulla nel database.** La riga sparisce con l'account (cascata lato backend).
+Usa la tabella esistente `public.user_wallet` (`user_id` con predefinito `auth.uid()`, `items text[]`, `updated_at`; RLS «il mio wallet»: solo la propria riga). **Non si crea né modifica nulla nel database.** La riga sparisce con l'account: l'app la cancella prima dell'eliminazione e `delete_my_account` la cancella comunque (vedi «Eliminazione dell'account»).
 
 **Privacy.**
 - **Ospite: il wallet resta solo sul dispositivo e non viene mai inviato** (nessuna chiamata a `user_wallet`, nemmeno in lettura).
