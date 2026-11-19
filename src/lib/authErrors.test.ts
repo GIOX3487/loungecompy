@@ -27,9 +27,9 @@ test('mapAuthError: nickname (messaggi del trigger SQL)', () => {
   assert.equal(mapAuthError({ message: 'Database error saving new user: Nickname_Invalid' }), 'nicknameInvalid');
 });
 
-test('mapAuthError: errore generico del trigger (gara dopo il pre-controllo) -> nicknameTaken', () => {
-  assert.equal(mapAuthError({ message: 'Database error saving new user' }), 'nicknameTaken');
-  assert.equal(mapAuthError({ message: 'DATABASE ERROR SAVING NEW USER' }), 'nicknameTaken');
+test('mapAuthError: errore generico del trigger di registrazione -> unknown (non è un nickname occupato)', () => {
+  assert.equal(mapAuthError({ message: 'Database error saving new user' }), 'unknown');
+  assert.equal(mapAuthError({ message: 'DATABASE ERROR SAVING NEW USER' }), 'unknown');
   // precedenza: "nickname_invalid" è più specifico del messaggio generico
   assert.equal(mapAuthError({ message: 'Database error saving new user: nickname_invalid' }), 'nicknameInvalid');
 });

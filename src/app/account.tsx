@@ -137,8 +137,9 @@ function Guest() {
       }
     } catch (e) {
       const code = e instanceof Error ? e.message : 'unknown';
-      if (code === 'nicknameTaken' || code === 'nicknameInvalid') setErrors({ nickname: t(`account.error.${code}`) });
-      else setErrors({ form: t(`account.error.${code}`) });
+      // I nomi pubblici non sono univoci: niente messaggio "nickname già preso".
+      const shown = code === 'nicknameTaken' || code === 'nicknameInvalid' ? 'unknown' : code;
+      setErrors({ form: t(`account.error.${shown}`) });
       if (code === 'emailNotConfirmed') setOfferResend(true);
     } finally {
       setPassword(''); // mai lasciare la password nel campo dopo l'invio
@@ -231,6 +232,8 @@ function Guest() {
       {errors.form && <FieldError text={errors.form} />}
       {checkMail && mode === 'signUp' && <Text accessibilityRole="alert">{t('account.checkMail')}</Text>}
       {resent && <Text accessibilityRole="alert">{t('account.resent')}</Text>}
+
+      {mode === 'signUp' && <Text variant="caption" muted>{t('account.publicNotice')}</Text>}
 
       <Button
         label={t(mode === 'signUp' ? 'account.submitSignUp' : 'account.submitSignIn')}

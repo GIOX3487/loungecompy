@@ -17,6 +17,8 @@ interface AuthState {
   status: Status;
   userId: string | null;
   nickname: string | null;
+  /** true se `profiles.role` è 'admin'. */
+  isAdmin: boolean;
   /** E-mail dell'utente collegato: serve solo a lui, nella schermata account. */
   email: string | null;
   /** true se è arrivato un link di ritorno con errore (la UI mostra solo un testo fisso). */
@@ -51,6 +53,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [userId, setUserId] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
   const [nickname, setNickname] = useState<string | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [linkError, setLinkError] = useState(false);
 
   // Sessione all'avvio + cambi di stato.
@@ -62,7 +65,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUserId(session?.user.id ?? null);
       setEmail(session?.user.email ?? null);
       setStatus(session ? 'in' : 'out');
-      if (!session) setNickname(null);
+      if (!session) {
+        setNickname(null);
+        setIsAdmin(false);
+      }
     };
     supabase.auth
       .getSession()
@@ -76,18 +82,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Nickname dal profilo pubblico (colonne esplicite, mai `*`).
+  // Nome pubblico e ruolo dal profilo (colonne esplicite, mai `*`).
   useEffect(() => {
     if (!supabase || !userId) return;
     let active = true;
     supabase
-      .from('member_profiles')
-      .select('nickname')
-      .eq('user_id', userId)
+      .from('profiles')
+      .select('display_name, role')
+      .eq('id', userId)
       .maybeSingle()
       .then(
         ({ data }) => {
-          if (active) setNickname(typeof data?.nickname === 'string' ? data.nickname : null);
+          if (!active) return;
+          setNickname(typeof data?.display_name === 'string' ? data.display_name : null);
+          setIsAdmin(data?.role === 'admin');
         },
         () => {},
       );
@@ -127,19 +135,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signUp = useCallback(async (mail: string, password: string, nick: string) => {
     if (!supabase) return fail('unknown');
-    // Validazione locale prima di ogni chiamata (nickname_available risponde false anche per nickname non valido).
+    // Validazione locale prima di ogni chiamata: sul backend esistente non c'è controllo di unicità dei nomi.
     if (validateNickname(nick) !== null) return fail('nicknameInvalid');
     if (validatePassword(password) !== null) return fail('weakPassword');
     if (validateEmail(mail) !== null) return fail('unknown');
     const nickTrim = nick.trim();
     try {
-      const { data: free, error: rpcError } = await supabase.rpc('nickname_available', { p_nickname: nickTrim });
-      if (rpcError) throw rpcError;
-      if (free === false) return fail('nicknameTaken');
       const { data, error } = await supabase.auth.signUp({
         email: mail.trim(),
         password,
-        options: { data: { nickname: nickTrim }, emailRedirectTo: redirectUrl() },
+        // full_name: il database lo usa come nome pubblico (altrimenti userebbe parte dell'e-mail).
+        options: { data: { full_name: nickTrim }, emailRedirectTo: redirectUrl() },
       });
       if (error) throw error;
       return { needsConfirmation: data.session === null };
@@ -189,6 +195,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       status,
       userId,
       nickname,
+      isAdmin,
       email,
       linkError,
       dismissLinkError,
@@ -198,7 +205,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       resendConfirmation,
       handleAuthUrl,
     }),
-    [status, userId, nickname, email, linkError, dismissLinkError, signUp, signIn, signOut, resendConfirmation, handleAuthUrl],
+    [status, userId, nickname, isAdmin, email, linkError, dismissLinkError, signUp, signIn, signOut, resendConfirmation, handleAuthUrl],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
