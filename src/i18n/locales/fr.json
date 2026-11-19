@@ -167,7 +167,8 @@
       "invalidCode": "Code non valide ou expiré. Vérifiez-le et réessayez, ou demandez-en un nouveau.",
       "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
       "network": "Connexion absente ou instable. Réessayez.",
-      "unknown": "Une erreur s'est produite. Réessayez."
+      "unknown": "Une erreur s'est produite. Réessayez.",
+      "notAvailable": "Fonction pas encore active sur le serveur."
     },
     "nicknameError": {
       "length": "Le pseudo doit comporter de 3 à 20 caractères.",
@@ -187,7 +188,16 @@
     "codeResendIn": "Renvoyer le code dans {{seconds}} s",
     "codeResent": "Code renvoyé. Vérifiez aussi vos spams.",
     "codeChangeEmail": "Changer d'adresse",
-    "noAccount": "Pas encore de compte ? Inscrivez-vous"
+    "noAccount": "Pas encore de compte ? Inscrivez-vous",
+    "deleteAccount": "Supprimer le compte",
+    "deleteTitle": "Supprimer le compte ?",
+    "deleteBody": "Ton compte, ton nom public, tes votes, commentaires et check-ins seront supprimés. Cette action est irréversible.",
+    "deleteConfirm": "Supprimer définitivement",
+    "deleteCancel": "Annuler",
+    "changeName": "Changer de nom",
+    "saveName": "Enregistrer",
+    "cancel": "Annuler",
+    "nameSaved": "Nom mis à jour."
   },
   "community": {
     "title": "Notes et commentaires",

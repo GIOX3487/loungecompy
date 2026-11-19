@@ -167,7 +167,8 @@
       "invalidCode": "Ungültiger oder abgelaufener Code. Prüfe ihn und versuche es erneut oder fordere einen neuen an.",
       "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut.",
       "network": "Keine oder instabile Verbindung. Versuche es erneut.",
-      "unknown": "Etwas ist schiefgelaufen. Versuche es erneut."
+      "unknown": "Etwas ist schiefgelaufen. Versuche es erneut.",
+      "notAvailable": "Funktion auf dem Server noch nicht aktiv."
     },
     "nicknameError": {
       "length": "Der Nickname muss 3 bis 20 Zeichen lang sein.",
@@ -187,7 +188,16 @@
     "codeResendIn": "Code erneut senden in {{seconds}} s",
     "codeResent": "Code erneut gesendet. Prüfe auch den Spam-Ordner.",
     "codeChangeEmail": "Adresse ändern",
-    "noAccount": "Noch kein Konto? Registrieren"
+    "noAccount": "Noch kein Konto? Registrieren",
+    "deleteAccount": "Konto löschen",
+    "deleteTitle": "Konto löschen?",
+    "deleteBody": "Dein Konto, dein öffentlicher Name, deine Bewertungen, Kommentare und Check-ins werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteConfirm": "Endgültig löschen",
+    "deleteCancel": "Abbrechen",
+    "changeName": "Namen ändern",
+    "saveName": "Speichern",
+    "cancel": "Abbrechen",
+    "nameSaved": "Name aktualisiert."
   },
   "community": {
     "title": "Bewertungen und Kommentare",

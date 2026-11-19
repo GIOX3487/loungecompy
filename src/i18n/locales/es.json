@@ -167,7 +167,8 @@
       "invalidCode": "Código no válido o caducado. Compruébalo e inténtalo de nuevo, o solicita uno nuevo.",
       "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
       "network": "Sin conexión o conexión inestable. Inténtalo de nuevo.",
-      "unknown": "Algo ha salido mal. Inténtalo de nuevo."
+      "unknown": "Algo ha salido mal. Inténtalo de nuevo.",
+      "notAvailable": "Función aún no activa en el servidor."
     },
     "nicknameError": {
       "length": "El apodo debe tener entre 3 y 20 caracteres.",
@@ -187,7 +188,16 @@
     "codeResendIn": "Reenviar el código en {{seconds}} s",
     "codeResent": "Código reenviado. Revisa también el spam.",
     "codeChangeEmail": "Cambiar dirección",
-    "noAccount": "¿No tienes cuenta? Regístrate"
+    "noAccount": "¿No tienes cuenta? Regístrate",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteTitle": "¿Eliminar la cuenta?",
+    "deleteBody": "Se eliminarán tu cuenta, tu nombre público, tus votos, comentarios y check-ins. No se puede deshacer.",
+    "deleteConfirm": "Eliminar definitivamente",
+    "deleteCancel": "Cancelar",
+    "changeName": "Cambiar nombre",
+    "saveName": "Guardar",
+    "cancel": "Cancelar",
+    "nameSaved": "Nombre actualizado."
   },
   "community": {
     "title": "Valoraciones y comentarios",

@@ -53,7 +53,7 @@ export function Button({
   kind = 'primary',
   icon,
   ...rest
-}: PressableProps & { label: string; kind?: 'primary' | 'secondary' | 'ghost'; icon?: ReactNode }) {
+}: PressableProps & { label: string; kind?: 'primary' | 'secondary' | 'ghost' | 'destructive'; icon?: ReactNode }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -63,6 +63,7 @@ export function Button({
         kind === 'primary' && styles.buttonPrimary,
         kind === 'secondary' && styles.buttonSecondary,
         kind === 'ghost' && styles.buttonGhost,
+        kind === 'destructive' && styles.buttonDestructive,
         pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] },
         rest.disabled && { opacity: 0.5 },
       ]}
@@ -70,7 +71,10 @@ export function Button({
       {icon}
       <Text
         variant="heading"
-        style={{ color: kind === 'primary' ? colors.textOnNavy : colors.navy, fontSize: 16 }}
+        style={{
+          color: kind === 'primary' ? colors.textOnNavy : kind === 'destructive' ? colors.access.none.fg : colors.navy,
+          fontSize: 16,
+        }}
         numberOfLines={1}
       >
         {label}
@@ -148,6 +152,7 @@ const styles = StyleSheet.create({
   buttonPrimary: { backgroundColor: colors.navy },
   buttonSecondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.navy, borderRadius: radius.lg },
   buttonGhost: { backgroundColor: 'transparent' },
+  buttonDestructive: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.access.none.fg, borderRadius: radius.lg },
   field: {
     minHeight: 48,
     borderBottomWidth: 1,

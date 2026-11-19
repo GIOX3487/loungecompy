@@ -173,7 +173,8 @@
       "invalidCode": "Nieprawidłowy lub wygasły kod. Sprawdź go i spróbuj ponownie albo poproś o nowy.",
       "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
       "network": "Brak połączenia lub jest niestabilne. Spróbuj ponownie.",
-      "unknown": "Coś poszło nie tak. Spróbuj ponownie."
+      "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
+      "notAvailable": "Funkcja nie jest jeszcze aktywna na serwerze."
     },
     "nicknameError": {
       "length": "Pseudonim musi mieć od 3 do 20 znaków.",
@@ -193,7 +194,16 @@
     "codeResendIn": "Wyślij kod ponownie za {{seconds}} s",
     "codeResent": "Kod wysłany ponownie. Sprawdź też folder ze spamem.",
     "codeChangeEmail": "Zmień adres",
-    "noAccount": "Nie masz konta? Zarejestruj się"
+    "noAccount": "Nie masz konta? Zarejestruj się",
+    "deleteAccount": "Usuń konto",
+    "deleteTitle": "Usunąć konto?",
+    "deleteBody": "Twoje konto, nazwa publiczna, oceny, komentarze i zameldowania zostaną usunięte. Tej operacji nie można cofnąć.",
+    "deleteConfirm": "Usuń na stałe",
+    "deleteCancel": "Anuluj",
+    "changeName": "Zmień nazwę",
+    "saveName": "Zapisz",
+    "cancel": "Anuluj",
+    "nameSaved": "Nazwa zaktualizowana."
   },
   "community": {
     "title": "Oceny i komentarze",

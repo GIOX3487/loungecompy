@@ -167,7 +167,8 @@
       "invalidCode": "Codice non valido o scaduto. Controlla e riprova, oppure chiedine uno nuovo.",
       "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
       "network": "Connessione assente o instabile. Riprova.",
-      "unknown": "Qualcosa è andato storto. Riprova."
+      "unknown": "Qualcosa è andato storto. Riprova.",
+      "notAvailable": "Funzione non ancora attiva sul server."
     },
     "nicknameError": {
       "length": "Il nickname deve avere da 3 a 20 caratteri.",
@@ -187,7 +188,16 @@
     "codeResendIn": "Invia di nuovo il codice tra {{seconds}} s",
     "codeResent": "Codice inviato di nuovo. Controlla anche lo spam.",
     "codeChangeEmail": "Cambia indirizzo",
-    "noAccount": "Non hai un account? Registrati"
+    "noAccount": "Non hai un account? Registrati",
+    "deleteAccount": "Elimina account",
+    "deleteTitle": "Eliminare l'account?",
+    "deleteBody": "Verranno eliminati il tuo account, il nome pubblico, i voti, i commenti e i check-in. L'operazione è irreversibile.",
+    "deleteConfirm": "Elimina definitivamente",
+    "deleteCancel": "Annulla",
+    "changeName": "Cambia nome",
+    "saveName": "Salva",
+    "cancel": "Annulla",
+    "nameSaved": "Nome aggiornato."
   },
   "community": {
     "title": "Voti e commenti",
