@@ -40,16 +40,6 @@ export function isRating(n: unknown): n is Rating {
   return typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 5;
 }
 
-export function validatePassword(input: string): 'tooShort' | null {
-  return input.length < 8 ? 'tooShort' : null;
-}
-
-/** Nuova password dopo il recupero: lunghezza minima e conferma identica. */
-export function validateNewPassword(password: string, confirm: string): 'tooShort' | 'mismatch' | null {
-  if (validatePassword(password) !== null) return 'tooShort';
-  return password === confirm ? null : 'mismatch';
-}
-
 export function validateEmail(input: string): 'invalid' | null {
   return EMAIL_RE.test(input.trim()) ? null : 'invalid';
 }

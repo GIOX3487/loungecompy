@@ -8,8 +8,6 @@ import {
   validateComment,
   validateEmail,
   validateNickname,
-  validateNewPassword,
-  validatePassword,
 } from './community.ts';
 
 test('validateNickname: lunghezza', () => {
@@ -46,11 +44,6 @@ test('isRating', () => {
   assert.equal(isRating('4'), false);
 });
 
-test('validatePassword', () => {
-  assert.equal(validatePassword('1234567'), 'tooShort');
-  assert.equal(validatePassword('12345678'), null);
-});
-
 test('validateEmail', () => {
   assert.equal(validateEmail('a@b'), 'invalid');
   assert.equal(validateEmail('a@b.it'), null);
@@ -60,14 +53,6 @@ test('formatAverage', () => {
   assert.equal(formatAverage(4.25, 'it'), '4,3');
   assert.equal(formatAverage(4.25, 'en'), '4.3');
   assert.equal(formatAverage(null, 'it'), '');
-});
-
-test('validateNewPassword: lunghezza, conferma, ok', () => {
-  assert.equal(validateNewPassword('corta', 'corta'), 'tooShort');
-  assert.equal(validateNewPassword('', ''), 'tooShort');
-  assert.equal(validateNewPassword('password-lunga', 'password-lungA'), 'mismatch');
-  assert.equal(validateNewPassword('password-lunga', ''), 'mismatch');
-  assert.equal(validateNewPassword('password-lunga', 'password-lunga'), null);
 });
 
 test('listRating: solo con voti e media valida', async () => {
