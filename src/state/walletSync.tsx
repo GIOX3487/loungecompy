@@ -102,7 +102,7 @@ export function WalletSyncProvider({ children }: { children: ReactNode }) {
     setErrorKey(null);
     let ok = false;
     try {
-      const remote = await fetchRemoteWallet();
+      const remote = await fetchRemoteWallet(uid);
       const cur = latest.current; // valori aggiornati: l'utente può aver toccato il wallet durante la lettura
       if (cur.userId !== uid || !cur.stored) return false; // uscito o spento nel frattempo
       const r = mergeWallet({
