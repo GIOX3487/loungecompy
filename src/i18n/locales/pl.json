@@ -470,5 +470,10 @@
       "community-unavailable": "Społeczność nie jest jeszcze aktywna w tej instalacji",
       "generic": "Coś poszło nie tak. Spróbuj ponownie."
     }
+  },
+  "legal": {
+    "privacy": "Prywatność",
+    "terms": "Regulamin",
+    "signUpLead": "Rejestrując się, akceptujesz Prywatność i Regulamin."
   }
 }

@@ -462,5 +462,10 @@
       "community-unavailable": "La community non è ancora attiva su questa installazione",
       "generic": "Qualcosa è andato storto. Riprova."
     }
+  },
+  "legal": {
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "signUpLead": "Registrandoti accetti la Privacy e i Termini."
   }
 }

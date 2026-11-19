@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { CodeForm } from '@/components/CodeForm';
+import { LegalLinks } from '@/components/LegalLinks';
 import { TopBar } from '@/components/TopBar';
 import { Button, Field, Screen, Sheet, Text } from '@/components/ui';
 import { validateEmail, validateNickname } from '@/domain/community';
@@ -29,6 +30,7 @@ export default function AccountScreen() {
           ) : (
             <Guest />
           )}
+          <LegalLinks />
         </View>
       </Screen>
     </View>
@@ -297,6 +299,12 @@ function Guest() {
       )}
 
       {errors.form && <FieldError text={errors.form} />}
+
+      {mode === 'signUp' && (
+        <Text variant="caption" muted>
+          {t('legal.signUpLead')}
+        </Text>
+      )}
 
       <Button
         label={t('account.sendCode')}

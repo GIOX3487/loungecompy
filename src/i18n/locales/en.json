@@ -462,5 +462,10 @@
       "community-unavailable": "Community is not active on this installation yet",
       "generic": "Something went wrong. Try again."
     }
+  },
+  "legal": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "signUpLead": "By signing up you accept the Privacy policy and the Terms."
   }
 }
