@@ -4,7 +4,9 @@ Questa guida serve ad accendere account, voti e commenti. Senza questi passi l'a
 
 Non serve installare nulla sul computer: si fa tutto dal sito di Supabase. Tempo: circa 20 minuti.
 
-## 1. Crea il progetto Supabase (gratuito)
+## 1. Il progetto Supabase
+
+Se il progetto Supabase di LoungeCompy esiste già, aprilo e passa al punto 2. Altrimenti:
 
 1. Vai su <https://supabase.com> e accedi (va bene anche con GitHub).
 2. Premi **New project**.
@@ -12,28 +14,25 @@ Non serve installare nulla sul computer: si fa tutto dal sito di Supabase. Tempo
 4. Lascia il piano **Free**. Non attivare servizi a pagamento.
 5. Premi **Create new project** e aspetta che finisca (1–2 minuti).
 
-## 2. Crea le tabelle (migrazioni)
+Le tabelle già presenti nel progetto (per esempio `airports`, `lounges`, `profiles`) **non vengono usate né toccate** da questa funzione: la community usa solo tabelle sue con nomi diversi.
 
-Le migrazioni sono nella cartella `supabase/migrations/` del progetto. Vanno incollate **una alla volta e in quest'ordine**:
+## 2. Crea le tabelle della community (migrazione)
 
-1. `20261113000000_init.sql`
-2. `20261113010000_links.sql`
-3. `20261119000000_community.sql`
+Va incollato **un solo file**: `supabase/migrations/20261119000000_community.sql`. Gli altri due file della cartella (`20261113000000_init.sql` e `20261113010000_links.sql`) **non servono e non vanno applicati**: l'elenco delle lounge è già dentro l'app.
 
-Per ognuna:
+**Prima di incollare, annota i trigger esistenti:**
+
+1. Apri **Database** → **Triggers**, scegli lo schema `auth` e guarda la tabella `users`.
+2. Scrivi da qualche parte il nome di ogni trigger già presente.
+3. Se dopo la migrazione una registrazione di prova fallisce, questi trigger sono i primi sospettati (per esempio un trigger vecchio che prova a scrivere nella tabella `profiles` di prima). Il trigger aggiunto da questa migrazione si chiama `lc_on_auth_user_created`.
+
+**Poi applica la migrazione:**
 
 1. Nella dashboard apri **SQL Editor** (menu a sinistra) → **New query**.
-2. Apri il file con un editor di testo, copia **tutto** il contenuto e incollalo.
+2. Apri `20261119000000_community.sql` con un editor di testo, copia **tutto** il contenuto e incollalo.
 3. Premi **Run**. Deve comparire "Success. No rows returned".
 
-Se un file era già stato applicato in passato, saltalo: rieseguirlo dà errore "already exists" (non rompe nulla, ma non serve).
-
-**Come capire se un file è già stato applicato:** apri **Table Editor** (schema `public`).
-
-- Ci sono `airports` e `lounges` → il file 1 è fatto.
-- Ci sono `lounge_links` → il file 2 è fatto.
-- C'è `lounge_comments` → il file 3 è fatto.
-- **Attenzione:** se esiste già una tabella `profiles` con colonne diverse da `user_id`, `nickname` e `created_at` (cioè il progetto è già usato da un'altra app), **fermati** e crea un progetto Supabase nuovo solo per LoungeCompy: gli utenti registrati sono condivisi da tutto il progetto e le due app si darebbero fastidio.
+Se in **Table Editor** compare già `member_profiles`, questa migrazione è già stata applicata: non rieseguirla (darebbe errore "already exists").
 
 ## 3. Impostazioni di accesso (Authentication)
 
@@ -75,17 +74,18 @@ Fai i passi in ordine. Accanto a ognuno c'è il risultato atteso.
 
 | # | Cosa fare | Risultato atteso |
 |---|-----------|------------------|
-| 1 | **Table Editor**: controlla le tabelle | Ci sono `profiles`, `lounge_ratings`, `lounge_comments`, `review_reports` (vuote) e la vista `lounge_rating_stats`. |
-| 2 | Nell'app, senza account, apri una lounge | Si vedono "Nessun voto ancora" e l'invito "Accedi per votare". Nessun errore. |
-| 3 | Registrati con email, password di 8+ caratteri e nickname (es. `Mario_88`) | Messaggio "Controlla la posta e conferma l'indirizzo". In **Authentication → Users** compare l'utente, non ancora confermato; in `profiles` compare il nickname. |
-| 4 | Prova a registrarti con nickname `admin` o `ADMIN` | Registrazione rifiutata con messaggio sul nickname non valido. |
-| 5 | Prova a registrarti con `mario_88` (stesso nickname, maiuscole diverse) | Registrazione rifiutata: nickname già preso. |
-| 6 | Apri il link nell'email di conferma | Torni nell'app già collegato. |
-| 7 | Dai 4 aerei e scrivi un commento, poi **Pubblica** | Il commento appare con il tuo nickname; media 4,0 con 1 voto. In `lounge_ratings` e `lounge_comments` c'è una riga. |
-| 8 | Modifica il commento e il voto | Si aggiornano; nelle tabelle resta **una** riga per te (non due). L'app salva il commento con un "upsert" con `onConflict: 'lounge_key,user_id'`: se compaiono due righe, l'app non lo sta facendo. |
-| 9 | Con altri **3 account diversi** premi "Segnala" sul commento | Dopo la terza segnalazione il testo non è più visibile agli altri; in `lounge_comments` la colonna `hidden` è `true`. L'autore lo vede ancora, ma **non può cancellarlo** (solo un moderatore dalla dashboard). La media dei voti **non** cambia. |
-| 10 | Segnala due volte lo stesso commento con lo stesso account | La seconda volta non conta (l'app mostra "già segnalato"). Il proprio commento non si può segnalare. |
-| 11 | Esci dall'account | Torni a vedere l'invito "Accedi per votare"; la media e i commenti visibili restano leggibili. I voti dei singoli non sono mai pubblici: si vede solo la media con il conteggio. |
+| 1 | Registra un utente di prova dall'app (email, password di 8+ caratteri, nickname) | In **Authentication → Users** compare l'utente e in **Table Editor** → `member_profiles` compare una riga con il suo nickname. Se la registrazione fallisce, guarda i trigger annotati al punto 2. |
+| 2 | **Table Editor**: controlla le tabelle | Ci sono `member_profiles`, `lounge_ratings`, `lounge_comments`, `review_reports` e la vista `lounge_rating_stats`. Le tabelle che c'erano prima sono invariate. |
+| 3 | Nell'app, senza account, apri una lounge | Si vedono "Nessun voto ancora" e l'invito "Accedi per votare". Nessun errore. |
+| 4 | Registrati con email, password di 8+ caratteri e nickname (es. `Mario_88`) | Messaggio "Controlla la posta e conferma l'indirizzo". In **Authentication → Users** compare l'utente, non ancora confermato; in `member_profiles` compare il nickname. |
+| 5 | Prova a registrarti con nickname `admin` o `ADMIN` | Registrazione rifiutata con messaggio sul nickname non valido. |
+| 6 | Prova a registrarti con `mario_88` (stesso nickname, maiuscole diverse) | Registrazione rifiutata: nickname già preso. |
+| 7 | Apri il link nell'email di conferma | Torni nell'app già collegato. |
+| 8 | Dai 4 aerei e scrivi un commento, poi **Pubblica** | Il commento appare con il tuo nickname; media 4,0 con 1 voto. In `lounge_ratings` e `lounge_comments` c'è una riga. |
+| 9 | Modifica il commento e il voto | Si aggiornano; nelle tabelle resta **una** riga per te (non due). L'app salva il commento con un "upsert" con `onConflict: 'lounge_key,user_id'`: se compaiono due righe, l'app non lo sta facendo. |
+| 10 | Con altri **3 account diversi** premi "Segnala" sul commento | Dopo la terza segnalazione il testo non è più visibile agli altri; in `lounge_comments` la colonna `hidden` è `true`. L'autore lo vede ancora, ma **non può cancellarlo** (solo un moderatore dalla dashboard). La media dei voti **non** cambia. |
+| 11 | Segnala due volte lo stesso commento con lo stesso account | La seconda volta non conta (l'app mostra "già segnalato"). Il proprio commento non si può segnalare. |
+| 12 | Esci dall'account | Torni a vedere l'invito "Accedi per votare"; la media e i commenti visibili restano leggibili. I voti dei singoli non sono mai pubblici: si vede solo la media con il conteggio. |
 
 ## 7. Moderazione dalla dashboard
 
@@ -106,7 +106,7 @@ Un commento nascosto **non può essere cancellato dal suo autore** (altrimenti p
 
 **Liberare il nickname di un'iscrizione mai confermata**
 
-Se qualcuno si è registrato ma non ha mai confermato l'email, il suo nickname resta occupato. Per liberarlo elimina l'utente da **Authentication** → **Users** (menu della riga → **Delete user**). Il profilo si cancella da solo.
+Se qualcuno si è registrato ma non ha mai confermato l'email, il suo nickname resta occupato. Per liberarlo elimina l'utente da **Authentication** → **Users** (menu della riga → **Delete user**). Il suo profilo in `member_profiles` si cancella da solo.
 
 **Utenti creati dalla dashboard**
 

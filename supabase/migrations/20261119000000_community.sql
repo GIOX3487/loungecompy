@@ -1,7 +1,11 @@
 -- LoungeCompy — community: profili (nickname), voti 1–5, commenti, segnalazioni.
 -- Spec: docs/superpowers/specs/2026-11-19-community-login-ratings-design.md
 -- Principio: nessun dato inventato (niente seed di voti/commenti); il wallet ospite non arriva mai qui.
--- Si incolla nell'editor SQL di Supabase DOPO 20261113000000_init.sql e 20261113010000_links.sql.
+-- È autonoma: si incolla da sola nell'editor SQL di Supabase. Non dipende da init/links
+-- (la directory delle lounge è nell'app; `lounge_key` è il suo id di testo).
+-- Il progetto reale ha già tabelle fatte a mano (airports, lounges, profiles): qui non si
+-- usano né si toccano. Per questo il profilo community si chiama `member_profiles` e il
+-- trigger su auth.users ha un nome con prefisso (`lc_on_auth_user_created`).
 
 -- ---------- regole del nickname (una sola definizione) ----------
 -- Valida il nickname così com'è: 3–20 caratteri, solo [A-Za-z0-9_.-], non riservato
@@ -23,14 +27,14 @@ as $$
      ]);
 $$;
 
--- ---------- profili ----------
-create table profiles (
+-- ---------- profili community (member_profiles) ----------
+create table member_profiles (
   user_id     uuid primary key references auth.users(id) on delete cascade,
   nickname    text not null check (public.nickname_is_valid(nickname)),
   created_at  timestamptz not null default now()
 );
 -- Unico senza distinzione maiuscole: "Mario" e "mario" sono lo stesso nickname.
-create unique index profiles_nickname_lower_key on profiles (lower(nickname));
+create unique index member_profiles_nickname_lower_key on member_profiles (lower(nickname));
 
 -- Crea il profilo alla registrazione leggendo il nickname dai metadati di signUp.
 -- Senza chiave `nickname` nei metadati (utenti creati dalla dashboard, OAuth, anonimi…)
@@ -39,7 +43,7 @@ create unique index profiles_nickname_lower_key on profiles (lower(nickname));
 -- (lo riconosce il mapper TS): 'nickname_invalid', 'nickname_taken'.
 -- Nota: il server Auth di solito risponde solo "Database error saving new user",
 -- per questo l'app controlla prima con nickname_available().
-create or replace function public.handle_new_user_profile()
+create or replace function public.handle_new_user_member_profile()
 returns trigger
 language plpgsql
 security definer
@@ -55,7 +59,7 @@ begin
     raise exception 'nickname_invalid';
   end if;
   begin
-    insert into public.profiles (user_id, nickname) values (new.id, v_nickname);
+    insert into public.member_profiles (user_id, nickname) values (new.id, v_nickname);
   exception when unique_violation then
     raise exception 'nickname_taken';
   end;
@@ -63,10 +67,10 @@ begin
 end;
 $$;
 
-drop trigger if exists on_auth_user_created_profile on auth.users;
-create trigger on_auth_user_created_profile
+drop trigger if exists lc_on_auth_user_created on auth.users;
+create trigger lc_on_auth_user_created
   after insert on auth.users
-  for each row execute function public.handle_new_user_profile();
+  for each row execute function public.handle_new_user_member_profile();
 
 -- Controllo preventivo dall'app (anche da ospite) prima di signUp.
 -- `false` significa "non valido OPPURE già preso": l'app valida prima in locale
@@ -80,7 +84,7 @@ stable
 as $$
   select public.nickname_is_valid(btrim(p_nickname, E' \t\r\n'))
      and not exists (
-       select 1 from public.profiles p
+       select 1 from public.member_profiles p
        where lower(p.nickname) = lower(btrim(p_nickname, E' \t\r\n'))
      );
 $$;
@@ -180,7 +184,7 @@ language sql
 stable
 set search_path = public
 as $$
-  select p.nickname from public.profiles p where p.user_id = c.user_id;
+  select p.nickname from public.member_profiles p where p.user_id = c.user_id;
 $$;
 
 -- ---------- segnalazioni ----------
@@ -225,7 +229,7 @@ create trigger review_reports_hide_comment
 
 -- Le funzioni dei trigger non si chiamano dal client (i trigger scattano comunque:
 -- il permesso EXECUTE si controlla solo quando si crea il trigger).
-revoke execute on function public.handle_new_user_profile() from public, anon, authenticated;
+revoke execute on function public.handle_new_user_member_profile() from public, anon, authenticated;
 revoke execute on function public.hide_reported_comment()   from public, anon, authenticated;
 revoke execute on function public.protect_comment_hidden()  from public, anon, authenticated;
 revoke execute on function public.set_timestamps()          from public, anon, authenticated;
@@ -248,8 +252,8 @@ grant select on lounge_rating_stats to anon, authenticated;
 -- ---------- permessi di tabella espliciti ----------
 -- Non si affida ai privilegi predefiniti di Supabase: ogni ruolo ha solo ciò che usa.
 -- Le righe poi le filtra la RLS qui sotto.
-revoke all on profiles from anon, authenticated;
-grant select (user_id, nickname) on profiles to anon, authenticated;
+revoke all on member_profiles from anon, authenticated;
+grant select (user_id, nickname) on member_profiles to anon, authenticated;
 
 revoke all on lounge_ratings from anon, authenticated;
 grant select, insert, update, delete on lounge_ratings to authenticated;
@@ -262,15 +266,15 @@ revoke all on review_reports from anon, authenticated;
 grant insert on review_reports to authenticated;
 
 -- ---------- RLS ----------
-alter table profiles         enable row level security;
+alter table member_profiles  enable row level security;
 alter table lounge_ratings   enable row level security;
 alter table lounge_comments  enable row level security;
 alter table review_reports   enable row level security;
 
--- Profili: pubblico solo il nickname (e user_id per collegarlo). Nessuna scrittura dal client:
+-- member_profiles: pubblico solo il nickname (e user_id per collegarlo). Nessuna scrittura dal client:
 -- il profilo lo crea il trigger su auth.users. L'email resta in auth.users, mai esposta.
 -- Con i grant per colonna il client deve elencare le colonne (select=user_id,nickname, non *).
-create policy "public read" on profiles for select using (true);
+create policy "public read" on member_profiles for select using (true);
 
 -- Voti: il singolo voto lo legge e lo scrive solo l'autore (niente elenco pubblico
 -- "chi ha votato cosa e quando"); il pubblico vede solo lounge_rating_stats.
@@ -292,7 +296,7 @@ create policy "read visible or own comments" on lounge_comments
 create policy "insert own comment" on lounge_comments
   for insert to authenticated with check (
     user_id = (select auth.uid())
-    and exists (select 1 from public.profiles p where p.user_id = (select auth.uid()))
+    and exists (select 1 from public.member_profiles p where p.user_id = (select auth.uid()))
   );
 create policy "update own comment" on lounge_comments
   for update to authenticated
