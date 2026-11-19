@@ -17,3 +17,8 @@ export function communityErrorKey(code: string): string {
       return 'community.error.generic';
   }
 }
+
+/** true se l'errore mostrato richiede di fare il check-in: il modulo offre allora il pulsante «Sono in lounge». */
+export function needsCheckinAction(errorKey: string | null): boolean {
+  return errorKey === 'community.needCheckin';
+}

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { getAirportStats, getMyRating, getRatings, myCheckinCount, saveRating } from '@/data/community';
 import { formatAverage, MAX_COMMENT, validateComment, type Rating } from '@/domain/community';
 import { communityLoungeId } from '@/domain/communityIds';
-import { communityErrorKey } from '@/domain/communityMessages';
+import { communityErrorKey, needsCheckinAction } from '@/domain/communityMessages';
 import type { CommunityRating, RatingStats } from '@/domain/communityTypes';
 import { formatDate } from '@/i18n';
 import { communityAvailable } from '@/lib/supabase';
@@ -142,6 +142,13 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const [thanks, setThanks] = useState(false);
 
+  // Quando si passa da «senza check-in» a «può votare», l'avviso residuo di check-in non ha più senso.
+  const [prevCanVote, setPrevCanVote] = useState(canVote);
+  if (prevCanVote !== canVote) {
+    setPrevCanVote(canVote);
+    if (canVote) setErrorKey((k) => (needsCheckinAction(k) ? null : k));
+  }
+
   const mineRating = mine.data;
   useEffect(() => {
     if (dirty.current || mine.status !== 'ok') return;
@@ -255,6 +262,7 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
             {t(errorKey, { max: MAX_COMMENT })}
           </Text>
         )}
+        {needsCheckinAction(errorKey) && <Button kind="secondary" label={t('checkin.cta')} onPress={() => setSheet(true)} />}
         {thanks && <Text accessibilityRole="alert">{t('community.thanks')}</Text>}
         <Button
           label={busy ? t('community.publishing') : mineRating ? t('community.update') : t('community.publish')}
@@ -312,6 +320,7 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
           onClose={() => setSheet(false)}
           onDone={() => {
             setJustCheckedIn(true);
+            setErrorKey(null);
             count.reload();
           }}
         />
