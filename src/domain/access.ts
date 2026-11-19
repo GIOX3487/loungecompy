@@ -81,6 +81,8 @@ export interface WalletProgram {
   afterQuota: Money | null;
   /** dati del programma «da riconfermare» */
   reconfirm: boolean;
+  /** true solo se la fonte dice che gli ingressi sono illimitati. `quota: null` da solo = «non noto», mai illimitato. */
+  unlimited?: boolean;
 }
 
 export interface QuotaState {
@@ -136,6 +138,10 @@ function evaluate(rule: AccessRule, owner: WalletProgram | null, used: Record<st
       // Quota finita (o a zero): l'ingresso si paga. Prezzo solo se noto, altrimenti null — mai inventato.
       const after = owner.afterQuota ?? (rule.costAfterAllowanceEur !== null ? eur(rule.costAfterAllowanceEur) : null);
       return { rule, owner, kind: 'paid', price: after, remaining: 0, exhausted: true, quota: state };
+    }
+    // Quota non pubblicata e dato da riconfermare, senza dichiarazione esplicita di «illimitato»: non è verde.
+    if (owner && !q && owner.reconfirm && owner.unlimited !== true) {
+      return { rule, owner, kind: 'unknown', price: null, remaining: null, exhausted: false, quota: null };
     }
     return { rule, owner, kind: 'free', price: null, remaining: rule.includedVisitsPerYear, exhausted: false, quota: null };
   }

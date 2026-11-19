@@ -34,3 +34,10 @@ test('carte richieste: Finom Prime a trimestre, Intesa da riconfermare senza quo
   for (const id of ['intesa-exclusive', 'mediolanum-prestige', 'hype-premium']) assert.equal(by.get(id)?.dataStatus, 'to_reconfirm', id);
   for (const id of ['nexi-excellence', 'nexi-prestige', 'mediolanum-prestige', 'intesa-exclusive', 'finom-prime']) assert.ok(by.has(id), id);
 });
+
+test('illimitato solo con flag esplicito: Revolut Ultra sì, Intesa (quota null) no', () => {
+  const by = new Map(programs.map((p) => [p.id, p]));
+  assert.equal(by.get('revolut-ultra')?.unlimited, true);
+  assert.notEqual(by.get('intesa-exclusive')?.unlimited, true);
+  for (const p of programs.filter((x) => x.unlimited === true)) assert.ok(!p.quota, `${p.id}: unlimited esclude la quota`);
+});

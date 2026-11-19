@@ -184,7 +184,8 @@ function ProgramDetails({
   const { t, i18n } = useTranslation();
   const q = program.quota ?? null;
   const isCustom = onRemove !== undefined;
-  const quotaText = q === null ? t('wallet.quota.noLimit') : q.entries === 0 ? t('wallet.quota.none') : t(`wallet.quota.${q.period}`, { count: q.entries });
+  const quotaUnknown = q === null && !isCustom && (program.dataStatus === 'to_reconfirm' || program.dataStatus === 'unverified') && program.unlimited !== true;
+  const quotaText = quotaUnknown ? t('wallet.quota.quotaUnknown') : q === null ? t('wallet.quota.noLimit') : q.entries === 0 ? t('wallet.quota.none') : t(`wallet.quota.${q.period}`, { count: q.entries });
   const flagged = program.dataStatus === 'to_reconfirm' || program.dataStatus === 'unverified';
   // Per le carte dell'utente la quota è la sua: nessuna fonte, nessun avviso di dati da verificare.
   return (

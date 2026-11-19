@@ -27,6 +27,7 @@ export function toWalletProgram(p: Program): WalletProgram {
     quota: p.quota ?? null,
     afterQuota: p.afterQuota ?? null,
     reconfirm: p.dataStatus === 'to_reconfirm' || p.dataStatus === 'unverified',
+    unlimited: p.unlimited === true,
   };
 }
 

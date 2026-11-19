@@ -150,7 +150,8 @@
       "year": "Gratis-Zutritte pro Jahr: {{count}}",
       "quarter": "Gratis-Zutritte pro Quartal: {{count}}",
       "none": "Keine Gratis-Zutritte: jeder Zutritt kostet",
-      "noLimit": "Kein Limit in unseren Daten angegeben"
+      "noLimit": "Kein Limit in unseren Daten angegeben",
+      "quotaUnknown": "Anzahl der inklusiven Eintritte nicht veröffentlicht: zu prüfen"
     },
     "used": {
       "year": "Genutzte Zutritte {{year}}",

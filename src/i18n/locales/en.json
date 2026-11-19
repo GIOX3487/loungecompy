@@ -135,7 +135,8 @@
       "year": "Free entries per year: {{count}}",
       "quarter": "Free entries per quarter: {{count}}",
       "none": "No free entries: every entry is paid",
-      "noLimit": "No limit stated in our data"
+      "noLimit": "No limit stated in our data",
+      "quotaUnknown": "Number of included entries not published: to be verified"
     },
     "used": {
       "year": "Entries used in {{year}}",

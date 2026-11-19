@@ -26,6 +26,7 @@
     "name": "Revolut Ultra",
     "issuer": "Revolut",
     "network": "loungekey",
+    "unlimited": true,
     "source": "help.revolut.com — letto 18/11/2026",
     "verifiedAt": "2026-11-18",
     "dataStatus": "verified"
