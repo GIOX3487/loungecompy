@@ -35,7 +35,18 @@ export function ReportSheet({
     };
   }, []);
 
+  // Un altro commento (o nessuno) non eredita esito, errore o motivo del precedente.
+  const [prevTarget, setPrevTarget] = useState(targetUserId);
+  if (prevTarget !== targetUserId) {
+    setPrevTarget(targetUserId);
+    setReason('');
+    setErrorKey(null);
+    setDone(false);
+  }
+
+  // Durante l'invio il pannello non si chiude (velo, tasto indietro): l'esito arriverebbe su un pannello già chiuso.
   const close = () => {
+    if (busyRef.current) return;
     setReason('');
     setErrorKey(null);
     setDone(false);
