@@ -1,6 +1,6 @@
 # Community sul backend esistente — addendum al design (2026-11-19)
 
-Stato: **bozza da approvare**. Sostituisce le parti del design `2026-11-19-community-login-ratings-design.md` che riguardano le tabelle e le regole del database. Il resto (account email+password con conferma email, voto con gli aerei, commenti, 6 lingue, nessun dato inventato, wallet sempre locale) resta valido.
+Stato: **bozza da approvare**. Sostituisce le parti del design `2026-11-19-community-login-ratings-design.md` che riguardano le tabelle e le regole del database. Il resto (voto con gli aerei, commenti, 6 lingue, nessun dato inventato, wallet sempre locale) resta valido. L'accesso **non** è più con email+password: vedi «Accesso con codice (decisione dell'utente)» più sotto.
 
 ## Perché cambia
 
@@ -40,9 +40,20 @@ Il progetto Supabase LoungeCompy (identificativo `yavlmzltdosimuzfksak`) **ha gi
 7. Le medie nell'elenco aeroporto vengono da `lounge_stats(airport)` con **una sola chiamata** per aeroporto.
 8. Per le lounge senza controparte nel database la sezione community mostra «Non ancora disponibile per questa lounge».
 
+## Accesso con codice (decisione dell'utente)
+
+Decisione di Giovanni: **«Solo codice»**. Sostituisce tutto ciò che in questo addendum, nel design e nei piani riguarda password, link di conferma, link di accesso e recupero password.
+
+- Il backend esistente è pensato così: le e-mail «Confirm sign up» e «Magic link or OTP» del progetto contengono **solo il codice** (`{{ .Token }}`, «Scrivilo nell'app entro un'ora»), nessun link. Solo «Reset password» è a link, ma senza password non serve.
+- Un unico flusso: **e-mail → codice → collegato** (`signInWithOtp` + `verifyOtp` con tipo `email`). «Accedi» usa `shouldCreateUser: false` e non invia mai `data`; «Registrati» usa `shouldCreateUser: true` con `full_name` = nome pubblico (privacy: senza, il trigger pubblicherebbe la parte prima della `@` dell'e-mail).
+- **Anti-enumerazione**: dopo «Invia il codice» la vista del codice compare sempre, con un testo neutro; solo un vero errore di rete è visibile.
+- **Nessun link di accesso**: `detectSessionInUrl: false`, nessun gestore dei deep link con token. Spariscono così session fixation da link, PKCE, Redirect URLs e Site URL per l'app.
+- Il codice vale un'ora; «Invia di nuovo il codice» dopo 60 secondi; i limiti di invio dipendono da Authentication → Rate Limits e dall'SMTP del progetto.
+- **Superati** dove riguardano password o link: Task V3 (account con password) e V7 (recupero password) del piano `2026-11-19-community-existing-backend.md`, i ritocchi A1–A9 relativi a password, recupero e link di ritorno, e il Task 2 del piano originale (parsing dei link di ritorno).
+
 ## Non-obiettivi (invariati, più)
 
-Foto (c'è già la tabella `photos`, con regole: dopo un check-in, massimo 10 al giorno, approvazione admin: sarà il passo successivo), preferiti, sincronizzazione del wallet, eventi, voli, notifiche, chat e incontri, login Google/Apple, recupero password resta una fase eliminabile.
+Foto (c'è già la tabella `photos`, con regole: dopo un check-in, massimo 10 al giorno, approvazione admin: sarà il passo successivo), preferiti, sincronizzazione del wallet, eventi, voli, notifiche, chat e incontri, login Google/Apple. Il recupero password non esiste più (non ci sono password: vedi «Accesso con codice»).
 
 ## Rilievi di sicurezza sul backend esistente (da riferire al proprietario, non modificati da noi)
 
@@ -53,4 +64,4 @@ Foto (c'è già la tabella `photos`, con regole: dopo un check-in, massimo 10 al
 
 ## Cosa cambia nel piano
 
-Sono già fatti e restano: Task 1 (regole, da adattare: commento 280), Task 2 (link ed errori), Task 4 (client e directory locale, **dati da riscrivere**), Task 5 (account, **da adattare**). Si elimina il Task 3. Nuovi task nel piano `2026-11-19-community-existing-backend.md`.
+Sono già fatti e restano: Task 1 (regole, da adattare: commento 280), Task 2 (errori; il parsing dei link è stato eliminato con l'accesso a codice), Task 4 (client e directory locale, **dati da riscrivere**), Task 5 (account, **da adattare**). Si elimina il Task 3. Nuovi task nel piano `2026-11-19-community-existing-backend.md`.

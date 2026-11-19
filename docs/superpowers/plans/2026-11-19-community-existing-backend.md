@@ -73,6 +73,8 @@
 
 ### Task V3: Account sul backend esistente
 
+> **SUPERATO** nelle parti su password e link: l'accesso è solo con codice via e-mail (addendum, «Accesso con codice»).
+
 **Files:**
 - Modify: `src/state/auth.tsx`, `src/app/account.tsx`, `src/i18n/locales/*.json`
 
@@ -130,6 +132,8 @@
 ---
 
 ### Task V7: Recupero password (fase eliminabile)
+
+> **SUPERATO**: con l'accesso solo a codice non ci sono password né recupero (addendum, «Accesso con codice»).
 
 Come il Task 8 del piano originale (`sendPasswordReset`, `updatePassword`, schermata «Nuova password», chiavi i18n); **Commit** `feat(community): recupero password`.
 

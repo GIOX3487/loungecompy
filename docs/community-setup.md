@@ -17,14 +17,17 @@ Usa **solo** la chiave anon/public. Mai la `service_role`: darebbe pieno accesso
 
 4. Riavvia l'app (`npx expo start`).
 
-## 2. Impostazioni di accesso
+## 2. Accesso con codice via e-mail
 
-1. **Authentication → Providers → Email**: **Confirm email** deve essere acceso (lo è già).
-2. **Authentication → URL Configuration → Redirect URLs**: controlla che siano presenti
-   - `http://localhost:8081/**` (web in sviluppo). L'app chiede di tornare a `http://localhost:8081/` dopo la conferma della registrazione e a `http://localhost:8081/account` dopo il recupero password: entrambi corrispondono a questa regola.
-   - `loungecompy://**` (app su telefono: `loungecompy://account`).
-   - l'indirizzo pubblico del sito web con `/**`, quando ci sarà.
-3. **Authentication → URL Configuration → Site URL**: è l'indirizzo usato quando quello richiesto dall'app non è nella lista sopra. Deve essere un indirizzo del progetto (per esempio il sito pubblico, o `http://localhost:8081` in sviluppo), mai un dominio di terzi: se le e-mail portano a una pagina inattesa, controlla prima questa voce e la lista sopra.
+L'app non usa password né link: si accede e ci si registra **solo con il codice** che arriva per e-mail.
+
+1. Nella scheda **Accedi** si scrive l'e-mail; nella scheda **Registrati** l'e-mail e il nome pubblico (3–20 caratteri: lettere, numeri, `.`, `_`, `-`). Poi «Invia il codice».
+2. Arriva un'e-mail con il codice (template del progetto: «Confirm sign up» per chi si registra, «Magic link or OTP» per chi accede). Il codice **vale un'ora**.
+3. Si scrive il codice nell'app e si è collegati. «Invia di nuovo il codice» è disponibile dopo 60 secondi.
+
+Per l'app **non c'è niente da configurare** in Authentication → URL Configuration (né Redirect URLs né Site URL) e non serve toccare **Confirm email**: l'app non apre link di ritorno e non legge mai token dall'indirizzo (`detectSessionInUrl: false`). «Accedi» non crea mai un utente: un indirizzo sconosciuto riceve la stessa risposta neutra («Se l'indirizzo è registrato, ti abbiamo mandato un codice»), così il modulo non rivela chi è registrato.
+
+Da verificare su Supabase (sola lettura): **Authentication → Rate Limits** (quante e-mail all'ora il progetto può inviare) e **Authentication → SMTP Settings**. Con il server e-mail predefinito di Supabase il limite è molto basso e i codici possono non arrivare durante le prove: per l'uso reale serve un SMTP proprio.
 
 ## 3. Diventare admin per provare i check-in ovunque
 
@@ -32,7 +35,7 @@ Il check-in normale funziona solo entro 6 km dall'aeroporto. Gli admin possono f
 
 1. Su Supabase apri **Table Editor → `admin_invites`**.
 2. Inserisci una riga con l'email di chi deve provare, **prima** che quella persona si registri nell'app.
-3. La persona si registra e conferma l'email: il suo ruolo diventa `admin` automaticamente.
+3. La persona si registra nell'app e scrive il codice ricevuto: il suo ruolo diventa `admin` automaticamente.
 
 Se si è già registrata prima dell'inserimento, la riga non ha effetto.
 
@@ -69,5 +72,4 @@ Non li abbiamo toccati; sono osservazioni sul progetto esistente:
 6. **I `WITH CHECK` di `ratings` e `reports` dovrebbero fissare `user_id = auth.uid()`**. Le colonne `ratings.user_id` e `reports.user_id` hanno già come valore predefinito `auth.uid()` (l'app non invia `user_id`), ma un controllo esplicito impedisce di scrivere a nome di altri.
 7. **`reports` non ha né vincolo di unicità né limite di frequenza**: la stessa persona può segnalare lo stesso voto all'infinito. Consigliati un vincolo unico su `(user_id, target_type, target_ref)` e un limite di segnalazioni per utente.
 8. **Non esiste una funzione per eliminare l'account**. È **obbligatoria prima della pubblicazione sull'App Store** (linea guida 5.1.1(v): chi può creare un account deve poterlo eliminare dall'app) ed è richiesta dal GDPR (diritto alla cancellazione). Serve una funzione lato server (per esempio una Edge Function con la chiave `service_role`, mai nell'app) che elimini l'utente e i suoi dati.
-9. **Session fixation tramite link**: i link di ritorno con i token nel frammento (`loungecompy://account#access_token=…`) possono essere costruiti da chiunque con i propri token. L'app ora ignora questi link quando c'è già una sessione attiva (tranne il recupero password), ma senza sessione l'utente verrebbe collegato all'account di chi ha creato il link. Consigliati il flusso **PKCE** (`flowType: 'pkce'` + `exchangeCodeForSession`) e link verificati (**App Links** su Android, **Universal Links** su iOS) al posto dello schema `loungecompy://`, che su Android un'altra app può registrare.
-10. **I vecchi file `supabase/migrations/20261113*` e `supabase/seed.sql` nel repository non sono usati e non vanno applicati al progetto condiviso** (niente `supabase db push` / `db reset` verso questo progetto): descrivono un database diverso da quello esistente.
+9. **I vecchi file `supabase/migrations/20261113*` e `supabase/seed.sql` nel repository non sono usati e non vanno applicati al progetto condiviso** (niente `supabase db push` / `db reset` verso questo progetto): descrivono un database diverso da quello esistente.

@@ -1,6 +1,8 @@
 # Community — account, voti con gli aerei e commenti (design)
 
 > **SUPERATO in parte** dall'addendum `2026-11-19-community-existing-backend-addendum.md` e dal piano `2026-11-19-community-existing-backend.md`: le tabelle proprie (`member_profiles`, `lounge_ratings`, …) non si usano più.
+>
+> **SUPERATO** anche in tutto ciò che riguarda email+password, conferma con link, link di ritorno e recupero password: l'accesso è solo con codice via e-mail (addendum, sezione «Accesso con codice (decisione dell'utente)»).
 
 Data: 2026-11-19 · Stato: **bozza da approvare** · Prima di questo: Fase 2 (redesign) è su `main`.
 
