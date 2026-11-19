@@ -37,7 +37,7 @@
     },
     {
       "key": "gva-marhaba-lounge",
-      "name": "Marhaba Lounge East Wing",
+      "name": "Marhaba Lounge",
       "terminal_code": null,
       "operator": "dnata (Marhaba)",
       "area": "schengen",
@@ -52,6 +52,25 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "Sala preghiera; vista sul piazzale; massimo 2 bambini per famiglia (PP)"
+      }
+    },
+    {
+      "key": "gva-marhaba-lounge-east-wing",
+      "name": "Marhaba Lounge East Wing",
+      "terminal_code": null,
+      "operator": "dnata (Marhaba)",
+      "area": null,
+      "side": "airside",
+      "location_note": "Ala Est · zona C · airside · extra-Schengen — Verso il gate C54, ascensore o scale al 1° piano",
+      "opening_hours_note": "Ven e dom 05:45-20:30 (aeroporto); PP 07:45-20:30",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Lettini"
       }
     },
     {
@@ -216,6 +235,76 @@
       "source_key": "s3"
     },
     {
+      "lounge_key": "gva-marhaba-lounge-east-wing",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge-east-wing",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge-east-wing",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge-east-wing",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge-east-wing",
+      "program_id": "direct-GVA",
+      "cost_eur": null,
+      "cost_note": "CHF 45 con il VIP Pack dell'aeroporto (lounge + Priority Lane); rivenditori circa 39 CHF",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
       "lounge_key": "gva-crystal-lounge-by-aspire",
       "program_id": "priority-pass",
       "cost_eur": 0,
@@ -288,7 +377,7 @@
     }
   ],
   "notes": {
-    "gva-marhaba-lounge": [
+    "gva-marhaba-lounge-east-wing": [
       "Solo voli non Schengen dai gate C."
     ],
     "gva-crystal-lounge-by-aspire": [
