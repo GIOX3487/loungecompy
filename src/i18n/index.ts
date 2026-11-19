@@ -8,13 +8,15 @@ import en from './locales/en.json';
 import fr from './locales/fr.json';
 import de from './locales/de.json';
 import es from './locales/es.json';
+import pl from './locales/pl.json';
 
 export const LANGUAGES = [
   { code: 'it', label: 'Italiano' },
   { code: 'en', label: 'English' },
-  { code: 'fr', label: 'Français' },
-  { code: 'de', label: 'Deutsch' },
   { code: 'es', label: 'Español' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'fr', label: 'Français' },
+  { code: 'pl', label: 'Polski' },
 ] as const;
 export type LanguageCode = (typeof LANGUAGES)[number]['code'];
 
@@ -27,7 +29,7 @@ function deviceLanguage(): LanguageCode {
 }
 
 i18n.use(initReactI18next).init({
-  resources: { it: { translation: it }, en: { translation: en }, fr: { translation: fr }, de: { translation: de }, es: { translation: es } },
+  resources: { it: { translation: it }, en: { translation: en }, fr: { translation: fr }, de: { translation: de }, es: { translation: es }, pl: { translation: pl } },
   lng: deviceLanguage(),
   fallbackLng: 'en',
   interpolation: { escapeValue: false },

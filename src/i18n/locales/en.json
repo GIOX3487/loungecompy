@@ -5,13 +5,12 @@
   },
   "nav": {
     "wallet": "Wallet",
-    "settings": "Settings",
-    "home": "Search"
+    "home": "Search",
+    "back": "Back"
   },
   "home": {
-    "title": "Which lounge can you get into?",
-    "subtitle": "Search an airport: see where you get in free, what you really pay, and where you can't.",
-    "searchPlaceholder": "Airport, city or IATA code",
+    "subtitle": "Pick the airport: we tell you which lounges open their doors with what's in your pocket.",
+    "searchPlaceholder": "Airport, city or IATA",
     "searchLabel": "Search airport",
     "useLocation": "Use my location",
     "locating": "Finding the nearest airport…",
@@ -20,21 +19,35 @@
     "locationError": "Couldn't get your position.",
     "recent": "Recent searches",
     "results": "Airports",
-    "pilotAirports": "Pilot airports",
-    "noResults": "No airport found. During the pilot we cover FCO, MXP, BGY, NAP and FRA."
+    "pilotAirports": "Airports",
+    "noResults": "No airport found. Try the city name or the IATA code.",
+    "title1": "Where you get in.",
+    "title2": "What you find.",
+    "titleEm": "What",
+    "footer": "Every price and access rule shows its source and verification date."
   },
   "airport": {
     "lounges": "Lounges",
-    "aiPlaceholder": "Filter with AI: “quiet, with showers, free with my card”",
-    "aiSoon": "AI search arrives with the beta.",
     "emptyTitle": "Lounge data under verification",
     "emptyBody": "We only show lounges whose access and prices have a verified source. {{iata}} is part of the pilot and is being checked.",
-    "walletHint": "Add your cards and memberships to see where you get in for free.",
-    "walletCta": "Set up wallet",
+    "walletHint": "Cards, accounts, memberships: we work out where you get in free.",
+    "walletCta": "Tell us what's in your pocket",
     "noMatch": "No lounge matches these filters.",
     "notFound": "Airport not found.",
     "flightStatus": "Check gate and flight status",
-    "flightStatusHint": "Opens the airport's official departures page"
+    "flightStatusHint": "Opens the airport's official departures page",
+    "aiLabel": "What do you need?",
+    "aiExample1": "free with my card",
+    "aiExample2": "airside, Schengen",
+    "aiExample3": "can I get in",
+    "aiHint": "For now I recognise keywords like free, Schengen, airside. Full AI search arrives with the beta.",
+    "aiNoMatch": "I didn’t recognise anything: try “free”, “Schengen” or “airside”, or use Filters.",
+    "aiSend": "Search",
+    "loungeCount_one": "{{count}} lounge",
+    "loungeCount_other": "{{count}} lounges",
+    "legendFree": "free",
+    "legendPaid": "you pay",
+    "legendNo": "no"
   },
   "filter": {
     "label": "Filters",
@@ -42,7 +55,12 @@
     "reachable": "I can get in",
     "schengen": "Schengen",
     "nonSchengen": "Non-Schengen",
-    "airside": "Airside"
+    "airside": "Airside",
+    "groupAccess": "Access",
+    "groupZone": "Zone",
+    "groupSide": "Side",
+    "reset": "Reset",
+    "show": "Show"
   },
   "access": {
     "free": "Free",
@@ -94,7 +112,7 @@
   "wallet": {
     "title": "Your wallet",
     "intro": "Select what you have: cards, accounts, memberships, status.",
-    "localNotice": "Saved only on this device. Nothing is sent to our servers.",
+    "localNotice": "It stays on this phone only. No account, nothing reaches our servers.",
     "selected_one": "{{count}} selected",
     "selected_other": "{{count}} selected",
     "type": {
@@ -103,12 +121,17 @@
       "network": "Lounge networks",
       "airline_status": "Airline status",
       "direct": "Direct purchase"
-    }
+    },
+    "done": "Done"
   },
-  "settings": {
-    "title": "Settings",
-    "language": "Language",
-    "about": "About",
-    "dataPolicy": "Every price and access rule shows its source and verification date."
+  "language": {
+    "title": "Language"
+  },
+  "crowd": {
+    "question": "How is it right now?",
+    "empty": "Empty",
+    "normal": "Normal",
+    "full": "Full",
+    "thanks": "Thanks. For now it stays on this phone only: sharing between travellers starts with the beta."
   }
 }

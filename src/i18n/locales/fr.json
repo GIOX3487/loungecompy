@@ -5,13 +5,12 @@
   },
   "nav": {
     "wallet": "Portefeuille",
-    "settings": "Réglages",
-    "home": "Rechercher"
+    "home": "Rechercher",
+    "back": "Retour"
   },
   "home": {
-    "title": "Dans quel salon pouvez-vous entrer ?",
-    "subtitle": "Cherchez un aéroport : voyez où vous entrez gratuitement, ce que vous payez vraiment et où vous n'entrez pas.",
-    "searchPlaceholder": "Aéroport, ville ou code IATA",
+    "subtitle": "Choisis l'aéroport : on te dit quels salons t'ouvrent leurs portes avec ce que tu as en poche.",
+    "searchPlaceholder": "Aéroport, ville ou IATA",
     "searchLabel": "Rechercher un aéroport",
     "useLocation": "Utiliser ma position",
     "locating": "Recherche de l'aéroport le plus proche…",
@@ -20,21 +19,35 @@
     "locationError": "Impossible d'obtenir votre position.",
     "recent": "Recherches récentes",
     "results": "Aéroports",
-    "pilotAirports": "Aéroports du pilote",
-    "noResults": "Aucun aéroport trouvé. Pendant le pilote, nous couvrons FCO, MXP, BGY, NAP et FRA."
+    "pilotAirports": "Aéroports",
+    "noResults": "Aucun aéroport trouvé. Essaie le nom de la ville ou le code IATA.",
+    "title1": "Où tu entres.",
+    "title2": "Ce que tu trouves.",
+    "titleEm": "Ce que",
+    "footer": "Chaque prix et règle d'accès indique sa source et sa date de vérification."
   },
   "airport": {
     "lounges": "Salons",
-    "aiPlaceholder": "Filtrer avec l'IA : « calme, avec douches, gratuit avec ma carte »",
-    "aiSoon": "La recherche IA arrive avec la bêta.",
     "emptyTitle": "Données des salons en vérification",
     "emptyBody": "Nous n'affichons que les salons dont l'accès et les prix ont une source vérifiée. {{iata}} fait partie du pilote et est en cours de vérification.",
-    "walletHint": "Ajoutez vos cartes et abonnements pour voir où vous entrez gratuitement.",
-    "walletCta": "Configurer le portefeuille",
+    "walletHint": "Cartes, comptes, abonnements : on calcule où tu entres gratuitement.",
+    "walletCta": "Dis-nous ce que tu as en poche",
     "noMatch": "Aucun salon ne correspond à ces filtres.",
     "notFound": "Aéroport introuvable.",
     "flightStatus": "Vérifier la porte et l'état du vol",
-    "flightStatusHint": "Ouvre la page officielle des départs de l'aéroport"
+    "flightStatusHint": "Ouvre la page officielle des départs de l'aéroport",
+    "aiLabel": "De quoi as-tu besoin ?",
+    "aiExample1": "gratuit avec ma carte",
+    "aiExample2": "côté piste, Schengen",
+    "aiExample3": "puis-je entrer",
+    "aiHint": "Pour l'instant je reconnais des mots-clés comme gratuit, Schengen, côté piste. La recherche IA complète arrive avec la bêta.",
+    "aiNoMatch": "Je n’ai rien reconnu : essaie « gratuit », « Schengen » ou « côté piste », ou utilise les Filtres.",
+    "aiSend": "Chercher",
+    "loungeCount_one": "{{count}} salon",
+    "loungeCount_other": "{{count}} salons",
+    "legendFree": "gratuit",
+    "legendPaid": "tu paies",
+    "legendNo": "non"
   },
   "filter": {
     "label": "Filtres",
@@ -42,7 +55,12 @@
     "reachable": "Je peux entrer",
     "schengen": "Schengen",
     "nonSchengen": "Hors Schengen",
-    "airside": "Côté piste"
+    "airside": "Côté piste",
+    "groupAccess": "Accès",
+    "groupZone": "Zone",
+    "groupSide": "Côté",
+    "reset": "Réinitialiser",
+    "show": "Afficher"
   },
   "access": {
     "free": "Gratuit",
@@ -94,7 +112,7 @@
   "wallet": {
     "title": "Votre portefeuille",
     "intro": "Sélectionnez ce que vous avez : cartes, comptes, abonnements, statuts.",
-    "localNotice": "Enregistré uniquement sur cet appareil. Rien n'est envoyé à nos serveurs.",
+    "localNotice": "Ça reste uniquement sur ce téléphone. Aucun compte, rien n'arrive sur nos serveurs.",
     "selected_one": "{{count}} sélectionné",
     "selected_other": "{{count}} sélectionnés",
     "type": {
@@ -103,12 +121,17 @@
       "network": "Réseaux de salons",
       "airline_status": "Statut compagnie aérienne",
       "direct": "Achat direct"
-    }
+    },
+    "done": "Terminé"
   },
-  "settings": {
-    "title": "Réglages",
-    "language": "Langue",
-    "about": "À propos",
-    "dataPolicy": "Chaque prix et règle d'accès indique sa source et sa date de vérification."
+  "language": {
+    "title": "Langue"
+  },
+  "crowd": {
+    "question": "Comment est-ce maintenant ?",
+    "empty": "Vide",
+    "normal": "Normal",
+    "full": "Plein",
+    "thanks": "Merci. Pour l'instant ça reste sur ce téléphone : le partage entre voyageurs démarre avec la bêta."
   }
 }

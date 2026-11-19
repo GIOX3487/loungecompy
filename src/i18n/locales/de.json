@@ -5,13 +5,12 @@
   },
   "nav": {
     "wallet": "Wallet",
-    "settings": "Einstellungen",
-    "home": "Suchen"
+    "home": "Suchen",
+    "back": "Zurück"
   },
   "home": {
-    "title": "In welche Lounge kommst du?",
-    "subtitle": "Such einen Flughafen: Sieh, wo du kostenlos reinkommst, was du wirklich zahlst und wo nicht.",
-    "searchPlaceholder": "Flughafen, Stadt oder IATA-Code",
+    "subtitle": "Wähle den Flughafen: Wir sagen dir, welche Lounges dir mit dem, was du in der Tasche hast, die Tür öffnen.",
+    "searchPlaceholder": "Flughafen, Stadt oder IATA",
     "searchLabel": "Flughafen suchen",
     "useLocation": "Meinen Standort verwenden",
     "locating": "Nächsten Flughafen suchen…",
@@ -20,21 +19,35 @@
     "locationError": "Standort konnte nicht ermittelt werden.",
     "recent": "Letzte Suchen",
     "results": "Flughäfen",
-    "pilotAirports": "Pilot-Flughäfen",
-    "noResults": "Kein Flughafen gefunden. Im Pilot decken wir FCO, MXP, BGY, NAP und FRA ab."
+    "pilotAirports": "Flughäfen",
+    "noResults": "Kein Flughafen gefunden. Versuch es mit dem Stadtnamen oder dem IATA-Code.",
+    "title1": "Wo du reinkommst.",
+    "title2": "Was dich erwartet.",
+    "titleEm": "Was",
+    "footer": "Jeder Preis und jede Zugangsregel zeigt Quelle und Prüfdatum."
   },
   "airport": {
     "lounges": "Lounges",
-    "aiPlaceholder": "Mit KI filtern: „ruhig, mit Duschen, gratis mit meiner Karte“",
-    "aiSoon": "Die KI-Suche kommt mit der Beta.",
     "emptyTitle": "Lounge-Daten werden geprüft",
     "emptyBody": "Wir zeigen nur Lounges, deren Zugang und Preise eine geprüfte Quelle haben. {{iata}} ist Teil des Pilots und wird geprüft.",
-    "walletHint": "Füge deine Karten und Mitgliedschaften hinzu, um zu sehen, wo du gratis reinkommst.",
-    "walletCta": "Wallet einrichten",
+    "walletHint": "Karten, Konten, Mitgliedschaften: Wir berechnen, wo du gratis reinkommst.",
+    "walletCta": "Sag uns, was du in der Tasche hast",
     "noMatch": "Keine Lounge passt zu diesen Filtern.",
     "notFound": "Flughafen nicht gefunden.",
     "flightStatus": "Gate und Flugstatus prüfen",
-    "flightStatusHint": "Öffnet die offizielle Abflugseite des Flughafens"
+    "flightStatusHint": "Öffnet die offizielle Abflugseite des Flughafens",
+    "aiLabel": "Was brauchst du?",
+    "aiExample1": "gratis mit meiner Karte",
+    "aiExample2": "Airside, Schengen",
+    "aiExample3": "komme ich rein",
+    "aiHint": "Bisher erkenne ich Stichwörter wie gratis, Schengen, Airside. Die vollständige KI-Suche kommt mit der Beta.",
+    "aiNoMatch": "Ich habe nichts erkannt: Versuch „gratis“, „Schengen“ oder „Airside“ oder nutze die Filter.",
+    "aiSend": "Suchen",
+    "loungeCount_one": "{{count}} Lounge",
+    "loungeCount_other": "{{count}} Lounges",
+    "legendFree": "gratis",
+    "legendPaid": "zahlst",
+    "legendNo": "nein"
   },
   "filter": {
     "label": "Filter",
@@ -42,7 +55,12 @@
     "reachable": "Ich komme rein",
     "schengen": "Schengen",
     "nonSchengen": "Non-Schengen",
-    "airside": "Airside"
+    "airside": "Airside",
+    "groupAccess": "Zugang",
+    "groupZone": "Zone",
+    "groupSide": "Bereich",
+    "reset": "Zurücksetzen",
+    "show": "Anzeigen"
   },
   "access": {
     "free": "Gratis",
@@ -94,7 +112,7 @@
   "wallet": {
     "title": "Dein Wallet",
     "intro": "Wähle, was du hast: Karten, Konten, Mitgliedschaften, Status.",
-    "localNotice": "Nur auf diesem Gerät gespeichert. Nichts wird an unsere Server gesendet.",
+    "localNotice": "Bleibt nur auf diesem Handy. Kein Konto, nichts landet auf unseren Servern.",
     "selected_one": "{{count}} ausgewählt",
     "selected_other": "{{count}} ausgewählt",
     "type": {
@@ -103,12 +121,17 @@
       "network": "Lounge-Netzwerke",
       "airline_status": "Airline-Status",
       "direct": "Direktkauf"
-    }
+    },
+    "done": "Fertig"
   },
-  "settings": {
-    "title": "Einstellungen",
-    "language": "Sprache",
-    "about": "Info",
-    "dataPolicy": "Jeder Preis und jede Zugangsregel zeigt Quelle und Prüfdatum."
+  "language": {
+    "title": "Sprache"
+  },
+  "crowd": {
+    "question": "Wie ist es gerade?",
+    "empty": "Leer",
+    "normal": "Normal",
+    "full": "Voll",
+    "thanks": "Danke. Vorerst bleibt es nur auf diesem Handy: Das Teilen unter Reisenden startet mit der Beta."
   }
 }

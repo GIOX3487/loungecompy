@@ -5,13 +5,12 @@
   },
   "nav": {
     "wallet": "Cartera",
-    "settings": "Ajustes",
-    "home": "Buscar"
+    "home": "Buscar",
+    "back": "Atrás"
   },
   "home": {
-    "title": "¿En qué sala VIP puedes entrar?",
-    "subtitle": "Busca un aeropuerto: mira dónde entras gratis, cuánto pagas de verdad y dónde no entras.",
-    "searchPlaceholder": "Aeropuerto, ciudad o código IATA",
+    "subtitle": "Elige el aeropuerto: te decimos qué salas VIP te abren la puerta con lo que llevas en el bolsillo.",
+    "searchPlaceholder": "Aeropuerto, ciudad o IATA",
     "searchLabel": "Buscar aeropuerto",
     "useLocation": "Usar mi ubicación",
     "locating": "Buscando el aeropuerto más cercano…",
@@ -20,21 +19,35 @@
     "locationError": "No se pudo obtener tu ubicación.",
     "recent": "Búsquedas recientes",
     "results": "Aeropuertos",
-    "pilotAirports": "Aeropuertos del piloto",
-    "noResults": "No se encontró ningún aeropuerto. Durante el piloto cubrimos FCO, MXP, BGY, NAP y FRA."
+    "pilotAirports": "Aeropuertos",
+    "noResults": "No se encontró ningún aeropuerto. Prueba con el nombre de la ciudad o el código IATA.",
+    "title1": "Dónde entras.",
+    "title2": "Qué encuentras.",
+    "titleEm": "Qué",
+    "footer": "Cada precio y regla de acceso muestra su fuente y fecha de verificación."
   },
   "airport": {
     "lounges": "Salas VIP",
-    "aiPlaceholder": "Filtrar con IA: «tranquila, con duchas, gratis con mi tarjeta»",
-    "aiSoon": "La búsqueda con IA llega con la beta.",
     "emptyTitle": "Datos de salas en verificación",
     "emptyBody": "Solo mostramos salas cuyo acceso y precios tienen una fuente verificada. {{iata}} forma parte del piloto y está en verificación.",
-    "walletHint": "Añade tus tarjetas y membresías para ver dónde entras gratis.",
-    "walletCta": "Configurar cartera",
+    "walletHint": "Tarjetas, cuentas, membresías: calculamos dónde entras gratis.",
+    "walletCta": "Dinos qué llevas en el bolsillo",
     "noMatch": "Ninguna sala coincide con estos filtros.",
     "notFound": "Aeropuerto no encontrado.",
     "flightStatus": "Consultar puerta y estado del vuelo",
-    "flightStatusHint": "Abre la página oficial de salidas del aeropuerto"
+    "flightStatusHint": "Abre la página oficial de salidas del aeropuerto",
+    "aiLabel": "¿Qué necesitas?",
+    "aiExample1": "gratis con mi tarjeta",
+    "aiExample2": "airside, Schengen",
+    "aiExample3": "puedo entrar",
+    "aiHint": "Por ahora reconozco palabras clave como gratis, Schengen, airside. La búsqueda IA completa llega con la beta.",
+    "aiNoMatch": "No he reconocido nada: prueba con «gratis», «Schengen» o «airside», o usa los Filtros.",
+    "aiSend": "Buscar",
+    "loungeCount_one": "{{count}} sala",
+    "loungeCount_other": "{{count}} salas",
+    "legendFree": "gratis",
+    "legendPaid": "pagas",
+    "legendNo": "no"
   },
   "filter": {
     "label": "Filtros",
@@ -42,7 +55,12 @@
     "reachable": "Puedo entrar",
     "schengen": "Schengen",
     "nonSchengen": "No Schengen",
-    "airside": "Zona de embarque"
+    "airside": "Zona de embarque",
+    "groupAccess": "Acceso",
+    "groupZone": "Zona",
+    "groupSide": "Lado",
+    "reset": "Borrar",
+    "show": "Mostrar"
   },
   "access": {
     "free": "Gratis",
@@ -94,7 +112,7 @@
   "wallet": {
     "title": "Tu cartera",
     "intro": "Selecciona lo que tienes: tarjetas, cuentas, membresías, estatus.",
-    "localNotice": "Guardado solo en este dispositivo. No se envía nada a nuestros servidores.",
+    "localNotice": "Se queda solo en este teléfono. Sin cuenta, nada llega a nuestros servidores.",
     "selected_one": "{{count}} seleccionado",
     "selected_other": "{{count}} seleccionados",
     "type": {
@@ -103,12 +121,17 @@
       "network": "Redes de salas",
       "airline_status": "Estatus de aerolínea",
       "direct": "Compra directa"
-    }
+    },
+    "done": "Listo"
   },
-  "settings": {
-    "title": "Ajustes",
-    "language": "Idioma",
-    "about": "Acerca de",
-    "dataPolicy": "Cada precio y regla de acceso muestra su fuente y fecha de verificación."
+  "language": {
+    "title": "Idioma"
+  },
+  "crowd": {
+    "question": "¿Cómo está ahora?",
+    "empty": "Vacía",
+    "normal": "Normal",
+    "full": "Llena",
+    "thanks": "Gracias. Por ahora se queda solo en este teléfono: compartir entre viajeros empieza con la beta."
   }
 }
