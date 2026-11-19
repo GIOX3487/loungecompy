@@ -153,6 +153,14 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
       existingLounge.name = newLounge.name;
     }
 
+    // amenities (Task 9): campo nuovo, nessuna lounge pre-esistente nel repo lo aveva prima di
+    // questo import — puramente additivo, nessun conflitto da risolvere (a differenza di
+    // access_rules, dove va preservato il dettaglio curato esistente). Se il nuovo record la
+    // riporta, sovrascrive sempre quella esistente (è la fonte più recente).
+    if (newLounge.amenities) {
+      existingLounge.amenities = newLounge.amenities;
+    }
+
     // (b)+(c) aggiungi solo le access_rules il cui program_id non esiste già per questa
     // lounge_key (confronto per program_id, non per valore: evita duplicati a ogni rerun);
     // registra/deduplica (per url) solo le fonti effettivamente citate dalle regole aggiunte.

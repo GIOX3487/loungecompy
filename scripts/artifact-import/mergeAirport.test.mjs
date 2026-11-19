@@ -952,3 +952,69 @@ test('merge no-op (newRecords: []) non perde campi top-level ignoti come "effort
   assert.deepEqual(out.lounges, existingFCO.lounges);
   assert.deepEqual(out.access_rules, existingFCO.access_rules);
 });
+
+// ===========================================================================================
+// Fix prerequisito (controller, Task 9): quando una lounge NUOVA matcha una lounge ESISTENTE,
+// il ramo "trovata" (regole (a) status e (d) rename) non copiava mai `amenities` sull'esistente
+// — l'unica lounge con amenities restava quella senza match. Essendo un campo nuovo (nessuna
+// lounge pre-esistente nel repo lo aveva prima di questo import), è puramente additivo: va
+// sempre preso dal nuovo record quando presente. Caso reale: db.json id "fco-5" ("Primeclass
+// Lounge (T1)") combacia per nome esatto con data/pilot/raw/FCO.json key "fco-primeclass"
+// ("Primeclass Lounge (T1)"), che oggi non ha affatto il campo "amenities".
+// ===========================================================================================
+
+const FCO_5_PRIMECLASS = {
+  lounge: {
+    key: 'fco-primeclass-lounge-t1',
+    name: 'Primeclass Lounge (T1)',
+    terminal_code: null,
+    operator: 'Primeclass (TAV Operation Services)',
+    area: 'schengen',
+    side: 'airside',
+    location_note:
+      'T1 · molo A · airside · Schengen · nessun controllo passaporti — Area partenze A, gate 61-83; ascensore dal livello partenze 1 al mezzanino 2',
+    opening_hours_note: '05:30-22:00 tutti i giorni',
+    status: 'active',
+    source_key: 's1',
+    aliases: ['TAV Primeclass FCO', 'FCO3'],
+    amenities: {
+      food: 'Buffet ampio (ADR); piatti caldi e freddi, opzioni vegetariane/vegane (rivenditore)',
+      bar: 'Alcolici standard inclusi; area bar premium (ADR)',
+      beer: 'n.d.',
+      shower: 'Sì, a pagamento (importo n.d.) secondo rivenditore; ADR cita docce',
+      other: 'Area silenzio, postazioni di lavoro, aree riposo, accesso disabili, monitor voli',
+    },
+  },
+  sources: [
+    { key: 's1', type: 'network', url: 'https://www.prioritypass.com', note: 'prioritypass.com – letto 17/11/2026' },
+    { key: 's2', type: 'network', url: 'https://airport.mastercard.com', note: 'airport.mastercard.com – letto 17/11/2026' },
+    { key: 's3', type: 'operator_site', url: 'https://www.plazapremiumlounge.com', note: 'plazapremiumlounge.com – letto 17/11/2026' },
+    { key: 's4', type: 'review', url: 'https://loungepair.com', note: 'loungepair.com (rivenditore) – letto 17/11/2026' },
+    { key: 's5', type: 'airport_site', url: 'https://www.adr.it', note: 'adr.it – letto 17/11/2026' },
+  ],
+  access_rules: [
+    { lounge_key: 'fco-primeclass-lounge-t1', program_id: 'priority-pass', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'fco-primeclass-lounge-t1', program_id: 'loungekey', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'fco-primeclass-lounge-t1', program_id: 'dragonpass', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['fonte secondaria', 'Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'fco-primeclass-lounge-t1', program_id: 'direct-FCO', cost_eur: 49, cost_note: "€49 online (venduta sul sito Plaza Premium); rivenditori €40–41 per 3 h. Sotto i 2 anni gratis", guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's3' },
+  ],
+  notes: ["Prenotazione anticipata disponibile per membri PP. Indicata da PP come 'International' ma è in area Schengen."],
+};
+
+test(
+  'amenities (fix prerequisito Task 9): una lounge nuova che matcha una esistente senza amenities ' +
+    'le trasferisce sull\'esistente (caso reale fco-primeclass, nome identico a db.json "fco-5" ' +
+    '"Primeclass Lounge (T1)")',
+  () => {
+    const before = existingFCO.lounges.find((l) => l.key === 'fco-primeclass');
+    assert.ok(before, 'precondizione: fco-primeclass deve esistere in FCO.json');
+    assert.equal(before.name, 'Primeclass Lounge (T1)');
+    assert.ok(!('amenities' in before), 'precondizione: fco-primeclass non deve avere ancora amenities');
+
+    const out = mergeAirportFile(existingFCO, [FCO_5_PRIMECLASS], 'FCO', '2026-11-19');
+
+    assert.equal(out.lounges.filter((l) => l.key === 'fco-primeclass').length, 1); // non duplicata
+    const after = out.lounges.find((l) => l.key === 'fco-primeclass');
+    assert.deepEqual(after.amenities, FCO_5_PRIMECLASS.lounge.amenities);
+  },
+);
