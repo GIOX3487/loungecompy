@@ -25,7 +25,13 @@
     "title1": "Dove entri.",
     "title2": "Cosa trovi.",
     "titleEm": "Cosa",
-    "footer": "Ogni prezzo e regola di accesso mostra la fonte e la data di verifica."
+    "footer": "Ogni prezzo e regola di accesso mostra la fonte e la data di verifica.",
+    "subtitle_formal": "Scelga l'aeroporto: le diciamo quali lounge le aprono la porta con quello che ha in tasca.",
+    "locationDenied_formal": "Posizione non consentita. Scriva l'aeroporto.",
+    "locationError_formal": "Impossibile ottenere la posizione.",
+    "noResults_formal": "Nessun aeroporto trovato. Provi con il nome della città o il codice IATA.",
+    "title1_formal": "Dove entra.",
+    "title2_formal": "Cosa trova."
   },
   "airport": {
     "lounges": "Lounge",
@@ -48,7 +54,12 @@
     "loungeCount_other": "{{count}} lounge",
     "legendFree": "gratis",
     "legendPaid": "paghi",
-    "legendNo": "no"
+    "legendNo": "no",
+    "walletHint_formal": "Carte, conti, membership: calcoliamo dove entra gratis.",
+    "walletCta_formal": "Ci dica cosa ha in tasca",
+    "aiLabel_formal": "Di cosa ha bisogno?",
+    "aiNoMatch_formal": "Non ho riconosciuto nulla: provi con «gratis», «Schengen» o «airside», oppure usi i Filtri.",
+    "legendPaid_formal": "paga"
   },
   "filter": {
     "label": "Filtri",
@@ -73,7 +84,17 @@
     "via": "con {{program}}",
     "verified": "Verificato il {{date}}",
     "source": "Fonte",
-    "expired": "Prezzo scaduto il {{date}}: da verificare"
+    "expired": "Prezzo scaduto il {{date}}: da verificare",
+    "paidUnknown": "A pagamento (tariffa non verificata)",
+    "quotaLeftYear": "{{left}} su {{total}} ingressi gratis rimasti quest'anno con {{program}}",
+    "quotaLeftQuarter": "{{left}} su {{total}} ingressi gratis rimasti in questo trimestre con {{program}}",
+    "exhaustedYear": "Ingressi gratis con {{program}} finiti per quest'anno: ora si paga",
+    "exhaustedQuarter": "Ingressi gratis con {{program}} finiti per questo trimestre: ora si paga",
+    "exhaustedZero": "{{program}} non include ingressi gratis: ogni ingresso si paga",
+    "reconfirm": "Da riconfermare",
+    "none_formal": "Non entra",
+    "exhaustedYear_formal": "Ingressi gratis con {{program}} finiti per quest'anno: ora si paga",
+    "exhaustedQuarter_formal": "Ingressi gratis con {{program}} finiti per questo trimestre: ora si paga"
   },
   "lounge": {
     "area": {
@@ -108,7 +129,8 @@
       "review": "Recensione",
       "maps": "Mappa e recensioni",
       "booking": "Acquista l'ingresso"
-    }
+    },
+    "accessTitle_formal": "Come entra"
   },
   "wallet": {
     "title": "Il tuo wallet",
@@ -123,10 +145,80 @@
       "airline_status": "Status compagnie aeree",
       "direct": "Acquisto diretto"
     },
-    "done": "Fatto"
+    "done": "Fatto",
+    "quota": {
+      "year": "Ingressi gratis l'anno: {{count}}",
+      "quarter": "Ingressi gratis a trimestre: {{count}}",
+      "none": "Nessun ingresso gratis: ogni ingresso si paga",
+      "noLimit": "Nessun limite indicato nei nostri dati"
+    },
+    "used": {
+      "year": "Ingressi usati nel {{year}}",
+      "quarter": "Ingressi usati in questo trimestre",
+      "more": "Aggiungi un ingresso usato",
+      "less": "Togli un ingresso usato",
+      "verified": "Contiamo anche i tuoi check-in verificati.",
+      "local": "Li conti tu: il numero resta su questo telefono.",
+      "error": {
+        "network": "Check-in verificati non raggiungibili: uso il tuo conteggio.",
+        "notAvailable": "Check-in verificati non disponibili: uso il tuo conteggio.",
+        "generic": "Check-in verificati non letti: uso il tuo conteggio.",
+        "network_formal": "Check-in verificati non raggiungibili: uso il suo conteggio.",
+        "notAvailable_formal": "Check-in verificati non disponibili: uso il suo conteggio.",
+        "generic_formal": "Check-in verificati non letti: uso il suo conteggio."
+      },
+      "more_formal": "Aggiunga un ingresso usato",
+      "less_formal": "Tolga un ingresso usato",
+      "verified_formal": "Contiamo anche i suoi check-in verificati.",
+      "local_formal": "Li conta lei: il numero resta su questo telefono."
+    },
+    "status": {
+      "to_reconfirm": "Da riconfermare",
+      "unverified": "Dati non verificati"
+    },
+    "after": {
+      "price": "Poi {{price}} a ingresso",
+      "unknown": "Poi a pagamento: tariffa non verificata"
+    },
+    "custom": {
+      "title": "Altre carte",
+      "intro": "Scegli il circuito a cui dà accesso la tua carta e quanti ingressi gratis include la tua banca.",
+      "name": "Altra carta · {{network}}",
+      "add": "Aggiungi un'altra carta",
+      "network": "Circuito",
+      "entries": "Ingressi gratis",
+      "period": "Per",
+      "year": "Anno",
+      "quarter": "Trimestre",
+      "zeroHint": "0 = ogni ingresso a pagamento",
+      "save": "Aggiungi al wallet",
+      "remove": "Rimuovi carta",
+      "limit": "Puoi aggiungere al massimo {{count}} carte.",
+      "cancel": "Annulla",
+      "intro_formal": "Scelga il circuito a cui dà accesso la sua carta e quanti ingressi gratis include la sua banca.",
+      "limit_formal": "Può aggiungere al massimo {{count}} carte."
+    },
+    "circuit": {
+      "title": "Il mio circuito",
+      "hint": "Se hai più carte equivalenti, scegli quale contare per prima: le lounge che ne aprono più di una seguono la tua scelta.",
+      "left": "{{left}} su {{total}} ingressi gratis rimasti",
+      "none": "Aggiungi una carta per scegliere il circuito.",
+      "hint_formal": "Se ha più carte equivalenti, scelga quale contare per prima: le lounge che ne aprono più di una seguono la sua scelta.",
+      "none_formal": "Aggiunga una carta per scegliere il circuito."
+    },
+    "network": {
+      "priority_pass": "Priority Pass",
+      "loungekey": "LoungeKey",
+      "dragonpass": "DragonPass"
+    },
+    "title_formal": "Il suo wallet",
+    "intro_formal": "Selezioni cosa ha: carte, conti, membership, status."
   },
   "language": {
-    "title": "Lingua"
+    "title": "Lingua",
+    "formality": "Forma di cortesia",
+    "informal": "Tu",
+    "formal": "Lei"
   },
   "checkin": {
     "title": "Sono in lounge",
@@ -143,7 +235,7 @@
     "done": "Sei in lounge: ora puoi votare",
     "unavailableLounge": "Non ancora disponibile per questa lounge",
     "ok": "Check-in registrato",
-    "okUnverified": "Check-in registrato, posizione non verificata (admin)",
+    "okUnverified": "Check-in registrato, posizione non verificata",
     "far": "Sei a {{km}} km dallo scalo: il check-in funziona entro 6 km",
     "farNoKm": "Sei troppo lontano dallo scalo: il check-in funziona entro 6 km",
     "duplicate": "Hai già fatto il check-in qui nelle ultime 2 ore",
@@ -151,8 +243,17 @@
       "permission": "Serve il permesso di posizione per verificare che sei in aeroporto.",
       "position": "Non riesco a leggere la tua posizione. Riprova tra poco.",
       "network": "Connessione assente: riprova tra poco.",
-      "generic": "Qualcosa non ha funzionato. Riprova."
-    }
+      "generic": "Qualcosa non ha funzionato. Riprova.",
+      "permission_formal": "Serve il permesso di posizione per verificare che è in aeroporto.",
+      "position_formal": "Non riesco a leggere la sua posizione. Riprovi tra poco.",
+      "network_formal": "Connessione assente: riprovi tra poco.",
+      "generic_formal": "Qualcosa non ha funzionato. Riprovi."
+    },
+    "privacy_formal": "La posizione serve solo a verificare che è in aeroporto e non viene salvata.",
+    "done_formal": "È in lounge: ora può votare",
+    "far_formal": "È a {{km}} km dallo scalo: il check-in funziona entro 6 km",
+    "farNoKm_formal": "È troppo lontano dallo scalo: il check-in funziona entro 6 km",
+    "duplicate_formal": "Ha già fatto il check-in qui nelle ultime 2 ore"
   },
   "account": {
     "title": "Account",
@@ -168,15 +269,21 @@
       "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
       "network": "Connessione assente o instabile. Riprova.",
       "unknown": "Qualcosa è andato storto. Riprova.",
-      "notAvailable": "Funzione non ancora attiva sul server."
+      "notAvailable": "Funzione non ancora attiva sul server.",
+      "invalidCode_formal": "Codice non valido o scaduto. Lo controlli e riprovi, oppure ne chieda uno nuovo.",
+      "rateLimited_formal": "Troppi tentativi. Riprovi tra qualche minuto.",
+      "network_formal": "Connessione assente o instabile. Riprovi.",
+      "unknown_formal": "Qualcosa è andato storto. Riprovi."
     },
     "nicknameError": {
       "length": "Il nickname deve avere da 3 a 20 caratteri.",
       "chars": "Usa solo lettere, numeri, punto, trattino e trattino basso.",
-      "reserved": "Questo nickname non è disponibile."
+      "reserved": "Questo nickname non è disponibile.",
+      "chars_formal": "Usi solo lettere, numeri, punto, trattino e trattino basso."
     },
     "emailError": {
-      "invalid": "Inserisci un indirizzo e-mail valido."
+      "invalid": "Inserisci un indirizzo e-mail valido.",
+      "invalid_formal": "Inserisca un indirizzo e-mail valido."
     },
     "sendCode": "Invia il codice",
     "codeTitle": "Inserisci il codice",
@@ -197,7 +304,14 @@
     "changeName": "Cambia nome",
     "saveName": "Salva",
     "cancel": "Annulla",
-    "nameSaved": "Nome aggiornato."
+    "nameSaved": "Nome aggiornato.",
+    "codeTitle_formal": "Inserisca il codice",
+    "codeSentSignIn_formal": "Se l'indirizzo è registrato, le abbiamo mandato un codice. Lo scriva qui entro un'ora.",
+    "codeSentSignUp_formal": "Le abbiamo mandato un codice per e-mail. Lo scriva qui entro un'ora.",
+    "codeResent_formal": "Codice inviato di nuovo. Controlli anche lo spam.",
+    "noAccount_formal": "Non ha un account? Si registri",
+    "deleteBody_formal": "Verranno eliminati il suo account, il nome pubblico, i voti, i commenti e i check-in. L'operazione è irreversibile.",
+    "publicNotice_formal": "Nome, voti e commenti sono pubblici."
   },
   "community": {
     "title": "Voti e commenti",
@@ -227,7 +341,11 @@
       "generic": "Qualcosa non ha funzionato. Riprova: il testo non è andato perso.",
       "reasonTooLong": "Il motivo può avere al massimo {{max}} caratteri.",
       "networkAction": "Connessione assente: riprova tra poco.",
-      "genericAction": "Qualcosa non ha funzionato. Riprova."
+      "genericAction": "Qualcosa non ha funzionato. Riprova.",
+      "network_formal": "Connessione assente: riprovi tra poco. Il testo non è andato perso.",
+      "generic_formal": "Qualcosa non ha funzionato. Riprovi: il testo non è andato perso.",
+      "networkAction_formal": "Connessione assente: riprovi tra poco.",
+      "genericAction_formal": "Qualcosa non ha funzionato. Riprovi."
     },
     "report": "Segnala",
     "reported": "Segnalato",
@@ -248,6 +366,301 @@
     "deleting": "Eliminazione…",
     "you": "Tu",
     "inReview": "Il tuo voto è in revisione",
-    "inReviewBody": "Al momento non è visibile agli altri e non si può modificare. Puoi eliminarlo."
+    "inReviewBody": "Al momento non è visibile agli altri e non si può modificare. Puoi eliminarlo.",
+    "publishFlow": {
+      "verifying": "Verifico la posizione…",
+      "needsPosition": "Pubblicando verifichiamo che sei in lounge: serve la posizione, che non viene salvata.",
+      "afterCheckinNetwork": "Check-in fatto, ma il voto non è stato inviato: connessione assente. Riprova: il check-in non sarà ripetuto.",
+      "afterCheckinGeneric": "Check-in fatto, ma il voto non è stato salvato. Riprova: il check-in non sarà ripetuto.",
+      "needsPosition_formal": "Pubblicando verifichiamo che è in lounge: serve la posizione, che non viene salvata.",
+      "afterCheckinNetwork_formal": "Check-in fatto, ma il voto non è stato inviato: connessione assente. Riprovi: il check-in non sarà ripetuto.",
+      "afterCheckinGeneric_formal": "Check-in fatto, ma il voto non è stato salvato. Riprovi: il check-in non sarà ripetuto."
+    },
+    "signInToVote_formal": "Acceda per votare",
+    "needCheckin_formal": "Faccia prima il check-in per votare",
+    "yourRating_formal": "Il suo voto",
+    "commentPlaceholder_formal": "Scriva un commento (facoltativo)",
+    "publicNotice_formal": "Il suo nome, il voto e il commento saranno pubblici.",
+    "thanks_formal": "Grazie, voto pubblicato",
+    "you_formal": "Lei",
+    "reportBody_formal": "Se questo commento le sembra offensivo o fuori luogo, ce lo segnali: lo controlleremo.",
+    "reportReasonPlaceholder_formal": "Ci spieghi in breve cosa non va",
+    "deleteTitle_formal": "Eliminare il suo voto?",
+    "deleteBody_formal": "Il voto e il commento saranno rimossi. Potrà votare di nuovo in seguito.",
+    "inReview_formal": "Il suo voto è in revisione",
+    "inReviewBody_formal": "Al momento non è visibile agli altri e non si può modificare. Può eliminarlo."
+  },
+  "admin": {
+    "title": "Pannello admin",
+    "entry": "Pannello admin",
+    "unauthorized": {
+      "title": "Non autorizzato",
+      "body": "Quest'area è riservata agli amministratori."
+    },
+    "signinRequired": "Accedi con un account amministratore per continuare.",
+    "signIn": "Accedi",
+    "refresh": "Aggiorna",
+    "cancel": "Annulla",
+    "confirm": "Conferma",
+    "done": "Fatto.",
+    "empty": "Niente da mostrare.",
+    "tab": {
+      "overview": "Panoramica",
+      "reports": "Segnalazioni",
+      "photos": "Foto",
+      "users": "Utenti",
+      "admins": "Admin",
+      "log": "Registro",
+      "lounges": "Lounge"
+    },
+    "overview": {
+      "users": "Utenti",
+      "users7d": "Nuovi utenti, 7 giorni",
+      "checkins7d": "Check-in, 7 giorni",
+      "photosPending": "Foto da approvare",
+      "reportsOpen": "Segnalazioni aperte",
+      "ratings": "Voti",
+      "admins": "Amministratori",
+      "usage": "Uso dell'app",
+      "active7d": "Attivi, 7 giorni",
+      "visitors7d": "Viste, 7 giorni",
+      "shares30d": "Condivisioni, 30 giorni",
+      "installs": "Aggiunte alla Home",
+      "checkinsByDay": "Check-in al giorno, ultimi 14 giorni",
+      "topViews": "Lounge più viste (30 giorni)",
+      "topSearches": "Ricerche più frequenti",
+      "emptySearches": "Ricerche senza risultato"
+    },
+    "reports": {
+      "title": "Segnalazioni aperte",
+      "empty": "Nessuna segnalazione aperta.",
+      "type": {
+        "rating": "Commento",
+        "photo": "Foto",
+        "lounge_data": "Dati lounge"
+      },
+      "reason": "Motivo: {{reason}}",
+      "by": "da {{name}}",
+      "action": {
+        "hide_rating": "Nascondi commento",
+        "delete_photo": "Elimina foto",
+        "dismiss": "Ignora"
+      },
+      "confirm": {
+        "hide_rating": "Il commento non sarà più visibile agli altri utenti. La segnalazione viene chiusa.",
+        "delete_photo": "La foto viene eliminata in modo definitivo. La segnalazione viene chiusa.",
+        "dismiss": "Non viene fatto nulla sul contenuto. La segnalazione viene chiusa."
+      }
+    },
+    "photos": {
+      "title": "Foto da approvare",
+      "empty": "Nessuna foto in attesa.",
+      "approve": "Approva",
+      "reject": "Rifiuta",
+      "confirmApprove": "La foto diventa visibile a tutti.",
+      "confirmReject": "La foto viene eliminata in modo definitivo.",
+      "unavailable": "Anteprima non disponibile"
+    },
+    "users": {
+      "title": "Ultimi utenti",
+      "counts": "{{checkins}} visite · {{ratings}} voti",
+      "adminBadge": "admin"
+    },
+    "admins": {
+      "title": "Amministratori",
+      "you": "tu",
+      "pending": "in attesa del primo accesso",
+      "remove": "Rimuovi",
+      "removeTitle": "Rimuovere questo admin?",
+      "removeBody": "{{email}} perde i permessi di amministratore. L'azione resta nel registro.",
+      "inviteLabel": "E-mail del nuovo admin",
+      "invite": "Aggiungi",
+      "inviteHint": "Se non ha ancora un account, diventa admin al primo accesso con quell'e-mail.",
+      "inviteTitle": "Dare i permessi di admin?",
+      "inviteBody": "{{email}} potrà moderare contenuti, vedere gli utenti e modificare le lounge. L'azione resta nel registro.",
+      "emailInvalid": "Inserisci un indirizzo e-mail valido.",
+      "roleUpdated": "Ruolo aggiornato.",
+      "inviteSaved": "Invito salvato: diventerà admin al primo accesso.",
+      "inviteRemoved": "Invito rimosso."
+    },
+    "log": {
+      "title": "Registro azioni",
+      "empty": "Ancora nessuna azione.",
+      "action": {
+        "photo_approve": "Foto approvata",
+        "photo_reject": "Foto rifiutata",
+        "report_hide_rating": "Commento nascosto",
+        "report_delete_photo": "Foto eliminata",
+        "report_dismiss": "Segnalazione ignorata",
+        "role_admin": "Nuovo admin",
+        "role_user": "Admin rimosso",
+        "invite_admin": "Invito admin",
+        "invite_user": "Invito annullato",
+        "lounge_edit": "Lounge modificata"
+      }
+    },
+    "lounges": {
+      "title": "Modifica lounge",
+      "search": "Cerca per nome o aeroporto",
+      "notFound": "Nessuna lounge trovata.",
+      "change": "Cambia lounge",
+      "warning": "Le modifiche vanno subito online per tutti e restano nel registro. Scrivi sempre la fonte.",
+      "verified": "Ultima verifica: {{date}}. La data si aggiorna da sola al salvataggio.",
+      "verifiedUnknown": "La data di verifica si aggiorna da sola al salvataggio.",
+      "field": {
+        "price": "Prezzo",
+        "stay": "Permanenza",
+        "hours": "Orari",
+        "pos": "Posizione",
+        "status": "Stato",
+        "note": "Nota",
+        "src_a": "Fonte orari e accessi",
+        "src_p": "Fonte prezzo",
+        "src_s": "Fonte servizi"
+      },
+      "status": {
+        "active": "Attiva",
+        "temp": "Chiusa temporaneamente",
+        "closed": "Chiusa"
+      },
+      "save": "Salva",
+      "noChanges": "Nessuna modifica da salvare.",
+      "confirmTitle": "Pubblicare le modifiche?",
+      "confirmBody": "{{name}}: cambiano {{fields}}. Le modifiche sono subito visibili a tutti.",
+      "saved": "Lounge aggiornata.",
+      "error": {
+        "invalid": "Valore non ammesso per «{{field}}».",
+        "tooLong": "Il campo «{{field}}» è troppo lungo."
+      }
+    },
+    "error": {
+      "network": "Connessione assente o instabile. Riprova.",
+      "notAdmin": "Il tuo account non ha i permessi di amministrazione.",
+      "ownRole": "Non puoi cambiare il tuo ruolo.",
+      "notAvailable": "Funzione non ancora attiva sul server.",
+      "community-unavailable": "La community non è ancora attiva su questa installazione",
+      "generic": "Qualcosa è andato storto. Riprova."
+    }
+  },
+  "legal": {
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "signUpLead": "Registrandoti accetti la Privacy e i Termini.",
+    "signUpLead_formal": "Registrandosi accetta la Privacy e i Termini."
+  },
+  "walletSync": {
+    "title": "Sincronizza il wallet con l'account",
+    "note": "Spenta: il wallet resta solo su questo dispositivo. Accesa, l'elenco dei programmi scelti (non contatori né «Altra carta») viene salvato sull'account.",
+    "on": "Wallet sincronizzato",
+    "syncing": "Sincronizzazione…",
+    "syncedNotice": "Le carte scelte sono sincronizzate con l'account. Contatori e altre carte restano solo su questo telefono.",
+    "error": {
+      "network": "Connessione assente: sincronizzazione non riuscita. Il wallet sul dispositivo è intatto.",
+      "generic": "Sincronizzazione non riuscita. Il wallet sul dispositivo è intatto.",
+      "unavailable": "Sincronizzazione non disponibile su questa installazione."
+    },
+    "offTitle": "Eliminare anche la copia sull'account?",
+    "offBody": "La sincronizzazione è spenta. La copia salvata sull'account si può eliminare; il wallet sul dispositivo resta.",
+    "deleteCopy": "Elimina la copia",
+    "keepCopy": "Tieni la copia",
+    "copyDeleted": "Copia eliminata."
+  },
+  "photos": {
+    "title": "Foto dei viaggiatori",
+    "empty": "Ancora nessuna foto approvata.",
+    "add": "Aggiungi una foto",
+    "preparing": "Preparo la foto…",
+    "uploading": "Carico la foto…",
+    "added": "Foto caricata: comparirà dopo l'approvazione.",
+    "pending": "In attesa di approvazione",
+    "alt": "Foto della lounge",
+    "delete": "Elimina foto",
+    "deleteTitle": "Eliminare la foto?",
+    "deleteBody": "La foto verrà rimossa per sempre.",
+    "deleteConfirm": "Elimina",
+    "deleting": "Elimino…",
+    "needCheckin": "Per aggiungere una foto serve prima un check-in in questa lounge.",
+    "signIn": "Accedi per aggiungere una foto",
+    "signIn_formal": "Acceda per aggiungere una foto",
+    "rules": "Foto JPEG, PNG o WebP, al massimo 10 al giorno. Prima dell'invio la foto viene ridimensionata e i dati nascosti, come la posizione GPS, vengono eliminati. Niente volti di altre persone: ogni foto è pubblicata solo dopo il controllo degli amministratori.",
+    "error": {
+      "type": "Formato non supportato: servono foto JPEG, PNG o WebP.",
+      "tooLarge": "La foto è troppo pesante, anche dopo la compressione.",
+      "denied": "Foto non caricata: serve un check-in in questa lounge e il limite è di 10 foto al giorno."
+    }
+  },
+  "share": {
+    "action": "Condividi",
+    "title": "Condividi il voto",
+    "headline": "{{lounge}} · {{airport}}: {{n}} su 5 su LoungeCompy",
+    "send": "Condividi",
+    "sending": "Preparo…",
+    "copied": "Testo copiato negli appunti.",
+    "failed": "Non è stato possibile condividere.",
+    "hint": "Si apre il menu di condivisione: scegli Instagram, LinkedIn o un'altra app.",
+    "hint_formal": "Si apre il menu di condivisione: scelga Instagram, LinkedIn o un'altra app."
+  },
+  "presence": {
+    "line_one": "{{count}} viaggiatore presente nelle ultime 3 ore",
+    "line_other": "{{count}} viaggiatori presenti nelle ultime 3 ore",
+    "none": "Nessun viaggiatore registrato nelle ultime 3 ore",
+    "locked": "Il dato è visibile a chi ha fatto un check-in nelle ultime 24 ore."
+  },
+  "favorites": {
+    "add": "Aggiungi ai preferiti",
+    "add_formal": "Aggiunga ai preferiti",
+    "remove": "Togli dai preferiti",
+    "remove_formal": "Tolga dai preferiti",
+    "saved": "Nei preferiti",
+    "error": "Non è stato possibile aggiornare i preferiti."
+  },
+  "dashboard": {
+    "entry": "Visite, preferiti e statistiche",
+    "title": "La mia dashboard",
+    "section": {
+      "visits": "Visite",
+      "favorites": "Preferiti",
+      "ranking": "Classifica",
+      "stats": "Statistiche"
+    },
+    "guestNotice": "Accedi per vedere le tue visite e statistiche.",
+    "guestNotice_formal": "Acceda per vedere le sue visite e statistiche.",
+    "unavailable": "Dato non ancora disponibile su questo server.",
+    "visits": {
+      "empty": "Ancora nessuna visita: i check-in compaiono qui.",
+      "count_one": "{{count}} visita",
+      "count_other": "{{count}} visite",
+      "last": "Ultima visita {{date}}",
+      "note": "Le ultime 20 lounge visitate.",
+      "yearTitle": "Ingressi verificati quest'anno"
+    },
+    "favorites": {
+      "empty": "Nessun preferito: il cuore su una lounge la salva qui.",
+      "local": "Preferiti salvati solo su questo dispositivo.",
+      "account": "Preferiti dell'account."
+    },
+    "ranking": {
+      "title": "Classifica live",
+      "visited": "Più visitate",
+      "loved": "Più amate",
+      "visitsNote": "Check-in degli ultimi 30 giorni.",
+      "lovedNote": "Lounge salvate tra i preferiti dagli utenti.",
+      "empty": "Ancora nessun dato in questa classifica.",
+      "scoreVisits_one": "{{count}} visita",
+      "scoreVisits_other": "{{count}} visite",
+      "scoreLoved": "♥ {{count}}"
+    },
+    "stats": {
+      "checkins": "Visite",
+      "lounges": "Lounge",
+      "airports": "Aeroporti",
+      "countries": "Paesi",
+      "ratings": "Voti",
+      "favorites": "Preferiti",
+      "thisYear": "Lounge visitate quest'anno",
+      "top": "La più visitata",
+      "partial": "Conteggi parziali: calcolati sulle ultime 20 lounge.",
+      "yearPartial": "Il numero è un minimo: sono lette solo le ultime 20 lounge."
+    }
   }
 }

@@ -4,6 +4,7 @@
  * Funzioni pure: niente import di file qui, così i test girano in Node.
  */
 import type { ProgramType } from '../domain/access';
+import { moneyFromNote } from '../domain/money.ts';
 import type { Lounge, LoungeLinkType, Program } from '../domain/types';
 
 export interface RawPilot {
@@ -77,6 +78,8 @@ export function pilotLounges(raws: RawPilot[], programs: Program[]): Lounge[] {
             programType: prog?.type ?? (a.program_id.startsWith('direct-') ? 'direct' : 'network'),
             programName: prog?.name ?? a.program_id,
             costEur: a.cost_eur,
+            // Fonte non in euro: prezzo nella valuta di origine letto dalla nota (mai convertito).
+            price: a.cost_eur === null ? (moneyFromNote(a.cost_note)?.price ?? null) : null,
             includedVisitsPerYear: null,
             costAfterAllowanceEur: null,
             conditions: (a.conditions ?? []).map(clean).filter((c): c is string => !!c),

@@ -73,7 +73,14 @@
     "via": "via {{program}}",
     "verified": "Verified {{date}}",
     "source": "Source",
-    "expired": "Price expired on {{date}}: to be verified"
+    "expired": "Price expired on {{date}}: to be verified",
+    "paidUnknown": "Paid (price not verified)",
+    "quotaLeftYear": "{{left}} of {{total}} free entries left this year with {{program}}",
+    "quotaLeftQuarter": "{{left}} of {{total}} free entries left this quarter with {{program}}",
+    "exhaustedYear": "Free entries with {{program}} used up for this year: now you pay",
+    "exhaustedQuarter": "Free entries with {{program}} used up for this quarter: now you pay",
+    "exhaustedZero": "{{program}} includes no free entries: every entry is paid",
+    "reconfirm": "To be reconfirmed"
   },
   "lounge": {
     "area": {
@@ -123,10 +130,67 @@
       "airline_status": "Airline status",
       "direct": "Direct purchase"
     },
-    "done": "Done"
+    "done": "Done",
+    "quota": {
+      "year": "Free entries per year: {{count}}",
+      "quarter": "Free entries per quarter: {{count}}",
+      "none": "No free entries: every entry is paid",
+      "noLimit": "No limit stated in our data"
+    },
+    "used": {
+      "year": "Entries used in {{year}}",
+      "quarter": "Entries used this quarter",
+      "more": "Add a used entry",
+      "less": "Remove a used entry",
+      "verified": "We also count your verified check-ins.",
+      "local": "You count them yourself: the number stays on this phone.",
+      "error": {
+        "network": "Verified check-ins unreachable: using your own count.",
+        "notAvailable": "Verified check-ins not available: using your own count.",
+        "generic": "Verified check-ins could not be read: using your own count."
+      }
+    },
+    "status": {
+      "to_reconfirm": "To be reconfirmed",
+      "unverified": "Data not verified"
+    },
+    "after": {
+      "price": "Then {{price}} per entry",
+      "unknown": "Then paid: price not verified"
+    },
+    "custom": {
+      "title": "Other cards",
+      "intro": "Choose the network your card gives access to and how many free entries your bank includes.",
+      "name": "Other card · {{network}}",
+      "add": "Add another card",
+      "network": "Network",
+      "entries": "Free entries",
+      "period": "Per",
+      "year": "Year",
+      "quarter": "Quarter",
+      "zeroHint": "0 = every entry is paid",
+      "save": "Add to wallet",
+      "remove": "Remove card",
+      "limit": "You can add up to {{count}} cards.",
+      "cancel": "Cancel"
+    },
+    "circuit": {
+      "title": "My network",
+      "hint": "If you hold several equivalent cards, pick which one to count first: lounges that several of them open follow your choice.",
+      "left": "{{left}} of {{total}} free entries left",
+      "none": "Add a card to choose your network."
+    },
+    "network": {
+      "priority_pass": "Priority Pass",
+      "loungekey": "LoungeKey",
+      "dragonpass": "DragonPass"
+    }
   },
   "language": {
-    "title": "Language"
+    "title": "Language",
+    "formality": "Form of address",
+    "informal": "Informal",
+    "formal": "Formal"
   },
   "checkin": {
     "title": "I'm in the lounge",
@@ -143,7 +207,7 @@
     "done": "You're in the lounge: you can now vote",
     "unavailableLounge": "Not yet available for this lounge",
     "ok": "Check-in recorded",
-    "okUnverified": "Check-in recorded, location not verified (admin)",
+    "okUnverified": "Check-in recorded, location not verified",
     "far": "You are {{km}} km from the airport: check-in works within 6 km",
     "farNoKm": "You are too far from the airport: check-in works within 6 km",
     "duplicate": "You already checked in here in the last 2 hours",
@@ -248,6 +312,279 @@
     "deleting": "Deleting…",
     "you": "You",
     "inReview": "Your rating is under review",
-    "inReviewBody": "It is not visible to others for now and cannot be edited. You can delete it."
+    "inReviewBody": "It is not visible to others for now and cannot be edited. You can delete it.",
+    "publishFlow": {
+      "verifying": "Checking your location…",
+      "needsPosition": "When you publish we check that you are in the lounge: your location is needed and is not stored.",
+      "afterCheckinNetwork": "Checked in, but your rating was not sent: no connection. Try again: the check-in will not be repeated.",
+      "afterCheckinGeneric": "Checked in, but your rating was not saved. Try again: the check-in will not be repeated."
+    }
+  },
+  "admin": {
+    "title": "Admin panel",
+    "entry": "Admin panel",
+    "unauthorized": {
+      "title": "Not authorized",
+      "body": "This area is for administrators only."
+    },
+    "signinRequired": "Sign in with an administrator account to continue.",
+    "signIn": "Sign in",
+    "refresh": "Refresh",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "done": "Done.",
+    "empty": "Nothing to show.",
+    "tab": {
+      "overview": "Overview",
+      "reports": "Reports",
+      "photos": "Photos",
+      "users": "Users",
+      "admins": "Admins",
+      "log": "Log",
+      "lounges": "Lounges"
+    },
+    "overview": {
+      "users": "Users",
+      "users7d": "New users, 7 days",
+      "checkins7d": "Check-ins, 7 days",
+      "photosPending": "Photos to approve",
+      "reportsOpen": "Open reports",
+      "ratings": "Ratings",
+      "admins": "Administrators",
+      "usage": "App usage",
+      "active7d": "Active, 7 days",
+      "visitors7d": "Views, 7 days",
+      "shares30d": "Shares, 30 days",
+      "installs": "Added to Home",
+      "checkinsByDay": "Check-ins per day, last 14 days",
+      "topViews": "Most viewed lounges (30 days)",
+      "topSearches": "Top searches",
+      "emptySearches": "Searches with no result"
+    },
+    "reports": {
+      "title": "Open reports",
+      "empty": "No open reports.",
+      "type": {
+        "rating": "Comment",
+        "photo": "Photo",
+        "lounge_data": "Lounge data"
+      },
+      "reason": "Reason: {{reason}}",
+      "by": "by {{name}}",
+      "action": {
+        "hide_rating": "Hide comment",
+        "delete_photo": "Delete photo",
+        "dismiss": "Dismiss"
+      },
+      "confirm": {
+        "hide_rating": "The comment will no longer be visible to other users. The report is closed.",
+        "delete_photo": "The photo is deleted permanently. The report is closed.",
+        "dismiss": "Nothing is done to the content. The report is closed."
+      }
+    },
+    "photos": {
+      "title": "Photos to approve",
+      "empty": "No photos waiting.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "confirmApprove": "The photo becomes visible to everyone.",
+      "confirmReject": "The photo is deleted permanently.",
+      "unavailable": "Preview not available"
+    },
+    "users": {
+      "title": "Latest users",
+      "counts": "{{checkins}} visits · {{ratings}} ratings",
+      "adminBadge": "admin"
+    },
+    "admins": {
+      "title": "Administrators",
+      "you": "you",
+      "pending": "waiting for first sign-in",
+      "remove": "Remove",
+      "removeTitle": "Remove this admin?",
+      "removeBody": "{{email}} loses administrator rights. The action stays in the log.",
+      "inviteLabel": "New admin's e-mail",
+      "invite": "Add",
+      "inviteHint": "If there is no account yet, they become admin at first sign-in with that e-mail.",
+      "inviteTitle": "Grant admin rights?",
+      "inviteBody": "{{email}} will be able to moderate content, see users and edit lounges. The action stays in the log.",
+      "emailInvalid": "Enter a valid e-mail address.",
+      "roleUpdated": "Role updated.",
+      "inviteSaved": "Invite saved: they become admin at first sign-in.",
+      "inviteRemoved": "Invite removed."
+    },
+    "log": {
+      "title": "Action log",
+      "empty": "No actions yet.",
+      "action": {
+        "photo_approve": "Photo approved",
+        "photo_reject": "Photo rejected",
+        "report_hide_rating": "Comment hidden",
+        "report_delete_photo": "Photo deleted",
+        "report_dismiss": "Report dismissed",
+        "role_admin": "New admin",
+        "role_user": "Admin removed",
+        "invite_admin": "Admin invite",
+        "invite_user": "Invite cancelled",
+        "lounge_edit": "Lounge edited"
+      }
+    },
+    "lounges": {
+      "title": "Edit lounge",
+      "search": "Search by name or airport",
+      "notFound": "No lounge found.",
+      "change": "Change lounge",
+      "warning": "Changes go live for everyone at once and stay in the log. Always write the source.",
+      "verified": "Last verified: {{date}}. The date updates by itself on save.",
+      "verifiedUnknown": "The verified date updates by itself on save.",
+      "field": {
+        "price": "Price",
+        "stay": "Max stay",
+        "hours": "Opening hours",
+        "pos": "Location",
+        "status": "Status",
+        "note": "Note",
+        "src_a": "Source: hours and access",
+        "src_p": "Source: price",
+        "src_s": "Source: services"
+      },
+      "status": {
+        "active": "Active",
+        "temp": "Temporarily closed",
+        "closed": "Closed"
+      },
+      "save": "Save",
+      "noChanges": "No changes to save.",
+      "confirmTitle": "Publish the changes?",
+      "confirmBody": "{{name}}: {{fields}} will change. The changes are visible to everyone at once.",
+      "saved": "Lounge updated.",
+      "error": {
+        "invalid": "Value not allowed for \"{{field}}\".",
+        "tooLong": "The \"{{field}}\" field is too long."
+      }
+    },
+    "error": {
+      "network": "No or unstable connection. Try again.",
+      "notAdmin": "Your account has no administrator rights.",
+      "ownRole": "You can't change your own role.",
+      "notAvailable": "Function not yet active on the server.",
+      "community-unavailable": "Community is not active on this installation yet",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "legal": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "signUpLead": "By signing up you accept the Privacy policy and the Terms."
+  },
+  "walletSync": {
+    "title": "Sync the wallet with your account",
+    "note": "Off: the wallet stays only on this device. On, the list of chosen programs (not counters or custom cards) is saved to the account.",
+    "on": "Wallet synchronized",
+    "syncing": "Syncing…",
+    "syncedNotice": "The chosen cards are synced with the account. Counters and custom cards stay only on this phone.",
+    "error": {
+      "network": "No connection: sync failed. The wallet on the device is untouched.",
+      "generic": "Sync failed. The wallet on the device is untouched.",
+      "unavailable": "Sync is not available on this installation."
+    },
+    "offTitle": "Delete the copy on the account too?",
+    "offBody": "Sync is off. The copy saved on the account can be deleted; the wallet on the device stays.",
+    "deleteCopy": "Delete the copy",
+    "keepCopy": "Keep the copy",
+    "copyDeleted": "Copy deleted."
+  },
+  "photos": {
+    "title": "Traveller photos",
+    "empty": "No approved photos yet.",
+    "add": "Add a photo",
+    "preparing": "Preparing the photo…",
+    "uploading": "Uploading the photo…",
+    "added": "Photo uploaded: it will appear after approval.",
+    "pending": "Awaiting approval",
+    "alt": "Lounge photo",
+    "delete": "Delete photo",
+    "deleteTitle": "Delete the photo?",
+    "deleteBody": "The photo will be removed for good.",
+    "deleteConfirm": "Delete",
+    "deleting": "Deleting…",
+    "needCheckin": "A check-in at this lounge is needed before adding a photo.",
+    "signIn": "Sign in to add a photo",
+    "rules": "JPEG, PNG or WebP photos, up to 10 a day. Before upload the photo is resized and hidden data, such as the GPS location, is removed. No faces of other people: every photo is published only after an admin review.",
+    "error": {
+      "type": "Unsupported format: JPEG, PNG or WebP photos only.",
+      "tooLarge": "The photo is too large, even after compression.",
+      "denied": "Photo not uploaded: a check-in at this lounge is required and the limit is 10 photos a day."
+    }
+  },
+  "share": {
+    "action": "Share",
+    "title": "Share the rating",
+    "headline": "{{lounge}} · {{airport}}: {{n}} out of 5 on LoungeCompy",
+    "send": "Share",
+    "sending": "Preparing…",
+    "copied": "Text copied to the clipboard.",
+    "failed": "Sharing was not possible.",
+    "hint": "The share menu opens: pick Instagram, LinkedIn or another app."
+  },
+  "presence": {
+    "line_one": "{{count}} traveller present in the last 3 hours",
+    "line_other": "{{count}} travellers present in the last 3 hours",
+    "none": "No travellers recorded in the last 3 hours",
+    "locked": "The figure is visible to people who checked in during the last 24 hours."
+  },
+  "favorites": {
+    "add": "Add to favourites",
+    "remove": "Remove from favourites",
+    "saved": "In favourites",
+    "error": "Favourites could not be updated."
+  },
+  "dashboard": {
+    "entry": "Visits, favourites and stats",
+    "title": "My dashboard",
+    "section": {
+      "visits": "Visits",
+      "favorites": "Favourites",
+      "ranking": "Ranking",
+      "stats": "Stats"
+    },
+    "guestNotice": "Sign in to see your visits and stats.",
+    "unavailable": "Not yet available on this server.",
+    "visits": {
+      "empty": "No visits yet: your check-ins appear here.",
+      "count_one": "{{count}} visit",
+      "count_other": "{{count}} visits",
+      "last": "Last visit {{date}}",
+      "note": "The last 20 lounges visited.",
+      "yearTitle": "Verified entries this year"
+    },
+    "favorites": {
+      "empty": "No favourites: the heart on a lounge saves it here.",
+      "local": "Favourites saved on this device only.",
+      "account": "Account favourites."
+    },
+    "ranking": {
+      "title": "Live ranking",
+      "visited": "Most visited",
+      "loved": "Most loved",
+      "visitsNote": "Check-ins from the last 30 days.",
+      "lovedNote": "Lounges saved as favourites by users.",
+      "empty": "No data in this ranking yet.",
+      "scoreVisits_one": "{{count}} visit",
+      "scoreVisits_other": "{{count}} visits",
+      "scoreLoved": "♥ {{count}}"
+    },
+    "stats": {
+      "checkins": "Visits",
+      "lounges": "Lounges",
+      "airports": "Airports",
+      "countries": "Countries",
+      "ratings": "Ratings",
+      "favorites": "Favourites",
+      "thisYear": "Lounges visited this year",
+      "top": "Most visited",
+      "partial": "Partial counts: based on the last 20 lounges.",
+      "yearPartial": "The number is a minimum: only the last 20 lounges are read."
+    }
   }
 }

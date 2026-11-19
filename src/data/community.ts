@@ -4,6 +4,7 @@ import { mapDataError } from '@/domain/communityErrors';
 import { communityLoungeId, isUuid } from '@/domain/communityIds';
 import { mapCheckin, mapRating, mapStats, type RatingRow, type StatsRow } from '@/domain/communityMap';
 import { MAX_REPORT_REASON, PAGE_SIZE } from '@/domain/communityMessages';
+import { mapPresence, presenceError } from '@/domain/presence';
 import type { CheckinResult, CommunityRating, Occupancy, RatingStats } from '@/domain/communityTypes';
 
 function client() {
@@ -157,11 +158,11 @@ export async function reportRating(localKey: string, ratedUserId: string, reason
   }
 }
 
-/** Check-in «sono in lounge». Le coordinate vanno solo alla funzione del database e non si registrano. */
+/** Check-in «sono in lounge». Le coordinate sono obbligatorie (decide il server, 6 km) e non si registrano. */
 export async function checkin(
   localKey: string,
   occupancy: Occupancy,
-  coords: { lat: number; lon: number } | null,
+  coords: { lat: number; lon: number },
 ): Promise<CheckinResult> {
   const sb = client();
   const id = dbId(localKey);
@@ -169,8 +170,8 @@ export async function checkin(
     const { data, error } = await sb.rpc('do_checkin', {
       p_lounge_id: id,
       p_occupancy: occupancy,
-      p_lat: coords?.lat ?? null,
-      p_lon: coords?.lon ?? null,
+      p_lat: coords.lat,
+      p_lon: coords.lon,
     });
     if (error) fail(error);
     return mapCheckin(data);
@@ -189,5 +190,21 @@ export async function myCheckinCount(localKey: string): Promise<number> {
     return Number(data ?? 0);
   } catch (e) {
     return fail(e);
+  }
+}
+
+/**
+ * Viaggiatori presenti nelle ultime 3 ore (`live_occupancy`: solo conteggi aggregati, mai user_id). Il server risponde con
+ * una riga solo a chi ha fatto un check-in nelle ultime 24 ore: per gli altri `null`. Senza la funzione → 'notAvailable'.
+ */
+export async function getPresence(localKey: string): Promise<number | null> {
+  const sb = client();
+  const id = dbId(localKey);
+  try {
+    const { data, error } = await sb.rpc('live_occupancy', { p_lounge: id });
+    if (error) throw error;
+    return mapPresence(data);
+  } catch (e) {
+    throw new Error(presenceError(e));
   }
 }

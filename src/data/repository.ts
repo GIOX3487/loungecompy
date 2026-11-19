@@ -13,6 +13,9 @@ export async function getAirports(): Promise<Airport[]> {
   return localAirports;
 }
 
+/** Catalogo programmi, sincrono (dati locali): serve ai calcoli d'accesso nelle schermate. */
+export const programCatalog = (): Program[] => localPrograms;
+
 export async function getPrograms(): Promise<Program[]> {
   return localPrograms;
 }

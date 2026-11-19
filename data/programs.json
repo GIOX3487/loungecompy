@@ -1,10 +1,210 @@
 [
-  { "id": "priority-pass", "type": "network", "name": "Priority Pass", "issuer": "Collinson", "network": "priority_pass" },
-  { "id": "loungekey", "type": "network", "name": "LoungeKey", "issuer": "Collinson", "network": "loungekey" },
-  { "id": "dragonpass", "type": "network", "name": "DragonPass", "issuer": "DragonPass", "network": "dragonpass" },
-  { "id": "revolut-ultra", "type": "bank_account", "name": "Revolut Ultra", "issuer": "Revolut", "network": null },
-  { "id": "n26-metal", "type": "bank_account", "name": "N26 Metal", "issuer": "N26", "network": null },
-  { "id": "hype-premium", "type": "bank_account", "name": "HYPE Premium", "issuer": "HYPE", "network": null },
-  { "id": "amex-platinum", "type": "card", "name": "Amex Platinum", "issuer": "American Express", "network": null },
-  { "id": "diners-club", "type": "card", "name": "Diners Club", "issuer": "Diners Club International", "network": null }
+  {
+    "id": "priority-pass",
+    "type": "network",
+    "name": "Priority Pass",
+    "issuer": "Collinson",
+    "network": "priority_pass"
+  },
+  {
+    "id": "loungekey",
+    "type": "network",
+    "name": "LoungeKey",
+    "issuer": "Collinson",
+    "network": "loungekey"
+  },
+  {
+    "id": "dragonpass",
+    "type": "network",
+    "name": "DragonPass",
+    "issuer": "DragonPass",
+    "network": "dragonpass"
+  },
+  {
+    "id": "revolut-ultra",
+    "type": "bank_account",
+    "name": "Revolut Ultra",
+    "issuer": "Revolut",
+    "network": "loungekey",
+    "source": "help.revolut.com — letto 18/11/2026",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "verified"
+  },
+  {
+    "id": "n26-metal",
+    "type": "bank_account",
+    "name": "N26 Metal",
+    "issuer": "N26",
+    "network": "dragonpass",
+    "quota": {
+      "entries": 1,
+      "period": "year"
+    },
+    "afterQuota": {
+      "amount": 30,
+      "currency": "EUR"
+    },
+    "afterNote": "€30 per ingresso dall'app N26",
+    "source": "support.n26.com — letto 18/11/2026",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "verified"
+  },
+  {
+    "id": "hype-premium",
+    "type": "bank_account",
+    "name": "HYPE Premium",
+    "issuer": "HYPE",
+    "network": "loungekey",
+    "quota": {
+      "entries": 0,
+      "period": "year"
+    },
+    "afterQuota": null,
+    "afterNote": "pass dall'app HYPE, prezzo non pubblicato",
+    "source": "pagamentidigitali.it — letto 18/11/2026; da confermare sul sito HYPE",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "to_reconfirm"
+  },
+  {
+    "id": "amex-platinum",
+    "type": "card",
+    "name": "Amex Platinum",
+    "issuer": "American Express",
+    "network": null
+  },
+  {
+    "id": "diners-club",
+    "type": "card",
+    "name": "Diners Club",
+    "issuer": "Diners Club International",
+    "network": null
+  },
+  {
+    "id": "amex-gold",
+    "type": "card",
+    "name": "Amex Oro",
+    "issuer": "American Express",
+    "network": "priority_pass",
+    "quota": {
+      "entries": 2,
+      "period": "year"
+    },
+    "afterQuota": null,
+    "afterNote": "tariffa Priority Pass per ingresso (24 £ / 35 $)",
+    "source": "americanexpress.com/it-it/carte-di-pagamento/carta-oro — letto 18/11/2026",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "verified"
+  },
+  {
+    "id": "n26-go",
+    "type": "bank_account",
+    "name": "N26 Go",
+    "issuer": "N26",
+    "network": "dragonpass",
+    "quota": {
+      "entries": 0,
+      "period": "year"
+    },
+    "afterQuota": null,
+    "afterNote": "€15 il primo, poi €30 dall'app N26",
+    "source": "support.n26.com — letto 18/11/2026",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "verified"
+  },
+  {
+    "id": "revolut-metal",
+    "type": "bank_account",
+    "name": "Revolut Metal / Premium",
+    "issuer": "Revolut",
+    "network": "loungekey",
+    "quota": {
+      "entries": 0,
+      "period": "year"
+    },
+    "afterQuota": null,
+    "afterNote": "pass scontato dall'app Revolut, prezzo non pubblicato",
+    "source": "help.revolut.com — letto 18/11/2026",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "verified"
+  },
+  {
+    "id": "finom-prime",
+    "type": "bank_account",
+    "name": "Finom Prime",
+    "issuer": "Finom",
+    "network": "dragonpass",
+    "quota": {
+      "entries": 2,
+      "period": "quarter"
+    },
+    "afterQuota": null,
+    "afterNote": "tariffa del circuito per ingresso",
+    "source": "help.finom.co — letto 18/11/2026",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "verified"
+  },
+  {
+    "id": "nexi-excellence",
+    "type": "card",
+    "name": "Nexi Excellence",
+    "issuer": "Nexi",
+    "network": "loungekey",
+    "quota": {
+      "entries": 5,
+      "period": "year"
+    },
+    "afterQuota": null,
+    "afterNote": "tariffa del circuito per ingresso",
+    "source": "nexi.it/carte-di-pagamento/privati — letto 18/11/2026",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "verified"
+  },
+  {
+    "id": "nexi-prestige",
+    "type": "card",
+    "name": "Nexi Prestige",
+    "issuer": "Nexi",
+    "network": "loungekey",
+    "quota": {
+      "entries": 0,
+      "period": "year"
+    },
+    "afterQuota": null,
+    "afterNote": "tariffa del circuito per ingresso",
+    "source": "nexi.it/carte-di-pagamento/privati — letto 18/11/2026",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "verified"
+  },
+  {
+    "id": "mediolanum-prestige",
+    "type": "card",
+    "name": "Mediolanum Credit Card Prestige",
+    "issuer": "Banca Mediolanum",
+    "network": "loungekey",
+    "quota": {
+      "entries": 0,
+      "period": "year"
+    },
+    "afterQuota": {
+      "amount": 24,
+      "currency": "USD"
+    },
+    "afterNote": "24 $ per ingresso (LoungeKey)",
+    "source": "corrierecomunicazioni.it (guida carte 2026) — letto 18/11/2026; da confermare su bancamediolanum.it",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "to_reconfirm"
+  },
+  {
+    "id": "intesa-exclusive",
+    "type": "card",
+    "name": "Intesa Sanpaolo Exclusive",
+    "issuer": "Intesa Sanpaolo",
+    "network": "loungekey",
+    "quota": null,
+    "afterQuota": null,
+    "afterNote": "LoungeKey incluso nel canone; ingressi inclusi da verificare",
+    "source": "intesasanpaolo.com foglio informativo FI-1801 (07/2026) — letto 18/11/2026; quota ingressi non pubblicata",
+    "verifiedAt": "2026-11-18",
+    "dataStatus": "to_reconfirm"
+  }
 ]

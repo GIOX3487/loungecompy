@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { getAirportStats, getMyRating, getRatings, myCheckinCount, saveRating } from '@/data/community';
+import { checkin, getAirportStats, getMyRating, getPresence, getRatings, myCheckinCount, saveRating } from '@/data/community';
 import { formatAverage, validateComment, type Rating } from '@/domain/community';
 import { communityLoungeId } from '@/domain/communityIds';
 import { canEditRating, communityErrorKey, needsCheckinAction } from '@/domain/communityMessages';
-import type { CommunityRating, RatingStats } from '@/domain/communityTypes';
+import type { CommunityRating, Occupancy, RatingStats } from '@/domain/communityTypes';
+import { runPublish, type PublishPhase } from '@/domain/publishFlow';
+import { readPosition } from '@/lib/position';
 import { communityAvailable } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
 import { colors, radius, space } from '@/theme/tokens';
@@ -14,18 +16,19 @@ import { CheckinSheet } from './CheckinSheet';
 import { CommentsList } from './CommentsList';
 import { Loading, RetryLine } from './LoadStates';
 import { OwnRating } from './OwnRating';
+import { PhotosSection } from './PhotosSection';
 import { PlaneRating } from './PlaneRating';
 import { RatingForm } from './RatingForm';
 import { useLoader } from './useLoader';
 import { Button, SectionTitle, Text } from './ui';
 
 /** Sezione community della scheda lounge: voti con gli aerei, commenti e check-in (unico punto d'ingresso). */
-export function CommunitySection({ localKey, airportIata }: { localKey: string; airportIata: string }) {
+export function CommunitySection({ localKey, airportIata, loungeName }: { localKey: string; airportIata: string; loungeName: string }) {
   const { t } = useTranslation();
   let body;
   if (!communityAvailable) body = <Text muted>{t('account.unavailable')}</Text>;
   else if (communityLoungeId(localKey) === null) body = <Text muted>{t('checkin.unavailableLounge')}</Text>;
-  else body = <CommunityBody key={localKey} localKey={localKey} airportIata={airportIata} />;
+  else body = <CommunityBody key={localKey} localKey={localKey} airportIata={airportIata} loungeName={loungeName} />;
 
   return (
     <>
@@ -35,7 +38,7 @@ export function CommunitySection({ localKey, airportIata }: { localKey: string; 
   );
 }
 
-function CommunityBody({ localKey, airportIata }: { localKey: string; airportIata: string }) {
+function CommunityBody({ localKey, airportIata, loungeName }: { localKey: string; airportIata: string; loungeName: string }) {
   const { t, i18n } = useTranslation();
   const { status: auth, userId } = useAuth();
   const signedIn = auth === 'in';
@@ -50,9 +53,17 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
   const [sheet, setSheet] = useState(false);
   const [justCheckedIn, setJustCheckedIn] = useState(false);
   const count = useLoader<number>(() => myCheckinCount(localKey), `${localKey}|${userId ?? ''}`, signedIn);
-  const canVote = count.data !== null && count.data > 0;
+  // Check-in fatto durante questa sessione di «Pubblica»: se il voto fallisce, il tentativo successivo non lo ripete.
+  const [sessionCheckin, setSessionCheckin] = useState(false);
+  const hasCheckin = (count.data !== null && count.data > 0) || sessionCheckin;
+  const canVote = hasCheckin;
+  const [level, setLevel] = useState<Occupancy>('normal');
+  const [phase, setPhase] = useState<PublishPhase | null>(null);
+  const [errorKm, setErrorKm] = useState<number | undefined>(undefined);
   const mine = useLoader<CommunityRating | null>(() => getMyRating(localKey), `${localKey}|${userId ?? ''}`, signedIn && canVote);
   const mineRating = mine.data;
+  // «N viaggiatori presenti nelle ultime 3 ore»: dato aggregato del server, visibile solo a chi ha fatto un check-in di recente.
+  const presence = useLoader<number | null>(() => getPresence(localKey), `${localKey}|${userId ?? ''}`, signedIn);
 
   // Bozza del voto: tenuta qui, non si perde se il modulo si smonta (per esempio dopo «needCheckin»).
   const [stars, setStars] = useState<0 | Rating>(0);
@@ -79,6 +90,9 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
     setErrorKey(null);
     setThanks(false);
     setJustCheckedIn(false);
+    setSessionCheckin(false);
+    setLevel('normal');
+    setErrorKm(undefined);
   };
 
   // Cambio di utente: la bozza dell'account precedente non deve passare al successivo.
@@ -129,23 +143,40 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
     busyRef.current = true;
     setBusy(true);
     setErrorKey(null);
+    setErrorKm(undefined);
     setThanks(false);
     try {
-      await saveRating(localKey, shownStars, trimmed.length > 0 ? trimmed : null);
+      const result = await runPublish({
+        alreadyCheckedIn: hasCheckin,
+        onPhase: (p) => alive.current && setPhase(p),
+        deps: {
+          readPosition,
+          checkin: (coords) => checkin(localKey, level, coords),
+          saveRating: () => saveRating(localKey, shownStars, trimmed.length > 0 ? trimmed : null),
+        },
+      });
       if (!alive.current) return;
-      setDirty(false);
-      setEditing(false);
-      setJustCheckedIn(false);
-      setThanks(true);
-      reloadAll();
-    } catch (e) {
-      if (!alive.current) return;
-      const code = e instanceof Error ? e.message : 'generic';
-      setErrorKey(communityErrorKey(code));
-      if (code === 'needCheckin') count.reload();
+      if (result.checkedIn) {
+        setSessionCheckin(true);
+        count.reload();
+        presence.reload();
+      }
+      if (result.ok) {
+        setDirty(false);
+        setEditing(false);
+        setJustCheckedIn(false);
+        setThanks(true);
+        reloadAll();
+      } else {
+        setErrorKey(result.errorKey);
+        setErrorKm(result.km);
+      }
     } finally {
       busyRef.current = false;
-      if (alive.current) setBusy(false);
+      if (alive.current) {
+        setBusy(false);
+        setPhase(null);
+      }
     }
   };
 
@@ -172,21 +203,15 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
     account = <Button kind="secondary" label={t('community.signInToVote')} onPress={() => router.push('/account')} />;
   else if (count.status === 'error' && count.data === null) account = <RetryLine onRetry={count.reload} />;
   else if (count.data === null) account = <Loading />;
-  else if (!canVote)
-    account = (
-      <View style={styles.box}>
-        <Text accessibilityRole="alert">{t('community.needCheckin')}</Text>
-        <View style={{ height: space.md }} />
-        <Button label={t('checkin.cta')} onPress={() => setSheet(true)} />
-      </View>
-    );
   // Un `mine.reload()` fallito dopo un caricamento riuscito non nasconde nulla: restano i dati precedenti.
-  else if (!mine.loaded && mine.status === 'error') account = <RetryLine onRetry={mine.reload} />;
-  else if (!mine.loaded) account = <Loading />;
+  else if (canVote && !mine.loaded && mine.status === 'error') account = <RetryLine onRetry={mine.reload} />;
+  else if (canVote && !mine.loaded) account = <Loading />;
   else if (mineRating && (!editing || !canEditRating(mineRating)))
     account = (
       <OwnRating
         localKey={localKey}
+        loungeName={loungeName}
+        airport={airportIata}
         rating={mineRating}
         thanks={thanks}
         onEdit={() => {
@@ -209,7 +234,12 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
         onStars={(r) => touch({ stars: r })}
         onText={(v) => touch({ text: v })}
         busy={busy}
+        phase={phase}
         errorKey={errorKey}
+        errorKm={errorKm}
+        needsCheckin={!hasCheckin}
+        level={level}
+        onLevel={setLevel}
         isUpdate={mineRating !== null}
         justCheckedIn={justCheckedIn}
         thanks={thanks}
@@ -226,11 +256,22 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
 
   // Check-in ripetuto: chi ha già votato può segnalare di nuovo «sono in lounge» (il database applica la regola delle 2 ore).
   // Nascosto quando il riquadro «senza check-in» o il modulo con «needCheckin» offrono già lo stesso pulsante.
-  const repeatCheckin = signedIn && canVote && !needsCheckinAction(errorKey);
+  const repeatCheckin = signedIn && !needsCheckinAction(errorKey);
+
+  let presenceLine = null;
+  if (signedIn && presence.loaded) {
+    const n = presence.data;
+    presenceLine = (
+      <Text variant="caption" muted accessibilityLiveRegion="polite">
+        {n === null ? t('presence.locked') : n > 0 ? t('presence.line', { count: n }) : t('presence.none')}
+      </Text>
+    );
+  }
 
   return (
     <>
       {header}
+      {presenceLine}
       {account}
       {repeatCheckin && <Button kind="secondary" label={t('checkin.cta')} onPress={() => setSheet(true)} />}
       {signedIn && (
@@ -242,9 +283,11 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
             setJustCheckedIn(true);
             setErrorKey(null);
             count.reload();
+            presence.reload();
           }}
         />
       )}
+      <PhotosSection localKey={localKey} signedIn={signedIn} hasCheckin={hasCheckin} userId={userId} />
       {list}
     </>
   );

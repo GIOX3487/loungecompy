@@ -7,6 +7,7 @@ import type { CommunityRating } from '@/domain/communityTypes';
 import { formatDate } from '@/i18n';
 import { colors, radius, space } from '@/theme/tokens';
 import { PlaneRating } from './PlaneRating';
+import { ShareRatingSheet } from './ShareRatingSheet';
 import { Button, Sheet, Text } from './ui';
 
 /**
@@ -16,12 +17,16 @@ import { Button, Sheet, Text } from './ui';
  */
 export function OwnRating({
   localKey,
+  loungeName,
+  airport,
   rating,
   thanks,
   onEdit,
   onDeleted,
 }: {
   localKey: string;
+  loungeName: string;
+  airport: string;
   rating: CommunityRating;
   thanks: boolean;
   onEdit: () => void;
@@ -29,6 +34,7 @@ export function OwnRating({
 }) {
   const { t, i18n } = useTranslation();
   const [confirm, setConfirm] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
@@ -85,6 +91,16 @@ export function OwnRating({
         {canEditRating(rating) && <Button kind="secondary" label={t('community.edit')} onPress={onEdit} style={styles.action} />}
         <Button kind="ghost" label={t('community.delete')} onPress={() => setConfirm(true)} style={styles.action} />
       </View>
+      {!rating.hidden && <Button kind="secondary" label={t('share.action')} onPress={() => setSharing(true)} />}
+      <ShareRatingSheet
+        visible={sharing}
+        onClose={() => setSharing(false)}
+        localKey={localKey}
+        loungeName={loungeName}
+        airport={airport}
+        stars={rating.stars}
+        comment={rating.comment}
+      />
 
       <Sheet visible={confirm} onClose={close}>
         <Text variant="title" accessibilityRole="header">

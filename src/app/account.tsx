@@ -3,6 +3,8 @@ import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { CodeForm } from '@/components/CodeForm';
+import { LegalLinks } from '@/components/LegalLinks';
+import { WalletSyncSection } from '@/components/WalletSyncSection';
 import { TopBar } from '@/components/TopBar';
 import { Button, Field, Screen, Sheet, Text } from '@/components/ui';
 import { validateEmail, validateNickname } from '@/domain/community';
@@ -29,6 +31,8 @@ export default function AccountScreen() {
           ) : (
             <Guest />
           )}
+          <Button label={t('dashboard.entry')} kind="secondary" onPress={() => router.push('/dashboard')} />
+          <LegalLinks />
         </View>
       </Screen>
     </View>
@@ -37,7 +41,7 @@ export default function AccountScreen() {
 
 function SignedIn() {
   const { t } = useTranslation();
-  const { nickname, email, signOut, updateNickname, deleteAccount } = useAuth();
+  const { nickname, email, isAdmin, signOut, updateNickname, deleteAccount } = useAuth();
   const [busy, setBusy] = useState(false);
   const inFlight = useRef(false); // guardia sincrona contro il doppio tocco
   const [error, setError] = useState<string | null>(null);
@@ -138,10 +142,12 @@ function SignedIn() {
           <Text variant="heading">{email}</Text>
         </View>
       )}
+      <WalletSyncSection />
       {notice && <Text accessibilityRole="alert">{notice}</Text>}
       {error && <FieldError text={t(`account.error.${error}`)} />}
       {!editing && <Button label={t('account.changeName')} kind="secondary" onPress={startEdit} disabled={busy} />}
       <Button label={t('account.signOut')} kind="secondary" onPress={out} disabled={busy} />
+      {isAdmin && <Button label={t('admin.entry')} kind="secondary" onPress={() => router.push('/admin')} />}
       <Button label={t('nav.home')} kind="ghost" onPress={() => router.replace('/')} />
       <Button
         label={t('account.deleteAccount')}
@@ -296,6 +302,12 @@ function Guest() {
       )}
 
       {errors.form && <FieldError text={errors.form} />}
+
+      {mode === 'signUp' && (
+        <Text variant="caption" muted>
+          {t('legal.signUpLead')}
+        </Text>
+      )}
 
       <Button
         label={t('account.sendCode')}

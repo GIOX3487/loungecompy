@@ -117,3 +117,29 @@ test('pilotLounges() lascia amenities undefined quando la lounge grezza non lo r
 
   assert.equal(lounge.amenities, undefined);
 });
+
+test('pilotLounges() porta il prezzo non-EUR dalla nota, nella valuta di origine; con cost_eur lascia null', () => {
+  const rule = (over: object) => ({
+    lounge_key: 'xxx-l', program_id: 'direct-XXX', cost_eur: null, cost_note: null, guests_allowed: null,
+    guest_cost_eur: null, conditions: [], source_key: 's1', ...over,
+  });
+  const raw: RawPilot = {
+    airport: 'XXX',
+    fetched_on: '2026-11-19',
+    sources: [{ key: 's1', type: 'airport_site', url: 'https://example.com' }],
+    lounges: [
+      { key: 'xxx-l', name: 'L', terminal_code: null, operator: null, area: null, side: null, location_note: null, opening_hours_note: null, status: 'active', source_key: 's1' },
+    ],
+    access_rules: [
+      rule({ cost_note: 'DKK 339 a persona (sito dell\'aeroporto)' }),
+      rule({ program_id: 'direct-B', cost_note: '≈ SEK 417 (rivenditori); alla porta circa 370–399 SEK' }),
+      rule({ program_id: 'direct-C', cost_eur: 44, cost_note: 'DKK 99' }),
+    ],
+  };
+  const [l] = pilotLounges([raw], []);
+  assert.deepEqual(l.rules.map((r) => [r.costEur, r.price]), [
+    [null, { amount: 339, currency: 'DKK' }],
+    [null, null],
+    [44, null],
+  ]);
+});

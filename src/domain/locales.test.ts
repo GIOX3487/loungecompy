@@ -13,7 +13,8 @@ const keys = (obj: Record<string, unknown>, prefix = ''): string[] => [
     Object.entries(obj).flatMap(([k, v]) =>
       v && typeof v === 'object'
         ? keys(v as Record<string, unknown>, `${prefix}${k}.`)
-        : [`${prefix}${k}`.replace(/_(zero|one|two|few|many|other)$/, '')],
+        : // le varianti di cortesia `_formal` (solo it/es/de/fr) si verificano in formality.test.ts
+          [`${prefix}${k}`.replace(/_(zero|one|two|few|many|other)$/, '').replace(/_formal$/, '')],
     ),
   ),
 ];

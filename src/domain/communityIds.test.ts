@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import ids from '../../data/community-lounge-ids.json' with { type: 'json' };
-import { communityLoungeId, isUuid } from './communityIds.ts';
+import { communityLoungeId, isUuid, localLoungeKey } from './communityIds.ts';
 
 test('la mappa ha esattamente 123 voci', () => {
   assert.equal(Object.keys(ids).length, 123);
@@ -45,4 +45,10 @@ test('isUuid: rifiuta tutto il resto (niente separatori iniettati nel target_ref
   assert.equal(isUuid('3f2b8c1e-9a4d-4e6f-8b7a-1c2d3e4f5a6b|fco-5'), false);
   assert.equal(isUuid(' 3f2b8c1e-9a4d-4e6f-8b7a-1c2d3e4f5a6b'), false);
   assert.equal(isUuid('3f2b8c1e-9a4d-4e6f-8b7a-1c2d3e4f5a6b\n'), false);
+});
+
+test('localLoungeKey: il percorso inverso, null se sconosciuto', () => {
+  assert.equal(localLoungeKey('fco-5'), 'fco-primeclass');
+  assert.equal(localLoungeKey('zzz-99'), null);
+  assert.equal(localLoungeKey('toString'), null);
 });
