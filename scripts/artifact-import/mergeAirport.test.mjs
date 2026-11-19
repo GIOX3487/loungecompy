@@ -1006,12 +1006,30 @@ test(
     'le trasferisce sull\'esistente (caso reale fco-primeclass, nome identico a db.json "fco-5" ' +
     '"Primeclass Lounge (T1)")',
   () => {
-    const before = existingFCO.lounges.find((l) => l.key === 'fco-primeclass');
-    assert.ok(before, 'precondizione: fco-primeclass deve esistere in FCO.json');
-    assert.equal(before.name, 'Primeclass Lounge (T1)');
-    assert.ok(!('amenities' in before), 'precondizione: fco-primeclass non deve avere ancora amenities');
+    // Snapshot letterale di com'era davvero data/pilot/raw/FCO.json PRIMA del fix (nessun campo
+    // amenities): un fixture indipendente dal file reale, che oggi — dopo il fix e la
+    // rigenerazione dell'import — ha già amenities e non farebbe più da precondizione utile.
+    const preFixPrimeclass = {
+      key: 'fco-primeclass',
+      name: 'Primeclass Lounge (T1)',
+      terminal_code: 'T1',
+      operator: 'TAV (Primeclass)',
+      area: 'schengen',
+      side: 'airside',
+      location_note:
+        "Airside, mezzanino T1, area imbarchi A; Priority Pass indica 'Boarding Area A, Gates 61-83', ascensore dal livello partenze al mezzanino",
+      opening_hours_note: '05:30 - 22:00',
+      status: 'active',
+      source_key: 's8',
+    };
+    assert.ok(!('amenities' in preFixPrimeclass), 'precondizione del fixture: nessun campo amenities');
 
-    const out = mergeAirportFile(existingFCO, [FCO_5_PRIMECLASS], 'FCO', '2026-11-19');
+    const existingWithPreFixPrimeclass = {
+      ...existingFCO,
+      lounges: existingFCO.lounges.map((l) => (l.key === 'fco-primeclass' ? preFixPrimeclass : l)),
+    };
+
+    const out = mergeAirportFile(existingWithPreFixPrimeclass, [FCO_5_PRIMECLASS], 'FCO', '2026-11-19');
 
     assert.equal(out.lounges.filter((l) => l.key === 'fco-primeclass').length, 1); // non duplicata
     const after = out.lounges.find((l) => l.key === 'fco-primeclass');
