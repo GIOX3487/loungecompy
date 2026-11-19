@@ -27,6 +27,8 @@ interface AuthState {
   nickname: string | null;
   /** true se `profiles.role` è 'admin'. */
   isAdmin: boolean;
+  /** true quando il profilo dell'utente collegato è stato letto (riuscito o no): prima, `isAdmin` non è ancora affidabile. */
+  roleReady: boolean;
   /** E-mail dell'utente collegato: serve solo a lui, nella schermata account. */
   email: string | null;
   /**
@@ -68,6 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [email, setEmail] = useState<string | null>(null);
   const [nickname, setNickname] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [profileFor, setProfileFor] = useState<string | null>(null);
 
   // Sessione all'avvio + cambi di stato.
   useEffect(() => {
@@ -124,8 +127,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           if (!active || seq !== profileSeq.current) return;
           setNickname(typeof data?.display_name === 'string' ? data.display_name : null);
           setIsAdmin(data?.role === 'admin');
+          setProfileFor(userId);
         },
-        () => {},
+        () => {
+          if (active && seq === profileSeq.current) setProfileFor(userId);
+        },
       );
     return () => {
       active = false;
@@ -237,8 +243,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<AuthState>(
-    () => ({ status, userId, nickname, isAdmin, email, requestCode, verifyCode, signOut, updateNickname, deleteAccount }),
-    [status, userId, nickname, isAdmin, email, requestCode, verifyCode, signOut, updateNickname, deleteAccount],
+    () => ({ status, userId, nickname, isAdmin, roleReady: userId !== null && profileFor === userId, email, requestCode, verifyCode, signOut, updateNickname, deleteAccount }),
+    [status, userId, nickname, isAdmin, profileFor, email, requestCode, verifyCode, signOut, updateNickname, deleteAccount],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

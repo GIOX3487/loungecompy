@@ -95,3 +95,24 @@ Prova manuale (dopo l'applicazione, su un utente di prova):
 3. Su Supabase verifica che sparisca la riga in `auth.users`, `profiles`, `ratings`, `checkins`, `reports` per quell'utente.
 4. Prova «Accedi» con la stessa e-mail: non deve più entrare (risposta neutra) e il vecchio nome non compare più nei voti.
 5. Senza la funzione applicata: il pulsante deve mostrare «Funzione non ancora attiva sul server.» e l'utente restare collegato.
+
+## 8. Pannello admin
+
+Su web è raggiungibile a `/admin`; nell'app si apre da **Account → Pannello admin** (il pulsante compare solo agli admin). Ricrea il pannello del vecchio sito (che stava in `index.html` sotto `#admin`) sul backend esistente: **nessuna modifica al database**, solo chiamate alle funzioni `admin_*` già presenti.
+
+**Sicurezza.** L'autorizzazione è del server: ogni funzione `admin_*` e ogni policy RLS controllano `is_admin()`. Il controllo nell'app (`isAdmin`) è solo UX: chi non è admin, o non ha fatto l'accesso, vede una schermata fissa «Non autorizzato» e non parte nessuna chiamata.
+
+**Sezioni** (funzione usata):
+- Panoramica: `admin_overview`, `admin_stats`.
+- Segnalazioni: `admin_reports`; chiusura con `admin_resolve_report(p_id, p_action)` con azioni `hide_rating` (nasconde il commento), `delete_photo`, `dismiss`. Sempre dietro un foglio di conferma. Non c'è «mostra di nuovo» per un commento nascosto: il vecchio pannello non lo aveva.
+- Foto da moderare: `admin_pending_photos`, `admin_moderate_photo(p_id, p_approve)`. Anteprima dal bucket pubblico `lounge-photos`; se la foto è rifiutata o eliminata l'app toglie anche il file dal bucket (best effort, come il vecchio sito).
+- Utenti: `admin_users(p_limit)`.
+- Admin: `admin_list_admins`, `admin_set_role(p_email, p_role)` per invitare o rimuovere (con convalida dell'e-mail e conferma). Non si può cambiare il proprio ruolo (lo rifiuta il server).
+- Registro: `admin_recent_log(p_limit)`.
+- Lounge: si sceglie una lounge del database e si modificano **solo** prezzo, permanenza, orari, posizione, stato, nota e le tre fonti, con `admin_update_lounge(p_id, p_patch)`; la patch contiene solo i campi cambiati. Nome, terminal e accessi per rete, che il vecchio pannello permetteva, per ora non si toccano da qui. La data di verifica (`checked`) la imposta il server al salvataggio.
+
+**Come si crea un admin.** Mai dall'interfaccia dell'app, a parte un admin già esistente. Il primo si crea nel database: una riga in `admin_invites` con l'e-mail (minuscola) e poi la registrazione con quell'e-mail (il trigger `handle_new_user` crea il profilo con `role = 'admin'`); se l'utente esiste già, si imposta `profiles.role = 'admin'`. Un admin esistente può poi invitare altri dalla sezione «Admin».
+
+**Da fare in una fase successiva:** «Importa dati» (`admin_import_lounges`, che il vecchio pannello usava per portare nel database il JSON settimanale delle lounge) non è stato ricreato.
+
+**Pubblicazione del sito.** Il vecchio sito aveva `admin/index.html` che rimandava a `/#admin`: nella pubblicazione va **rimosso**, così `/admin` cade sulla pagina dell'app (404.html → SPA).

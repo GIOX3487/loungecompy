@@ -249,5 +249,157 @@
     "you": "You",
     "inReview": "Your rating is under review",
     "inReviewBody": "It is not visible to others for now and cannot be edited. You can delete it."
+  },
+  "admin": {
+    "title": "Admin panel",
+    "entry": "Admin panel",
+    "unauthorized": {
+      "title": "Not authorized",
+      "body": "This area is for administrators only."
+    },
+    "signinRequired": "Sign in with an administrator account to continue.",
+    "signIn": "Sign in",
+    "refresh": "Refresh",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "done": "Done.",
+    "empty": "Nothing to show.",
+    "tab": {
+      "overview": "Overview",
+      "reports": "Reports",
+      "photos": "Photos",
+      "users": "Users",
+      "admins": "Admins",
+      "log": "Log",
+      "lounges": "Lounges"
+    },
+    "overview": {
+      "users": "Users",
+      "users7d": "New users, 7 days",
+      "checkins7d": "Check-ins, 7 days",
+      "photosPending": "Photos to approve",
+      "reportsOpen": "Open reports",
+      "ratings": "Ratings",
+      "admins": "Administrators",
+      "usage": "App usage",
+      "active7d": "Active, 7 days",
+      "visitors7d": "Views, 7 days",
+      "shares30d": "Shares, 30 days",
+      "installs": "Added to Home",
+      "checkinsByDay": "Check-ins per day, last 14 days",
+      "topViews": "Most viewed lounges (30 days)",
+      "topSearches": "Top searches",
+      "emptySearches": "Searches with no result"
+    },
+    "reports": {
+      "title": "Open reports",
+      "empty": "No open reports.",
+      "type": {
+        "rating": "Comment",
+        "photo": "Photo",
+        "lounge_data": "Lounge data"
+      },
+      "reason": "Reason: {{reason}}",
+      "by": "by {{name}}",
+      "action": {
+        "hide_rating": "Hide comment",
+        "delete_photo": "Delete photo",
+        "dismiss": "Dismiss"
+      },
+      "confirm": {
+        "hide_rating": "The comment will no longer be visible to other users. The report is closed.",
+        "delete_photo": "The photo is deleted permanently. The report is closed.",
+        "dismiss": "Nothing is done to the content. The report is closed."
+      }
+    },
+    "photos": {
+      "title": "Photos to approve",
+      "empty": "No photos waiting.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "confirmApprove": "The photo becomes visible to everyone.",
+      "confirmReject": "The photo is deleted permanently.",
+      "unavailable": "Preview not available"
+    },
+    "users": {
+      "title": "Latest users",
+      "counts": "{{checkins}} visits · {{ratings}} ratings",
+      "adminBadge": "admin"
+    },
+    "admins": {
+      "title": "Administrators",
+      "you": "you",
+      "pending": "waiting for first sign-in",
+      "remove": "Remove",
+      "removeTitle": "Remove this admin?",
+      "removeBody": "{{email}} loses administrator rights. The action stays in the log.",
+      "inviteLabel": "New admin's e-mail",
+      "invite": "Add",
+      "inviteHint": "If there is no account yet, they become admin at first sign-in with that e-mail.",
+      "inviteTitle": "Grant admin rights?",
+      "inviteBody": "{{email}} will be able to moderate content, see users and edit lounges. The action stays in the log.",
+      "emailInvalid": "Enter a valid e-mail address.",
+      "roleUpdated": "Role updated.",
+      "inviteSaved": "Invite saved: they become admin at first sign-in.",
+      "inviteRemoved": "Invite removed."
+    },
+    "log": {
+      "title": "Action log",
+      "empty": "No actions yet.",
+      "action": {
+        "photo_approve": "Photo approved",
+        "photo_reject": "Photo rejected",
+        "report_hide_rating": "Comment hidden",
+        "report_delete_photo": "Photo deleted",
+        "report_dismiss": "Report dismissed",
+        "role_admin": "New admin",
+        "role_user": "Admin removed",
+        "invite_admin": "Admin invite",
+        "invite_user": "Invite cancelled",
+        "lounge_edit": "Lounge edited"
+      }
+    },
+    "lounges": {
+      "title": "Edit lounge",
+      "search": "Search by name or airport",
+      "notFound": "No lounge found.",
+      "change": "Change lounge",
+      "warning": "Changes go live for everyone at once and stay in the log. Always write the source.",
+      "verified": "Last verified: {{date}}. The date updates by itself on save.",
+      "verifiedUnknown": "The verified date updates by itself on save.",
+      "field": {
+        "price": "Price",
+        "stay": "Max stay",
+        "hours": "Opening hours",
+        "pos": "Location",
+        "status": "Status",
+        "note": "Note",
+        "src_a": "Source: hours and access",
+        "src_p": "Source: price",
+        "src_s": "Source: services"
+      },
+      "status": {
+        "active": "Active",
+        "temp": "Temporarily closed",
+        "closed": "Closed"
+      },
+      "save": "Save",
+      "noChanges": "No changes to save.",
+      "confirmTitle": "Publish the changes?",
+      "confirmBody": "{{name}}: {{fields}} will change. The changes are visible to everyone at once.",
+      "saved": "Lounge updated.",
+      "error": {
+        "invalid": "Value not allowed for \"{{field}}\".",
+        "tooLong": "The \"{{field}}\" field is too long."
+      }
+    },
+    "error": {
+      "network": "No or unstable connection. Try again.",
+      "notAdmin": "Your account has no administrator rights.",
+      "ownRole": "You can't change your own role.",
+      "notAvailable": "Function not yet active on the server.",
+      "community-unavailable": "Community is not active on this installation yet",
+      "generic": "Something went wrong. Try again."
+    }
   }
 }

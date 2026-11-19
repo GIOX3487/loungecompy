@@ -249,5 +249,157 @@
     "you": "Du",
     "inReview": "Deine Bewertung wird geprüft",
     "inReviewBody": "Sie ist derzeit für andere nicht sichtbar und kann nicht bearbeitet werden. Du kannst sie löschen."
+  },
+  "admin": {
+    "title": "Admin-Bereich",
+    "entry": "Admin-Bereich",
+    "unauthorized": {
+      "title": "Nicht berechtigt",
+      "body": "Dieser Bereich ist nur für Administratoren."
+    },
+    "signinRequired": "Melde dich mit einem Administratorkonto an.",
+    "signIn": "Anmelden",
+    "refresh": "Aktualisieren",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "done": "Erledigt.",
+    "empty": "Nichts anzuzeigen.",
+    "tab": {
+      "overview": "Übersicht",
+      "reports": "Meldungen",
+      "photos": "Fotos",
+      "users": "Nutzer",
+      "admins": "Admins",
+      "log": "Protokoll",
+      "lounges": "Lounges"
+    },
+    "overview": {
+      "users": "Nutzer",
+      "users7d": "Neue Nutzer, 7 Tage",
+      "checkins7d": "Check-ins, 7 Tage",
+      "photosPending": "Fotos zu prüfen",
+      "reportsOpen": "Offene Meldungen",
+      "ratings": "Bewertungen",
+      "admins": "Administratoren",
+      "usage": "App-Nutzung",
+      "active7d": "Aktiv, 7 Tage",
+      "visitors7d": "Aufrufe, 7 Tage",
+      "shares30d": "Teilungen, 30 Tage",
+      "installs": "Zum Home-Bildschirm",
+      "checkinsByDay": "Check-ins pro Tag, letzte 14 Tage",
+      "topViews": "Meistgesehene Lounges (30 Tage)",
+      "topSearches": "Häufigste Suchen",
+      "emptySearches": "Suchen ohne Ergebnis"
+    },
+    "reports": {
+      "title": "Offene Meldungen",
+      "empty": "Keine offenen Meldungen.",
+      "type": {
+        "rating": "Kommentar",
+        "photo": "Foto",
+        "lounge_data": "Lounge-Daten"
+      },
+      "reason": "Grund: {{reason}}",
+      "by": "von {{name}}",
+      "action": {
+        "hide_rating": "Kommentar ausblenden",
+        "delete_photo": "Foto löschen",
+        "dismiss": "Verwerfen"
+      },
+      "confirm": {
+        "hide_rating": "Der Kommentar ist für andere nicht mehr sichtbar. Die Meldung wird geschlossen.",
+        "delete_photo": "Das Foto wird endgültig gelöscht. Die Meldung wird geschlossen.",
+        "dismiss": "Am Inhalt ändert sich nichts. Die Meldung wird geschlossen."
+      }
+    },
+    "photos": {
+      "title": "Fotos zu prüfen",
+      "empty": "Keine Fotos in Warteschlange.",
+      "approve": "Freigeben",
+      "reject": "Ablehnen",
+      "confirmApprove": "Das Foto wird für alle sichtbar.",
+      "confirmReject": "Das Foto wird endgültig gelöscht.",
+      "unavailable": "Vorschau nicht verfügbar"
+    },
+    "users": {
+      "title": "Neueste Nutzer",
+      "counts": "{{checkins}} Besuche · {{ratings}} Bewertungen",
+      "adminBadge": "Admin"
+    },
+    "admins": {
+      "title": "Administratoren",
+      "you": "du",
+      "pending": "wartet auf die erste Anmeldung",
+      "remove": "Entfernen",
+      "removeTitle": "Diesen Admin entfernen?",
+      "removeBody": "{{email}} verliert die Administratorrechte. Die Aktion bleibt im Protokoll.",
+      "inviteLabel": "E-Mail des neuen Admins",
+      "invite": "Hinzufügen",
+      "inviteHint": "Ohne Konto wird die Person beim ersten Anmelden mit dieser E-Mail Admin.",
+      "inviteTitle": "Admin-Rechte vergeben?",
+      "inviteBody": "{{email}} kann Inhalte moderieren, Nutzer sehen und Lounges bearbeiten. Die Aktion bleibt im Protokoll.",
+      "emailInvalid": "Gib eine gültige E-Mail-Adresse ein.",
+      "roleUpdated": "Rolle aktualisiert.",
+      "inviteSaved": "Einladung gespeichert: Admin ab der ersten Anmeldung.",
+      "inviteRemoved": "Einladung entfernt."
+    },
+    "log": {
+      "title": "Aktionsprotokoll",
+      "empty": "Noch keine Aktionen.",
+      "action": {
+        "photo_approve": "Foto freigegeben",
+        "photo_reject": "Foto abgelehnt",
+        "report_hide_rating": "Kommentar ausgeblendet",
+        "report_delete_photo": "Foto gelöscht",
+        "report_dismiss": "Meldung verworfen",
+        "role_admin": "Neuer Admin",
+        "role_user": "Admin entfernt",
+        "invite_admin": "Admin-Einladung",
+        "invite_user": "Einladung zurückgezogen",
+        "lounge_edit": "Lounge bearbeitet"
+      }
+    },
+    "lounges": {
+      "title": "Lounge bearbeiten",
+      "search": "Nach Name oder Flughafen suchen",
+      "notFound": "Keine Lounge gefunden.",
+      "change": "Andere Lounge",
+      "warning": "Änderungen sind sofort für alle sichtbar und bleiben im Protokoll. Gib immer die Quelle an.",
+      "verified": "Zuletzt geprüft: {{date}}. Das Datum aktualisiert sich beim Speichern.",
+      "verifiedUnknown": "Das Prüfdatum aktualisiert sich beim Speichern.",
+      "field": {
+        "price": "Preis",
+        "stay": "Aufenthalt",
+        "hours": "Öffnungszeiten",
+        "pos": "Lage",
+        "status": "Status",
+        "note": "Notiz",
+        "src_a": "Quelle: Zeiten und Zugang",
+        "src_p": "Quelle: Preis",
+        "src_s": "Quelle: Services"
+      },
+      "status": {
+        "active": "Aktiv",
+        "temp": "Vorübergehend geschlossen",
+        "closed": "Geschlossen"
+      },
+      "save": "Speichern",
+      "noChanges": "Keine Änderungen zu speichern.",
+      "confirmTitle": "Änderungen veröffentlichen?",
+      "confirmBody": "{{name}}: {{fields}} ändern sich. Die Änderungen sind sofort für alle sichtbar.",
+      "saved": "Lounge aktualisiert.",
+      "error": {
+        "invalid": "Wert für „{{field}}“ nicht erlaubt.",
+        "tooLong": "Das Feld „{{field}}“ ist zu lang."
+      }
+    },
+    "error": {
+      "network": "Keine oder instabile Verbindung. Versuche es erneut.",
+      "notAdmin": "Dein Konto hat keine Administratorrechte.",
+      "ownRole": "Du kannst deine eigene Rolle nicht ändern.",
+      "notAvailable": "Funktion auf dem Server noch nicht aktiv.",
+      "community-unavailable": "Die Community ist in dieser Installation noch nicht aktiv",
+      "generic": "Etwas ist schiefgelaufen. Versuche es erneut."
+    }
   }
 }

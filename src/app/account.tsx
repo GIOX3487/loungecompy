@@ -37,7 +37,7 @@ export default function AccountScreen() {
 
 function SignedIn() {
   const { t } = useTranslation();
-  const { nickname, email, signOut, updateNickname, deleteAccount } = useAuth();
+  const { nickname, email, isAdmin, signOut, updateNickname, deleteAccount } = useAuth();
   const [busy, setBusy] = useState(false);
   const inFlight = useRef(false); // guardia sincrona contro il doppio tocco
   const [error, setError] = useState<string | null>(null);
@@ -142,6 +142,7 @@ function SignedIn() {
       {error && <FieldError text={t(`account.error.${error}`)} />}
       {!editing && <Button label={t('account.changeName')} kind="secondary" onPress={startEdit} disabled={busy} />}
       <Button label={t('account.signOut')} kind="secondary" onPress={out} disabled={busy} />
+      {isAdmin && <Button label={t('admin.entry')} kind="secondary" onPress={() => router.push('/admin')} />}
       <Button label={t('nav.home')} kind="ghost" onPress={() => router.replace('/')} />
       <Button
         label={t('account.deleteAccount')}

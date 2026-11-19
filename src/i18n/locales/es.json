@@ -249,5 +249,157 @@
     "you": "Tú",
     "inReview": "Tu valoración está en revisión",
     "inReviewBody": "Por ahora no es visible para los demás y no se puede editar. Puedes eliminarla."
+  },
+  "admin": {
+    "title": "Panel de administración",
+    "entry": "Panel de administración",
+    "unauthorized": {
+      "title": "No autorizado",
+      "body": "Esta zona es solo para administradores."
+    },
+    "signinRequired": "Inicia sesión con una cuenta de administrador para continuar.",
+    "signIn": "Iniciar sesión",
+    "refresh": "Actualizar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "done": "Hecho.",
+    "empty": "Nada que mostrar.",
+    "tab": {
+      "overview": "Resumen",
+      "reports": "Denuncias",
+      "photos": "Fotos",
+      "users": "Usuarios",
+      "admins": "Admins",
+      "log": "Registro",
+      "lounges": "Salas VIP"
+    },
+    "overview": {
+      "users": "Usuarios",
+      "users7d": "Usuarios nuevos, 7 días",
+      "checkins7d": "Check-ins, 7 días",
+      "photosPending": "Fotos por aprobar",
+      "reportsOpen": "Denuncias abiertas",
+      "ratings": "Valoraciones",
+      "admins": "Administradores",
+      "usage": "Uso de la app",
+      "active7d": "Activos, 7 días",
+      "visitors7d": "Vistas, 7 días",
+      "shares30d": "Compartidos, 30 días",
+      "installs": "Añadidas a Inicio",
+      "checkinsByDay": "Check-ins por día, últimos 14 días",
+      "topViews": "Salas más vistas (30 días)",
+      "topSearches": "Búsquedas más frecuentes",
+      "emptySearches": "Búsquedas sin resultado"
+    },
+    "reports": {
+      "title": "Denuncias abiertas",
+      "empty": "Ninguna denuncia abierta.",
+      "type": {
+        "rating": "Comentario",
+        "photo": "Foto",
+        "lounge_data": "Datos de la sala"
+      },
+      "reason": "Motivo: {{reason}}",
+      "by": "de {{name}}",
+      "action": {
+        "hide_rating": "Ocultar comentario",
+        "delete_photo": "Eliminar foto",
+        "dismiss": "Ignorar"
+      },
+      "confirm": {
+        "hide_rating": "El comentario dejará de ser visible para otros usuarios. La denuncia se cierra.",
+        "delete_photo": "La foto se elimina de forma definitiva. La denuncia se cierra.",
+        "dismiss": "No se hace nada con el contenido. La denuncia se cierra."
+      }
+    },
+    "photos": {
+      "title": "Fotos por aprobar",
+      "empty": "Ninguna foto pendiente.",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "confirmApprove": "La foto será visible para todos.",
+      "confirmReject": "La foto se elimina de forma definitiva.",
+      "unavailable": "Vista previa no disponible"
+    },
+    "users": {
+      "title": "Últimos usuarios",
+      "counts": "{{checkins}} visitas · {{ratings}} valoraciones",
+      "adminBadge": "admin"
+    },
+    "admins": {
+      "title": "Administradores",
+      "you": "tú",
+      "pending": "a la espera del primer acceso",
+      "remove": "Quitar",
+      "removeTitle": "¿Quitar este admin?",
+      "removeBody": "{{email}} pierde los permisos de administrador. La acción queda en el registro.",
+      "inviteLabel": "Correo del nuevo admin",
+      "invite": "Añadir",
+      "inviteHint": "Si aún no tiene cuenta, será admin en su primer acceso con ese correo.",
+      "inviteTitle": "¿Dar permisos de admin?",
+      "inviteBody": "{{email}} podrá moderar contenidos, ver usuarios y editar salas. La acción queda en el registro.",
+      "emailInvalid": "Introduce un correo válido.",
+      "roleUpdated": "Rol actualizado.",
+      "inviteSaved": "Invitación guardada: será admin en su primer acceso.",
+      "inviteRemoved": "Invitación eliminada."
+    },
+    "log": {
+      "title": "Registro de acciones",
+      "empty": "Aún no hay acciones.",
+      "action": {
+        "photo_approve": "Foto aprobada",
+        "photo_reject": "Foto rechazada",
+        "report_hide_rating": "Comentario ocultado",
+        "report_delete_photo": "Foto eliminada",
+        "report_dismiss": "Denuncia ignorada",
+        "role_admin": "Nuevo admin",
+        "role_user": "Admin quitado",
+        "invite_admin": "Invitación de admin",
+        "invite_user": "Invitación anulada",
+        "lounge_edit": "Sala editada"
+      }
+    },
+    "lounges": {
+      "title": "Editar sala",
+      "search": "Buscar por nombre o aeropuerto",
+      "notFound": "Ninguna sala encontrada.",
+      "change": "Cambiar sala",
+      "warning": "Los cambios se publican al instante para todos y quedan en el registro. Indica siempre la fuente.",
+      "verified": "Última verificación: {{date}}. La fecha se actualiza sola al guardar.",
+      "verifiedUnknown": "La fecha de verificación se actualiza sola al guardar.",
+      "field": {
+        "price": "Precio",
+        "stay": "Permanencia",
+        "hours": "Horario",
+        "pos": "Ubicación",
+        "status": "Estado",
+        "note": "Nota",
+        "src_a": "Fuente: horario y acceso",
+        "src_p": "Fuente: precio",
+        "src_s": "Fuente: servicios"
+      },
+      "status": {
+        "active": "Activa",
+        "temp": "Cerrada temporalmente",
+        "closed": "Cerrada"
+      },
+      "save": "Guardar",
+      "noChanges": "No hay cambios que guardar.",
+      "confirmTitle": "¿Publicar los cambios?",
+      "confirmBody": "{{name}}: cambian {{fields}}. Los cambios se ven al instante.",
+      "saved": "Sala actualizada.",
+      "error": {
+        "invalid": "Valor no permitido para «{{field}}».",
+        "tooLong": "El campo «{{field}}» es demasiado largo."
+      }
+    },
+    "error": {
+      "network": "Sin conexión o inestable. Inténtalo de nuevo.",
+      "notAdmin": "Tu cuenta no tiene permisos de administrador.",
+      "ownRole": "No puedes cambiar tu propio rol.",
+      "notAvailable": "Función aún no activa en el servidor.",
+      "community-unavailable": "La comunidad aún no está activa en esta instalación",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    }
   }
 }

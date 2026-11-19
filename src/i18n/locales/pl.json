@@ -257,5 +257,157 @@
     "you": "Ty",
     "inReview": "Twoja ocena jest w trakcie weryfikacji",
     "inReviewBody": "Na razie nie jest widoczna dla innych i nie można jej edytować. Możesz ją usunąć."
+  },
+  "admin": {
+    "title": "Panel admina",
+    "entry": "Panel admina",
+    "unauthorized": {
+      "title": "Brak dostępu",
+      "body": "Ten obszar jest tylko dla administratorów."
+    },
+    "signinRequired": "Zaloguj się kontem administratora, aby kontynuować.",
+    "signIn": "Zaloguj się",
+    "refresh": "Odśwież",
+    "cancel": "Anuluj",
+    "confirm": "Potwierdź",
+    "done": "Gotowe.",
+    "empty": "Brak danych.",
+    "tab": {
+      "overview": "Przegląd",
+      "reports": "Zgłoszenia",
+      "photos": "Zdjęcia",
+      "users": "Użytkownicy",
+      "admins": "Admini",
+      "log": "Dziennik",
+      "lounges": "Lounge"
+    },
+    "overview": {
+      "users": "Użytkownicy",
+      "users7d": "Nowi użytkownicy, 7 dni",
+      "checkins7d": "Check-iny, 7 dni",
+      "photosPending": "Zdjęcia do zatwierdzenia",
+      "reportsOpen": "Otwarte zgłoszenia",
+      "ratings": "Oceny",
+      "admins": "Administratorzy",
+      "usage": "Użycie aplikacji",
+      "active7d": "Aktywni, 7 dni",
+      "visitors7d": "Wyświetlenia, 7 dni",
+      "shares30d": "Udostępnienia, 30 dni",
+      "installs": "Dodane do ekranu głównego",
+      "checkinsByDay": "Check-iny dziennie, ostatnie 14 dni",
+      "topViews": "Najczęściej oglądane lounge (30 dni)",
+      "topSearches": "Najczęstsze wyszukiwania",
+      "emptySearches": "Wyszukiwania bez wyniku"
+    },
+    "reports": {
+      "title": "Otwarte zgłoszenia",
+      "empty": "Brak otwartych zgłoszeń.",
+      "type": {
+        "rating": "Komentarz",
+        "photo": "Zdjęcie",
+        "lounge_data": "Dane lounge"
+      },
+      "reason": "Powód: {{reason}}",
+      "by": "od {{name}}",
+      "action": {
+        "hide_rating": "Ukryj komentarz",
+        "delete_photo": "Usuń zdjęcie",
+        "dismiss": "Odrzuć"
+      },
+      "confirm": {
+        "hide_rating": "Komentarz przestanie być widoczny dla innych. Zgłoszenie zostanie zamknięte.",
+        "delete_photo": "Zdjęcie zostanie usunięte na stałe. Zgłoszenie zostanie zamknięte.",
+        "dismiss": "Treść pozostaje bez zmian. Zgłoszenie zostanie zamknięte."
+      }
+    },
+    "photos": {
+      "title": "Zdjęcia do zatwierdzenia",
+      "empty": "Brak zdjęć do zatwierdzenia.",
+      "approve": "Zatwierdź",
+      "reject": "Odrzuć",
+      "confirmApprove": "Zdjęcie będzie widoczne dla wszystkich.",
+      "confirmReject": "Zdjęcie zostanie usunięte na stałe.",
+      "unavailable": "Podgląd niedostępny"
+    },
+    "users": {
+      "title": "Ostatni użytkownicy",
+      "counts": "{{checkins}} wizyt · {{ratings}} ocen",
+      "adminBadge": "admin"
+    },
+    "admins": {
+      "title": "Administratorzy",
+      "you": "ty",
+      "pending": "czeka na pierwsze logowanie",
+      "remove": "Usuń",
+      "removeTitle": "Usunąć tego admina?",
+      "removeBody": "{{email}} traci uprawnienia administratora. Działanie zostaje w dzienniku.",
+      "inviteLabel": "E-mail nowego admina",
+      "invite": "Dodaj",
+      "inviteHint": "Jeśli nie ma jeszcze konta, zostanie adminem przy pierwszym logowaniu tym e-mailem.",
+      "inviteTitle": "Nadać uprawnienia admina?",
+      "inviteBody": "{{email}} będzie mógł moderować treści, widzieć użytkowników i edytować lounge. Działanie zostaje w dzienniku.",
+      "emailInvalid": "Podaj poprawny adres e-mail.",
+      "roleUpdated": "Rola zaktualizowana.",
+      "inviteSaved": "Zaproszenie zapisane: admin od pierwszego logowania.",
+      "inviteRemoved": "Zaproszenie usunięte."
+    },
+    "log": {
+      "title": "Dziennik działań",
+      "empty": "Brak działań.",
+      "action": {
+        "photo_approve": "Zdjęcie zatwierdzone",
+        "photo_reject": "Zdjęcie odrzucone",
+        "report_hide_rating": "Komentarz ukryty",
+        "report_delete_photo": "Zdjęcie usunięte",
+        "report_dismiss": "Zgłoszenie odrzucone",
+        "role_admin": "Nowy admin",
+        "role_user": "Admin usunięty",
+        "invite_admin": "Zaproszenie admina",
+        "invite_user": "Zaproszenie anulowane",
+        "lounge_edit": "Lounge zmieniona"
+      }
+    },
+    "lounges": {
+      "title": "Edytuj lounge",
+      "search": "Szukaj po nazwie lub lotnisku",
+      "notFound": "Nie znaleziono lounge.",
+      "change": "Zmień lounge",
+      "warning": "Zmiany są od razu widoczne dla wszystkich i zostają w dzienniku. Zawsze podaj źródło.",
+      "verified": "Ostatnia weryfikacja: {{date}}. Data aktualizuje się przy zapisie.",
+      "verifiedUnknown": "Data weryfikacji aktualizuje się przy zapisie.",
+      "field": {
+        "price": "Cena",
+        "stay": "Czas pobytu",
+        "hours": "Godziny otwarcia",
+        "pos": "Lokalizacja",
+        "status": "Status",
+        "note": "Notatka",
+        "src_a": "Źródło: godziny i dostęp",
+        "src_p": "Źródło: cena",
+        "src_s": "Źródło: usługi"
+      },
+      "status": {
+        "active": "Aktywna",
+        "temp": "Tymczasowo zamknięta",
+        "closed": "Zamknięta"
+      },
+      "save": "Zapisz",
+      "noChanges": "Brak zmian do zapisania.",
+      "confirmTitle": "Opublikować zmiany?",
+      "confirmBody": "{{name}}: zmienią się {{fields}}. Zmiany są od razu widoczne dla wszystkich.",
+      "saved": "Lounge zaktualizowana.",
+      "error": {
+        "invalid": "Niedozwolona wartość w polu „{{field}}”.",
+        "tooLong": "Pole „{{field}}” jest za długie."
+      }
+    },
+    "error": {
+      "network": "Brak lub niestabilne połączenie. Spróbuj ponownie.",
+      "notAdmin": "Twoje konto nie ma uprawnień administratora.",
+      "ownRole": "Nie możesz zmienić własnej roli.",
+      "notAvailable": "Funkcja nie jest jeszcze aktywna na serwerze.",
+      "community-unavailable": "Społeczność nie jest jeszcze aktywna w tej instalacji",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
   }
 }

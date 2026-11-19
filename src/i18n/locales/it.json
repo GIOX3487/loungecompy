@@ -249,5 +249,157 @@
     "you": "Tu",
     "inReview": "Il tuo voto è in revisione",
     "inReviewBody": "Al momento non è visibile agli altri e non si può modificare. Puoi eliminarlo."
+  },
+  "admin": {
+    "title": "Pannello admin",
+    "entry": "Pannello admin",
+    "unauthorized": {
+      "title": "Non autorizzato",
+      "body": "Quest'area è riservata agli amministratori."
+    },
+    "signinRequired": "Accedi con un account amministratore per continuare.",
+    "signIn": "Accedi",
+    "refresh": "Aggiorna",
+    "cancel": "Annulla",
+    "confirm": "Conferma",
+    "done": "Fatto.",
+    "empty": "Niente da mostrare.",
+    "tab": {
+      "overview": "Panoramica",
+      "reports": "Segnalazioni",
+      "photos": "Foto",
+      "users": "Utenti",
+      "admins": "Admin",
+      "log": "Registro",
+      "lounges": "Lounge"
+    },
+    "overview": {
+      "users": "Utenti",
+      "users7d": "Nuovi utenti, 7 giorni",
+      "checkins7d": "Check-in, 7 giorni",
+      "photosPending": "Foto da approvare",
+      "reportsOpen": "Segnalazioni aperte",
+      "ratings": "Voti",
+      "admins": "Amministratori",
+      "usage": "Uso dell'app",
+      "active7d": "Attivi, 7 giorni",
+      "visitors7d": "Viste, 7 giorni",
+      "shares30d": "Condivisioni, 30 giorni",
+      "installs": "Aggiunte alla Home",
+      "checkinsByDay": "Check-in al giorno, ultimi 14 giorni",
+      "topViews": "Lounge più viste (30 giorni)",
+      "topSearches": "Ricerche più frequenti",
+      "emptySearches": "Ricerche senza risultato"
+    },
+    "reports": {
+      "title": "Segnalazioni aperte",
+      "empty": "Nessuna segnalazione aperta.",
+      "type": {
+        "rating": "Commento",
+        "photo": "Foto",
+        "lounge_data": "Dati lounge"
+      },
+      "reason": "Motivo: {{reason}}",
+      "by": "da {{name}}",
+      "action": {
+        "hide_rating": "Nascondi commento",
+        "delete_photo": "Elimina foto",
+        "dismiss": "Ignora"
+      },
+      "confirm": {
+        "hide_rating": "Il commento non sarà più visibile agli altri utenti. La segnalazione viene chiusa.",
+        "delete_photo": "La foto viene eliminata in modo definitivo. La segnalazione viene chiusa.",
+        "dismiss": "Non viene fatto nulla sul contenuto. La segnalazione viene chiusa."
+      }
+    },
+    "photos": {
+      "title": "Foto da approvare",
+      "empty": "Nessuna foto in attesa.",
+      "approve": "Approva",
+      "reject": "Rifiuta",
+      "confirmApprove": "La foto diventa visibile a tutti.",
+      "confirmReject": "La foto viene eliminata in modo definitivo.",
+      "unavailable": "Anteprima non disponibile"
+    },
+    "users": {
+      "title": "Ultimi utenti",
+      "counts": "{{checkins}} visite · {{ratings}} voti",
+      "adminBadge": "admin"
+    },
+    "admins": {
+      "title": "Amministratori",
+      "you": "tu",
+      "pending": "in attesa del primo accesso",
+      "remove": "Rimuovi",
+      "removeTitle": "Rimuovere questo admin?",
+      "removeBody": "{{email}} perde i permessi di amministratore. L'azione resta nel registro.",
+      "inviteLabel": "E-mail del nuovo admin",
+      "invite": "Aggiungi",
+      "inviteHint": "Se non ha ancora un account, diventa admin al primo accesso con quell'e-mail.",
+      "inviteTitle": "Dare i permessi di admin?",
+      "inviteBody": "{{email}} potrà moderare contenuti, vedere gli utenti e modificare le lounge. L'azione resta nel registro.",
+      "emailInvalid": "Inserisci un indirizzo e-mail valido.",
+      "roleUpdated": "Ruolo aggiornato.",
+      "inviteSaved": "Invito salvato: diventerà admin al primo accesso.",
+      "inviteRemoved": "Invito rimosso."
+    },
+    "log": {
+      "title": "Registro azioni",
+      "empty": "Ancora nessuna azione.",
+      "action": {
+        "photo_approve": "Foto approvata",
+        "photo_reject": "Foto rifiutata",
+        "report_hide_rating": "Commento nascosto",
+        "report_delete_photo": "Foto eliminata",
+        "report_dismiss": "Segnalazione ignorata",
+        "role_admin": "Nuovo admin",
+        "role_user": "Admin rimosso",
+        "invite_admin": "Invito admin",
+        "invite_user": "Invito annullato",
+        "lounge_edit": "Lounge modificata"
+      }
+    },
+    "lounges": {
+      "title": "Modifica lounge",
+      "search": "Cerca per nome o aeroporto",
+      "notFound": "Nessuna lounge trovata.",
+      "change": "Cambia lounge",
+      "warning": "Le modifiche vanno subito online per tutti e restano nel registro. Scrivi sempre la fonte.",
+      "verified": "Ultima verifica: {{date}}. La data si aggiorna da sola al salvataggio.",
+      "verifiedUnknown": "La data di verifica si aggiorna da sola al salvataggio.",
+      "field": {
+        "price": "Prezzo",
+        "stay": "Permanenza",
+        "hours": "Orari",
+        "pos": "Posizione",
+        "status": "Stato",
+        "note": "Nota",
+        "src_a": "Fonte orari e accessi",
+        "src_p": "Fonte prezzo",
+        "src_s": "Fonte servizi"
+      },
+      "status": {
+        "active": "Attiva",
+        "temp": "Chiusa temporaneamente",
+        "closed": "Chiusa"
+      },
+      "save": "Salva",
+      "noChanges": "Nessuna modifica da salvare.",
+      "confirmTitle": "Pubblicare le modifiche?",
+      "confirmBody": "{{name}}: cambiano {{fields}}. Le modifiche sono subito visibili a tutti.",
+      "saved": "Lounge aggiornata.",
+      "error": {
+        "invalid": "Valore non ammesso per «{{field}}».",
+        "tooLong": "Il campo «{{field}}» è troppo lungo."
+      }
+    },
+    "error": {
+      "network": "Connessione assente o instabile. Riprova.",
+      "notAdmin": "Il tuo account non ha i permessi di amministrazione.",
+      "ownRole": "Non puoi cambiare il tuo ruolo.",
+      "notAvailable": "Funzione non ancora attiva sul server.",
+      "community-unavailable": "La community non è ancora attiva su questa installazione",
+      "generic": "Qualcosa è andato storto. Riprova."
+    }
   }
 }

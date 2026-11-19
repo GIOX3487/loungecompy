@@ -55,6 +55,7 @@ export default function RootLayout() {
             <Stack.Screen name="lounge/[id]" />
             <Stack.Screen name="wallet" />
             <Stack.Screen name="account" />
+            <Stack.Screen name="admin" />
           </Stack>
           {showSplash && <Splash onDone={endSplash} />}
         </View>

@@ -249,5 +249,157 @@
     "you": "Vous",
     "inReview": "Votre note est en cours de vérification",
     "inReviewBody": "Elle n'est pas visible par les autres pour le moment et ne peut pas être modifiée. Vous pouvez la supprimer."
+  },
+  "admin": {
+    "title": "Panneau admin",
+    "entry": "Panneau admin",
+    "unauthorized": {
+      "title": "Non autorisé",
+      "body": "Cette zone est réservée aux administrateurs."
+    },
+    "signinRequired": "Connecte-toi avec un compte administrateur pour continuer.",
+    "signIn": "Se connecter",
+    "refresh": "Actualiser",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "done": "C'est fait.",
+    "empty": "Rien à afficher.",
+    "tab": {
+      "overview": "Aperçu",
+      "reports": "Signalements",
+      "photos": "Photos",
+      "users": "Utilisateurs",
+      "admins": "Admins",
+      "log": "Journal",
+      "lounges": "Salons"
+    },
+    "overview": {
+      "users": "Utilisateurs",
+      "users7d": "Nouveaux utilisateurs, 7 jours",
+      "checkins7d": "Check-ins, 7 jours",
+      "photosPending": "Photos à valider",
+      "reportsOpen": "Signalements ouverts",
+      "ratings": "Notes",
+      "admins": "Administrateurs",
+      "usage": "Utilisation de l'app",
+      "active7d": "Actifs, 7 jours",
+      "visitors7d": "Vues, 7 jours",
+      "shares30d": "Partages, 30 jours",
+      "installs": "Ajoutées à l'accueil",
+      "checkinsByDay": "Check-ins par jour, 14 derniers jours",
+      "topViews": "Salons les plus vus (30 jours)",
+      "topSearches": "Recherches les plus fréquentes",
+      "emptySearches": "Recherches sans résultat"
+    },
+    "reports": {
+      "title": "Signalements ouverts",
+      "empty": "Aucun signalement ouvert.",
+      "type": {
+        "rating": "Commentaire",
+        "photo": "Photo",
+        "lounge_data": "Données du salon"
+      },
+      "reason": "Motif : {{reason}}",
+      "by": "par {{name}}",
+      "action": {
+        "hide_rating": "Masquer le commentaire",
+        "delete_photo": "Supprimer la photo",
+        "dismiss": "Ignorer"
+      },
+      "confirm": {
+        "hide_rating": "Le commentaire ne sera plus visible des autres utilisateurs. Le signalement est clos.",
+        "delete_photo": "La photo est supprimée définitivement. Le signalement est clos.",
+        "dismiss": "Rien n'est fait sur le contenu. Le signalement est clos."
+      }
+    },
+    "photos": {
+      "title": "Photos à valider",
+      "empty": "Aucune photo en attente.",
+      "approve": "Approuver",
+      "reject": "Refuser",
+      "confirmApprove": "La photo devient visible pour tous.",
+      "confirmReject": "La photo est supprimée définitivement.",
+      "unavailable": "Aperçu indisponible"
+    },
+    "users": {
+      "title": "Derniers utilisateurs",
+      "counts": "{{checkins}} visites · {{ratings}} notes",
+      "adminBadge": "admin"
+    },
+    "admins": {
+      "title": "Administrateurs",
+      "you": "toi",
+      "pending": "en attente de la première connexion",
+      "remove": "Retirer",
+      "removeTitle": "Retirer cet admin ?",
+      "removeBody": "{{email}} perd les droits d'administrateur. L'action reste dans le journal.",
+      "inviteLabel": "E-mail du nouvel admin",
+      "invite": "Ajouter",
+      "inviteHint": "Sans compte, la personne devient admin à sa première connexion avec cet e-mail.",
+      "inviteTitle": "Donner les droits d'admin ?",
+      "inviteBody": "{{email}} pourra modérer les contenus, voir les utilisateurs et modifier les salons. L'action reste dans le journal.",
+      "emailInvalid": "Saisis une adresse e-mail valide.",
+      "roleUpdated": "Rôle mis à jour.",
+      "inviteSaved": "Invitation enregistrée : admin dès la première connexion.",
+      "inviteRemoved": "Invitation retirée."
+    },
+    "log": {
+      "title": "Journal des actions",
+      "empty": "Aucune action pour l'instant.",
+      "action": {
+        "photo_approve": "Photo approuvée",
+        "photo_reject": "Photo refusée",
+        "report_hide_rating": "Commentaire masqué",
+        "report_delete_photo": "Photo supprimée",
+        "report_dismiss": "Signalement ignoré",
+        "role_admin": "Nouvel admin",
+        "role_user": "Admin retiré",
+        "invite_admin": "Invitation admin",
+        "invite_user": "Invitation annulée",
+        "lounge_edit": "Salon modifié"
+      }
+    },
+    "lounges": {
+      "title": "Modifier un salon",
+      "search": "Chercher par nom ou aéroport",
+      "notFound": "Aucun salon trouvé.",
+      "change": "Changer de salon",
+      "warning": "Les modifications sont publiées tout de suite pour tous et restent dans le journal. Indique toujours la source.",
+      "verified": "Dernière vérification : {{date}}. La date se met à jour à l'enregistrement.",
+      "verifiedUnknown": "La date de vérification se met à jour à l'enregistrement.",
+      "field": {
+        "price": "Prix",
+        "stay": "Durée de séjour",
+        "hours": "Horaires",
+        "pos": "Emplacement",
+        "status": "Statut",
+        "note": "Note",
+        "src_a": "Source : horaires et accès",
+        "src_p": "Source : prix",
+        "src_s": "Source : services"
+      },
+      "status": {
+        "active": "Ouvert",
+        "temp": "Fermé temporairement",
+        "closed": "Fermé"
+      },
+      "save": "Enregistrer",
+      "noChanges": "Aucune modification à enregistrer.",
+      "confirmTitle": "Publier les modifications ?",
+      "confirmBody": "{{name}} : {{fields}} change. Les modifications sont visibles tout de suite.",
+      "saved": "Salon mis à jour.",
+      "error": {
+        "invalid": "Valeur non autorisée pour « {{field}} ».",
+        "tooLong": "Le champ « {{field}} » est trop long."
+      }
+    },
+    "error": {
+      "network": "Connexion absente ou instable. Réessaie.",
+      "notAdmin": "Ton compte n'a pas les droits d'administrateur.",
+      "ownRole": "Tu ne peux pas changer ton propre rôle.",
+      "notAvailable": "Fonction pas encore active sur le serveur.",
+      "community-unavailable": "La communauté n'est pas encore active sur cette installation",
+      "generic": "Une erreur s'est produite. Réessaie."
+    }
   }
 }
