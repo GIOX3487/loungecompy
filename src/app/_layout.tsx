@@ -1,31 +1,35 @@
 import '@/i18n';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
-import { useTranslation } from 'react-i18next';
 import {
   useFonts,
-  Montserrat_400Regular,
-  Montserrat_500Medium,
-  Montserrat_600SemiBold,
-  Montserrat_700Bold,
-} from '@expo-google-fonts/montserrat';
+  Jost_200ExtraLight,
+  Jost_300Light,
+  Jost_300Light_Italic,
+  Jost_400Regular,
+  Jost_500Medium,
+} from '@expo-google-fonts/jost';
+import { Splash } from '@/components/Splash';
 import { restoreLanguage } from '@/i18n';
 import { LocalStateProvider } from '@/state/local';
-import { colors, font } from '@/theme/tokens';
+import { colors } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
-  const { t } = useTranslation();
   const [fontsLoaded, fontError] = useFonts({
-    Montserrat_400Regular,
-    Montserrat_500Medium,
-    Montserrat_600SemiBold,
-    Montserrat_700Bold,
+    Jost_200ExtraLight,
+    Jost_300Light,
+    Jost_300Light_Italic,
+    Jost_400Regular,
+    Jost_500Medium,
   });
   const [langReady, setLangReady] = useState(false);
+  const [showSplash, setShowSplash] = useState(true);
+  const endSplash = useCallback(() => setShowSplash(false), []);
 
   useEffect(() => {
     restoreLanguage().finally(() => setLangReady(true));
@@ -40,23 +44,17 @@ export default function RootLayout() {
 
   return (
     <LocalStateProvider>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerStyle: { backgroundColor: colors.navy },
-          headerTintColor: colors.textOnNavy,
-          headerTitleStyle: { fontFamily: font.semibold },
-          headerShadowVisible: false,
-          contentStyle: { backgroundColor: colors.bg },
-          headerBackButtonDisplayMode: 'minimal',
-        }}
-      >
-        <Stack.Screen name="index" options={{ headerShown: false, title: t('app.name') }} />
-        <Stack.Screen name="airport/[iata]" options={{ title: '' }} />
-        <Stack.Screen name="lounge/[id]" options={{ title: '' }} />
-        <Stack.Screen name="wallet" options={{ title: t('wallet.title') }} />
-        <Stack.Screen name="settings" options={{ title: t('settings.title') }} />
-      </Stack>
+      <StatusBar style="dark" />
+      <View style={{ flex: 1, backgroundColor: colors.bg }}>
+        {/* Ogni schermata disegna la propria barra superiore (TopBar), quindi niente header nativo. */}
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="airport/[iata]" />
+          <Stack.Screen name="lounge/[id]" />
+          <Stack.Screen name="wallet" />
+        </Stack>
+        {showSplash && <Splash onDone={endSplash} />}
+      </View>
     </LocalStateProvider>
   );
 }

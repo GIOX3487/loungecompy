@@ -1,0 +1,143 @@
+{
+  "app": {
+    "name": "LoungeCompy",
+    "tagline": "Saloniki lotniskowe, dostęp w cenie"
+  },
+  "nav": {
+    "wallet": "Portfel",
+    "home": "Szukaj",
+    "back": "Wstecz"
+  },
+  "language": {
+    "title": "Język"
+  },
+  "home": {
+    "title1": "Gdzie wejdziesz.",
+    "title2": "Co znajdziesz.",
+    "titleEm": "Co",
+    "subtitle": "Wybierz lotnisko: powiemy ci, które saloniki otworzą ci drzwi z tym, co masz w kieszeni.",
+    "searchPlaceholder": "Lotnisko, miasto lub IATA",
+    "searchLabel": "Szukaj lotniska",
+    "useLocation": "Użyj mojej lokalizacji",
+    "locating": "Szukam najbliższego lotniska…",
+    "nearest": "Najbliższe: {{name}} · {{km}} km",
+    "locationDenied": "Brak zgody na lokalizację. Wpisz lotnisko.",
+    "locationError": "Nie można ustalić lokalizacji.",
+    "recent": "Ostatnie wyszukiwania",
+    "results": "Lotniska",
+    "pilotAirports": "Lotniska",
+    "noResults": "Nie znaleziono lotniska. Spróbuj nazwy miasta lub kodu IATA.",
+    "footer": "Każda cena i zasada dostępu pokazuje źródło i datę weryfikacji."
+  },
+  "airport": {
+    "lounges": "Saloniki",
+    "aiLabel": "Czego potrzebujesz?",
+    "aiExample1": "za darmo z moją kartą",
+    "aiExample2": "airside, Schengen",
+    "aiExample3": "czy wejdę",
+    "aiHint": "Na razie rozpoznaję słowa kluczowe, jak za darmo, Schengen, airside. Pełne wyszukiwanie AI pojawi się w becie.",
+    "aiNoMatch": "Niczego nie rozpoznałem: spróbuj „za darmo”, „Schengen” lub „airside” albo użyj Filtrów.",
+    "aiSend": "Szukaj",
+    "loungeCount_one": "{{count}} salonik",
+    "loungeCount_few": "{{count}} saloniki",
+    "loungeCount_many": "{{count}} salonów",
+    "loungeCount_other": "{{count}} salonika",
+    "emptyTitle": "Dane salonów w weryfikacji",
+    "emptyBody": "Pokazujemy tylko saloniki z dostępem i cenami zweryfikowanymi w źródle. {{iata}} jest w trakcie weryfikacji.",
+    "walletHint": "Karty, konta, członkostwa: obliczymy, gdzie wejdziesz za darmo.",
+    "walletCta": "Powiedz nam, co masz w kieszeni",
+    "noMatch": "Żaden salonik nie pasuje do filtrów.",
+    "notFound": "Nie znaleziono lotniska.",
+    "flightStatus": "Sprawdź bramkę i status lotu",
+    "flightStatusHint": "Otwiera oficjalną stronę odlotów lotniska",
+    "legendFree": "za darmo",
+    "legendPaid": "płacisz",
+    "legendNo": "nie"
+  },
+  "filter": {
+    "label": "Filtry",
+    "free": "Za darmo dla mnie",
+    "reachable": "Mogę wejść",
+    "schengen": "Schengen",
+    "nonSchengen": "Poza Schengen",
+    "airside": "Airside",
+    "groupAccess": "Dostęp",
+    "groupZone": "Strefa",
+    "groupSide": "Część",
+    "reset": "Wyczyść",
+    "show": "Pokaż"
+  },
+  "access": {
+    "free": "Za darmo",
+    "paid": "{{price}}",
+    "none": "Nie wejdziesz",
+    "unknown": "Do weryfikacji",
+    "limited_one": "{{count}} darmowe wejście rocznie",
+    "limited_few": "{{count}} darmowe wejścia rocznie",
+    "limited_many": "{{count}} darmowych wejść rocznie",
+    "limited_other": "{{count}} darmowego wejścia rocznie",
+    "via": "z {{program}}",
+    "verified": "Zweryfikowano {{date}}",
+    "source": "Źródło",
+    "expired": "Cena wygasła {{date}}: do weryfikacji"
+  },
+  "lounge": {
+    "area": {
+      "schengen": "Schengen",
+      "non_schengen": "Poza Schengen",
+      "mixed": "Schengen + poza Schengen"
+    },
+    "side": {
+      "airside": "Airside",
+      "landside": "Landside"
+    },
+    "operator": "Operator",
+    "terminal": "Terminal",
+    "location": "Gdzie jest",
+    "hours": "Godziny",
+    "accessTitle": "Jak wejdziesz",
+    "amenitiesTitle": "Udogodnienia",
+    "amenity": {
+      "shower": "Prysznic",
+      "bar": "Bar",
+      "beer": "Piwo z kija",
+      "food": "Ciepłe jedzenie",
+      "other": "Inne"
+    },
+    "notFound": "Nie znaleziono salonu.",
+    "missing": "Jeszcze niedostępne",
+    "links": "Przydatne linki",
+    "rating": "{{rating}}/5 w {{publisher}} ({{count}})",
+    "linkType": {
+      "official": "Strona oficjalna",
+      "photos": "Zdjęcia",
+      "review": "Recenzja",
+      "maps": "Mapa i opinie",
+      "booking": "Kup wejście"
+    }
+  },
+  "wallet": {
+    "title": "Twój portfel",
+    "intro": "Wybierz, co masz: karty, konta, członkostwa, statusy.",
+    "localNotice": "Zostaje tylko w tym telefonie. Bez konta, nic nie trafia na nasze serwery.",
+    "done": "Gotowe",
+    "selected_one": "{{count}} wybrany",
+    "selected_few": "{{count}} wybrane",
+    "selected_many": "{{count}} wybranych",
+    "selected_other": "{{count}} wybranych",
+    "type": {
+      "card": "Karty",
+      "bank_account": "Konta",
+      "network": "Sieci salonów",
+      "airline_status": "Statusy linii lotniczych",
+      "direct": "Zakup bezpośredni"
+    }
+  },
+  "crowd": {
+    "question": "Jak jest teraz?",
+    "empty": "Pusto",
+    "normal": "Normalnie",
+    "full": "Pełno",
+    "thanks": "Dziękuję. Na razie zostaje tylko w tym telefonie: dzielenie się między podróżnymi ruszy w becie."
+  }
+}

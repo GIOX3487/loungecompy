@@ -5,15 +5,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Button, Field, SectionTitle, Screen, Text } from '@/components/ui';
+import { Field, SectionTitle, Screen, Text } from '@/components/ui';
 import { Wordmark } from '@/components/Logo';
 import { AirportRow } from '@/components/AirportRow';
+import { LanguageButton } from '@/components/LanguageButton';
 import { getAirports } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
 import { nearestAirport, searchAirports } from '@/lib/geo';
 import { useLocalState } from '@/state/local';
 import type { Airport } from '@/domain/types';
-import { colors, contentMaxWidth, radius, space } from '@/theme/tokens';
+import { colors, contentMaxWidth, font, space } from '@/theme/tokens';
 
 type GeoState =
   | { kind: 'idle' }
@@ -25,7 +26,7 @@ type GeoState =
 export default function Home() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { recent, pushRecent } = useLocalState();
+  const { recent, pushRecent, walletIds } = useLocalState();
   const { data: airports } = useAsync(getAirports, []);
   const [query, setQuery] = useState('');
   const [geo, setGeo] = useState<GeoState>({ kind: 'idle' });
@@ -56,59 +57,94 @@ export default function Home() {
     }
   };
 
+  // Titolo su due righe; la parola chiave di `home.titleEm` va in corsivo oro (in ogni lingua).
+  const title2 = t('home.title2');
+  const em = t('home.titleEm');
+  const emAt = title2.indexOf(em);
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <View style={[styles.hero, { paddingTop: insets.top + space.lg }]}>
-        <View style={styles.heroInner}>
-          <View style={styles.topBar}>
-            <Wordmark />
-            <View style={{ flexDirection: 'row', gap: space.xs }}>
-              <IconLink icon="wallet-outline" label={t('nav.wallet')} onPress={() => router.push('/wallet')} />
-              <IconLink icon="settings-outline" label={t('nav.settings')} onPress={() => router.push('/settings')} />
-            </View>
+      <View style={[styles.top, { paddingTop: insets.top + space.sm }]}>
+        <View style={styles.topInner}>
+          <Wordmark />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.xs }}>
+            <LanguageButton />
+            <Pressable
+              onPress={() => router.push('/wallet')}
+              accessibilityRole="button"
+              accessibilityLabel={t('nav.wallet')}
+              hitSlop={6}
+              style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.goldSoft }]}
+            >
+              <Ionicons name="wallet-outline" size={22} color={colors.navy} />
+              {walletIds.length > 0 && <View style={styles.badge} />}
+            </Pressable>
           </View>
-          <Text variant="display" style={{ color: colors.textOnNavy, marginTop: space.xl }}>
-            {t('home.title')}
+        </View>
+      </View>
+
+      <Screen>
+        <View style={{ marginTop: space.xxl, gap: space.md }}>
+          <Text variant="display" accessibilityRole="header">
+            {t('home.title1')}
+            {'\n'}
+            {emAt >= 0 ? (
+              <>
+                {title2.slice(0, emAt)}
+                <Text variant="display" style={{ fontFamily: font.lightItalic, color: colors.gold }}>
+                  {em}
+                </Text>
+                {title2.slice(emAt + em.length)}
+              </>
+            ) : (
+              title2
+            )}
           </Text>
-          <Text style={{ color: colors.textOnNavyMuted }}>{t('home.subtitle')}</Text>
+          <Text muted>{t('home.subtitle')}</Text>
+        </View>
+
+        <View style={styles.search}>
+          <Ionicons name="search-outline" size={22} color={colors.navy} />
           <Field
             value={query}
             onChangeText={setQuery}
             placeholder={t('home.searchPlaceholder')}
             accessibilityLabel={t('home.searchLabel')}
-            autoCapitalize="characters"
+            autoCapitalize="none"
             returnKeyType="search"
             onSubmitEditing={() => results[0] && open(results[0])}
-            style={{ marginTop: space.lg }}
+            style={styles.searchInput}
           />
         </View>
-      </View>
 
-      <Screen>
         {query.trim() ? (
           <>
             <SectionTitle>{t('home.results')}</SectionTitle>
-            {results.length > 0 ? (
-              results.map((a) => <AirportRow key={a.iata} airport={a} onPress={() => open(a)} />)
-            ) : (
-              <Text muted>{t('home.noResults')}</Text>
-            )}
+            <View style={{ marginTop: space.sm }}>
+              {results.length > 0 ? (
+                results.map((a) => <AirportRow key={a.iata} airport={a} onPress={() => open(a)} />)
+              ) : (
+                <Text muted>{t('home.noResults')}</Text>
+              )}
+            </View>
           </>
         ) : (
           <>
-            <Button
-              kind="secondary"
-              label={geo.kind === 'locating' ? t('home.locating') : t('home.useLocation')}
+            <Pressable
               onPress={locate}
               disabled={geo.kind === 'locating' || !airports}
-              icon={
-                geo.kind === 'locating' ? (
-                  <ActivityIndicator color={colors.navy} />
-                ) : (
-                  <Ionicons name="navigate-outline" size={18} color={colors.navy} />
-                )
-              }
-            />
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.geo, pressed && { opacity: 0.6 }, !airports && { opacity: 0.5 }]}
+            >
+              {geo.kind === 'locating' ? (
+                <ActivityIndicator color={colors.gold} size="small" />
+              ) : (
+                <Ionicons name="navigate-outline" size={18} color={colors.gold} />
+              )}
+              <Text style={{ color: colors.gold, fontFamily: font.regular, fontSize: 15 }}>
+                {geo.kind === 'locating' ? t('home.locating') : t('home.useLocation')}
+              </Text>
+            </Pressable>
             {geo.kind === 'found' && (
               <AirportRow
                 airport={geo.airport}
@@ -125,46 +161,52 @@ export default function Home() {
             {recentAirports.length > 0 && (
               <>
                 <SectionTitle>{t('home.recent')}</SectionTitle>
-                {recentAirports.map((a) => (
-                  <AirportRow key={a.iata} airport={a} onPress={() => open(a)} />
-                ))}
+                <View style={{ marginTop: space.sm }}>
+                  {recentAirports.map((a) => (
+                    <AirportRow key={a.iata} airport={a} onPress={() => open(a)} />
+                  ))}
+                </View>
               </>
             )}
 
             <SectionTitle>{t('home.pilotAirports')}</SectionTitle>
-            {(airports ?? []).map((a) => (
-              <AirportRow key={a.iata} airport={a} onPress={() => open(a)} />
-            ))}
+            <View style={{ marginTop: space.sm }}>
+              {(airports ?? []).map((a) => (
+                <AirportRow key={a.iata} airport={a} onPress={() => open(a)} />
+              ))}
+            </View>
           </>
         )}
+
+        <Text variant="caption" style={{ color: colors.textFaint, marginTop: space.lg }}>
+          {t('home.footer')}
+        </Text>
       </Screen>
     </View>
   );
 }
 
-function IconLink({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      hitSlop={8}
-      style={({ pressed }) => [styles.iconLink, pressed && { opacity: 0.7 }]}
-    >
-      <Ionicons name={icon} size={22} color={colors.textOnNavy} />
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
-  hero: {
-    backgroundColor: colors.navy,
-    paddingHorizontal: space.lg,
-    paddingBottom: space.xl,
-    borderBottomLeftRadius: radius.lg,
-    borderBottomRightRadius: radius.lg,
+  top: { backgroundColor: colors.bg, paddingHorizontal: space.xl },
+  topInner: {
+    width: '100%',
+    maxWidth: contentMaxWidth,
+    alignSelf: 'center',
+    height: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
-  heroInner: { width: '100%', maxWidth: contentMaxWidth, alignSelf: 'center', gap: space.sm },
-  topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  iconLink: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
+  iconBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  badge: { position: 'absolute', top: 8, right: 8, width: 6, height: 6, borderRadius: 3, backgroundColor: colors.gold },
+  search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.navy,
+    marginTop: space.sm,
+  },
+  searchInput: { flex: 1, borderBottomWidth: 0, minHeight: 48 },
+  geo: { flexDirection: 'row', alignItems: 'center', gap: space.sm, alignSelf: 'flex-start' },
 });
