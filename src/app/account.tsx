@@ -4,16 +4,17 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { TopBar } from '@/components/TopBar';
 import { Button, Field, Screen, Text } from '@/components/ui';
-import { validateEmail, validateNickname, validatePassword } from '@/domain/community';
+import { validateEmail, validateNewPassword, validateNickname, validatePassword } from '@/domain/community';
 import { communityAvailable } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
 import { colors, space } from '@/theme/tokens';
 
-type Mode = 'signIn' | 'signUp';
+type Mode = 'signIn' | 'signUp' | 'forgot';
 
 export default function AccountScreen() {
   const { t } = useTranslation();
   const auth = useAuth();
+  const [updated, setUpdated] = useState(false);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -32,7 +33,14 @@ export default function AccountScreen() {
           {!communityAvailable ? (
             <Text muted>{t('account.unavailable')}</Text>
           ) : auth.status === 'loading' ? null : auth.status === 'in' ? (
-            <SignedIn />
+            auth.recovery ? (
+              <Recovery onUpdated={() => setUpdated(true)} />
+            ) : (
+              <>
+                {updated && <Text accessibilityRole="alert">{t('account.passwordUpdated')}</Text>}
+                <SignedIn />
+              </>
+            )
           ) : (
             <Guest />
           )}
@@ -90,9 +98,78 @@ function SignedIn() {
   );
 }
 
+function Recovery({ onUpdated }: { onUpdated: () => void }) {
+  const { t } = useTranslation();
+  const { updatePassword, dismissRecovery } = useAuth();
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async () => {
+    if (busy) return;
+    const invalid = validateNewPassword(password, confirm);
+    if (invalid) {
+      setError(t(invalid === 'tooShort' ? 'account.passwordError.tooShort' : 'account.passwordMismatch'));
+      return;
+    }
+    setError(null);
+    setBusy(true);
+    try {
+      await updatePassword(password);
+      onUpdated(); // il provider chiude lo stato di recupero: si torna alla vista normale, con l'avviso
+    } catch (e) {
+      setError(t(`account.error.${e instanceof Error ? e.message : 'unknown'}`));
+    } finally {
+      setPassword('');
+      setConfirm('');
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View style={{ gap: space.md }}>
+      <Text variant="heading" accessibilityRole="header">
+        {t('account.recoveryTitle')}
+      </Text>
+      <Field
+        value={password}
+        onChangeText={setPassword}
+        placeholder={t('account.newPassword')}
+        accessibilityLabel={t('account.newPassword')}
+        secureTextEntry
+        autoCapitalize="none"
+        autoComplete="new-password"
+        textContentType="newPassword"
+        returnKeyType="next"
+      />
+      <Field
+        value={confirm}
+        onChangeText={setConfirm}
+        placeholder={t('account.confirmPassword')}
+        accessibilityLabel={t('account.confirmPassword')}
+        secureTextEntry
+        autoCapitalize="none"
+        autoComplete="new-password"
+        textContentType="newPassword"
+        returnKeyType="go"
+        onSubmitEditing={submit}
+      />
+      {error && <FieldError text={error} />}
+      <Button
+        label={t('account.savePassword')}
+        onPress={submit}
+        disabled={busy}
+        accessibilityState={{ disabled: busy, busy }}
+      />
+      <Button label={t('nav.home')} kind="ghost" onPress={dismissRecovery} disabled={busy} />
+    </View>
+  );
+}
+
 function Guest() {
   const { t } = useTranslation();
-  const { signIn, signUp, resendConfirmation } = useAuth();
+  const { signIn, signUp, resendConfirmation, sendPasswordReset } = useAuth();
   const [mode, setMode] = useState<Mode>('signIn');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -102,6 +179,7 @@ function Guest() {
   const [checkMail, setCheckMail] = useState(false);
   const [offerResend, setOfferResend] = useState(false);
   const [resent, setResent] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
 
   const switchMode = (m: Mode) => {
     setMode(m);
@@ -109,6 +187,26 @@ function Guest() {
     setCheckMail(false);
     setOfferResend(false);
     setResent(false);
+    setResetSent(false);
+  };
+
+  const submitReset = async () => {
+    if (busy) return;
+    setResetSent(false);
+    if (validateEmail(email) !== null) {
+      setErrors({ email: t('account.emailError.invalid') });
+      return;
+    }
+    setErrors({});
+    setBusy(true);
+    try {
+      await sendPasswordReset(email);
+      setResetSent(true); // stesso messaggio neutro, l'indirizzo esista o no
+    } catch (e) {
+      setErrors({ form: t(`account.error.${e instanceof Error ? e.message : 'unknown'}`) });
+    } finally {
+      setBusy(false);
+    }
   };
 
   const submit = async () => {
@@ -160,6 +258,39 @@ function Guest() {
       setBusy(false);
     }
   };
+
+  if (mode === 'forgot') {
+    return (
+      <View style={{ gap: space.md }}>
+        <Text variant="heading" accessibilityRole="header">
+          {t('account.resetTitle')}
+        </Text>
+        <Text muted>{t('account.resetBody')}</Text>
+        <Field
+          value={email}
+          onChangeText={setEmail}
+          placeholder={t('account.email')}
+          accessibilityLabel={t('account.email')}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoComplete="email"
+          textContentType="emailAddress"
+          returnKeyType="go"
+          onSubmitEditing={submitReset}
+        />
+        {errors.email && <FieldError text={errors.email} />}
+        {errors.form && <FieldError text={errors.form} />}
+        {resetSent && <Text accessibilityRole="alert">{t('account.resetSent')}</Text>}
+        <Button
+          label={t('account.resetSend')}
+          onPress={submitReset}
+          disabled={busy}
+          accessibilityState={{ disabled: busy, busy }}
+        />
+        <Button label={t('account.backToSignIn')} kind="ghost" onPress={() => switchMode('signIn')} disabled={busy} />
+      </View>
+    );
+  }
 
   const showResend = (checkMail && mode === 'signUp') || offerResend;
 
@@ -241,6 +372,9 @@ function Guest() {
         disabled={busy}
         accessibilityState={{ disabled: busy, busy }}
       />
+      {mode === 'signIn' && (
+        <Button label={t('account.forgot')} kind="ghost" onPress={() => switchMode('forgot')} disabled={busy} />
+      )}
       {showResend && (
         <Button label={t('account.resend')} kind="secondary" onPress={resend} disabled={busy || email.trim() === ''} />
       )}

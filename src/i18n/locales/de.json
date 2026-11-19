@@ -190,7 +190,19 @@
     },
     "emailError": {
       "invalid": "Gib eine gültige E-Mail-Adresse ein."
-    }
+    },
+    "forgot": "Passwort vergessen",
+    "resetTitle": "Passwort zurücksetzen",
+    "resetBody": "Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Link, um ein neues Passwort zu wählen.",
+    "resetSend": "Link senden",
+    "resetSent": "Wenn die Adresse registriert ist, erhältst du eine E-Mail mit einem Link, um ein neues Passwort zu wählen.",
+    "backToSignIn": "Zurück zur Anmeldung",
+    "newPassword": "Neues Passwort",
+    "confirmPassword": "Passwort bestätigen",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
+    "savePassword": "Passwort speichern",
+    "passwordUpdated": "Passwort aktualisiert",
+    "recoveryTitle": "Neues Passwort wählen"
   },
   "community": {
     "title": "Bewertungen und Kommentare",

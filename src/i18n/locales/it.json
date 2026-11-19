@@ -190,7 +190,19 @@
     },
     "emailError": {
       "invalid": "Inserisci un indirizzo e-mail valido."
-    }
+    },
+    "forgot": "Ho dimenticato la password",
+    "resetTitle": "Recupera la password",
+    "resetBody": "Inserisci l'email del tuo account: ti invieremo un link per scegliere una nuova password.",
+    "resetSend": "Invia il link",
+    "resetSent": "Se l'indirizzo è registrato, riceverai un'email con il link per scegliere una nuova password.",
+    "backToSignIn": "Torna all'accesso",
+    "newPassword": "Nuova password",
+    "confirmPassword": "Conferma la password",
+    "passwordMismatch": "Le password non coincidono.",
+    "savePassword": "Salva la password",
+    "passwordUpdated": "Password aggiornata",
+    "recoveryTitle": "Scegli una nuova password"
   },
   "community": {
     "title": "Voti e commenti",

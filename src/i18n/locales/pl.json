@@ -196,7 +196,19 @@
     },
     "emailError": {
       "invalid": "Podaj prawidłowy adres e-mail."
-    }
+    },
+    "forgot": "Nie pamiętam hasła",
+    "resetTitle": "Zresetuj hasło",
+    "resetBody": "Podaj adres e-mail konta, a wyślemy Ci link do ustawienia nowego hasła.",
+    "resetSend": "Wyślij link",
+    "resetSent": "Jeśli adres jest zarejestrowany, otrzymasz e-mail z linkiem do ustawienia nowego hasła.",
+    "backToSignIn": "Wróć do logowania",
+    "newPassword": "Nowe hasło",
+    "confirmPassword": "Potwierdź hasło",
+    "passwordMismatch": "Hasła nie są takie same.",
+    "savePassword": "Zapisz hasło",
+    "passwordUpdated": "Hasło zaktualizowane",
+    "recoveryTitle": "Ustaw nowe hasło"
   },
   "community": {
     "title": "Oceny i komentarze",

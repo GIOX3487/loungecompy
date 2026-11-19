@@ -190,7 +190,19 @@
     },
     "emailError": {
       "invalid": "Enter a valid email address."
-    }
+    },
+    "forgot": "I forgot my password",
+    "resetTitle": "Reset your password",
+    "resetBody": "Enter your account email and we'll send you a link to choose a new password.",
+    "resetSend": "Send the link",
+    "resetSent": "If the address is registered, you'll receive an email with a link to choose a new password.",
+    "backToSignIn": "Back to sign in",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "The passwords don't match.",
+    "savePassword": "Save password",
+    "passwordUpdated": "Password updated",
+    "recoveryTitle": "Choose a new password"
   },
   "community": {
     "title": "Ratings and comments",

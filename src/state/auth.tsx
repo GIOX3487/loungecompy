@@ -24,10 +24,16 @@ interface AuthState {
   /** true se è arrivato un link di ritorno con errore (la UI mostra solo un testo fisso). */
   linkError: boolean;
   dismissLinkError: () => void;
+  /** true dopo il ritorno dal link di recupero: la UI chiede la nuova password invece della vista normale. */
+  recovery: boolean;
+  dismissRecovery: () => void;
   signUp: (email: string, password: string, nickname: string) => Promise<{ needsConfirmation: boolean }>;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   resendConfirmation: (email: string) => Promise<void>;
+  /** Invia l'e-mail di recupero. Non rivela se l'indirizzo esiste: lancia solo 'network' o 'rateLimited'. */
+  sendPasswordReset: (email: string) => Promise<void>;
+  updatePassword: (newPassword: string) => Promise<void>;
   handleAuthUrl: (url: string) => Promise<AuthLink>;
 }
 
@@ -48,6 +54,12 @@ function redirectUrl(): string {
   return Linking.createURL('account');
 }
 
+/** Sul web, il link di recupero arriva con type=recovery nel frammento o nella query (prima che Supabase lo consumi). */
+function webUrlIsRecovery(): boolean {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
+  return /[#?&]type=recovery(&|$)/.test(window.location.hash + window.location.search);
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>(communityAvailable ? 'loading' : 'out');
   const [userId, setUserId] = useState<string | null>(null);
@@ -55,17 +67,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [nickname, setNickname] = useState<string | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [linkError, setLinkError] = useState(false);
+  const [recovery, setRecovery] = useState<boolean>(() => communityAvailable && webUrlIsRecovery());
 
   // Sessione all'avvio + cambi di stato.
   useEffect(() => {
     if (!supabase) return;
     let active = true;
-    const apply = (session: { user: { id: string; email?: string } } | null) => {
+    const apply = (session: { user: { id: string; email?: string } } | null, event?: string) => {
       if (!active) return;
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true);
       setUserId(session?.user.id ?? null);
       setEmail(session?.user.email ?? null);
       setStatus(session ? 'in' : 'out');
       if (!session) {
+        setRecovery(false);
         setNickname(null);
         setIsAdmin(false);
       }
@@ -75,7 +90,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then(({ data }) => apply(data.session))
       .catch(() => apply(null));
     // Il callback resta sincrono: chiamare Supabase da qui dentro può bloccare il client.
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => apply(session));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => apply(session, event));
     return () => {
       active = false;
       sub.subscription.unsubscribe();
@@ -111,11 +126,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLinkError(true);
       return link;
     }
+    // Prima di impostare la sessione, così non compare la vista normale prima del modulo «Nuova password».
+    if (link.type === 'recovery') setRecovery(true);
     const { error } = await supabase.auth.setSession({
       access_token: link.accessToken,
       refresh_token: link.refreshToken,
     });
     if (error) {
+      if (link.type === 'recovery') setRecovery(false);
       setLinkError(true);
       throw toCodeError(error);
     }
@@ -188,6 +206,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const sendPasswordReset = useCallback(async (mail: string) => {
+    if (!supabase) return fail('unknown');
+    if (validateEmail(mail) !== null) return;
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(mail.trim(), { redirectTo: redirectUrl() });
+      if (error) throw error;
+    } catch (e) {
+      // Solo rete e limite di richieste sono visibili: ogni altro esito (anche «utente non trovato») resta neutro.
+      const code = mapAuthError(e as { message?: string; status?: number; code?: string });
+      if (code === 'network' || code === 'rateLimited') throw new Error(code);
+    }
+  }, []);
+
+  const updatePassword = useCallback(async (newPassword: string) => {
+    if (!supabase) return fail('unknown');
+    if (validatePassword(newPassword) !== null) return fail('weakPassword');
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+      setRecovery(false);
+    } catch (e) {
+      throw toCodeError(e);
+    }
+  }, []);
+
+  const dismissRecovery = useCallback(() => setRecovery(false), []);
+
   const dismissLinkError = useCallback(() => setLinkError(false), []);
 
   const value = useMemo<AuthState>(
@@ -199,13 +244,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email,
       linkError,
       dismissLinkError,
+      recovery,
+      dismissRecovery,
+      sendPasswordReset,
+      updatePassword,
       signUp,
       signIn,
       signOut,
       resendConfirmation,
       handleAuthUrl,
     }),
-    [status, userId, nickname, isAdmin, email, linkError, dismissLinkError, signUp, signIn, signOut, resendConfirmation, handleAuthUrl],
+    [status, userId, nickname, isAdmin, email, linkError, dismissLinkError, recovery, dismissRecovery, sendPasswordReset, updatePassword, signUp, signIn, signOut, resendConfirmation, handleAuthUrl],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

@@ -8,6 +8,7 @@ import {
   validateComment,
   validateEmail,
   validateNickname,
+  validateNewPassword,
   validatePassword,
 } from './community.ts';
 
@@ -59,4 +60,12 @@ test('formatAverage', () => {
   assert.equal(formatAverage(4.25, 'it'), '4,3');
   assert.equal(formatAverage(4.25, 'en'), '4.3');
   assert.equal(formatAverage(null, 'it'), '');
+});
+
+test('validateNewPassword: lunghezza, conferma, ok', () => {
+  assert.equal(validateNewPassword('corta', 'corta'), 'tooShort');
+  assert.equal(validateNewPassword('', ''), 'tooShort');
+  assert.equal(validateNewPassword('password-lunga', 'password-lungA'), 'mismatch');
+  assert.equal(validateNewPassword('password-lunga', ''), 'mismatch');
+  assert.equal(validateNewPassword('password-lunga', 'password-lunga'), null);
 });

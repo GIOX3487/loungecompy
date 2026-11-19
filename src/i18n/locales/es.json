@@ -190,7 +190,19 @@
     },
     "emailError": {
       "invalid": "Introduce un correo electrónico válido."
-    }
+    },
+    "forgot": "He olvidado mi contraseña",
+    "resetTitle": "Recupera tu contraseña",
+    "resetBody": "Introduce el correo de tu cuenta y te enviaremos un enlace para elegir una contraseña nueva.",
+    "resetSend": "Enviar el enlace",
+    "resetSent": "Si la dirección está registrada, recibirás un correo con el enlace para elegir una contraseña nueva.",
+    "backToSignIn": "Volver a iniciar sesión",
+    "newPassword": "Contraseña nueva",
+    "confirmPassword": "Confirma la contraseña",
+    "passwordMismatch": "Las contraseñas no coinciden.",
+    "savePassword": "Guardar contraseña",
+    "passwordUpdated": "Contraseña actualizada",
+    "recoveryTitle": "Elige una contraseña nueva"
   },
   "community": {
     "title": "Valoraciones y comentarios",
