@@ -26,14 +26,14 @@ export function shareFileName(localKey: string): string {
   return `loungecompy-${slug || 'lounge'}.png`;
 }
 
-export type ShareEvent = { type: 'share'; ref: string; user_id: string | null; lang: string };
+export type ShareEvent = { type: 'share'; ref: string; user_id: null; lang: string };
 
 /**
- * Riga per `events`: stessa forma del vecchio sito (`type 'share'`, `ref` = id lounge del database, `user_id` proprio o null,
- * `lang`). La policy accetta ref ≤ 120 caratteri e user_id nullo o uguale a auth.uid().
+ * Riga per `events` (`type 'share'`, `ref` = id lounge del database, `lang`). Anonima per scelta: `user_id` è sempre null,
+ * la condivisione non si collega all'account. La policy accetta ref ≤ 120 caratteri e user_id nullo o uguale a auth.uid().
  */
-export function shareEvent(dbLoungeId: string, userId: string | null, language: string): ShareEvent {
-  return { type: 'share', ref: dbLoungeId.slice(0, 120), user_id: userId, lang: language.slice(0, 2).toLowerCase() };
+export function shareEvent(dbLoungeId: string, language: string): ShareEvent {
+  return { type: 'share', ref: dbLoungeId.slice(0, 120), user_id: null, lang: language.slice(0, 2).toLowerCase() };
 }
 
 /** Antirimbalzo del vecchio `logEvent`: lo stesso evento si registra al massimo una volta al minuto. */
