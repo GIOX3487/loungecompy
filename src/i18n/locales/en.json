@@ -174,7 +174,6 @@
     "error": {
       "invalidCredentials": "Incorrect email or password.",
       "emailNotConfirmed": "You still need to confirm your address: check your inbox.",
-      "userExists": "An account with this email already exists.",
       "weakPassword": "Password too weak: use at least 8 characters.",
       "rateLimited": "Too many attempts. Try again in a few minutes.",
       "network": "No or unstable connection. Try again.",

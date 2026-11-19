@@ -7,8 +7,9 @@ import * as Linking from 'expo-linking';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 import { validateEmail, validateNickname, validatePassword } from '@/domain/community';
-import { mapAuthError, resetRequestOutcome, type AuthErrorCode } from '@/lib/authErrors';
-import { parseAuthUrl, type AuthLink } from '@/lib/authLinks';
+import { mapAuthError, resetRequestOutcome, signUpErrorOutcome, type AuthErrorCode } from '@/lib/authErrors';
+import { authLinkAction, parseAuthUrl, type AuthLink } from '@/lib/authLinks';
+import { signUpOptions } from '@/lib/authRequests';
 import { communityAvailable, supabase } from '@/lib/supabase';
 
 type Status = 'loading' | 'out' | 'in';
@@ -27,13 +28,19 @@ interface AuthState {
   /** true dopo il ritorno dal link di recupero: la UI chiede la nuova password invece della vista normale. */
   recovery: boolean;
   dismissRecovery: () => void;
+  /** «Utente già registrato» risponde come una registrazione da confermare (anti-enumerazione). */
   signUp: (email: string, password: string, nickname: string) => Promise<{ needsConfirmation: boolean }>;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Come il recupero: limite di richieste e altri errori restano neutri, lancia solo 'network' (o 'unknown' senza backend). */
   resendConfirmation: (email: string) => Promise<void>;
-  /** Invia l'e-mail di recupero. Non rivela se l'indirizzo esiste: lancia solo 'network'. */
+  /**
+   * Invia l'e-mail di recupero. Non rivela se l'indirizzo esiste: con Supabase configurato lancia solo 'network';
+   * senza backend configurato lancia 'unknown'.
+   */
   sendPasswordReset: (email: string) => Promise<void>;
   updatePassword: (newPassword: string) => Promise<void>;
+  /** Applica un link di ritorno secondo `authLinkAction`; restituisce il link applicato (null se ignorato o vuoto). */
   handleAuthUrl: (url: string) => Promise<AuthLink>;
 }
 
@@ -55,8 +62,9 @@ function resetRedirectUrl(): string {
   return Linking.createURL('account');
 }
 
+/** Ritorno della conferma di registrazione: sul web con la barra finale, così corrisponde a `http://localhost:8081/**`. */
 function redirectUrl(): string {
-  if (Platform.OS === 'web') return typeof window !== 'undefined' ? window.location.origin : '';
+  if (Platform.OS === 'web') return typeof window !== 'undefined' ? `${window.location.origin}/` : '';
   return Linking.createURL('account');
 }
 
@@ -119,25 +127,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, [userId]);
 
+  /**
+   * SICUREZZA (session fixation): un link con token altrui non deve sostituire in silenzio la sessione attiva, e la vista
+   * «Nuova password» compare solo dopo che Supabase ha accettato i token. Sul web non si chiama mai `setSession`:
+   * il frammento lo consuma già Supabase (`detectSessionInUrl`) e il recupero arriva con l'evento PASSWORD_RECOVERY.
+   */
   const handleAuthUrl = useCallback(async (url: string): Promise<AuthLink> => {
     const link = parseAuthUrl(url);
-    if (!link || !supabase) return link;
-    if (link.kind === 'error') {
+    if (!link || !supabase) return null;
+    const web = Platform.OS === 'web';
+    // La sessione salvata, non lo stato React: all'avvio lo stato è ancora 'loading' anche con una sessione attiva.
+    let signedIn = false;
+    if (!web && link.kind === 'session') {
+      try {
+        const { data } = await supabase.auth.getSession();
+        signedIn = data.session !== null;
+      } catch {
+        // Nel dubbio si considera attiva una sessione: il link non di recupero viene ignorato.
+        signedIn = true;
+      }
+    }
+    const action = authLinkAction(link, { web, signedIn });
+    if (action === 'error') {
       setRecovery(false);
       setLinkError(true);
       return link;
     }
-    // Prima di impostare la sessione, così non compare la vista normale prima del modulo «Nuova password».
-    if (link.type === 'recovery') setRecovery(true);
+    if (link.kind !== 'session' || (action !== 'session' && action !== 'recovery')) return null;
     const { error } = await supabase.auth.setSession({
       access_token: link.accessToken,
       refresh_token: link.refreshToken,
     });
     if (error) {
-      if (link.type === 'recovery') setRecovery(false);
+      setRecovery(false);
       setLinkError(true);
       throw toCodeError(error);
     }
+    if (action === 'recovery') setRecovery(true);
     return link;
   }, []);
 
@@ -158,18 +184,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (validateNickname(nick) !== null) return fail('nicknameInvalid');
     if (validatePassword(password) !== null) return fail('weakPassword');
     if (validateEmail(mail) !== null) return fail('unknown');
-    const nickTrim = nick.trim();
     try {
       const { data, error } = await supabase.auth.signUp({
         email: mail.trim(),
         password,
-        // full_name: il database lo usa come nome pubblico (altrimenti userebbe parte dell'e-mail).
-        options: { data: { full_name: nickTrim }, emailRedirectTo: redirectUrl() },
+        options: signUpOptions(nick, redirectUrl()),
       });
       if (error) throw error;
       return { needsConfirmation: data.session === null };
     } catch (e) {
-      throw toCodeError(e);
+      const err = toCodeError(e);
+      if (signUpErrorOutcome(err.message as AuthErrorCode) === 'checkMail') return { needsConfirmation: true };
+      throw err;
     }
   }, []);
 
@@ -203,7 +229,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       if (error) throw error;
     } catch (e) {
-      throw toCodeError(e);
+      // Anti-enumerazione come il recupero: il limite di richieste (solo per indirizzi esistenti) resta neutro.
+      const code = mapAuthError(e as { message?: string; status?: number; code?: string });
+      if (resetRequestOutcome(code) === 'network') throw new Error('network');
     }
   }, []);
 

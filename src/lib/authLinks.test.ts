@@ -2,7 +2,7 @@
 // Run: npm test  (node:test con type stripping nativo di Node ≥ 22.6)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseAuthUrl } from './authLinks.ts';
+import { authLinkAction, parseAuthUrl } from './authLinks.ts';
 
 test('parseAuthUrl: sessione signup da schema custom', () => {
   assert.deepEqual(
@@ -64,4 +64,35 @@ test('parseAuthUrl: solo access_token senza refresh_token -> null', () => {
   assert.equal(parseAuthUrl('loungecompy://account#access_token=a&type=signup'), null);
   assert.equal(parseAuthUrl('loungecompy://account#refresh_token=r'), null);
   assert.equal(parseAuthUrl('loungecompy://account#access_token=&refresh_token=r'), null);
+});
+
+const session = (type: 'signup' | 'recovery' | 'other') =>
+  ({ kind: 'session', accessToken: 'a', refreshToken: 'r', type }) as const;
+
+test('authLinkAction: nessun link -> none, su ogni piattaforma e stato', () => {
+  for (const web of [false, true])
+    for (const signedIn of [false, true]) assert.equal(authLinkAction(null, { web, signedIn }), 'none');
+});
+
+test('authLinkAction: link con errore -> error (solo testo fisso, nessuna sessione), anche sul web', () => {
+  const link = { kind: 'error', message: 'x' } as const;
+  for (const web of [false, true])
+    for (const signedIn of [false, true]) assert.equal(authLinkAction(link, { web, signedIn }), 'error');
+});
+
+test('authLinkAction: web -> il frammento lo consuma Supabase (detectSessionInUrl), mai setSession', () => {
+  for (const type of ['signup', 'recovery', 'other'] as const)
+    for (const signedIn of [false, true]) assert.equal(authLinkAction(session(type), { web: true, signedIn }), 'none');
+});
+
+test('authLinkAction: nativo senza sessione -> setSession; recupero -> setSession e poi vista di recupero', () => {
+  assert.equal(authLinkAction(session('signup'), { web: false, signedIn: false }), 'session');
+  assert.equal(authLinkAction(session('other'), { web: false, signedIn: false }), 'session');
+  assert.equal(authLinkAction(session('recovery'), { web: false, signedIn: false }), 'recovery');
+});
+
+test('authLinkAction: nativo con sessione attiva -> solo il recupero la sostituisce (anti session fixation)', () => {
+  assert.equal(authLinkAction(session('signup'), { web: false, signedIn: true }), 'ignore');
+  assert.equal(authLinkAction(session('other'), { web: false, signedIn: true }), 'ignore');
+  assert.equal(authLinkAction(session('recovery'), { web: false, signedIn: true }), 'recovery');
 });

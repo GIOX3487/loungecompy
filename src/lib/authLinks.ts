@@ -49,3 +49,24 @@ export function parseAuthUrl(url: string): AuthLink {
   const type = params.type === 'signup' || params.type === 'recovery' ? params.type : 'other';
   return { kind: 'session', accessToken, refreshToken, type };
 }
+
+/**
+ * Cosa fare con un link di ritorno (decisione pura, vedi `handleAuthUrl`):
+ * - `none`: niente da fare. Sul web il frammento con i token lo consuma Supabase (`detectSessionInUrl`): l'app non
+ *   chiama mai `setSession`, così lo stesso refresh token non viene usato due volte.
+ * - `error`: mostrare il testo fisso di link non valido (nessuna sessione).
+ * - `ignore`: c'è già una sessione attiva e il link non è di recupero: non si sostituisce (anti session fixation).
+ * - `session`: `setSession` con i token del link.
+ * - `recovery`: `setSession` e, SOLO se riesce, la vista «Nuova password». È l'unico link che può sostituire una
+ *   sessione attiva (azione voluta dall'utente).
+ */
+export function authLinkAction(
+  link: AuthLink,
+  ctx: { web: boolean; signedIn: boolean },
+): 'none' | 'error' | 'ignore' | 'session' | 'recovery' {
+  if (!link) return 'none';
+  if (link.kind === 'error') return 'error';
+  if (ctx.web) return 'none';
+  if (link.type === 'recovery') return 'recovery';
+  return ctx.signedIn ? 'ignore' : 'session';
+}

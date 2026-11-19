@@ -180,7 +180,6 @@
     "error": {
       "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
       "emailNotConfirmed": "Musisz jeszcze potwierdzić adres: sprawdź pocztę.",
-      "userExists": "Konto z tym adresem e-mail już istnieje.",
       "weakPassword": "Hasło jest zbyt słabe: użyj co najmniej 8 znaków.",
       "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
       "network": "Brak połączenia lub jest niestabilne. Spróbuj ponownie.",

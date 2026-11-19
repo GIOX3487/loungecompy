@@ -1,13 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
+import { isAllowedSupabaseUrl } from './supabaseUrl';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
-// Un segnaposto (es. "INCOLLA_QUI_IL_URL") non deve far crashare l'app.
-const validUrl =
-  url.startsWith('https://') || url.startsWith('http://localhost') || url.startsWith('http://127.0.0.1');
+// Un segnaposto (es. "INCOLLA_QUI_IL_URL") non deve far crashare l'app; `http:` solo verso localhost/127.0.0.1 esatti.
+const validUrl = isAllowedSupabaseUrl(url);
 
 /**
  * Client Supabase con sessione persistente, oppure null se la community non è configurata (.env).

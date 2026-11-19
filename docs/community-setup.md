@@ -21,9 +21,10 @@ Usa **solo** la chiave anon/public. Mai la `service_role`: darebbe pieno accesso
 
 1. **Authentication → Providers → Email**: **Confirm email** deve essere acceso (lo è già).
 2. **Authentication → URL Configuration → Redirect URLs**: controlla che siano presenti
-   - `http://localhost:8081/**`
-   - `loungecompy://**`
-   - l'indirizzo pubblico del sito web, quando ci sarà.
+   - `http://localhost:8081/**` (web in sviluppo). L'app chiede di tornare a `http://localhost:8081/` dopo la conferma della registrazione e a `http://localhost:8081/account` dopo il recupero password: entrambi corrispondono a questa regola.
+   - `loungecompy://**` (app su telefono: `loungecompy://account`).
+   - l'indirizzo pubblico del sito web con `/**`, quando ci sarà.
+3. **Authentication → URL Configuration → Site URL**: è l'indirizzo usato quando quello richiesto dall'app non è nella lista sopra. Deve essere un indirizzo del progetto (per esempio il sito pubblico, o `http://localhost:8081` in sviluppo), mai un dominio di terzi: se le e-mail portano a una pagina inattesa, controlla prima questa voce e la lista sopra.
 
 ## 3. Diventare admin per provare i check-in ovunque
 

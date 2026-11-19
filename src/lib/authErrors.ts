@@ -38,7 +38,7 @@ export function mapAuthError(
 }
 
 /**
- * Esito visibile di una richiesta di recupero password.
+ * Esito visibile di una richiesta di recupero password o di un nuovo invio della conferma.
  * ANTI-ENUMERAZIONE, non «correggere»: Supabase applica il limite per indirizzo solo agli utenti
  * esistenti, quindi mostrare «troppi tentativi» rivelerebbe che l'indirizzo è registrato.
  * Limite di richieste, utente inesistente e ogni altro errore sono quindi trattati come invio riuscito;
@@ -46,4 +46,12 @@ export function mapAuthError(
  */
 export function resetRequestOutcome(code: string | null): 'sent' | 'network' {
   return code === 'network' ? 'network' : 'sent';
+}
+
+/**
+ * Esito visibile di una registrazione fallita. ANTI-ENUMERAZIONE: «utente già registrato» mostra lo stesso
+ * «controlla la posta» di una registrazione riuscita, così il modulo non rivela quali indirizzi esistono.
+ */
+export function signUpErrorOutcome(code: AuthErrorCode): 'checkMail' | AuthErrorCode {
+  return code === 'userExists' ? 'checkMail' : code;
 }

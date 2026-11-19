@@ -1,7 +1,7 @@
 import { supabase, communityAvailable } from '@/lib/supabase';
 import { isRating, validateComment, type Rating } from '@/domain/community';
 import { mapDataError } from '@/domain/communityErrors';
-import { communityLoungeId } from '@/domain/communityIds';
+import { communityLoungeId, isUuid } from '@/domain/communityIds';
 import { mapCheckin, mapRating, mapStats, type RatingRow, type StatsRow } from '@/domain/communityMap';
 import type { CheckinResult, CommunityRating, Occupancy, RatingStats } from '@/domain/communityTypes';
 
@@ -141,6 +141,8 @@ export async function deleteMyRating(localKey: string): Promise<void> {
 
 /** Segnala un voto altrui (senza chiedere la riga indietro: la lettura di `reports` non è permessa). */
 export async function reportRating(localKey: string, ratedUserId: string, reason?: string): Promise<void> {
+  // `target_ref` è '<uuid>|<lounge>': un id non valido non deve mai arrivare al database.
+  if (!isUuid(ratedUserId)) throw new Error('generic');
   const sb = client();
   const id = dbId(localKey);
   const trimmed = reason?.trim() ?? '';

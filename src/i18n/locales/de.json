@@ -174,7 +174,6 @@
     "error": {
       "invalidCredentials": "E-Mail oder Passwort sind falsch.",
       "emailNotConfirmed": "Du musst die Adresse noch bestätigen: Prüfe dein Postfach.",
-      "userExists": "Mit dieser E-Mail gibt es bereits ein Konto.",
       "weakPassword": "Passwort zu schwach: Verwende mindestens 8 Zeichen.",
       "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut.",
       "network": "Keine oder instabile Verbindung. Versuche es erneut.",

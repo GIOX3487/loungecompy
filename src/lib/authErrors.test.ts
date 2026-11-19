@@ -2,7 +2,7 @@
 // Run: npm test  (node:test con type stripping nativo di Node ≥ 22.6)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mapAuthError, resetRequestOutcome } from './authErrors.ts';
+import { mapAuthError, resetRequestOutcome, signUpErrorOutcome } from './authErrors.ts';
 
 test('mapAuthError: credenziali non valide (case-insensitive)', () => {
   assert.equal(mapAuthError({ message: 'Invalid login credentials' }), 'invalidCredentials');
@@ -67,4 +67,18 @@ test('resetRequestOutcome: solo la rete è visibile, tutto il resto è neutro (a
   assert.equal(resetRequestOutcome('unknown'), 'sent');
   assert.equal(resetRequestOutcome('userNotFound'), 'sent');
   assert.equal(resetRequestOutcome('network'), 'network');
+});
+
+test('resetRequestOutcome vale anche per il nuovo invio della conferma: il limite di richieste resta neutro', () => {
+  assert.equal(resetRequestOutcome(mapAuthError({ status: 429 })), 'sent');
+  assert.equal(resetRequestOutcome(mapAuthError({ code: 'over_request_rate_limit' })), 'sent');
+  assert.equal(resetRequestOutcome(mapAuthError({ message: 'Failed to fetch' })), 'network');
+});
+
+test('signUpErrorOutcome: «utente già registrato» diventa il neutro «controlla la posta» (anti-enumerazione)', () => {
+  assert.equal(signUpErrorOutcome('userExists'), 'checkMail');
+  assert.equal(signUpErrorOutcome('weakPassword'), 'weakPassword');
+  assert.equal(signUpErrorOutcome('network'), 'network');
+  assert.equal(signUpErrorOutcome('rateLimited'), 'rateLimited');
+  assert.equal(signUpErrorOutcome('unknown'), 'unknown');
 });

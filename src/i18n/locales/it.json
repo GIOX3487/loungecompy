@@ -174,7 +174,6 @@
     "error": {
       "invalidCredentials": "E-mail o password non corrette.",
       "emailNotConfirmed": "Devi ancora confermare l'indirizzo: controlla la posta.",
-      "userExists": "Esiste già un account con questa e-mail.",
       "weakPassword": "Password troppo debole: usa almeno 8 caratteri.",
       "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
       "network": "Connessione assente o instabile. Riprova.",
