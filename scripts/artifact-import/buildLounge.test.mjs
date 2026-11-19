@@ -324,3 +324,54 @@ test('FCO-8: area "na" non nell\'enum → null', () => {
 test('FCO-8: forma complessiva valida (enum, url, source_key, niente prezzi da fonte non ufficiale)', () => {
   assertShape(buildLoungeRecord(FCO_8, KEYS));
 });
+
+// --- Fixture 4 (complementare, aeroporto nuovo AMS): il ramo del guard non ancora toccato —
+// srcP = "—" (resolveSource(entry.srcP) è null, nessuna fonte prezzo) con un prezzo in € reale.
+// scripts/artifact-import/source/db.json, id "ams-2".
+const AMS_2 = {
+  id: 'ams-2',
+  ap: 'AMS',
+  name: 'Aspire Lounge 41',
+  ta: 'Departures 2 · Panorama Deck 3° piano · airside · extra-Schengen · dopo i passaporti',
+  area: 'extra',
+  side: 'airside',
+  pos: '3° piano tra i gate D ed E; non accessibile dai gate M',
+  hours: '06:00-21:00 (PP); 06:00-22:00 (altre fonti)',
+  acc: {
+    pp: 'Sì',
+    lk: 'Da verificare',
+    dp: 'Sì (fonte secondaria)',
+    amex: 'Via Priority Pass',
+    diners: 'Da verificare',
+  },
+  price: '≈ €50 (fonte secondaria); listino ufficiale non letto',
+  stay: 'Ingresso fino a 3 ore prima',
+  food: 'Cibo caldo e freddo (rivenditore)',
+  bar: 'Alcolici, solo maggiorenni',
+  beer: 'n.d.',
+  shower: 'n.d.',
+  other: '625 mq, 180 posti (blog)',
+  note: '',
+  srcA: 'prioritypass.com – letto 17/11/2026',
+  srcP: '—',
+  srcS: 'amsterdamtips.com (fonte secondaria) – letto 17/11/2026',
+  checked: '2026-11-17',
+  aliases: ['Aspire Lounge (No.41)', 'Lounge 41'],
+  operator: 'Swissport (Aspire / Executive Lounges)',
+  status: 'aperta',
+  contacts: { email: null, phone: null },
+};
+
+test('AMS-2: srcP "—" (nessuna fonte per il prezzo) con un € reale (50) → regola diretta forzata a cost_eur null comunque', () => {
+  const { access_rules: rules, lounge } = buildLoungeRecord(AMS_2, KEYS);
+  const direct = rules.find((r) => r.program_id === 'direct-AMS');
+  assert.equal(direct.cost_eur, null, 'senza fonte per il prezzo, il valore trovato non va tenuto');
+  assert.equal(direct.cost_note, '≈ €50 (fonte secondaria); listino ufficiale non letto');
+  // in assenza di una fonte propria per il prezzo, la regola ricade sulla fonte primaria
+  // della lounge (quella di srcA), non resta senza alcun source_key
+  assert.equal(direct.source_key, lounge.source_key);
+});
+
+test('AMS-2: forma complessiva valida (enum, url, source_key, niente prezzi da fonte non ufficiale)', () => {
+  assertShape(buildLoungeRecord(AMS_2, KEYS));
+});
