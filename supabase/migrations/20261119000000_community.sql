@@ -4,9 +4,10 @@
 -- Si incolla nell'editor SQL di Supabase DOPO 20261113000000_init.sql e 20261113010000_links.sql.
 
 -- ---------- regole del nickname (una sola definizione) ----------
--- Valida il nickname così com'è (i chiamanti fanno btrim prima): 3–20 caratteri,
--- solo [A-Za-z0-9_.-], non riservato (confronto senza maiuscole).
--- Stesse regole di validateNickname in src/domain/community.ts.
+-- Valida il nickname così com'è: 3–20 caratteri, solo [A-Za-z0-9_.-], non riservato
+-- (confronto senza maiuscole). Stesse regole di validateNickname in src/domain/community.ts.
+-- Non toglie spazi: i chiamanti fanno prima btrim(x, E' \t\r\n'), che per i casi comuni
+-- (spazi, tab, a capo) si comporta come .trim() di JS.
 create or replace function public.nickname_is_valid(p_nickname text)
 returns boolean
 language sql
@@ -32,7 +33,10 @@ create table profiles (
 create unique index profiles_nickname_lower_key on profiles (lower(nickname));
 
 -- Crea il profilo alla registrazione leggendo il nickname dai metadati di signUp.
--- Errori con testo fisso (li riconosce il mapper TS): 'nickname_invalid', 'nickname_taken'.
+-- Senza chiave `nickname` nei metadati (utenti creati dalla dashboard, OAuth, anonimi…)
+-- non fa nulla: l'utente esiste ma senza profilo non può commentare (vedi policy).
+-- Se il nickname c'è ma non va bene, la registrazione fallisce con testo fisso
+-- (lo riconosce il mapper TS): 'nickname_invalid', 'nickname_taken'.
 -- Nota: il server Auth di solito risponde solo "Database error saving new user",
 -- per questo l'app controlla prima con nickname_available().
 create or replace function public.handle_new_user_profile()
@@ -42,8 +46,11 @@ security definer
 set search_path = public
 as $$
 declare
-  v_nickname text := btrim(new.raw_user_meta_data ->> 'nickname');
+  v_nickname text := btrim(new.raw_user_meta_data ->> 'nickname', E' \t\r\n');
 begin
+  if v_nickname is null then
+    return new;
+  end if;
   if not public.nickname_is_valid(v_nickname) then
     raise exception 'nickname_invalid';
   end if;
@@ -62,6 +69,8 @@ create trigger on_auth_user_created_profile
   for each row execute function public.handle_new_user_profile();
 
 -- Controllo preventivo dall'app (anche da ospite) prima di signUp.
+-- `false` significa "non valido OPPURE già preso": l'app valida prima in locale
+-- (validateNickname) e quindi tratta `false` come "già preso".
 create or replace function public.nickname_available(p_nickname text)
 returns boolean
 language sql
@@ -69,10 +78,10 @@ security definer
 set search_path = public
 stable
 as $$
-  select public.nickname_is_valid(btrim(p_nickname))
+  select public.nickname_is_valid(btrim(p_nickname, E' \t\r\n'))
      and not exists (
        select 1 from public.profiles p
-       where lower(p.nickname) = lower(btrim(p_nickname))
+       where lower(p.nickname) = lower(btrim(p_nickname, E' \t\r\n'))
      );
 $$;
 revoke all on function public.nickname_available(text) from public;
@@ -98,6 +107,7 @@ $$;
 
 -- ---------- voti (1–5 aerei) ----------
 -- lounge_key = id di testo della lounge nell'app (es. "fco-primeclass"); l'importatore deve tenerlo stabile.
+-- Voti: solo aggregato pubblico (lounge_rating_stats); il singolo voto lo vede solo l'autore.
 create table lounge_ratings (
   lounge_key  text not null check (lounge_key ~ '^[a-z0-9-]{3,60}$'),
   user_id     uuid not null references auth.users(id) on delete cascade default auth.uid(),
@@ -114,6 +124,7 @@ create trigger lounge_ratings_timestamps
   for each row execute function public.set_timestamps();
 
 -- ---------- commenti ----------
+-- Dall'app si scrive con upsert onConflict 'lounge_key,user_id' (un commento per persona per lounge).
 create table lounge_comments (
   id          uuid primary key default gen_random_uuid(),
   lounge_key  text not null check (lounge_key ~ '^[a-z0-9-]{3,60}$'),
@@ -184,7 +195,8 @@ create table review_reports (
 create index on review_reports (user_id);
 
 -- ≥ 3 segnalazioni da persone diverse nascondono il commento. Non si azzerano se l'autore
--- modifica il testo; torna visibile solo a mano (dashboard → lounge_comments.hidden = false).
+-- modifica il testo, e l'autore non può cancellare un commento nascosto (policy sotto);
+-- torna visibile solo a mano (dashboard → lounge_comments.hidden = false).
 create or replace function public.hide_reported_comment()
 returns trigger
 language plpgsql
@@ -211,8 +223,17 @@ create trigger review_reports_hide_comment
   after insert on review_reports
   for each row execute function public.hide_reported_comment();
 
+-- Le funzioni dei trigger non si chiamano dal client (i trigger scattano comunque:
+-- il permesso EXECUTE si controlla solo quando si crea il trigger).
+revoke execute on function public.handle_new_user_profile() from public, anon, authenticated;
+revoke execute on function public.hide_reported_comment()   from public, anon, authenticated;
+revoke execute on function public.protect_comment_hidden()  from public, anon, authenticated;
+revoke execute on function public.set_timestamps()          from public, anon, authenticated;
+
 -- ---------- media pubblica ----------
--- Conta TUTTI i voti, anche di chi ha un commento nascosto (le segnalazioni non toccano i voti).
+-- Unico accesso pubblico ai voti. Conta TUTTI i voti, anche di chi ha un commento nascosto
+-- (le segnalazioni non toccano i voti). security_invoker = false: gira come proprietario
+-- (postgres) e quindi vede tutte le righe anche se lounge_ratings è leggibile solo dall'autore.
 create or replace view lounge_rating_stats
 with (security_invoker = false) as
   select lounge_key,
@@ -224,6 +245,22 @@ with (security_invoker = false) as
 revoke all on lounge_rating_stats from anon, authenticated;
 grant select on lounge_rating_stats to anon, authenticated;
 
+-- ---------- permessi di tabella espliciti ----------
+-- Non si affida ai privilegi predefiniti di Supabase: ogni ruolo ha solo ciò che usa.
+-- Le righe poi le filtra la RLS qui sotto.
+revoke all on profiles from anon, authenticated;
+grant select (user_id, nickname) on profiles to anon, authenticated;
+
+revoke all on lounge_ratings from anon, authenticated;
+grant select, insert, update, delete on lounge_ratings to authenticated;
+
+revoke all on lounge_comments from anon, authenticated;
+grant select on lounge_comments to anon, authenticated;
+grant insert, update, delete on lounge_comments to authenticated;
+
+revoke all on review_reports from anon, authenticated;
+grant insert on review_reports to authenticated;
+
 -- ---------- RLS ----------
 alter table profiles         enable row level security;
 alter table lounge_ratings   enable row level security;
@@ -233,12 +270,12 @@ alter table review_reports   enable row level security;
 -- Profili: pubblico solo il nickname (e user_id per collegarlo). Nessuna scrittura dal client:
 -- il profilo lo crea il trigger su auth.users. L'email resta in auth.users, mai esposta.
 -- Con i grant per colonna il client deve elencare le colonne (select=user_id,nickname, non *).
-revoke all on profiles from anon, authenticated;
-grant select (user_id, nickname) on profiles to anon, authenticated;
 create policy "public read" on profiles for select using (true);
 
--- Voti: lettura pubblica; ognuno scrive solo il proprio.
-create policy "public read" on lounge_ratings for select using (true);
+-- Voti: il singolo voto lo legge e lo scrive solo l'autore (niente elenco pubblico
+-- "chi ha votato cosa e quando"); il pubblico vede solo lounge_rating_stats.
+create policy "read own rating" on lounge_ratings
+  for select to authenticated using (user_id = (select auth.uid()));
 create policy "insert own rating" on lounge_ratings
   for insert to authenticated with check (user_id = (select auth.uid()));
 create policy "update own rating" on lounge_ratings
@@ -251,17 +288,33 @@ create policy "delete own rating" on lounge_ratings
 -- Commenti: visibili se non nascosti; l'autore vede sempre il proprio (anche nascosto).
 create policy "read visible or own comments" on lounge_comments
   for select using (hidden = false or user_id = (select auth.uid()));
+-- Per commentare serve un profilo (nickname): chi è stato creato senza nickname non commenta.
 create policy "insert own comment" on lounge_comments
-  for insert to authenticated with check (user_id = (select auth.uid()));
+  for insert to authenticated with check (
+    user_id = (select auth.uid())
+    and exists (select 1 from public.profiles p where p.user_id = (select auth.uid()))
+  );
 create policy "update own comment" on lounge_comments
   for update to authenticated
   using (user_id = (select auth.uid()))
   with check (user_id = (select auth.uid()));
-create policy "delete own comment" on lounge_comments
-  for delete to authenticated using (user_id = (select auth.uid()));
+-- Un commento nascosto non si cancella dal client: cancellarlo farebbe sparire anche le
+-- segnalazioni (cascade) e ripubblicarlo lo renderebbe di nuovo visibile.
+-- Lo rimuove solo un moderatore dalla dashboard.
+create policy "delete own visible comment" on lounge_comments
+  for delete to authenticated using (user_id = (select auth.uid()) and hidden = false);
 
--- Segnalazioni: solo insert a nome proprio; nessuna lettura, modifica o cancellazione dal client.
--- (L'app inserisce senza chiedere la riga indietro: return=minimal.)
-revoke all on review_reports from anon;
+-- Segnalazioni: solo insert a nome proprio, su un commento che si vede e non è proprio.
+-- L'exists gira con la policy di lettura di chi segnala, quindi trova solo commenti
+-- visibili (non nascosti): niente segnalazioni su commenti già nascosti né sondaggi via FK.
+-- Nessuna lettura, modifica o cancellazione dal client
+-- (l'app inserisce senza chiedere la riga indietro: return=minimal).
 create policy "insert own report" on review_reports
-  for insert to authenticated with check (user_id = (select auth.uid()));
+  for insert to authenticated with check (
+    user_id = (select auth.uid())
+    and exists (
+      select 1 from public.lounge_comments c
+      where c.id = review_reports.comment_id
+        and c.user_id <> (select auth.uid())
+    )
+  );

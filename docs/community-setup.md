@@ -28,6 +28,13 @@ Per ognuna:
 
 Se un file era già stato applicato in passato, saltalo: rieseguirlo dà errore "already exists" (non rompe nulla, ma non serve).
 
+**Come capire se un file è già stato applicato:** apri **Table Editor** (schema `public`).
+
+- Ci sono `airports` e `lounges` → il file 1 è fatto.
+- Ci sono `lounge_links` → il file 2 è fatto.
+- C'è `lounge_comments` → il file 3 è fatto.
+- **Attenzione:** se esiste già una tabella `profiles` con colonne diverse da `user_id`, `nickname` e `created_at` (cioè il progetto è già usato da un'altra app), **fermati** e crea un progetto Supabase nuovo solo per LoungeCompy: gli utenti registrati sono condivisi da tutto il progetto e le due app si darebbero fastidio.
+
 ## 3. Impostazioni di accesso (Authentication)
 
 1. Apri **Authentication** → **Sign In / Providers** → **Email**:
@@ -75,10 +82,10 @@ Fai i passi in ordine. Accanto a ognuno c'è il risultato atteso.
 | 5 | Prova a registrarti con `mario_88` (stesso nickname, maiuscole diverse) | Registrazione rifiutata: nickname già preso. |
 | 6 | Apri il link nell'email di conferma | Torni nell'app già collegato. |
 | 7 | Dai 4 aerei e scrivi un commento, poi **Pubblica** | Il commento appare con il tuo nickname; media 4,0 con 1 voto. In `lounge_ratings` e `lounge_comments` c'è una riga. |
-| 8 | Modifica il commento e il voto | Si aggiornano; nelle tabelle resta **una** riga per te (non due). |
-| 9 | Con altri **3 account diversi** premi "Segnala" sul commento | Dopo la terza segnalazione il testo non è più visibile agli altri; in `lounge_comments` la colonna `hidden` è `true`. L'autore lo vede ancora. La media dei voti **non** cambia. |
-| 10 | Segnala due volte lo stesso commento con lo stesso account | La seconda volta non conta (l'app mostra "già segnalato"). |
-| 11 | Esci dall'account | Torni a vedere l'invito "Accedi per votare"; voti e commenti visibili restano leggibili. |
+| 8 | Modifica il commento e il voto | Si aggiornano; nelle tabelle resta **una** riga per te (non due). L'app salva il commento con un "upsert" con `onConflict: 'lounge_key,user_id'`: se compaiono due righe, l'app non lo sta facendo. |
+| 9 | Con altri **3 account diversi** premi "Segnala" sul commento | Dopo la terza segnalazione il testo non è più visibile agli altri; in `lounge_comments` la colonna `hidden` è `true`. L'autore lo vede ancora, ma **non può cancellarlo** (solo un moderatore dalla dashboard). La media dei voti **non** cambia. |
+| 10 | Segnala due volte lo stesso commento con lo stesso account | La seconda volta non conta (l'app mostra "già segnalato"). Il proprio commento non si può segnalare. |
+| 11 | Esci dall'account | Torni a vedere l'invito "Accedi per votare"; la media e i commenti visibili restano leggibili. I voti dei singoli non sono mai pubblici: si vede solo la media con il conteggio. |
 
 ## 7. Moderazione dalla dashboard
 
@@ -90,9 +97,17 @@ Fai i passi in ordine. Accanto a ognuno c'è il risultato atteso.
 
 Le segnalazioni restano in `review_reports`: se rendi visibile un commento che aveva già 3 segnalazioni, si nasconde di nuovo solo alla segnalazione successiva. Per ripartire da zero cancella anche le sue righe in `review_reports` (filtra per `comment_id`).
 
+Un commento nascosto **non può essere cancellato dal suo autore** (altrimenti potrebbe ripubblicarlo e farlo tornare visibile). Se va tolto del tutto, cancellalo tu: **Table Editor** → `lounge_comments` → seleziona la riga → **Delete** (le sue segnalazioni si cancellano da sole).
+
 **Reimpostare la password di un utente**
 
 1. Apri **Authentication** → **Users** e trova l'utente (cerca per email).
 2. Apri il menu della riga (i tre puntini) → **Send password recovery**. L'utente riceve un'email con il link per scegliere una nuova password.
 
-Non creare utenti dal pulsante **Add user** della dashboard: senza nickname la registrazione viene rifiutata dal database (`nickname_invalid`). Gli utenti si registrano dall'app.
+**Liberare il nickname di un'iscrizione mai confermata**
+
+Se qualcuno si è registrato ma non ha mai confermato l'email, il suo nickname resta occupato. Per liberarlo elimina l'utente da **Authentication** → **Users** (menu della riga → **Delete user**). Il profilo si cancella da solo.
+
+**Utenti creati dalla dashboard**
+
+Con il pulsante **Add user** della dashboard l'utente viene creato, ma senza nickname, quindi senza profilo: può accedere e votare ma **non può commentare**. È meglio che tutti si registrino dall'app, dove il nickname è obbligatorio.
