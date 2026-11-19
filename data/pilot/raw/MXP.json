@@ -150,7 +150,14 @@
       "location_note": "Boarding Area B (Gates B50-B59)",
       "opening_hours_note": "05.30 - 22.00",
       "status": "active",
-      "source_key": "s2"
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet esclusivo illimitato (SEA)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
     },
     {
       "key": "mxp-montale",
@@ -162,7 +169,14 @@
       "location_note": "Airside - Non-Schengen Area, North Satellite, near Gates B50 - B59",
       "opening_hours_note": "6.00 - 22.00 (shop SEA); 06:00 - 22:00 tutti i giorni (Priority Pass, DragonPass)",
       "status": "active",
-      "source_key": "s2"
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet illimitato incluso (SEA)",
+        "bar": "Alcolici standard (PP); extra a pagamento",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Sala fumatori interna; vista sulla pista; strutture per conferenze; accesso disabili"
+      }
     },
     {
       "key": "mxp-pergolesi",
@@ -174,7 +188,14 @@
       "location_note": "Boarding Area B (Gates B71-B83); mezzanino del T1 (news SEA); 'Central Satellite' secondo Priority Pass",
       "opening_hours_note": "5.30 - 22.00 (shop SEA e DragonPass); 06:00 - 22:00 secondo Priority Pass",
       "status": "active",
-      "source_key": "s2"
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet illimitato; caldo e freddo, dolce e salato (SEA + blog)",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Accesso disabili; monitor voli. Riaperta e rinnovata nell'estate 2024 (blog)."
+      }
     },
     {
       "key": "mxp-monteverdi",
@@ -186,7 +207,14 @@
       "location_note": "Boarding Area A (Gates A1-A10)",
       "opening_hours_note": "06.00 - 21.30",
       "status": "active",
-      "source_key": "s2"
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet illimitato (SEA)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
     },
     {
       "key": "mxp-alda-merini",
@@ -198,7 +226,14 @@
       "location_note": "Gates D20-D22; vicino ai filtri passaporti (fonti discordi: PP 'before Passport Control', DragonPass 'after passport control')",
       "opening_hours_note": "05.00 - 22.00",
       "status": "active",
-      "source_key": "s2"
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet illimitato (SEA)",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Accesso disabili; monitor voli"
+      }
     },
     {
       "key": "mxp-emirates",
@@ -210,7 +245,14 @@
       "location_note": "Satellite B 3-3 (fonte: news locale, non ufficiale)",
       "opening_hours_note": "10:00-16:10 e 18:20-22:20, legati ai voli A380 (fonte news 2025-09)",
       "status": "active",
-      "source_key": "s15"
+      "source_key": "s15",
+      "amenities": {
+        "food": "Buffet con piatti caldi (recensioni)",
+        "bar": "Alcolici inclusi (rivenditore)",
+        "beer": "n.d.",
+        "shower": "Sì (rivenditore)",
+        "other": "Rinnovata a settembre 2025, 203 posti"
+      }
     },
     {
       "key": "mxp-lufthansa",

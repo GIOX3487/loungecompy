@@ -168,7 +168,14 @@
       "location_note": "Area d'imbarco E51-61, piano terra, dopo controlli di sicurezza e passaporti (terminal e lato da Priority Pass)",
       "opening_hours_note": "05:45 - 22:45",
       "status": "active",
-      "source_key": "s3"
+      "source_key": "s3",
+      "amenities": {
+        "food": "Cibo e bevande, opzioni vegetariane (ADR); 'food corner' dal caffè alla cena",
+        "bar": "Alcolici standard e premium (PP: extra a pagamento)",
+        "beer": "n.d.",
+        "shower": "Sì (ADR: toilette e docce); se a pagamento n.d.",
+        "other": "Wi-Fi, stampante, TV, prese di ricarica, info voli; strutture per conferenze. 550 mq, 146 posti (blog)"
+      }
     },
     {
       "key": "fco-prima-vista-domus",
@@ -180,7 +187,14 @@
       "location_note": "Area d'imbarco A, piano superiore (mezzanino) zona gate A, dopo i controlli (terminal e lato da Priority Pass)",
       "opening_hours_note": "05:15 - 21:45",
       "status": "temp_closed",
-      "source_key": "s3"
+      "source_key": "s3",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
     },
     {
       "key": "fco-plaza-premium-t3",
@@ -192,7 +206,14 @@
       "location_note": "Area d'imbarco E, piano superiore (Tax Free Mall); dopo controlli di sicurezza e passaporti secondo Priority Pass",
       "opening_hours_note": "05:00 - 22:30",
       "status": "active",
-      "source_key": "s5"
+      "source_key": "s5",
+      "amenities": {
+        "food": "Cibo fresco, snack (rivenditore)",
+        "bar": "Alcolici standard; brand premium a pagamento (PP)",
+        "beer": "alla spina",
+        "shower": "Sì, a pagamento (importo n.d.)",
+        "other": "Circa 1.000 mq, 300 posti (blog); accesso disabili"
+      }
     },
     {
       "key": "fco-plaza-premium-t1",
@@ -204,7 +225,14 @@
       "location_note": "Area imbarco A partenze Schengen, piano superiore (mezzanino)",
       "opening_hours_note": "04:30 - 21:30 (la pagina di prenotazione ADR indica 04:30-22:00)",
       "status": "active",
-      "source_key": "s6"
+      "source_key": "s6",
+      "amenities": {
+        "food": "Buffet caldo e freddo (fonte rivenditore); dettaglio orari pasti n.d.",
+        "bar": "Alcolici standard inclusi; brand premium a pagamento (PP)",
+        "beer": "alla spina",
+        "shower": "Sì, a pagamento (importo n.d.) – soggetta a disponibilità",
+        "other": "Accesso disabili; aria condizionata; carta digitale PP accettata"
+      }
     },
     {
       "key": "fco-plaza-premium-first-t1",
@@ -216,7 +244,14 @@
       "location_note": "Area Schengen A 31-59, partenze Terminal 1",
       "opening_hours_note": "Tutti i giorni dalle 06:00 alle 21:30",
       "status": "active",
-      "source_key": "s7"
+      "source_key": "s7",
+      "amenities": {
+        "food": "Sala ristorante 'Primo Dining' con servizio (rivenditore/blog); dettaglio n.d.",
+        "bar": "Bar con alcolici inclusi (rivenditore)",
+        "beer": "n.d.",
+        "shower": "Sì (inclusa secondo rivenditori; da confermare)",
+        "other": "Patio all'aperto, suite e sale riunioni private, nursery/sala allattamento, playroom bambini, area riposo (ANSA/Avvenire, Headout)"
+      }
     },
     {
       "key": "fco-primeclass",
@@ -228,7 +263,14 @@
       "location_note": "Airside, mezzanino T1, area imbarchi A; Priority Pass indica 'Boarding Area A, Gates 61-83', ascensore dal livello partenze al mezzanino",
       "opening_hours_note": "05:30 - 22:00",
       "status": "active",
-      "source_key": "s8"
+      "source_key": "s8",
+      "amenities": {
+        "food": "Buffet ampio (ADR); piatti caldi e freddi, opzioni vegetariane/vegane (rivenditore)",
+        "bar": "Alcolici standard inclusi; area bar premium (ADR)",
+        "beer": "n.d.",
+        "shower": "Sì, a pagamento (importo n.d.) secondo rivenditore; ADR cita docce",
+        "other": "Area silenzio, postazioni di lavoro, aree riposo, accesso disabili, monitor voli"
+      }
     },
     {
       "key": "fco-ita-piazza-di-spagna",
@@ -240,7 +282,14 @@
       "location_note": "Area d'imbarco E11-E24",
       "opening_hours_note": "06:00 - 23:00",
       "status": "active",
-      "source_key": "s9"
+      "source_key": "s9",
+      "amenities": {
+        "food": "Colazione e servizio giornaliero; cucina (fonti di settore/blog)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Circa 1.000 mq, 200 posti all'apertura (2022)"
+      }
     },
     {
       "key": "fco-ita-hangar",
@@ -252,7 +301,14 @@
       "location_note": "Area domestica/Schengen, piano superiore",
       "opening_hours_note": "06:00 - 23:00",
       "status": "active",
-      "source_key": "s9"
+      "source_key": "s9",
+      "amenities": {
+        "food": "Open kitchen e bancone bar (blog)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
     },
     {
       "key": "fco-british-airways",
@@ -264,7 +320,14 @@
       "location_note": "Area d'imbarco E, Tax Free Mall, piano superiore",
       "opening_hours_note": "05:30 - 20:30",
       "status": "active",
-      "source_key": "s10"
+      "source_key": "s10",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "460 mq, aperta nel 2018 (blog)"
+      }
     },
     {
       "key": "fco-emirates",
@@ -276,7 +339,14 @@
       "location_note": "Area d'imbarco E11-24, piano superiore, con gate d'imbarco interno",
       "opening_hours_note": "Estate 11:40-15:20 e 18:10-21:50; inverno 11:00-14:30 e 17:00-20:30",
       "status": "active",
-      "source_key": "s11"
+      "source_key": "s11",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
     },
     {
       "key": "fco-prima-vista-lounge-t1",

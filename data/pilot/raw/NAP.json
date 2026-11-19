@@ -80,7 +80,14 @@
       "location_note": "Dopo i controlli di sicurezza (s1). Amex: 1st Floor, opposite Gate C17 (s4). LoungePair dice Schengen Departures area, opposite Gate C16 (s7, fonte terza, non confermata)",
       "opening_hours_note": "dalle 05.00 alle 21.00",
       "status": "temp_closed",
-      "source_key": "s1"
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet self-service che cambia nel corso della giornata: colazione intercontinentale, poi pranzo e cena. Primi, secondi, contorni, verdure, finger food, dolci, frutta",
+        "bar": "Vino e birra della casa, liquori, caffè da barista",
+        "beer": "n.d.",
+        "shower": "Sì (prezzo €10 da fonti precedenti, non confermato dall'operatore)",
+        "other": "Family area, area relax con chaise-longue, business corner, Wi-Fi"
+      }
     }
   ],
   "access_rules": [

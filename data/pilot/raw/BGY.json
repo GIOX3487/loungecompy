@@ -74,7 +74,14 @@
       "location_note": "Before security checks, opposite the ticket desk (Priority Pass); next to security control (DragonPass). DragonPass lists it as 'VIP Lounge and Fast Track' with security fast track and private check-in included.",
       "opening_hours_note": "04:30-20:00 daily (Priority Pass, s1); 04:30-21:30 Mon-Sun (DragonPass, s5) - sources conflict",
       "status": "active",
-      "source_key": "s1"
+      "source_key": "s1",
+      "amenities": {
+        "food": "Bevande analcoliche e rinfreschi (PP)",
+        "bar": "Analcolici (PP); alcolici n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Check-in gratuito in lounge con PP; postazioni di lavoro; accesso disabili; Wi-Fi"
+      }
     },
     {
       "key": "bgy-hellosky",
@@ -86,7 +93,14 @@
       "location_note": "After security, follow signs to B Gates; right hand side before Passport Control (Priority Pass); near boarding area A15 (DragonPass)",
       "opening_hours_note": "05:00-23:00 Mon-Sun, closed 25 Dec, hours subject to change (Priority Pass, s2); 05:00-23:00 daily (DragonPass, s4)",
       "status": "active",
-      "source_key": "s2"
+      "source_key": "s2",
+      "amenities": {
+        "food": "Menu dinamico per fascia oraria con prodotti locali; opzioni premium a pagamento (SACBO via magazine); cibo premium a pagamento (Amex)",
+        "bar": "Superalcolici, vino e birra inclusi (Amex)",
+        "beer": "n.d.",
+        "shower": "Sì; con PP a pagamento (importo n.d.)",
+        "other": "750 mq, 130 posti, 10 aree; area silenzio; sala riunioni a pagamento; area fumatori separata; postazioni internet"
+      }
     }
   ],
   "access_rules": [
