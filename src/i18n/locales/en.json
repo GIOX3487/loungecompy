@@ -187,7 +187,10 @@
     }
   },
   "language": {
-    "title": "Language"
+    "title": "Language",
+    "formality": "Form of address",
+    "informal": "Informal",
+    "formal": "Formal"
   },
   "checkin": {
     "title": "I'm in the lounge",

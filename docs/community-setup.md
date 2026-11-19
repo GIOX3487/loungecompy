@@ -133,3 +133,14 @@ Su web è raggiungibile a `/admin`; nell'app si apre da **Account → Pannello a
 **Da fare in una fase successiva:** «Importa dati» (`admin_import_lounges`, che il vecchio pannello usava per portare nel database il JSON settimanale delle lounge) non è stato ricreato.
 
 **Pubblicazione del sito.** Il vecchio sito aveva `admin/index.html` che rimandava a `/#admin`: nella pubblicazione va **rimosso**, così `/admin` cade sulla pagina dell'app (404.html → SPA).
+
+## 9. Pagine legali
+
+Privacy e Termini sono le pagine già pubblicate dal sito: `https://lounge-compy.com/privacy.html` e `https://lounge-compy.com/termini.html` (italiano e inglese nella stessa pagina; non esistono varianti per lingua, verificato). Gli indirizzi stanno in un'unica costante, `src/lib/legalLinks.ts`. I link «Privacy» e «Termini» compaiono nella schermata Account (collegato e ospite) e, nel modulo «Registrati», sotto la riga «Registrandoti accetti…»; si aprono con `Linking.openURL` (su web in una nuova scheda).
+
+## 10. Forma di cortesia (Tu/Lei)
+
+- Solo per italiano, spagnolo, tedesco e francese (tu/Lei, tú/usted, du/Sie, tu/vous); inglese e polacco la ignorano.
+- Predefinito: **francese formale (vous)**, le altre lingue informali (come erano scritte). La scelta si fa nel pannello della lingua (pulsante «IT» in alto), sotto l'elenco delle lingue, ed è salvata **solo su questo dispositivo** (`lc.formality.v1`, una scelta per lingua).
+- Nei file `src/i18n/locales/*.json` la chiave `x` è la forma **informale** e `x_formal` la variante formale (convenzione del contesto di i18next; plurali `x_formal_one`). Solo le frasi che si rivolgono direttamente all'utente hanno la variante, e **in it/es/de/fr le hanno tutte**: dove una lingua è già neutra la variante formale è uguale alla base. I test (`src/domain/formality.test.ts`) verificano parità tra le quattro lingue, assenza di varianti orfane o in en/pl, stessi segnaposto e francese formale di default.
+- Deviazione dichiarata: invece di passare `context` a ogni `t()`, `applyFormality` ricostruisce il bundle della lingua (le varianti prendono il posto delle chiavi base) e lo ricarica al cambio di scelta: nessun punto d'uso deve cambiare. Per aggiungere una frase rivolta all'utente: scrivere la base informale e, in tutte e quattro le lingue, la `_formal`.

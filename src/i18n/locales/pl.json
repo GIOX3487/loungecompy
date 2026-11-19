@@ -10,7 +10,10 @@
     "account": "Konto"
   },
   "language": {
-    "title": "Język"
+    "title": "Język",
+    "formality": "Forma zwracania się",
+    "informal": "Nieformalnie",
+    "formal": "Formalnie"
   },
   "home": {
     "title1": "Gdzie wejdziesz.",

@@ -25,7 +25,13 @@
     "title1": "Dónde entras.",
     "title2": "Qué encuentras.",
     "titleEm": "Qué",
-    "footer": "Cada precio y regla de acceso muestra su fuente y fecha de verificación."
+    "footer": "Cada precio y regla de acceso muestra su fuente y fecha de verificación.",
+    "subtitle_formal": "Elija el aeropuerto: le decimos qué salas VIP le abren la puerta con lo que lleva en el bolsillo.",
+    "locationDenied_formal": "Ubicación no permitida. Escriba el aeropuerto.",
+    "locationError_formal": "No se pudo obtener su ubicación.",
+    "noResults_formal": "No se encontró ningún aeropuerto. Pruebe con el nombre de la ciudad o el código IATA.",
+    "title1_formal": "Dónde entra.",
+    "title2_formal": "Qué encuentra."
   },
   "airport": {
     "lounges": "Salas VIP",
@@ -48,7 +54,12 @@
     "loungeCount_other": "{{count}} salas",
     "legendFree": "gratis",
     "legendPaid": "pagas",
-    "legendNo": "no"
+    "legendNo": "no",
+    "walletHint_formal": "Tarjetas, cuentas, membresías: calculamos dónde entra gratis.",
+    "walletCta_formal": "Díganos qué lleva en el bolsillo",
+    "aiLabel_formal": "¿Qué necesita?",
+    "aiNoMatch_formal": "No he reconocido nada: pruebe con «gratis», «Schengen» o «airside», o use los Filtros.",
+    "legendPaid_formal": "paga"
   },
   "filter": {
     "label": "Filtros",
@@ -80,7 +91,10 @@
     "exhaustedYear": "Entradas gratis con {{program}} agotadas este año: ahora se paga",
     "exhaustedQuarter": "Entradas gratis con {{program}} agotadas este trimestre: ahora se paga",
     "exhaustedZero": "{{program}} no incluye entradas gratis: cada entrada se paga",
-    "reconfirm": "Por reconfirmar"
+    "reconfirm": "Por reconfirmar",
+    "none_formal": "Sin acceso",
+    "exhaustedYear_formal": "Entradas gratis con {{program}} agotadas este año: ahora se paga",
+    "exhaustedQuarter_formal": "Entradas gratis con {{program}} agotadas este trimestre: ahora se paga"
   },
   "lounge": {
     "area": {
@@ -115,7 +129,8 @@
       "review": "Reseña",
       "maps": "Mapa y reseñas",
       "booking": "Comprar la entrada"
-    }
+    },
+    "accessTitle_formal": "Cómo entra"
   },
   "wallet": {
     "title": "Tu cartera",
@@ -147,8 +162,15 @@
       "error": {
         "network": "No se pueden consultar los check-ins verificados: uso tu recuento.",
         "notAvailable": "Check-ins verificados no disponibles: uso tu recuento.",
-        "generic": "No se han podido leer los check-ins verificados: uso tu recuento."
-      }
+        "generic": "No se han podido leer los check-ins verificados: uso tu recuento.",
+        "network_formal": "No se pueden consultar los check-ins verificados: uso su recuento.",
+        "notAvailable_formal": "Check-ins verificados no disponibles: uso su recuento.",
+        "generic_formal": "No se han podido leer los check-ins verificados: uso su recuento."
+      },
+      "more_formal": "Añada una entrada usada",
+      "less_formal": "Quite una entrada usada",
+      "verified_formal": "También contamos sus check-ins verificados.",
+      "local_formal": "Las cuenta usted: el número se queda en este teléfono."
     },
     "status": {
       "to_reconfirm": "Por reconfirmar",
@@ -172,22 +194,31 @@
       "save": "Añadir a la cartera",
       "remove": "Quitar tarjeta",
       "limit": "Puedes añadir hasta {{count}} tarjetas.",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "intro_formal": "Elija la red a la que da acceso su tarjeta y cuántas entradas gratis incluye su banco.",
+      "limit_formal": "Puede añadir hasta {{count}} tarjetas."
     },
     "circuit": {
       "title": "Mi red",
       "hint": "Si tienes varias tarjetas equivalentes, elige cuál contar primero: las salas que abren varias siguen tu elección.",
       "left": "Quedan {{left}} de {{total}} entradas gratis",
-      "none": "Añade una tarjeta para elegir tu red."
+      "none": "Añade una tarjeta para elegir tu red.",
+      "hint_formal": "Si tiene varias tarjetas equivalentes, elija cuál contar primero: las salas que abren varias siguen su elección.",
+      "none_formal": "Añada una tarjeta para elegir su red."
     },
     "network": {
       "priority_pass": "Priority Pass",
       "loungekey": "LoungeKey",
       "dragonpass": "DragonPass"
-    }
+    },
+    "title_formal": "Su cartera",
+    "intro_formal": "Seleccione lo que tiene: tarjetas, cuentas, membresías, estatus."
   },
   "language": {
-    "title": "Idioma"
+    "title": "Idioma",
+    "formality": "Trato",
+    "informal": "Tú",
+    "formal": "Usted"
   },
   "checkin": {
     "title": "Estoy en la sala VIP",
@@ -212,8 +243,17 @@
       "permission": "Se necesita el permiso de ubicación para verificar que estás en el aeropuerto.",
       "position": "No puedo leer tu ubicación. Inténtalo de nuevo en un momento.",
       "network": "Sin conexión: inténtalo de nuevo en un momento.",
-      "generic": "Algo ha fallado. Inténtalo de nuevo."
-    }
+      "generic": "Algo ha fallado. Inténtalo de nuevo.",
+      "permission_formal": "Se necesita el permiso de ubicación para verificar que está en el aeropuerto.",
+      "position_formal": "No puedo leer su ubicación. Inténtelo de nuevo en un momento.",
+      "network_formal": "Sin conexión: inténtelo de nuevo en un momento.",
+      "generic_formal": "Algo ha fallado. Inténtelo de nuevo."
+    },
+    "privacy_formal": "La ubicación solo sirve para verificar que está en el aeropuerto y no se guarda.",
+    "done_formal": "Está en la sala: ya puede votar",
+    "far_formal": "Está a {{km}} km del aeropuerto: el check-in funciona dentro de 6 km",
+    "farNoKm_formal": "Está demasiado lejos del aeropuerto: el check-in funciona dentro de 6 km",
+    "duplicate_formal": "Ya hizo el check-in aquí en las últimas 2 horas"
   },
   "account": {
     "title": "Cuenta",
@@ -229,15 +269,21 @@
       "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
       "network": "Sin conexión o conexión inestable. Inténtalo de nuevo.",
       "unknown": "Algo ha salido mal. Inténtalo de nuevo.",
-      "notAvailable": "Función aún no activa en el servidor."
+      "notAvailable": "Función aún no activa en el servidor.",
+      "invalidCode_formal": "Código no válido o caducado. Compruébelo e inténtelo de nuevo, o solicite uno nuevo.",
+      "rateLimited_formal": "Demasiados intentos. Inténtelo de nuevo en unos minutos.",
+      "network_formal": "Sin conexión o conexión inestable. Inténtelo de nuevo.",
+      "unknown_formal": "Algo ha salido mal. Inténtelo de nuevo."
     },
     "nicknameError": {
       "length": "El apodo debe tener entre 3 y 20 caracteres.",
       "chars": "Usa solo letras, números, punto, guion y guion bajo.",
-      "reserved": "Este apodo no está disponible."
+      "reserved": "Este apodo no está disponible.",
+      "chars_formal": "Use solo letras, números, punto, guion y guion bajo."
     },
     "emailError": {
-      "invalid": "Introduce un correo electrónico válido."
+      "invalid": "Introduce un correo electrónico válido.",
+      "invalid_formal": "Introduzca un correo electrónico válido."
     },
     "sendCode": "Enviar el código",
     "codeTitle": "Introduce el código",
@@ -258,7 +304,14 @@
     "changeName": "Cambiar nombre",
     "saveName": "Guardar",
     "cancel": "Cancelar",
-    "nameSaved": "Nombre actualizado."
+    "nameSaved": "Nombre actualizado.",
+    "codeTitle_formal": "Introduzca el código",
+    "codeSentSignIn_formal": "Si la dirección está registrada, le hemos enviado un código. Escríbalo aquí en menos de una hora.",
+    "codeSentSignUp_formal": "Le hemos enviado un código por correo. Escríbalo aquí en menos de una hora.",
+    "codeResent_formal": "Código reenviado. Revise también el spam.",
+    "noAccount_formal": "¿No tiene cuenta? Regístrese",
+    "deleteBody_formal": "Se eliminarán su cuenta, su nombre público, sus votos, comentarios y check-ins. No se puede deshacer.",
+    "publicNotice_formal": "Su nombre, valoraciones y comentarios son públicos."
   },
   "community": {
     "title": "Valoraciones y comentarios",
@@ -288,7 +341,11 @@
       "generic": "Algo ha fallado. Inténtalo de nuevo: el texto no se ha perdido.",
       "reasonTooLong": "El motivo puede tener como máximo {{max}} caracteres.",
       "networkAction": "Sin conexión: inténtalo de nuevo en un momento.",
-      "genericAction": "Algo ha fallado. Inténtalo de nuevo."
+      "genericAction": "Algo ha fallado. Inténtalo de nuevo.",
+      "network_formal": "Sin conexión: inténtelo de nuevo en un momento. El texto no se ha perdido.",
+      "generic_formal": "Algo ha fallado. Inténtelo de nuevo: el texto no se ha perdido.",
+      "networkAction_formal": "Sin conexión: inténtelo de nuevo en un momento.",
+      "genericAction_formal": "Algo ha fallado. Inténtelo de nuevo."
     },
     "report": "Denunciar",
     "reported": "Denunciado",
@@ -314,8 +371,24 @@
       "verifying": "Verificando la ubicación…",
       "needsPosition": "Al publicar comprobamos que estás en la sala: hace falta la ubicación, que no se guarda.",
       "afterCheckinNetwork": "Check-in hecho, pero la valoración no se envió: sin conexión. Inténtalo de nuevo: el check-in no se repetirá.",
-      "afterCheckinGeneric": "Check-in hecho, pero la valoración no se guardó. Inténtalo de nuevo: el check-in no se repetirá."
-    }
+      "afterCheckinGeneric": "Check-in hecho, pero la valoración no se guardó. Inténtalo de nuevo: el check-in no se repetirá.",
+      "needsPosition_formal": "Al publicar comprobamos que está en la sala: hace falta la ubicación, que no se guarda.",
+      "afterCheckinNetwork_formal": "Check-in hecho, pero la valoración no se envió: sin conexión. Inténtelo de nuevo: el check-in no se repetirá.",
+      "afterCheckinGeneric_formal": "Check-in hecho, pero la valoración no se guardó. Inténtelo de nuevo: el check-in no se repetirá."
+    },
+    "signInToVote_formal": "Inicie sesión para valorar",
+    "needCheckin_formal": "Haga primero el check-in para valorar",
+    "yourRating_formal": "Su valoración",
+    "commentPlaceholder_formal": "Escriba un comentario (opcional)",
+    "publicNotice_formal": "Su nombre, valoración y comentario serán públicos.",
+    "thanks_formal": "Gracias, valoración publicada",
+    "you_formal": "Usted",
+    "reportBody_formal": "Si este comentario le parece ofensivo o inapropiado, avísenos y lo revisaremos.",
+    "reportReasonPlaceholder_formal": "Cuéntenos brevemente qué ocurre",
+    "deleteTitle_formal": "¿Eliminar su valoración?",
+    "deleteBody_formal": "Se eliminarán su valoración y su comentario. Podrá volver a valorar más adelante.",
+    "inReview_formal": "Su valoración está en revisión",
+    "inReviewBody_formal": "Por ahora no es visible para los demás y no se puede editar. Puede eliminarla."
   },
   "admin": {
     "title": "Panel de administración",
@@ -472,6 +545,7 @@
   "legal": {
     "privacy": "Privacidad",
     "terms": "Términos",
-    "signUpLead": "Al registrarte aceptas la Privacidad y los Términos."
+    "signUpLead": "Al registrarte aceptas la Privacidad y los Términos.",
+    "signUpLead_formal": "Al registrarse acepta la Privacidad y los Términos."
   }
 }

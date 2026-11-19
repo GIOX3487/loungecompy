@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { LANGUAGES, setLanguage } from '@/i18n';
+import { isFormal, LANGUAGES, setFormal, setLanguage, supportsFormality } from '@/i18n';
 import { colors, radius, space } from '@/theme/tokens';
 import { Sheet, Text } from './ui';
 
@@ -51,6 +51,31 @@ export function LanguageButton() {
             );
           })}
         </View>
+        {supportsFormality(i18n.language) && (
+          <View style={{ marginTop: space.lg }}>
+            <Text variant="label" muted>
+              {t('language.formality')}
+            </Text>
+            <View style={styles.formality} accessibilityRole="radiogroup">
+              {([false, true] as const).map((formal) => {
+                const selected = isFormal(i18n.language) === formal;
+                const label = t(formal ? 'language.formal' : 'language.informal');
+                return (
+                  <Pressable
+                    key={String(formal)}
+                    onPress={() => setFormal(i18n.language, formal)}
+                    accessibilityRole="radio"
+                    accessibilityLabel={label}
+                    accessibilityState={{ checked: selected }}
+                    style={({ pressed }) => [styles.formalChoice, selected && { borderColor: colors.gold }, pressed && { opacity: 0.7 }]}
+                  >
+                    <Text style={{ fontSize: 15, color: selected ? colors.gold : colors.navy }}>{label}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        )}
       </Sheet>
     </>
   );
@@ -66,6 +91,16 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border,
+  },
+  formality: { flexDirection: 'row', gap: 8, marginTop: space.sm },
+  formalChoice: {
+    flex: 1,
+    minHeight: 48,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   option: {
     flexDirection: 'row',

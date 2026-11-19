@@ -16,8 +16,8 @@
     "useLocation": "Utiliser ma position",
     "locating": "Recherche de l'aéroport le plus proche…",
     "nearest": "Le plus proche : {{name}} · {{km}} km",
-    "locationDenied": "Localisation refusée. Saisissez l'aéroport.",
-    "locationError": "Impossible d'obtenir votre position.",
+    "locationDenied": "Localisation refusée. Saisis l'aéroport.",
+    "locationError": "Impossible d'obtenir ta position.",
     "recent": "Recherches récentes",
     "results": "Aéroports",
     "pilotAirports": "Aéroports",
@@ -25,7 +25,13 @@
     "title1": "Où tu entres.",
     "title2": "Ce que tu trouves.",
     "titleEm": "Ce que",
-    "footer": "Chaque prix et règle d'accès indique sa source et sa date de vérification."
+    "footer": "Chaque prix et règle d'accès indique sa source et sa date de vérification.",
+    "subtitle_formal": "Choisissez l'aéroport : nous vous disons quels salons vous ouvrent leurs portes avec ce que vous avez en poche.",
+    "locationDenied_formal": "Localisation refusée. Saisissez l'aéroport.",
+    "locationError_formal": "Impossible d'obtenir votre position.",
+    "noResults_formal": "Aucun aéroport trouvé. Essayez le nom de la ville ou le code IATA.",
+    "title1_formal": "Où vous entrez.",
+    "title2_formal": "Ce que vous trouvez."
   },
   "airport": {
     "lounges": "Salons",
@@ -48,7 +54,12 @@
     "loungeCount_other": "{{count}} salons",
     "legendFree": "gratuit",
     "legendPaid": "tu paies",
-    "legendNo": "non"
+    "legendNo": "non",
+    "walletHint_formal": "Cartes, comptes, abonnements : nous calculons où vous entrez gratuitement.",
+    "walletCta_formal": "Dites-nous ce que vous avez en poche",
+    "aiLabel_formal": "De quoi avez-vous besoin ?",
+    "aiNoMatch_formal": "Je n’ai rien reconnu : essayez « gratuit », « Schengen » ou « côté piste », ou utilisez les Filtres.",
+    "legendPaid_formal": "vous payez"
   },
   "filter": {
     "label": "Filtres",
@@ -80,7 +91,10 @@
     "exhaustedYear": "Entrées gratuites avec {{program}} épuisées pour cette année : désormais payant",
     "exhaustedQuarter": "Entrées gratuites avec {{program}} épuisées pour ce trimestre : désormais payant",
     "exhaustedZero": "{{program}} n'inclut aucune entrée gratuite : chaque entrée est payante",
-    "reconfirm": "À reconfirmer"
+    "reconfirm": "À reconfirmer",
+    "none_formal": "Pas d'accès",
+    "exhaustedYear_formal": "Entrées gratuites avec {{program}} épuisées pour cette année : désormais payant",
+    "exhaustedQuarter_formal": "Entrées gratuites avec {{program}} épuisées pour ce trimestre : désormais payant"
   },
   "lounge": {
     "area": {
@@ -115,11 +129,12 @@
       "review": "Avis",
       "maps": "Carte et avis",
       "booking": "Acheter l'entrée"
-    }
+    },
+    "accessTitle_formal": "Comment entrer"
   },
   "wallet": {
-    "title": "Votre portefeuille",
-    "intro": "Sélectionnez ce que vous avez : cartes, comptes, abonnements, statuts.",
+    "title": "Ton portefeuille",
+    "intro": "Sélectionne ce que tu as : cartes, comptes, abonnements, statuts.",
     "localNotice": "Ça reste uniquement sur ce téléphone. Aucun compte, rien n'arrive sur nos serveurs.",
     "selected_one": "{{count}} sélectionné",
     "selected_other": "{{count}} sélectionnés",
@@ -147,8 +162,15 @@
       "error": {
         "network": "Check-ins vérifiés injoignables : on utilise ton décompte.",
         "notAvailable": "Check-ins vérifiés indisponibles : on utilise ton décompte.",
-        "generic": "Check-ins vérifiés illisibles : on utilise ton décompte."
-      }
+        "generic": "Check-ins vérifiés illisibles : on utilise ton décompte.",
+        "network_formal": "Check-ins vérifiés injoignables : nous utilisons votre décompte.",
+        "notAvailable_formal": "Check-ins vérifiés indisponibles : nous utilisons votre décompte.",
+        "generic_formal": "Check-ins vérifiés illisibles : nous utilisons votre décompte."
+      },
+      "more_formal": "Ajouter une entrée utilisée",
+      "less_formal": "Retirer une entrée utilisée",
+      "verified_formal": "Nous comptons aussi vos check-ins vérifiés.",
+      "local_formal": "Vous les comptez vous-même : le nombre reste sur ce téléphone."
     },
     "status": {
       "to_reconfirm": "À reconfirmer",
@@ -172,22 +194,31 @@
       "save": "Ajouter au portefeuille",
       "remove": "Retirer la carte",
       "limit": "Tu peux ajouter jusqu'à {{count}} cartes.",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "intro_formal": "Choisissez le réseau auquel votre carte donne accès et combien d'entrées gratuites votre banque inclut.",
+      "limit_formal": "Vous pouvez ajouter jusqu'à {{count}} cartes."
     },
     "circuit": {
       "title": "Mon réseau",
       "hint": "Si tu as plusieurs cartes équivalentes, choisis laquelle compter en premier : les salons que plusieurs d'entre elles ouvrent suivent ton choix.",
       "left": "{{left}} sur {{total}} entrées gratuites restantes",
-      "none": "Ajoute une carte pour choisir ton réseau."
+      "none": "Ajoute une carte pour choisir ton réseau.",
+      "hint_formal": "Si vous avez plusieurs cartes équivalentes, choisissez laquelle compter en premier : les salons que plusieurs d'entre elles ouvrent suivent votre choix.",
+      "none_formal": "Ajoutez une carte pour choisir votre réseau."
     },
     "network": {
       "priority_pass": "Priority Pass",
       "loungekey": "LoungeKey",
       "dragonpass": "DragonPass"
-    }
+    },
+    "title_formal": "Votre portefeuille",
+    "intro_formal": "Sélectionnez ce que vous avez : cartes, comptes, abonnements, statuts."
   },
   "language": {
-    "title": "Langue"
+    "title": "Langue",
+    "formality": "Forme d'adresse",
+    "informal": "Tu",
+    "formal": "Vous"
   },
   "checkin": {
     "title": "Je suis au salon",
@@ -197,23 +228,32 @@
       "normal": "Normal",
       "full": "Plein"
     },
-    "privacy": "La position sert uniquement à vérifier que vous êtes à l'aéroport et n'est pas enregistrée.",
+    "privacy": "La position sert uniquement à vérifier que tu es à l'aéroport et n'est pas enregistrée.",
     "confirm": "Confirmer le check-in",
     "checking": "Vérification…",
     "cta": "Je suis au salon",
-    "done": "Vous êtes au salon : vous pouvez maintenant voter",
+    "done": "Tu es au salon : tu peux maintenant voter",
     "unavailableLounge": "Pas encore disponible pour ce salon",
     "ok": "Check-in enregistré",
     "okUnverified": "Check-in enregistré, position non vérifiée (admin)",
-    "far": "Vous êtes à {{km}} km de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
-    "farNoKm": "Vous êtes trop loin de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
-    "duplicate": "Vous avez déjà fait le check-in ici ces 2 dernières heures",
+    "far": "Tu es à {{km}} km de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
+    "farNoKm": "Tu es trop loin de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
+    "duplicate": "Tu as déjà fait le check-in ici ces 2 dernières heures",
     "error": {
-      "permission": "L'autorisation de localisation est nécessaire pour vérifier que vous êtes à l'aéroport.",
-      "position": "Impossible de lire votre position. Réessayez dans un instant.",
-      "network": "Pas de connexion : réessayez dans un instant.",
-      "generic": "Une erreur s'est produite. Réessayez."
-    }
+      "permission": "L'autorisation de localisation est nécessaire pour vérifier que tu es à l'aéroport.",
+      "position": "Impossible de lire ta position. Réessaie dans un instant.",
+      "network": "Pas de connexion : réessaie dans un instant.",
+      "generic": "Une erreur s'est produite. Réessaie.",
+      "permission_formal": "L'autorisation de localisation est nécessaire pour vérifier que vous êtes à l'aéroport.",
+      "position_formal": "Impossible de lire votre position. Réessayez dans un instant.",
+      "network_formal": "Pas de connexion : réessayez dans un instant.",
+      "generic_formal": "Une erreur s'est produite. Réessayez."
+    },
+    "privacy_formal": "La position sert uniquement à vérifier que vous êtes à l'aéroport et n'est pas enregistrée.",
+    "done_formal": "Vous êtes au salon : vous pouvez maintenant voter",
+    "far_formal": "Vous êtes à {{km}} km de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
+    "farNoKm_formal": "Vous êtes trop loin de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
+    "duplicate_formal": "Vous avez déjà fait le check-in ici ces 2 dernières heures"
   },
   "account": {
     "title": "Compte",
@@ -221,35 +261,41 @@
     "signUp": "S'inscrire",
     "email": "E-mail",
     "nickname": "Pseudo",
-    "publicNotice": "Votre nom, vos notes et vos commentaires sont publics.",
+    "publicNotice": "Ton nom, tes notes et tes commentaires sont publics.",
     "signOut": "Se déconnecter",
     "unavailable": "La communauté n'est pas encore active sur cette installation",
     "error": {
-      "invalidCode": "Code non valide ou expiré. Vérifiez-le et réessayez, ou demandez-en un nouveau.",
-      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
-      "network": "Connexion absente ou instable. Réessayez.",
-      "unknown": "Une erreur s'est produite. Réessayez.",
-      "notAvailable": "Fonction pas encore active sur le serveur."
+      "invalidCode": "Code non valide ou expiré. Vérifie-le et réessaie, ou demandes-en un nouveau.",
+      "rateLimited": "Trop de tentatives. Réessaie dans quelques minutes.",
+      "network": "Connexion absente ou instable. Réessaie.",
+      "unknown": "Une erreur s'est produite. Réessaie.",
+      "notAvailable": "Fonction pas encore active sur le serveur.",
+      "invalidCode_formal": "Code non valide ou expiré. Vérifiez-le et réessayez, ou demandez-en un nouveau.",
+      "rateLimited_formal": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "network_formal": "Connexion absente ou instable. Réessayez.",
+      "unknown_formal": "Une erreur s'est produite. Réessayez."
     },
     "nicknameError": {
       "length": "Le pseudo doit comporter de 3 à 20 caractères.",
-      "chars": "Utilisez uniquement des lettres, chiffres, point, tiret et tiret bas.",
-      "reserved": "Ce pseudo n'est pas disponible."
+      "chars": "Utilise uniquement des lettres, chiffres, point, tiret et tiret bas.",
+      "reserved": "Ce pseudo n'est pas disponible.",
+      "chars_formal": "Utilisez uniquement des lettres, chiffres, point, tiret et tiret bas."
     },
     "emailError": {
-      "invalid": "Saisissez une adresse e-mail valide."
+      "invalid": "Saisis une adresse e-mail valide.",
+      "invalid_formal": "Saisissez une adresse e-mail valide."
     },
     "sendCode": "Envoyer le code",
-    "codeTitle": "Saisissez le code",
-    "codeSentSignIn": "Si l'adresse est enregistrée, nous vous avons envoyé un code. Saisissez-le ici dans l'heure.",
-    "codeSentSignUp": "Nous vous avons envoyé un code par e-mail. Saisissez-le ici dans l'heure.",
+    "codeTitle": "Saisis le code",
+    "codeSentSignIn": "Si l'adresse est enregistrée, nous t'avons envoyé un code. Saisis-le ici dans l'heure.",
+    "codeSentSignUp": "Nous t'avons envoyé un code par e-mail. Saisis-le ici dans l'heure.",
     "codeLabel": "Code",
     "codeConfirm": "Confirmer",
     "codeResend": "Renvoyer le code",
     "codeResendIn": "Renvoyer le code dans {{seconds}} s",
-    "codeResent": "Code renvoyé. Vérifiez aussi vos spams.",
+    "codeResent": "Code renvoyé. Vérifie aussi tes spams.",
     "codeChangeEmail": "Changer d'adresse",
-    "noAccount": "Pas encore de compte ? Inscrivez-vous",
+    "noAccount": "Pas encore de compte ? Inscris-toi",
     "deleteAccount": "Supprimer le compte",
     "deleteTitle": "Supprimer le compte ?",
     "deleteBody": "Ton compte, ton nom public, tes votes, commentaires et check-ins seront supprimés. Cette action est irréversible.",
@@ -258,44 +304,55 @@
     "changeName": "Changer de nom",
     "saveName": "Enregistrer",
     "cancel": "Annuler",
-    "nameSaved": "Nom mis à jour."
+    "nameSaved": "Nom mis à jour.",
+    "codeTitle_formal": "Saisissez le code",
+    "codeSentSignIn_formal": "Si l'adresse est enregistrée, nous vous avons envoyé un code. Saisissez-le ici dans l'heure.",
+    "codeSentSignUp_formal": "Nous vous avons envoyé un code par e-mail. Saisissez-le ici dans l'heure.",
+    "codeResent_formal": "Code renvoyé. Vérifiez aussi vos spams.",
+    "noAccount_formal": "Pas encore de compte ? Inscrivez-vous",
+    "deleteBody_formal": "Votre compte, votre nom public, vos votes, commentaires et check-ins seront supprimés. Cette action est irréversible.",
+    "publicNotice_formal": "Votre nom, vos notes et vos commentaires sont publics."
   },
   "community": {
     "title": "Notes et commentaires",
     "noRatings": "Aucune note pour le moment",
-    "signInToVote": "Connectez-vous pour noter",
-    "needCheckin": "Faites d'abord le check-in pour noter",
-    "yourRating": "Votre note",
-    "commentPlaceholder": "Écrivez un commentaire (facultatif)",
+    "signInToVote": "Connecte-toi pour noter",
+    "needCheckin": "Fais d'abord le check-in pour noter",
+    "yourRating": "Ta note",
+    "commentPlaceholder": "Écris un commentaire (facultatif)",
     "publish": "Publier",
     "update": "Mettre à jour",
     "publishing": "Envoi…",
     "charCount": "{{n}}/{{max}}",
     "showMore": "Afficher plus",
     "noComments": "Aucun commentaire pour le moment",
-    "thanks": "Merci, votre note est publiée",
+    "thanks": "Merci, ta note est publiée",
     "anonymous": "Anonyme",
     "retry": "Réessayer",
     "loadError": "Impossible de charger les données.",
     "ofFive": "{{n}} sur 5",
     "loading": "Chargement…",
-    "publicNotice": "Votre nom, votre note et votre commentaire seront publics.",
+    "publicNotice": "Ton nom, ta note et ton commentaire seront publics.",
     "ratingCount_one": "{{count}} note",
     "ratingCount_other": "{{count}} notes",
     "error": {
       "tooLong": "Le commentaire peut contenir au maximum {{max}} caractères.",
-      "network": "Pas de connexion : réessayez dans un instant. Votre texte n'est pas perdu.",
-      "generic": "Un problème est survenu. Réessayez : votre texte n'est pas perdu.",
+      "network": "Pas de connexion : réessaie dans un instant. Ton texte n'est pas perdu.",
+      "generic": "Un problème est survenu. Réessaie : ton texte n'est pas perdu.",
       "reasonTooLong": "Le motif peut contenir au maximum {{max}} caractères.",
-      "networkAction": "Pas de connexion : réessayez dans un instant.",
-      "genericAction": "Un problème est survenu. Réessayez."
+      "networkAction": "Pas de connexion : réessaie dans un instant.",
+      "genericAction": "Un problème est survenu. Réessaie.",
+      "network_formal": "Pas de connexion : réessayez dans un instant. Votre texte n'est pas perdu.",
+      "generic_formal": "Un problème est survenu. Réessayez : votre texte n'est pas perdu.",
+      "networkAction_formal": "Pas de connexion : réessayez dans un instant.",
+      "genericAction_formal": "Un problème est survenu. Réessayez."
     },
     "report": "Signaler",
     "reported": "Signalé",
     "reportTitle": "Signaler ce commentaire",
-    "reportBody": "Si ce commentaire vous semble offensant ou déplacé, signalez-le-nous : nous le vérifierons.",
+    "reportBody": "Si ce commentaire te semble offensant ou déplacé, signale-le-nous : nous le vérifierons.",
     "reportReason": "Motif (facultatif)",
-    "reportReasonPlaceholder": "Dites-nous brièvement ce qui ne va pas",
+    "reportReasonPlaceholder": "Dis-nous brièvement ce qui ne va pas",
     "reportSend": "Envoyer le signalement",
     "reportSending": "Envoi…",
     "reportThanks": "Merci, nous allons le vérifier",
@@ -303,19 +360,35 @@
     "cancel": "Annuler",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "deleteTitle": "Supprimer votre note ?",
-    "deleteBody": "Votre note et votre commentaire seront retirés. Vous pourrez noter à nouveau plus tard.",
+    "deleteTitle": "Supprimer ta note ?",
+    "deleteBody": "Ta note et ton commentaire seront retirés. Tu pourras noter à nouveau plus tard.",
     "deleteConfirm": "Supprimer la note",
     "deleting": "Suppression…",
-    "you": "Vous",
-    "inReview": "Votre note est en cours de vérification",
-    "inReviewBody": "Elle n'est pas visible par les autres pour le moment et ne peut pas être modifiée. Vous pouvez la supprimer.",
+    "you": "Toi",
+    "inReview": "Ta note est en cours de vérification",
+    "inReviewBody": "Elle n'est pas visible par les autres pour le moment et ne peut pas être modifiée. Tu peux la supprimer.",
     "publishFlow": {
       "verifying": "Vérification de la position…",
-      "needsPosition": "En publiant, nous vérifions que vous êtes dans le salon : la position est nécessaire et n'est pas enregistrée.",
-      "afterCheckinNetwork": "Check-in effectué, mais la note n'a pas été envoyée : pas de connexion. Réessayez : le check-in ne sera pas répété.",
-      "afterCheckinGeneric": "Check-in effectué, mais la note n'a pas été enregistrée. Réessayez : le check-in ne sera pas répété."
-    }
+      "needsPosition": "En publiant, nous vérifions que tu es dans le salon : la position est nécessaire et n'est pas enregistrée.",
+      "afterCheckinNetwork": "Check-in effectué, mais la note n'a pas été envoyée : pas de connexion. Réessaie : le check-in ne sera pas répété.",
+      "afterCheckinGeneric": "Check-in effectué, mais la note n'a pas été enregistrée. Réessaie : le check-in ne sera pas répété.",
+      "needsPosition_formal": "En publiant, nous vérifions que vous êtes dans le salon : la position est nécessaire et n'est pas enregistrée.",
+      "afterCheckinNetwork_formal": "Check-in effectué, mais la note n'a pas été envoyée : pas de connexion. Réessayez : le check-in ne sera pas répété.",
+      "afterCheckinGeneric_formal": "Check-in effectué, mais la note n'a pas été enregistrée. Réessayez : le check-in ne sera pas répété."
+    },
+    "signInToVote_formal": "Connectez-vous pour noter",
+    "needCheckin_formal": "Faites d'abord le check-in pour noter",
+    "yourRating_formal": "Votre note",
+    "commentPlaceholder_formal": "Écrivez un commentaire (facultatif)",
+    "publicNotice_formal": "Votre nom, votre note et votre commentaire seront publics.",
+    "thanks_formal": "Merci, votre note est publiée",
+    "you_formal": "Vous",
+    "reportBody_formal": "Si ce commentaire vous semble offensant ou déplacé, signalez-le-nous : nous le vérifierons.",
+    "reportReasonPlaceholder_formal": "Dites-nous brièvement ce qui ne va pas",
+    "deleteTitle_formal": "Supprimer votre note ?",
+    "deleteBody_formal": "Votre note et votre commentaire seront retirés. Vous pourrez noter à nouveau plus tard.",
+    "inReview_formal": "Votre note est en cours de vérification",
+    "inReviewBody_formal": "Elle n'est pas visible par les autres pour le moment et ne peut pas être modifiée. Vous pouvez la supprimer."
   },
   "admin": {
     "title": "Panneau admin",
@@ -472,6 +545,7 @@
   "legal": {
     "privacy": "Confidentialité",
     "terms": "Conditions",
-    "signUpLead": "En vous inscrivant, vous acceptez la Confidentialité et les Conditions."
+    "signUpLead": "En t'inscrivant, tu acceptes la Confidentialité et les Conditions.",
+    "signUpLead_formal": "En vous inscrivant, vous acceptez la Confidentialité et les Conditions."
   }
 }
