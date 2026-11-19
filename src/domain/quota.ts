@@ -14,6 +14,11 @@ export interface QuotaSpec {
 
 export const MAX_COUNTER = 99;
 
+/** Giorno `YYYY-MM-DD` nel fuso locale (non UTC: a cavallo di mezzanotte il periodo della quota non deve sbagliare). */
+export function localDay(d: Date = new Date()): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})/;
 
 function parse(day: string): { y: number; m: number } | null {

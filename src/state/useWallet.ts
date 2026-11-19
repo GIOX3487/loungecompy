@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { getMyYearVisits } from '@/data/quota';
 import { programCatalog } from '@/data/repository';
 import type { WalletState } from '@/domain/access';
+import { localDay } from '@/domain/quota';
 import type { Program } from '@/domain/types';
 import { buildWalletState, customCardToProgram, resolvePrimary } from '@/domain/walletPrograms';
 import type { VisitsErrorCode, YearVisits } from '@/domain/yearVisits';
@@ -41,7 +42,7 @@ export function useWallet(): {
 
   const current = uid && loaded?.uid === uid ? loaded : null;
   const catalog = programCatalog();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = localDay();
   const primaryId = resolvePrimary(walletIds, catalog, customCards, chosen);
   const wallet = useMemo(
     () => buildWalletState({ walletIds, catalog, custom: customCards, counters, verified: current?.visits ?? null, primaryId, today }),
