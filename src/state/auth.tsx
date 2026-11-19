@@ -4,10 +4,17 @@
  * Senza Supabase configurato (`!communityAvailable`) resta sempre `out` e le azioni lanciano 'unknown'.
  * Le azioni lanciano `Error` il cui `message` è un `AuthErrorCode`: mai testi del server, mai dati personali.
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { validateEmail, validateNickname } from '@/domain/community';
-import { codeRequestOutcome, mapAuthError, type AuthErrorCode } from '@/lib/authErrors';
+import {
+  codeRequestOutcome,
+  mapAuthError,
+  mapDeleteAccountError,
+  mapSignOutError,
+  type AuthErrorCode,
+} from '@/lib/authErrors';
 import { normalizeOtp, otpRequestOptions, validateOtp } from '@/lib/otp';
+import { displayNameToSync } from '@/lib/profileName';
 import { communityAvailable, supabase } from '@/lib/supabase';
 
 type Status = 'loading' | 'out' | 'in';
@@ -28,9 +35,20 @@ interface AuthState {
    * altro errore sono neutri); lancia 'nicknameInvalid' se il nome non è valido (registrazione); 'unknown' senza backend.
    */
   requestCode: (email: string, mode: CodeMode, nickname?: string) => Promise<void>;
-  /** Verifica il codice: a successo la sessione arriva da `onAuthStateChange`. Errori: invalidCode, rateLimited, network, unknown. */
-  verifyCode: (email: string, code: string) => Promise<void>;
+  /**
+   * Verifica il codice: a successo la sessione arriva da `onAuthStateChange`. Errori: invalidCode, rateLimited, network, unknown.
+   * In registrazione si passa il nome digitato: se il profilo ha un nome diverso (scelto dal trigger) lo si allinea.
+   */
+  verifyCode: (email: string, code: string, nickname?: string) => Promise<void>;
+  /** Errori: solo 'network' o 'unknown'. */
   signOut: () => Promise<void>;
+  /** Cambia il proprio nome pubblico (3–20 caratteri). Errori: nicknameInvalid, network, unknown. */
+  updateNickname: (nickname: string) => Promise<void>;
+  /**
+   * Elimina l'account chiamando `delete_my_account` sul server, poi esce in locale.
+   * Errori: 'network', 'notAvailable' (funzione assente sul server), 'unknown'.
+   */
+  deleteAccount: () => Promise<void>;
 }
 
 const Ctx = createContext<AuthState | null>(null);
@@ -77,27 +95,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Nome pubblico e ruolo dal profilo (colonne esplicite, mai `*`).
+  // Nome pubblico e ruolo dal profilo (colonne esplicite, mai `*`). Solo l'ultima richiesta applica il risultato.
+  const profileSeq = useRef(0);
+  const loadProfile = useCallback(async (id: string) => {
+    if (!supabase) return;
+    const seq = ++profileSeq.current;
+    try {
+      const { data } = await supabase.from('profiles').select('display_name, role').eq('id', id).maybeSingle();
+      if (seq !== profileSeq.current) return;
+      setNickname(typeof data?.display_name === 'string' ? data.display_name : null);
+      setIsAdmin(data?.role === 'admin');
+    } catch {
+      // il profilo resta com'è
+    }
+  }, []);
+
   useEffect(() => {
     if (!supabase || !userId) return;
-    let active = true;
-    supabase
-      .from('profiles')
-      .select('display_name, role')
-      .eq('id', userId)
-      .maybeSingle()
-      .then(
-        ({ data }) => {
-          if (!active) return;
-          setNickname(typeof data?.display_name === 'string' ? data.display_name : null);
-          setIsAdmin(data?.role === 'admin');
-        },
-        () => {},
-      );
+    void loadProfile(userId);
     return () => {
-      active = false;
+      profileSeq.current++;
     };
-  }, [userId]);
+  }, [userId, loadProfile]);
 
   const requestCode = useCallback(async (mail: string, mode: CodeMode, nick?: string) => {
     if (!supabase) return fail('unknown');
@@ -105,11 +124,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (mode === 'signUp' && validateNickname(nick ?? '') !== null) return fail('nicknameInvalid');
     // Indirizzo non valido: nessuna chiamata, esito neutro (la UI lo valida già prima).
     if (validateEmail(mail) !== null) return;
+    // Fuori dal try: un errore di configurazione (nome mancante) non deve diventare un falso «inviato».
+    const options = otpRequestOptions(mode, nick);
     try {
-      const { error } = await supabase.auth.signInWithOtp({
-        email: mail.trim(),
-        options: otpRequestOptions(mode, nick),
-      });
+      const { error } = await supabase.auth.signInWithOtp({ email: mail.trim(), options });
       if (error) throw error;
     } catch (e) {
       // Solo la rete è visibile: vedi codeRequestOutcome (anti-enumerazione).
@@ -118,19 +136,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const verifyCode = useCallback(async (mail: string, code: string) => {
+  const verifyCode = useCallback(async (mail: string, code: string, nick?: string) => {
     if (!supabase) return fail('unknown');
     const token = normalizeOtp(code);
     if (validateOtp(token) !== null || validateEmail(mail) !== null) return fail('invalidCode');
+    let verifiedId: string | null = null;
     try {
       // Solo il tipo 'email': GoTrue lo accetta anche per gli utenti non ancora confermati (il codice di
       // «Registrati» conferma l'indirizzo e collega), quindi non serve distinguere 'signup'.
-      const { error } = await supabase.auth.verifyOtp({ email: mail.trim(), token, type: 'email' });
+      const { data, error } = await supabase.auth.verifyOtp({ email: mail.trim(), token, type: 'email' });
       if (error) throw error;
+      verifiedId = data?.user?.id ?? null;
     } catch (e) {
       throw toCodeError(e);
     }
-  }, []);
+    // Registrazione: il nome pubblico è quello digitato, anche se il trigger ne ha scelto un altro.
+    // Best effort: qualunque errore qui è ignorato (il codice è già stato accettato).
+    if (nick !== undefined && verifiedId) {
+      try {
+        const { data: row } = await supabase.from('profiles').select('display_name').eq('id', verifiedId).maybeSingle();
+        const current = typeof row?.display_name === 'string' ? row.display_name : null;
+        const wanted = displayNameToSync(nick, current);
+        if (wanted) {
+          const { error } = await supabase.from('profiles').update({ display_name: wanted }).eq('id', verifiedId);
+          if (!error) await loadProfile(verifiedId);
+        }
+      } catch {
+        // ignorato di proposito
+      }
+    }
+  }, [loadProfile]);
 
   const signOut = useCallback(async () => {
     if (!supabase) return fail('unknown');
@@ -138,13 +173,58 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
     } catch (e) {
-      throw toCodeError(e);
+      throw new Error(mapSignOutError(e as { message?: string; status?: number; code?: string }));
     }
   }, []);
 
+  const updateNickname = useCallback(
+    async (name: string) => {
+      if (!supabase || !userId) return fail('unknown');
+      const nick = name.trim();
+      if (validateNickname(nick) !== null) return fail('nicknameInvalid');
+      try {
+        // `select` per accorgersi di un aggiornamento che la RLS ha scartato senza errore (0 righe).
+        const { data, error } = await supabase
+          .from('profiles')
+          .update({ display_name: nick })
+          .eq('id', userId)
+          .select('display_name');
+        if (error) throw error;
+        if (!data || data.length === 0) return fail('unknown');
+      } catch (e) {
+        if (e instanceof Error && e.message === 'unknown') throw e;
+        throw new Error(mapSignOutError(e as { message?: string; status?: number; code?: string }));
+      }
+      await loadProfile(userId);
+    },
+    [userId, loadProfile],
+  );
+
+  const deleteAccount = useCallback(async () => {
+    if (!supabase) return fail('unknown');
+    try {
+      const { error } = await supabase.rpc('delete_my_account');
+      if (error) throw error;
+    } catch (e) {
+      throw new Error(mapDeleteAccountError(e as { message?: string; status?: number; code?: string }));
+    }
+    // L'utente non esiste più: si chiude la sessione solo in locale (può fallire, il token è già invalido).
+    try {
+      await supabase.auth.signOut({ scope: 'local' });
+    } catch {
+      // tollerato
+    }
+    profileSeq.current++;
+    setUserId(null);
+    setEmail(null);
+    setNickname(null);
+    setIsAdmin(false);
+    setStatus('out');
+  }, []);
+
   const value = useMemo<AuthState>(
-    () => ({ status, userId, nickname, isAdmin, email, requestCode, verifyCode, signOut }),
-    [status, userId, nickname, isAdmin, email, requestCode, verifyCode, signOut],
+    () => ({ status, userId, nickname, isAdmin, email, requestCode, verifyCode, signOut, updateNickname, deleteAccount }),
+    [status, userId, nickname, isAdmin, email, requestCode, verifyCode, signOut, updateNickname, deleteAccount],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
