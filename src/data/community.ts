@@ -3,10 +3,8 @@ import { isRating, validateComment, type Rating } from '@/domain/community';
 import { mapDataError } from '@/domain/communityErrors';
 import { communityLoungeId, isUuid } from '@/domain/communityIds';
 import { mapCheckin, mapRating, mapStats, type RatingRow, type StatsRow } from '@/domain/communityMap';
+import { MAX_REPORT_REASON, PAGE_SIZE } from '@/domain/communityMessages';
 import type { CheckinResult, CommunityRating, Occupancy, RatingStats } from '@/domain/communityTypes';
-
-const PAGE_SIZE = 20;
-const MAX_REPORT_REASON = 500;
 
 function client() {
   if (!communityAvailable || !supabase) throw new Error('community-unavailable');

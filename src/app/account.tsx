@@ -235,9 +235,9 @@ function Guest() {
       }
     } catch (e) {
       const code = e instanceof Error ? e.message : 'unknown';
-      // I nomi pubblici non sono univoci: niente messaggio "nickname già preso".
-      const shown = code === 'nicknameTaken' || code === 'nicknameInvalid' ? 'unknown' : code;
-      setErrors({ form: t(`account.error.${shown}`) });
+      // `nicknameInvalid` arriva solo dalla validazione locale di signUp: si mostra sotto il campo nickname.
+      if (code === 'nicknameInvalid') setErrors({ nickname: t(`account.nicknameError.${validateNickname(nickname) ?? 'chars'}`) });
+      else setErrors({ form: t(`account.error.${code}`) });
       if (code === 'emailNotConfirmed') setOfferResend(true);
     } finally {
       setPassword(''); // mai lasciare la password nel campo dopo l'invio

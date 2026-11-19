@@ -1,6 +1,9 @@
 import { formatAverage } from './community.ts';
 
+/** Unica fonte di questi limiti: li usano il livello dati (`src/data/community.ts`) e i componenti. */
 export const MAX_REPORT_REASON = 500;
+/** Commenti per pagina (lettura dei voti e «Mostra altri»). */
+export const PAGE_SIZE = 20;
 
 /** Chiave i18n per un errore lanciato dalle funzioni di voto/commenti (il codice è nel messaggio). */
 export function communityErrorKey(code: string): string {

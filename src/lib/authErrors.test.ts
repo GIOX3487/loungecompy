@@ -16,22 +16,11 @@ test('mapAuthError: email non confermata, utente esistente, password debole', ()
   assert.equal(mapAuthError({ message: 'Password should be at least 6 characters' }), 'weakPassword');
 });
 
-test('mapAuthError: nickname (messaggi del trigger SQL)', () => {
-  assert.equal(mapAuthError({ message: 'nickname_taken' }), 'nicknameTaken');
-  assert.equal(
-    mapAuthError({ message: 'duplicate key value violates unique constraint "profiles_nickname_key"' }),
-    'nicknameTaken',
-  );
-  assert.equal(mapAuthError({ message: 'Database error: NICKNAME_TAKEN' }), 'nicknameTaken');
-  assert.equal(mapAuthError({ message: 'nickname_invalid' }), 'nicknameInvalid');
-  assert.equal(mapAuthError({ message: 'Database error saving new user: Nickname_Invalid' }), 'nicknameInvalid');
-});
-
 test('mapAuthError: errore generico del trigger di registrazione -> unknown (non è un nickname occupato)', () => {
   assert.equal(mapAuthError({ message: 'Database error saving new user' }), 'unknown');
   assert.equal(mapAuthError({ message: 'DATABASE ERROR SAVING NEW USER' }), 'unknown');
-  // precedenza: "nickname_invalid" è più specifico del messaggio generico
-  assert.equal(mapAuthError({ message: 'Database error saving new user: nickname_invalid' }), 'nicknameInvalid');
+  // nessun messaggio del trigger produce più un errore di nickname
+  assert.equal(mapAuthError({ message: 'Database error saving new user: nickname_invalid' }), 'unknown');
 });
 
 test('mapAuthError: rate limit', () => {
@@ -49,7 +38,7 @@ test('mapAuthError: messaggio con rete e altro -> vince la regola più specifica
     mapAuthError({ message: 'Network request failed: Invalid login credentials' }),
     'invalidCredentials',
   );
-  assert.equal(mapAuthError({ message: 'Failed to fetch (nickname_taken)' }), 'nicknameTaken');
+  assert.equal(mapAuthError({ message: 'Failed to fetch (User already registered)' }), 'userExists');
   assert.equal(mapAuthError({ message: 'network error', status: 429 }), 'rateLimited');
 });
 

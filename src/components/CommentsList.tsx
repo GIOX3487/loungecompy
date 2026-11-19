@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { getRatings } from '@/data/community';
-import { mergeComments } from '@/domain/communityMessages';
+import { mergeComments, PAGE_SIZE } from '@/domain/communityMessages';
 import type { CommunityRating } from '@/domain/communityTypes';
 import { formatDate } from '@/i18n';
 import { colors, space } from '@/theme/tokens';
@@ -11,8 +11,6 @@ import { RetryLine } from './LoadStates';
 import { PlaneRating } from './PlaneRating';
 import { ReportSheet } from './ReportSheet';
 import { Button, Text } from './ui';
-
-export const PAGE_SIZE = 20;
 
 /**
  * Elenco dei commenti con «Mostra altri» e «Segnala» (solo sui commenti altrui). Riceve la prima pagina dal genitore;
@@ -102,11 +100,6 @@ export function CommentsList({
             </Text>
           </View>
           <PlaneRating value={r.stars} size={14} />
-          {r.mine && r.hidden && (
-            <Text variant="caption" style={{ color: colors.access.unknown.fg }}>
-              {t('community.inReview')}
-            </Text>
-          )}
           {r.comment ? <Text style={{ fontSize: 15, lineHeight: 22 }}>{r.comment}</Text> : null}
           {!r.mine && (
             <Pressable

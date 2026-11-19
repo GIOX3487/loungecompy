@@ -1,12 +1,11 @@
 // Mappa gli errori di Supabase Auth in codici stabili (la UI li traduce via i18n).
-// `nicknameTaken` / `nicknameInvalid` restano nel tipo ma la UI non li mostra: sul backend esistente
-// i nomi pubblici non sono univoci.
+// `nicknameInvalid` viene solo dalla validazione locale di `signUp`: sul backend esistente i nomi pubblici
+// non sono univoci e nessun trigger li controlla.
 
 export type AuthErrorCode =
   | 'invalidCredentials'
   | 'emailNotConfirmed'
   | 'userExists'
-  | 'nicknameTaken'
   | 'nicknameInvalid'
   | 'weakPassword'
   | 'rateLimited'
@@ -23,8 +22,6 @@ export function mapAuthError(
   // Ordine = specificità decrescente: un messaggio che cita più cause (es. "Network
   // request failed: Invalid login credentials") vince la regola più specifica; rete e
   // "unknown" sono il ripiego e stanno in fondo.
-  if (message.includes('nickname_taken') || message.includes('profiles_nickname')) return 'nicknameTaken';
-  if (message.includes('nickname_invalid')) return 'nicknameInvalid';
   // Il trigger di registrazione del backend è fallito: non è un nickname occupato (i nomi non sono univoci).
   // Riconosciuto esplicitamente perché non ricada su 'network'.
   if (message.includes('database error saving new user')) return 'unknown';
