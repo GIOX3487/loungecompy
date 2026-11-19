@@ -150,7 +150,8 @@
       "year": "Entrées gratuites par an : {{count}}",
       "quarter": "Entrées gratuites par trimestre : {{count}}",
       "none": "Aucune entrée gratuite : chaque entrée est payante",
-      "noLimit": "Aucune limite indiquée dans nos données"
+      "noLimit": "Aucune limite indiquée dans nos données",
+      "quotaUnknown": "Nombre d'entrées incluses non publié : à vérifier"
     },
     "used": {
       "year": "Entrées utilisées en {{year}}",

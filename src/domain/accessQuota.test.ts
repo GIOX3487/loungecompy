@@ -66,8 +66,8 @@ test('quota esaurita ma prezzo dopo quota non noto → paid con prezzo null, mai
   assert.equal(r.quotaExhausted, true);
 });
 
-test('quota sconosciuta (null) → gratis senza limite inventato', () => {
-  const intesa: WalletProgram = { id: 'intesa', network: 'loungekey', quota: null, afterQuota: null, reconfirm: true };
+test('illimitato dichiarato (flag) → gratis senza limite né tetto inventato', () => {
+  const intesa: WalletProgram = { id: 'intesa', network: 'loungekey', quota: null, afterQuota: null, reconfirm: true, unlimited: true };
   const r = computeAccess([rule({ programId: 'loungekey' })], w([intesa], { intesa: 50 }), TODAY);
   assert.equal(r.status, 'free');
   assert.equal(r.limitedVisits, null);
@@ -151,4 +151,26 @@ test('programma bancario con network: dà accesso alle regole del network', () =
   assert.equal(r.costEur, 30);
   const other = computeAccess([rule({ programId: 'loungekey' })], w([n26]), TODAY);
   assert.equal(other.status, 'none');
+});
+
+test('quota sconosciuta (null) e da riconfermare → da verificare, mai verde', () => {
+  const intesa: WalletProgram = { id: 'intesa-exclusive', network: 'loungekey', quota: null, afterQuota: null, reconfirm: true };
+  const r = computeAccess([rule({ programId: 'loungekey' })], w([intesa]), TODAY);
+  assert.equal(r.status, 'unknown');
+  assert.equal(r.limitedVisits, null);
+  assert.equal(r.reconfirm, true);
+  assert.equal(r.viaProgramId, 'intesa-exclusive');
+});
+
+test('illimitato dichiarato con flag esplicito → resta verde', () => {
+  const ultra: WalletProgram = { id: 'revolut-ultra', network: 'loungekey', quota: null, afterQuota: null, reconfirm: false, unlimited: true };
+  assert.equal(computeAccess([rule({ programId: 'loungekey' })], w([ultra]), TODAY).status, 'free');
+  const flagged: WalletProgram = { ...ultra, reconfirm: true };
+  assert.equal(computeAccess([rule({ programId: 'loungekey' })], w([flagged]), TODAY).status, 'free');
+});
+
+test('quota sconosciuta: un altro programma con ingressi rimasti vince ancora', () => {
+  const intesa: WalletProgram = { id: 'intesa-exclusive', network: 'loungekey', quota: null, afterQuota: null, reconfirm: true };
+  const nexi: WalletProgram = { id: 'nexi', network: 'loungekey', quota: { entries: 5, period: 'year' }, afterQuota: null, reconfirm: false };
+  assert.equal(computeAccess([rule({ programId: 'loungekey' })], w([intesa, nexi]), TODAY).viaProgramId, 'nexi');
 });

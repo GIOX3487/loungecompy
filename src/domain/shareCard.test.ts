@@ -40,9 +40,9 @@ test('shareFileName: slug sicuro', () => {
 });
 
 test('shareEvent: stessa forma del vecchio sito (type, ref, user_id, lang)', () => {
-  assert.deepEqual(shareEvent('fco-5', 'uid-1', 'it-IT'), { type: 'share', ref: 'fco-5', user_id: 'uid-1', lang: 'it' });
-  assert.deepEqual(shareEvent('fco-5', null, 'en'), { type: 'share', ref: 'fco-5', user_id: null, lang: 'en' });
-  assert.equal(shareEvent('x'.repeat(300), null, 'en').ref.length, 120);
+  assert.deepEqual(shareEvent('fco-5', 'it-IT'), { type: 'share', ref: 'fco-5', user_id: null, lang: 'it' });
+  assert.deepEqual(shareEvent('fco-5', 'en'), { type: 'share', ref: 'fco-5', user_id: null, lang: 'en' });
+  assert.equal(shareEvent('x'.repeat(300), 'en').ref.length, 120);
 });
 
 test('shouldLogShare: una volta al minuto per lounge', () => {

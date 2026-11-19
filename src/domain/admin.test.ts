@@ -154,3 +154,12 @@ test('mapPhoto, mapUser, mapAdminRow, mapLogRow', () => {
   });
   assert.equal(mapLogRow({ created_at: 't' }), null);
 });
+
+test('buildLoungePatch: nei campi fonte uno schema diverso da http(s) è rifiutato', () => {
+  for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'ftp://x.it', ' JavaScript:x']) {
+    assert.deepEqual(buildLoungePatch(base, { ...base, src_a: bad }), { ok: false, field: 'src_a', error: 'invalid' }, bad);
+  }
+  for (const ok of ['https://aeroporto.it/lounge', 'http://a.it', 'sito ufficiale', 'sito ADR']) {
+    assert.equal(buildLoungePatch(base, { ...base, src_s: ok }).ok, true, ok);
+  }
+});

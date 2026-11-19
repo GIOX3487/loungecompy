@@ -97,3 +97,10 @@ test('circuito: scelta non più nel wallet → primo con quota, altrimenti primo
   assert.equal(resolvePrimary(['diners-club'], catalog, [], null), 'diners-club');
   assert.equal(resolvePrimary([], catalog, [], 'x'), null);
 });
+
+test('toWalletProgram: il flag unlimited passa dal catalogo, null non è illimitato', async () => {
+  const { toWalletProgram } = await import('./walletPrograms.ts');
+  const base = { id: 'x', type: 'card' as const, name: '', issuer: null, network: 'loungekey' as const, quota: null };
+  assert.equal(toWalletProgram(base).unlimited, false);
+  assert.equal(toWalletProgram({ ...base, unlimited: true }).unlimited, true);
+});

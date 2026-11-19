@@ -147,7 +147,8 @@
       "year": "Bezpłatne wejścia rocznie: {{count}}",
       "quarter": "Bezpłatne wejścia na kwartał: {{count}}",
       "none": "Brak bezpłatnych wejść: każde wejście jest płatne",
-      "noLimit": "Brak limitu w naszych danych"
+      "noLimit": "Brak limitu w naszych danych",
+      "quotaUnknown": "Liczba wliczonych wejść nie jest publikowana: do weryfikacji"
     },
     "used": {
       "year": "Wykorzystane wejścia w {{year}}",

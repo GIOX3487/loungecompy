@@ -15,6 +15,7 @@ import {
 } from '@/lib/authErrors';
 import { normalizeOtp, otpRequestOptions, validateOtp } from '@/lib/otp';
 import { displayNameToSync } from '@/lib/profileName';
+import { cleanupOwnData } from '@/data/accountCleanup';
 import { communityAvailable, supabase } from '@/lib/supabase';
 
 type Status = 'loading' | 'out' | 'in';
@@ -222,6 +223,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const deleteAccount = useCallback(async () => {
     if (!supabase) return fail('unknown');
+    // Prima i propri file e le proprie righe (best effort: non bloccano), poi la funzione sul server.
+    if (userId) await cleanupOwnData(userId).catch(() => {});
     try {
       const { error } = await supabase.rpc('delete_my_account');
       if (error) throw error;
@@ -240,7 +243,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setNickname(null);
     setIsAdmin(false);
     setStatus('out');
-  }, []);
+  }, [userId]);
 
   const value = useMemo<AuthState>(
     () => ({ status, userId, nickname, isAdmin, roleReady: userId !== null && profileFor === userId, email, requestCode, verifyCode, signOut, updateNickname, deleteAccount }),

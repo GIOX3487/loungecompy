@@ -29,6 +29,8 @@ export const LOUNGE_FIELDS: readonly LoungeField[] = [
 ];
 /** '' = attiva (come nel vecchio pannello e nel database). */
 export const LOUNGE_STATUSES: readonly string[] = ['', 'chiusa temporaneamente', 'chiusa'];
+/** Campi «fonte»: il vecchio sito li mostra come link, quindi niente schemi diversi da http(s) (es. javascript:). */
+const SOURCE_FIELDS: readonly LoungeField[] = ['src_a', 'src_p', 'src_s'];
 const MAX_LEN: Record<LoungeField, number> = {
   price: 200, stay: 200, hours: 200, pos: 300, status: 40, note: 1000, src_a: 500, src_p: 500, src_s: 500,
 };
@@ -46,6 +48,7 @@ export function buildLoungePatch(original: LoungeFields, draft: LoungeFields): P
     const next = raw.trim();
     if (next === (original[f] ?? '').trim()) continue;
     if (f === 'status' && !LOUNGE_STATUSES.includes(next)) return { ok: false, field: f, error: 'invalid' };
+    if (SOURCE_FIELDS.includes(f) && /^[a-z][a-z0-9+.-]*:/i.test(next) && !/^https?:\/\//i.test(next)) return { ok: false, field: f, error: 'invalid' };
     if (Array.from(next).length > MAX_LEN[f]) return { ok: false, field: f, error: 'tooLong' };
     patch[f] = next;
   }

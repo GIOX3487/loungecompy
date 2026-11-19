@@ -66,7 +66,11 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
       try {
         flip();
         if (!signedIn) {
-          AsyncStorage.setItem(KEY, JSON.stringify(toggleId(ids, localKey))).catch(() => {});
+          // Scrittura dentro l'aggiornamento funzionale: due tocchi ravvicinati non perdono una modifica su disco.
+          setLoaded((p) => {
+            if (p && p.key === key) AsyncStorage.setItem(KEY, JSON.stringify(p.ids)).catch(() => {});
+            return p;
+          });
           return;
         }
         try {

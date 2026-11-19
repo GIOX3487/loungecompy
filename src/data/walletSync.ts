@@ -7,11 +7,11 @@ function client() {
   return supabase;
 }
 
-/** Il proprio wallet sul server (la RLS «il mio wallet» limita già a questa riga); null se non esiste. Errori: codici fissi. */
-export async function fetchRemoteWallet(): Promise<RemoteWallet | null> {
+/** Il proprio wallet sul server (filtro esplicito sul proprietario, oltre alla RLS «il mio wallet»); null se non esiste. Errori: codici fissi. */
+export async function fetchRemoteWallet(userId: string): Promise<RemoteWallet | null> {
   const sb = client();
   try {
-    const { data, error } = await sb.from('user_wallet').select('items, updated_at').maybeSingle();
+    const { data, error } = await sb.from('user_wallet').select('items, updated_at').eq('user_id', userId).maybeSingle();
     if (error) throw error;
     return parseWalletRow(data);
   } catch (e) {

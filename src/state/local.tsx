@@ -3,7 +3,7 @@
  * Il wallet ospite NON viene mai inviato al server (CLAUDE.md §9): carte, contatori e «Altra carta» restano qui.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { clampCounter, counterKey, type QuotaPeriod } from '@/domain/quota';
+import { clampCounter, counterKey, localDay, type QuotaPeriod } from '@/domain/quota';
 import { normalizeCustomCard, type CustomCard } from '@/domain/walletPrograms';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
@@ -99,7 +99,7 @@ export function LocalStateProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const adjustUsed = useCallback((programId: string, period: QuotaPeriod, delta: number) => {
-    const key = counterKey(programId, period, new Date().toISOString().slice(0, 10));
+    const key = counterKey(programId, period, localDay());
     if (key === null) return;
     setCounters((prev) => {
       const next = { ...prev, [key]: clampCounter((prev[key] ?? 0) + delta) };

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {
   clampCounter,
   counterKey,
+  localDay,
   periodBounds,
   periodKey,
   remainingEntries,
@@ -76,4 +77,9 @@ test('contatore manuale: limiti 0..99', () => {
   assert.equal(clampCounter(100), 99);
   assert.equal(clampCounter(3.7), 3);
   assert.equal(clampCounter(Number.NaN), 0);
+});
+
+test('localDay: giorno locale, non UTC', () => {
+  assert.equal(localDay(new Date(2026, 11, 31, 23, 30)), '2026-12-31');
+  assert.equal(localDay(new Date(2027, 0, 1, 0, 5)), '2027-01-01');
 });

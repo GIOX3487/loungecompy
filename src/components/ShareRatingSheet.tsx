@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { logShare } from '@/data/events';
 import { buildShareMessage, excerpt, shareFileName, SHARE_URL } from '@/domain/shareCard';
 import { shareRatingCard } from '@/lib/shareImage';
-import { useAuth } from '@/state/auth';
 import { colors, font, space } from '@/theme/tokens';
 import { PlaneRating } from './PlaneRating';
 import { Button, Sheet, Text } from './ui';
@@ -69,7 +68,6 @@ export function ShareRatingSheet({
   comment: string | null;
 }) {
   const { t, i18n } = useTranslation();
-  const { userId } = useAuth();
   const cardRef = useRef<ComponentRef<typeof View>>(null);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
@@ -91,7 +89,7 @@ export function ShareRatingSheet({
     busyRef.current = true;
     setBusy(true);
     setNotice(null);
-    logShare(localKey, userId, i18n.language);
+    logShare(localKey, i18n.language);
     try {
       const outcome = await shareRatingCard({
         cardRef,

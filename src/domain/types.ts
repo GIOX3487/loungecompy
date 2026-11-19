@@ -36,6 +36,8 @@ export interface Program {
   network: 'priority_pass' | 'loungekey' | 'dragonpass' | 'own' | 'none' | null;
   /** ingressi gratis per periodo; assente/null = nessun limite nei dati (mai un tetto inventato) */
   quota?: QuotaSpec | null;
+  /** true solo se la fonte dichiara ingressi illimitati; `quota: null` senza questo flag = quota non nota */
+  unlimited?: boolean;
   /** tariffa per ingresso a quota finita; null = non verificata */
   afterQuota?: Money | null;
   /** testo della fonte sulla tariffa dopo la quota (mostrato com'è) */
