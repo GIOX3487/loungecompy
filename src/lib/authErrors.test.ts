@@ -2,7 +2,7 @@
 // Run: npm test  (node:test con type stripping nativo di Node ≥ 22.6)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { codeRequestOutcome, mapAuthError } from './authErrors.ts';
+import { codeRequestOutcome, mapAuthError, mapDeleteAccountError, mapSignOutError } from './authErrors.ts';
 
 test('mapAuthError: codice non valido o scaduto -> invalidCode', () => {
   assert.equal(mapAuthError({ message: 'Token has expired or is invalid' }), 'invalidCode');
@@ -54,4 +54,19 @@ test('codeRequestOutcome: «Accedi» con un indirizzo inesistente o registrazion
   assert.equal(codeRequestOutcome(mapAuthError({ status: 429 })), 'sent');
   assert.equal(codeRequestOutcome(mapAuthError({ code: 'over_email_send_rate_limit' })), 'sent');
   assert.equal(codeRequestOutcome(mapAuthError({ message: 'Failed to fetch' })), 'network');
+});
+
+test('mapSignOutError: solo network o unknown', () => {
+  assert.equal(mapSignOutError({ message: 'Failed to fetch' }), 'network');
+  assert.equal(mapSignOutError({ message: 'Token has expired or is invalid' }), 'unknown');
+  assert.equal(mapSignOutError({ status: 429 }), 'unknown');
+  assert.equal(mapSignOutError(undefined), 'unknown');
+});
+
+test('mapDeleteAccountError: notAvailable per funzione mancante, mai testo del server', () => {
+  assert.equal(mapDeleteAccountError({ code: 'PGRST202', message: 'Could not find the function' }), 'notAvailable');
+  assert.equal(mapDeleteAccountError({ status: 404 }), 'notAvailable');
+  assert.equal(mapDeleteAccountError({ message: 'TypeError: Failed to fetch' }), 'network');
+  assert.equal(mapDeleteAccountError({ code: '42501', message: 'boom' }), 'unknown');
+  assert.equal(mapDeleteAccountError(null), 'unknown');
 });

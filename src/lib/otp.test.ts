@@ -2,7 +2,7 @@
 // Run: npm test  (node:test con type stripping nativo di Node ≥ 22.6)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeOtp, otpRequestOptions, validateOtp } from './otp.ts';
+import { normalizeOtp, normalizeOtpInput, otpRequestOptions, resendRemaining, validateOtp } from './otp.ts';
 
 test('normalizeOtp: toglie spazi e trattini, tiene solo le cifre', () => {
   assert.equal(normalizeOtp('123 456'), '123456');
@@ -43,4 +43,19 @@ test('otpRequestOptions: Registrati crea l\'utente con full_name = nickname senz
 test('otpRequestOptions: Registrati senza nickname -> errore (mai creare un utente senza full_name)', () => {
   assert.throws(() => otpRequestOptions('signUp'));
   assert.throws(() => otpRequestOptions('signUp', '   '));
+});
+
+test('normalizeOtpInput: codice incollato con spazi non viene troncato, tetto a 10 cifre', () => {
+  assert.equal(normalizeOtpInput('1234 5678'), '12345678');
+  assert.equal(normalizeOtpInput('12 34 56 78 90 12'), '1234567890');
+  assert.equal(normalizeOtpInput(''), '');
+});
+
+test('resendRemaining: attesa dall\'ultimo invio, sopravvive al cambio indirizzo', () => {
+  assert.equal(resendRemaining(null, 1000, 60), 0);
+  assert.equal(resendRemaining(0, 0, 60), 60);
+  assert.equal(resendRemaining(0, 15_500, 60), 45);
+  assert.equal(resendRemaining(0, 60_000, 60), 0);
+  assert.equal(resendRemaining(0, 90_000, 60), 0);
+  assert.equal(resendRemaining(10_000, 0, 60), 60); // orologio indietro: mai oltre il massimo
 });

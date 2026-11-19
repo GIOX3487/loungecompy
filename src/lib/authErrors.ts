@@ -33,3 +33,25 @@ export function mapAuthError(
 export function codeRequestOutcome(code: string | null): 'sent' | 'network' {
   return code === 'network' ? 'network' : 'sent';
 }
+
+export type SignOutErrorCode = 'network' | 'unknown';
+
+/** Errore di uscita → solo 'network' o 'unknown': «codice non valido» e «troppi tentativi» non hanno senso qui. */
+export function mapSignOutError(error: { message?: string; status?: number; code?: string } | null | undefined): SignOutErrorCode {
+  return mapAuthError(error) === 'network' ? 'network' : 'unknown';
+}
+
+export type DeleteAccountErrorCode = 'network' | 'notAvailable' | 'unknown';
+
+/**
+ * Errore di `rpc('delete_my_account')` → codice. `notAvailable` = la funzione non esiste sul server
+ * (PostgREST PGRST202, oppure HTTP 404): non si mostra mai il testo del server.
+ */
+export function mapDeleteAccountError(
+  error: { message?: string; status?: number; code?: string } | null | undefined,
+): DeleteAccountErrorCode {
+  if (!error) return 'unknown';
+  const code = typeof error.code === 'string' ? error.code.toUpperCase() : '';
+  if (code === 'PGRST202' || error.status === 404) return 'notAvailable';
+  return mapAuthError(error) === 'network' ? 'network' : 'unknown';
+}

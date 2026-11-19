@@ -5,6 +5,21 @@ export function normalizeOtp(input: string): string {
   return input.replace(/\D/g, '');
 }
 
+/** Cifre massime accettate dal campo: oltre non è mai un codice valido. */
+export const OTP_MAX_DIGITS = 10;
+
+/** Per il campo di testo: normalizza (anche un codice incollato con spazi) e limita a 10 cifre. */
+export function normalizeOtpInput(input: string): string {
+  return normalizeOtp(input).slice(0, OTP_MAX_DIGITS);
+}
+
+/** Secondi rimasti prima di poter chiedere un altro codice, dall'ultimo invio (`null` = mai inviato → 0). */
+export function resendRemaining(lastSentAt: number | null, now: number, cooldownSec: number): number {
+  if (lastSentAt === null) return 0;
+  const left = Math.ceil((lastSentAt + cooldownSec * 1000 - now) / 1000);
+  return Math.min(cooldownSec, Math.max(0, left));
+}
+
 /** Da 6 a 10 cifre: la lunghezza del codice la configura il progetto. Si aspetta un codice già normalizzato. */
 export function validateOtp(code: string): 'tooShort' | 'tooLong' | null {
   if (code.length < 6) return 'tooShort';
