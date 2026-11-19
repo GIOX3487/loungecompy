@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Wallet",
     "home": "Cerca",
-    "back": "Indietro"
+    "back": "Indietro",
+    "account": "Account"
   },
   "home": {
     "subtitle": "Scegli l'aeroporto: ti diciamo quali lounge ti aprono la porta con quello che hai in tasca.",
@@ -133,5 +134,43 @@
     "normal": "Normale",
     "full": "Piena",
     "thanks": "Grazie. Per ora resta solo su questo telefono: la condivisione tra viaggiatori parte con la beta."
+  },
+  "account": {
+    "title": "Account",
+    "signIn": "Accedi",
+    "signUp": "Registrati",
+    "email": "E-mail",
+    "password": "Password",
+    "nickname": "Nickname",
+    "submitSignIn": "Accedi",
+    "submitSignUp": "Crea l'account",
+    "signOut": "Esci",
+    "checkMail": "Controlla la posta e conferma l'indirizzo",
+    "resend": "Invia di nuovo l'email",
+    "resent": "Email inviata di nuovo. Controlla anche lo spam.",
+    "unavailable": "La community non è ancora attiva su questa installazione",
+    "linkError": "Il link non è valido o è scaduto. Richiedi una nuova email e riprova.",
+    "error": {
+      "invalidCredentials": "E-mail o password non corrette.",
+      "emailNotConfirmed": "Devi ancora confermare l'indirizzo: controlla la posta.",
+      "userExists": "Esiste già un account con questa e-mail.",
+      "nicknameTaken": "Questo nickname è già in uso.",
+      "nicknameInvalid": "Nickname non valido.",
+      "weakPassword": "Password troppo debole: usa almeno 8 caratteri.",
+      "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
+      "network": "Connessione assente o instabile. Riprova.",
+      "unknown": "Qualcosa è andato storto. Riprova."
+    },
+    "nicknameError": {
+      "length": "Il nickname deve avere da 3 a 20 caratteri.",
+      "chars": "Usa solo lettere, numeri, punto, trattino e trattino basso.",
+      "reserved": "Questo nickname non è disponibile."
+    },
+    "passwordError": {
+      "tooShort": "La password deve avere almeno 8 caratteri."
+    },
+    "emailError": {
+      "invalid": "Inserisci un indirizzo e-mail valido."
+    }
   }
 }

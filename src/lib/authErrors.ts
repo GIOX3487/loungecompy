@@ -25,6 +25,8 @@ export function mapAuthError(
   // "unknown" sono il ripiego e stanno in fondo.
   if (message.includes('nickname_taken') || message.includes('profiles_nickname')) return 'nicknameTaken';
   if (message.includes('nickname_invalid')) return 'nicknameInvalid';
+  // Messaggio generico di Supabase quando il trigger sul nickname fallisce (gara dopo il pre-controllo).
+  if (message.includes('database error saving new user')) return 'nicknameTaken';
   if (message.includes('invalid login credentials') || code === 'invalid_credentials') return 'invalidCredentials';
   if (message.includes('email not confirmed') || code === 'email_not_confirmed') return 'emailNotConfirmed';
   if (message.includes('user already registered') || code === 'user_already_exists') return 'userExists';

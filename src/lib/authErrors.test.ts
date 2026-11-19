@@ -27,6 +27,13 @@ test('mapAuthError: nickname (messaggi del trigger SQL)', () => {
   assert.equal(mapAuthError({ message: 'Database error saving new user: Nickname_Invalid' }), 'nicknameInvalid');
 });
 
+test('mapAuthError: errore generico del trigger (gara dopo il pre-controllo) -> nicknameTaken', () => {
+  assert.equal(mapAuthError({ message: 'Database error saving new user' }), 'nicknameTaken');
+  assert.equal(mapAuthError({ message: 'DATABASE ERROR SAVING NEW USER' }), 'nicknameTaken');
+  // precedenza: "nickname_invalid" è più specifico del messaggio generico
+  assert.equal(mapAuthError({ message: 'Database error saving new user: nickname_invalid' }), 'nicknameInvalid');
+});
+
 test('mapAuthError: rate limit', () => {
   assert.equal(mapAuthError({ status: 429 }), 'rateLimited');
   assert.equal(mapAuthError({ status: 429, message: 'Too many requests' }), 'rateLimited');

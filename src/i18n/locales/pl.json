@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Portfel",
     "home": "Szukaj",
-    "back": "Wstecz"
+    "back": "Wstecz",
+    "account": "Konto"
   },
   "language": {
     "title": "Język"
@@ -139,5 +140,43 @@
     "normal": "Normalnie",
     "full": "Pełno",
     "thanks": "Dziękuję. Na razie zostaje tylko w tym telefonie: dzielenie się między podróżnymi ruszy w becie."
+  },
+  "account": {
+    "title": "Konto",
+    "signIn": "Zaloguj się",
+    "signUp": "Zarejestruj się",
+    "email": "E-mail",
+    "password": "Hasło",
+    "nickname": "Pseudonim",
+    "submitSignIn": "Zaloguj się",
+    "submitSignUp": "Utwórz konto",
+    "signOut": "Wyloguj się",
+    "checkMail": "Sprawdź pocztę i potwierdź adres",
+    "resend": "Wyślij e-mail ponownie",
+    "resent": "E-mail wysłany ponownie. Sprawdź też folder ze spamem.",
+    "unavailable": "Społeczność nie jest jeszcze aktywna w tej instalacji",
+    "linkError": "Link jest nieprawidłowy lub wygasł. Poproś o nowy e-mail i spróbuj ponownie.",
+    "error": {
+      "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
+      "emailNotConfirmed": "Musisz jeszcze potwierdzić adres: sprawdź pocztę.",
+      "userExists": "Konto z tym adresem e-mail już istnieje.",
+      "nicknameTaken": "Ten pseudonim jest już zajęty.",
+      "nicknameInvalid": "Nieprawidłowy pseudonim.",
+      "weakPassword": "Hasło jest zbyt słabe: użyj co najmniej 8 znaków.",
+      "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
+      "network": "Brak połączenia lub jest niestabilne. Spróbuj ponownie.",
+      "unknown": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "nicknameError": {
+      "length": "Pseudonim musi mieć od 3 do 20 znaków.",
+      "chars": "Używaj tylko liter, cyfr, kropki, myślnika i podkreślenia.",
+      "reserved": "Ten pseudonim jest niedostępny."
+    },
+    "passwordError": {
+      "tooShort": "Hasło musi mieć co najmniej 8 znaków."
+    },
+    "emailError": {
+      "invalid": "Podaj prawidłowy adres e-mail."
+    }
   }
 }

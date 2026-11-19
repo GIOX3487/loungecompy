@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Portefeuille",
     "home": "Rechercher",
-    "back": "Retour"
+    "back": "Retour",
+    "account": "Compte"
   },
   "home": {
     "subtitle": "Choisis l'aéroport : on te dit quels salons t'ouvrent leurs portes avec ce que tu as en poche.",
@@ -133,5 +134,43 @@
     "normal": "Normal",
     "full": "Plein",
     "thanks": "Merci. Pour l'instant ça reste sur ce téléphone : le partage entre voyageurs démarre avec la bêta."
+  },
+  "account": {
+    "title": "Compte",
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "nickname": "Pseudo",
+    "submitSignIn": "Se connecter",
+    "submitSignUp": "Créer le compte",
+    "signOut": "Se déconnecter",
+    "checkMail": "Vérifiez votre boîte mail et confirmez l'adresse",
+    "resend": "Renvoyer l'e-mail",
+    "resent": "E-mail renvoyé. Vérifiez aussi vos spams.",
+    "unavailable": "La communauté n'est pas encore active sur cette installation",
+    "linkError": "Le lien n'est pas valide ou a expiré. Demandez un nouvel e-mail et réessayez.",
+    "error": {
+      "invalidCredentials": "E-mail ou mot de passe incorrect.",
+      "emailNotConfirmed": "Vous devez encore confirmer l'adresse : vérifiez votre boîte mail.",
+      "userExists": "Un compte existe déjà avec cet e-mail.",
+      "nicknameTaken": "Ce pseudo est déjà utilisé.",
+      "nicknameInvalid": "Pseudo non valide.",
+      "weakPassword": "Mot de passe trop faible : utilisez au moins 8 caractères.",
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "network": "Connexion absente ou instable. Réessayez.",
+      "unknown": "Une erreur s'est produite. Réessayez."
+    },
+    "nicknameError": {
+      "length": "Le pseudo doit comporter de 3 à 20 caractères.",
+      "chars": "Utilisez uniquement des lettres, chiffres, point, tiret et tiret bas.",
+      "reserved": "Ce pseudo n'est pas disponible."
+    },
+    "passwordError": {
+      "tooShort": "Le mot de passe doit comporter au moins 8 caractères."
+    },
+    "emailError": {
+      "invalid": "Saisissez une adresse e-mail valide."
+    }
   }
 }
