@@ -51,7 +51,7 @@ Scelta dell'utente: A; sul metodo di accesso Giovanni ha scelto email + password
 
 **Dati** (migrazione `supabase/migrations/20261119000000_community.sql`):
 
-- `profiles(user_id pk → auth.users on delete cascade, nickname text not null unique ignorando maiuscole, created_at)`. Nickname 3–20 caratteri, solo lettere/numeri/`_`/`.`/`-`. Un trigger su `auth.users` crea il profilo leggendo il nickname dai metadati di registrazione; se il nickname non è valido o è già preso, la registrazione fallisce con un errore comprensibile.
+- `member_profiles(user_id pk → auth.users on delete cascade, nickname text not null unique ignorando maiuscole, created_at)`. Nickname 3–20 caratteri, solo lettere/numeri/`_`/`.`/`-`. Un trigger su `auth.users` crea il profilo leggendo il nickname dai metadati di registrazione; se il nickname non è valido o è già preso, la registrazione fallisce con un errore comprensibile.
 - **Voti e commenti in due tabelle separate**, perché le regole di sicurezza a livello di riga non nascondono una colonna sola (scelta mia, dalla revisione):
   - `lounge_ratings(lounge_key text not null, user_id → auth.users default auth.uid(), rating smallint 1..5, created_at, updated_at, primary key (lounge_key, user_id))`. Lettura pubblica.
   - `lounge_comments(id, lounge_key text not null, user_id → auth.users default auth.uid(), body text 1..500 caratteri, hidden boolean not null default false, created_at, updated_at, unique(lounge_key, user_id))`. Un commento per persona per lounge. Lettura pubblica **solo se `hidden = false`**, oppure se è il proprio.
@@ -59,7 +59,7 @@ Scelta dell'utente: A; sul metodo di accesso Giovanni ha scelto email + password
 - `review_reports(id, comment_id → lounge_comments on delete cascade, user_id default auth.uid(), reason text null max 200, created_at, unique(comment_id, user_id))`. Insert solo da utenti autenticati, nessuna lettura.
 - **`hidden` è mantenuto da un trigger** sulle segnalazioni: a ≥ 3 segnalazioni da persone diverse passa a `true`. Il commento resta nascosto anche se l'autore lo modifica (le segnalazioni non si azzerano alla modifica); torna visibile solo per intervento manuale. Cancellare e ripubblicare crea un commento nuovo: rischio accettato nel pilota (scelta mia).
 - Vista pubblica `lounge_rating_stats(lounge_key, avg_rating, rating_count)` sui soli `lounge_ratings`: conta **tutti** i voti, anche quelli di chi ha un commento nascosto, così le segnalazioni non servono ad abbassare o cancellare voti.
-- `profiles(user_id pk, nickname, created_at)` come sopra, con lettura pubblica del solo nickname.
+- `member_profiles(user_id pk, nickname, created_at)` come sopra, con lettura pubblica del solo nickname.
 - **Nickname riservati** (scelta mia): `admin`, `administrator`, `moderator`, `mod`, `compy`, `loungecompy`, `support`, `staff`, `lounge` — rifiutati dal trigger, confronto senza maiuscole.
 - Revisione manuale dalla dashboard Supabase; nessun pannello admin in questa fase.
 
@@ -69,7 +69,7 @@ Scelta dell'utente: A; sul metodo di accesso Giovanni ha scelto email + password
 - `src/state/auth.tsx`: provider con sessione/profilo, `signUp`, `signIn`, `signOut`.
 - Schermata `/account`: modulo accedi/registrati (email, password ≥ 8, nickname solo in registrazione), messaggio "controlla la posta" dopo la registrazione, gestione del ritorno dal link, uscita, recupero password (fase separata).
 - Icona account in home e nelle barre superiori (profilo); badge se loggato.
-- Scheda lounge: sezione "Voti e commenti" con `PlaneRating` (5 aerei, pieni = oro), media e conteggio, modulo (aerei toccabili + testo + "Pubblica"), elenco commenti (nickname, aerei, data, testo, "Segnala", "Modifica/Elimina" sui propri). Ospite: invito "Accedi per votare" che porta a `/account`.
+- Scheda lounge: sezione "Voti e commenti" con `PlaneRating` (5 aerei, pieni = oro), media e conteggio, modulo (aerei toccabili + testo + "Pubblica"), elenco commenti (nickname, data, testo, "Segnala", "Modifica/Elimina" sui propri). Ospite: invito "Accedi per votare" che porta a `/account`.
 - Nuovo modulo dati `src/data/community.ts` (lettura, upsert, delete, segnalazione) con tipi in `src/domain/`.
 - Regole pure testabili in `src/domain/community.ts`: validazione nickname/commento/voto, formattazione media.
 
@@ -86,6 +86,8 @@ Scelta dell'utente: A; sul metodo di accesso Giovanni ha scelto email + password
 - **Email di Supabase:** il mittente integrato gratuito invia pochissime email all'ora, quindi provare conferma e recupero può rallentare. Per prove serie conviene collegare un SMTP proprio (esistono piani gratuiti); è un servizio esterno e la scelta resta a Giovanni (`CLAUDE.md` §9). Il testo delle email si personalizza dalla dashboard, non dal codice.
 - **Limiti di frequenza:** valori predefiniti di Supabase; prima di aprire al pubblico servono un controllo anti-bot (CAPTCHA) e un SMTP proprio.
 - **Media nell'elenco aeroporto (obiettivo 5):** una sola chiamata che raggruppa le lounge dell'aeroporto; nel piano è una fase a parte, eliminabile.
+
+- **Rettifiche emerse durante l'esecuzione (mie, da correggere):** (a) i voti singoli non sono pubblici: la tabella `lounge_ratings` è leggibile riga per riga solo dall'autore, la media pubblica passa dalla vista `lounge_rating_stats`; per questo i commenti mostrano nickname, data e testo ma **non** gli aerei di chi commenta; (b) la tabella dei nickname si chiama `member_profiles` e il trigger di registrazione `lc_on_auth_user_created`; senza nickname nei metadati la registrazione passa ma senza profilo, e per commentare serve il profilo; (c) i commenti puntano a `auth.users`, quindi il nickname dell'autore si legge con il campo calcolato `comment_author_nickname` (non con un join); (d) un commento nascosto non può essere cancellato dall'autore e non si possono segnalare i propri commenti; (e) **la directory (aeroporti, lounge, programmi) resta sempre quella locale in `data/pilot`**: Supabase serve solo alla community, e `src/data/repository.ts` non legge più dal database; (f) il progetto Supabase deve essere dedicato a LoungeCompy (un progetto già usato da un'altra applicazione non va riusato).
 
 ## Lasciato al costruttore
 
