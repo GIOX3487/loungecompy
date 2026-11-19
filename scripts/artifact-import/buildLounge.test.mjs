@@ -8,7 +8,8 @@ const KEYS = { pp: 'priority-pass', lk: 'loungekey', dp: 'dragonpass', amex: 'am
 
 const AREAS = ['schengen', 'non_schengen', 'mixed', null];
 const SIDES = ['airside', 'landside', null];
-const STATUS = ['active', 'closed', 'temp_closed'];
+// null = l'artefatto non dice nulla sullo stato (campo assente): lo risolve mergeAirportFile.
+const STATUS = ['active', 'closed', 'temp_closed', null];
 
 // Asserzioni generiche di forma (le stesse verificate da src/domain/pilot.test.ts), riusate
 // per ciascuna fixture.
@@ -38,7 +39,7 @@ const ZRH_3 = {
   ap: 'ZRH',
   name: 'Aspire Lounge E (Midfield)',
   ta: 'Dock E · 3° piano · airside · extra-Schengen · dopo i passaporti',
-  area: 'extra', // valore non nell'enum RawPilot: deve diventare null, non essere inventato
+  area: 'extra', // valore reale dell'artefatto: tradotto in 'non_schengen' (AREA_MAP)
   side: 'airside',
   pos: 'Gate E52, 3° piano (ascensore/scale dal 2° piano partenze)',
   hours: '06:00-21:00',
@@ -74,9 +75,9 @@ test('ZRH-3: lounge.key è uno slug minuscolo univoco', () => {
   assert.doesNotMatch(lounge.key, /--/, 'lo slug contiene un doppio trattino');
 });
 
-test('ZRH-3: area non nell\'enum ("extra") → null; side valido mantenuto; status aperta → active', () => {
+test('ZRH-3: area reale "extra" → tradotta in "non_schengen"; side valido mantenuto; status aperta → active', () => {
   const { lounge } = buildLoungeRecord(ZRH_3, KEYS);
-  assert.equal(lounge.area, null);
+  assert.equal(lounge.area, 'non_schengen');
   assert.equal(lounge.side, 'airside');
   assert.equal(lounge.status, 'active');
 });

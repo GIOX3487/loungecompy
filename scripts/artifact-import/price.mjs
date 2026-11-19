@@ -13,7 +13,9 @@ export function parseDirectPrice(text) {
     return { costEur: null, note: null };
   }
   const trimmed = String(text).trim();
-  if (trimmed === '' || trimmed.toLowerCase() === 'n.d.') {
+  // "No" = non in vendita diretta: niente prezzo da riportare, come "n.d." (e quindi nessuna
+  // regola direct-<IATA>, stessa semantica di "No" in mapProgramAccess: nessuna regola).
+  if (trimmed === '' || trimmed.toLowerCase() === 'n.d.' || trimmed.toLowerCase() === 'no') {
     return { costEur: null, note: null };
   }
 

@@ -81,6 +81,10 @@ function createSourceResolver(sources) {
   };
 }
 
+// Status che il nuovo record AFFERMA esplicitamente come problema: solo questi possono declassare
+// una lounge curata attiva. status null (artefatto silente sullo stato) non declassa mai nulla.
+const NON_ACTIVE_STATUSES = new Set(['closed', 'temp_closed']);
+
 /**
  * @param {import('../../src/data/pilot.ts').RawPilot | null} existing
  * @param {ReturnType<typeof import('./buildLounge.mjs').buildLoungeRecord>[]} newRecords
@@ -125,7 +129,10 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
       // 6): non fa parte dello schema RawPilot e non viene persistito.
       const { aliases: _aliases, ...loungeRest } = newLounge;
       const loungeSourceKey = resolveSourceKey(newLounge.source_key, recSources);
-      lounges.push({ ...loungeRest, source_key: loungeSourceKey });
+      // status null = l'artefatto non dice nulla sullo stato: per una lounge NUOVA non c'è uno
+      // stato curato da preservare, e l'artefatto la elenca come lounge esistente → 'active'.
+      // Uno status esplicito (anche temp_closed/closed) resta quello del record.
+      lounges.push({ ...loungeRest, status: newLounge.status ?? 'active', source_key: loungeSourceKey });
 
       for (const rule of recRules) {
         accessRules.push({
@@ -143,8 +150,10 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
     // del brief.
     const existingLounge = lounges[matchIdx];
 
-    // (a) se il nuovo record non è 'active' e l'esistente lo è, aggiorna lo status.
-    if (newLounge.status !== 'active' && existingLounge.status === 'active') {
+    // (a) se il nuovo record AFFERMA uno stato non attivo (closed/temp_closed) e l'esistente è
+    // attivo, aggiorna lo status. Uno status null (campo assente nell'artefatto) non è
+    // un'affermazione: la lounge curata resta com'è.
+    if (NON_ACTIVE_STATUSES.has(newLounge.status) && existingLounge.status === 'active') {
       existingLounge.status = newLounge.status;
     }
 
@@ -161,9 +170,54 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
       existingLounge.amenities = newLounge.amenities;
     }
 
+    // (f) program_id VALUTATI dall'artefatto per questa lounge (evaluated_program_ids: i 5
+    // programmi di `acc`, sempre presenti anche quando il valore è "No"): la verifica
+    // dell'artefatto è più recente di quella curata, quindi per QUESTI program_id prevale.
+    //   - il nuovo record non ha regola (acc "No" / "Via <altro>") → si rimuovono le regole
+    //     curate di quel program_id: "No" significa non accessibile con quel programma, quindi
+    //     nessuna regola (come per una lounge nuova). Mai lasciare un "gratis" smentito.
+    //   - il nuovo record ha una regola gratuita (cost_eur 0) e TUTTE le regole curate di quel
+    //     program_id sono già gratuite → si tengono le curate: stesso fatto, ma con il dettaglio
+    //     curato (es. "solo voli extra-Schengen", ospiti, bambini) che la regola dell'artefatto non
+    //     ha. Sostituirle cancellerebbe restrizioni reali.
+    //   - altrimenti (nuova regola incerta, o in disaccordo con le curate) → le curate di quel
+    //     program_id vengono sostituite dalla nuova regola.
+    // Program_id fuori da evaluated_program_ids (revolut-ultra, direct-..., amex locale, ecc.):
+    // mai toccati qui.
+    const newRulesByProgram = new Map();
+    for (const rule of recRules) {
+      newRulesByProgram.set(rule.program_id, [...(newRulesByProgram.get(rule.program_id) ?? []), rule]);
+    }
+    for (const programId of record.evaluated_program_ids ?? []) {
+      const isCurated = (r) => r.lounge_key === existingLounge.key && r.program_id === programId;
+      const curated = accessRules.filter(isCurated);
+      if (curated.length === 0) continue; // nessuna regola curata: ci pensa (b)+(c) sotto
+      const incoming = newRulesByProgram.get(programId) ?? [];
+      const agreeFree =
+        incoming.length > 0 &&
+        incoming.every((r) => r.cost_eur === 0) &&
+        curated.every((r) => r.cost_eur === 0);
+      if (agreeFree) continue;
+      // Sostituzione SUL POSTO (alla posizione della prima regola curata): così un secondo run
+      // sullo stesso export rimette le stesse regole nello stesso punto → zero diff (idempotenza).
+      const at = accessRules.findIndex(isCurated);
+      for (let i = accessRules.length - 1; i >= 0; i--) {
+        if (isCurated(accessRules[i])) accessRules.splice(i, 1);
+      }
+      const replacements = incoming.map((rule) => ({
+        ...rule,
+        lounge_key: existingLounge.key,
+        source_key: resolveSourceKey(rule.source_key, recSources),
+      }));
+      accessRules.splice(at, 0, ...replacements);
+    }
+
     // (b)+(c) aggiungi solo le access_rules il cui program_id non esiste già per questa
     // lounge_key (confronto per program_id, non per valore: evita duplicati a ogni rerun);
     // registra/deduplica (per url) solo le fonti effettivamente citate dalle regole aggiunte.
+    // Il prezzo diretto (direct-<IATA>) resta in questo ramo "solo se assente": un prezzo curato
+    // non viene sovrascritto da quello dell'artefatto (decisione di prodotto aperta, vedi
+    // Important #4 della review finale).
     const existingProgramIds = new Set(
       accessRules.filter((r) => r.lounge_key === existingLounge.key).map((r) => r.program_id),
     );
@@ -188,10 +242,16 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
   // (es. "effort", presente in ogni file reale ma fuori dallo schema RawPilot) attraversa il
   // merge intatta, anche in un merge no-op; poi si sovrascrivono solo i campi che calcoliamo
   // davvero qui.
+  //
+  // fetched_on: per un file GIÀ ESISTENTE resta la sua data originale. src/data/pilot.ts applica
+  // fetched_on come data di verifica a OGNI regola del file: spostarla alla data dell'artefatto
+  // farebbe apparire "verificate il 17/11" anche le regole curate che questo import non ha
+  // ricontrollato. Meglio sotto-dichiarare la freschezza delle poche regole nuove/sostituite che
+  // sovra-dichiarare quella di tutte le altre. Solo per un aeroporto nuovo si usa fetchedOn.
   return {
     ...(existing ?? {}),
     airport: iata,
-    fetched_on: fetchedOn,
+    fetched_on: existing?.fetched_on ?? fetchedOn,
     sources,
     lounges,
     access_rules: accessRules,

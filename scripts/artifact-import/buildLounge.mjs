@@ -8,12 +8,65 @@ import { parseDirectPrice } from './price.mjs';
 import { mapProgramAccess } from './programAccess.mjs';
 import { resolveSource } from './source.mjs';
 
-const AREAS = new Set(['schengen', 'non_schengen', 'mixed']);
+// Valori reali di `area` nell'artefatto: schengen / extra / both / na. Tradotti nell'enum dell'app;
+// "na" o qualsiasi valore mai visto → null (sconosciuto, mai indovinato). Gli id già canonici
+// sono accettati così come sono.
+const AREA_MAP = {
+  schengen: 'schengen',
+  extra: 'non_schengen',
+  both: 'mixed',
+  non_schengen: 'non_schengen',
+  mixed: 'mixed',
+};
 const SIDES = new Set(['airside', 'landside']);
 
-// "aperta" → active; qualsiasi altro valore noto → closed/temp_closed; valore mai visto →
-// temp_closed (default sicuro: mai "active" per un valore non riconosciuto).
-const STATUS_MAP = { aperta: 'active', chiusa: 'closed', sospesa: 'temp_closed' };
+// Valori reali di `status` nell'artefatto: "aperta", "chiusa temporaneamente", "da verificare",
+// oppure campo assente. "aperta" → active; un valore che segnala un problema → closed/temp_closed;
+// un valore non vuoto mai visto → temp_closed (default sicuro: mai "active" per un valore non
+// riconosciuto). Campo ASSENTE/vuoto → null: l'artefatto non afferma nulla sullo stato, e
+// mergeAirportFile non deve leggerlo come un declassamento di una lounge curata attiva.
+const STATUS_MAP = {
+  aperta: 'active',
+  chiusa: 'closed',
+  sospesa: 'temp_closed',
+  'chiusa temporaneamente': 'temp_closed',
+  'da verificare': 'temp_closed',
+};
+
+function mapStatus(raw) {
+  if (raw === undefined || raw === null) return null;
+  const v = String(raw).trim().toLowerCase();
+  if (v === '') return null;
+  return STATUS_MAP[v] ?? 'temp_closed';
+}
+
+// Dominio della fonte che "parla" per ciascun programma: la regola di accesso di quel programma
+// cita la riga di srcA che risolve a uno di questi url, non la prima riga a caso (che spesso è
+// prioritypass.com anche per LoungeKey/Amex). Diners Club non ha una fonte dedicata nella tabella
+// source-lookup: ricade sulla fonte primaria, come per ogni programma senza riga corrispondente.
+const PROGRAM_SOURCE_URLS = {
+  'priority-pass': ['https://www.prioritypass.com'],
+  loungekey: ['https://airport.mastercard.com'],
+  dragonpass: ['https://www.dragonpass.com'],
+  'amex-platinum': ['https://www.americanexpress.com', 'https://www.americanexpress.ch'],
+};
+
+// Marcatori nel TESTO del prezzo che dicono esplicitamente che l'importo è approssimato, di un
+// rivenditore, di una fonte secondaria o non riconfermato: in quel caso non è un prezzo esatto
+// ufficiale, qualunque sia il tipo della fonte citata in srcP.
+const UNOFFICIAL_PRICE_MARKERS = [/≈/, /rivendit/i, /non riconfermat/i, /fonte secondaria/i];
+const EUR_PRICE_RE = /€\s?\d/;
+
+// Il testo prezzo è spesso "prezzo ufficiale; confronto rivenditori" (es. "€44 online (sito Plaza
+// Premium); rivenditori €37–40"). parseDirectPrice prende il PRIMO importo in euro: lo scarto va
+// deciso guardando la clausola (fra ';' o '. ') che contiene quel primo importo, non l'intero
+// testo — altrimenti un semplice confronto con i rivenditori cancellerebbe un listino ufficiale.
+// Se non c'è un importo in euro, si guarda l'intero testo (tanto parseDirectPrice darà null).
+function priceTextIsUnofficial(text) {
+  const clauses = String(text).split(/;|\.\s+/);
+  const clause = clauses.find((c) => EUR_PRICE_RE.test(c)) ?? String(text);
+  return UNOFFICIAL_PRICE_MARKERS.some((re) => re.test(clause));
+}
 
 function stripAccents(s) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -112,11 +165,19 @@ export function buildLoungeRecord(entry, programIdByKey) {
   // fonte citata dalla regola diretta: quella di srcP; se non risolve, ricade sulla fonte
   // primaria della lounge (meglio una fonte generica che una regola senza alcuna fonte).
   const priceSourceKey = firstNonNull(srcPKeys) ?? primaryKey;
-  const priceSourceResolved = firstNonNull(srcPResolved);
+  const priceSourcesResolved = srcPResolved.filter((r) => r !== null);
 
-  const area = AREAS.has(entry.area) ? entry.area : null;
+  // fonte citata dalla regola di ciascun programma: la riga di srcA del dominio di quel
+  // programma (vedi PROGRAM_SOURCE_URLS), altrimenti la fonte primaria come prima.
+  const programSourceKey = (programId) => {
+    const urls = PROGRAM_SOURCE_URLS[programId] ?? [];
+    const idx = srcAResolved.findIndex((r) => r !== null && urls.includes(r.url));
+    return idx === -1 ? primaryKey : srcAKeys[idx];
+  };
+
+  const area = AREA_MAP[entry.area] ?? null;
   const side = SIDES.has(entry.side) ? entry.side : null;
-  const status = STATUS_MAP[entry.status] ?? 'temp_closed';
+  const status = mapStatus(entry.status);
 
   const locationNote =
     [entry.ta, entry.pos]
@@ -167,18 +228,20 @@ export function buildLoungeRecord(entry, programIdByKey) {
       conditions: withStay(rule.conditions),
       valid_from: null,
       valid_to: null,
-      source_key: primaryKey,
+      source_key: programSourceKey(rule.programId),
     });
   }
 
   const direct = parseDirectPrice(entry.price ?? null);
   if (direct.note !== null) {
-    // Niente prezzi da fonti non ufficiali (review/blog) né da nessuna fonte: il valore
-    // trovato da parseDirectPrice viene scartato, non il testo (resta in cost_note).
+    // Niente prezzi esatti se: nessuna fonte prezzo risolta; QUALSIASI riga di srcP è una fonte
+    // non ufficiale (review/blog — la stessa citazione nomina anche un rivenditore); oppure il
+    // testo stesso segna l'importo come approssimato/rivenditore/secondario/non riconfermato.
+    // Il valore trovato da parseDirectPrice viene scartato, non il testo (resta in cost_note).
     const unofficial =
-      priceSourceResolved === null ||
-      priceSourceResolved.type === 'review' ||
-      priceSourceResolved.type === 'blog';
+      priceSourcesResolved.length === 0 ||
+      priceSourcesResolved.some((r) => r.type === 'review' || r.type === 'blog') ||
+      priceTextIsUnofficial(entry.price);
     accessRules.push({
       lounge_key: loungeKey,
       program_id: `direct-${iata}`,
@@ -198,5 +261,19 @@ export function buildLoungeRecord(entry, programIdByKey) {
   if (entry.contacts?.phone) notes.push('Tel: ' + entry.contacts.phone);
   if (entry.contacts?.email) notes.push('Email: ' + entry.contacts.email);
 
-  return { lounge, sources: registry.list, access_rules: accessRules, notes };
+  // Program_id che l'artefatto ha VALUTATO per questa lounge (una chiave per ogni flag in `acc`,
+  // anche se il valore è "No"/"Via ..."): mergeAirportFile li tratta come affermazioni correnti
+  // che sostituiscono le regole curate per quegli stessi program_id. Un program_id fuori da questo
+  // elenco (es. revolut-ultra, direct-...) non è mai toccato: il silenzio non è un'affermazione.
+  const evaluatedProgramIds = Object.keys(entry.acc ?? {})
+    .map((k) => programIdByKey[k])
+    .filter(Boolean);
+
+  return {
+    lounge,
+    sources: registry.list,
+    access_rules: accessRules,
+    notes,
+    evaluated_program_ids: evaluatedProgramIds,
+  };
 }

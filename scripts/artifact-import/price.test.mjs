@@ -26,3 +26,10 @@ test('n.d. o vuoto → entrambi null', () => {
 test('due importi, prende il primo (il prezzo base, non quello bambini)', () => {
   assert.equal(parseDirectPrice('€69 adulti, bambini €49').costEur, 69);
 });
+
+test('"No" (non in vendita diretta) → entrambi null, come "n.d." (nessuna regola direct-<IATA>)', () => {
+  assert.deepEqual(parseDirectPrice('No'), { costEur: null, note: null });
+  assert.deepEqual(parseDirectPrice(' no '), { costEur: null, note: null });
+  // "No" solo come intero testo: un testo che inizia con "No..." resta testo libero.
+  assert.equal(parseDirectPrice('Non in vendita, chiedere al banco').note, 'Non in vendita, chiedere al banco');
+});

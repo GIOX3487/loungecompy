@@ -1,0 +1,171 @@
+{
+  "airport": "NAP",
+  "fetched_on": "2026-11-13",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://www.aeroportodinapoli.it/it/sala-vip",
+      "note": "Pagina ufficiale Sala Vip 'Pearl Lounge': dopo i controlli di sicurezza, aperta 05:00-21:00; 'Fino al 31/10/2026 e previa disponibilità' ticket €44 acquistabili esclusivamente al desk della sala; contatti vip.servicesnaples@menziesaviation.com, +39 3453582525; pulsante ACQUISTA verso eshop"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.aeroportodinapoli.it/en/sala-vip",
+      "note": "Versione EN della pagina Sala Vip: stessi dati (Pearl Lounge, after security checks, 05:00-21:00, €44 until 31 October 2026, only at reception desk)"
+    },
+    {
+      "key": "s3",
+      "type": "airport_site",
+      "url": "https://eshop.aeroportodinapoli.it/pbpwebapp/it/home?serviceType=VIP_LOUNGE",
+      "note": "eShop aeroporto: nessun prodotto lounge visibile, solo Parcheggi, FASTtrack, Bus Ticket"
+    },
+    {
+      "key": "s4",
+      "type": "operator_site",
+      "url": "https://www.americanexpress.com/en-nz/travel/lounges/the-platinum-card/NAP/Pearl-Lounge-Main-Terminal-rOK3yuHGbd",
+      "note": "Amex Lounge Finder (Platinum NZ): Pearl Lounge, Main Terminal, '1st Floor, opposite Gate C17', max 3 ore, bambini sotto 3 anni gratis con adulto, orari non disponibili (InvalidDateTime); rimanda al sito Priority Pass"
+    },
+    {
+      "key": "s5",
+      "type": "network",
+      "url": "https://www.prioritypass.com/en/lounges/italy/naples-international/nap2-pearl-lounge",
+      "note": "Pagina Priority Pass della Pearl Lounge (nap2): esiste ma il contenuto è renderizzato via JS, il fetch restituisce solo navigazione. Nessun dato estratto"
+    },
+    {
+      "key": "s6",
+      "type": "blog",
+      "url": "https://airportloungelist.com/lounges/pearl-lounge-nap-main-terminal.md",
+      "note": "Directory terza: Pearl Lounge Main Terminal, indica Priority Pass Select, max 3 ore, bambini sotto 3 anni gratis. Solo per note, non per regole"
+    },
+    {
+      "key": "s7",
+      "type": "blog",
+      "url": "https://www.loungepair.com/at/NAP/naples-international-airport-pearl-lounge/?currency=EUR",
+      "note": "Rivenditore pass (LoungePair, Inc.): 'Airside - after security checks in the Schengen Departures area, 1st floor, opposite Gate C16', 05:00-21:00, pass 3 ore a €30 per persona (2+ anni). Prezzo di un rivenditore terzo: non usato come regola"
+    },
+    {
+      "key": "s8",
+      "type": "network",
+      "url": "https://www.dragonpass.com/explore/lounge/A10484/N00874",
+      "note": "Risultato di ricerca 'Pearl Lounge' DragonPass: in realtà è Sharm el-Sheikh T2, NON Napoli. Scartato"
+    },
+    {
+      "key": "s9",
+      "type": "network",
+      "url": "https://www.dragonpass.com/explore/lounge/A10830/N04605",
+      "note": "Risultato di ricerca 'Pearl Lounge' DragonPass: in realtà è Victoria Falls, NON Napoli. Scartato"
+    }
+  ],
+  "terminals": [
+    {
+      "code": "MAIN",
+      "name": "Main Terminal"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "nap-pearl-lounge",
+      "name": "Pearl Lounge",
+      "terminal_code": "MAIN",
+      "operator": null,
+      "area": null,
+      "side": "airside",
+      "location_note": "Dopo i controlli di sicurezza (s1). Amex: 1st Floor, opposite Gate C17 (s4). LoungePair dice Schengen Departures area, opposite Gate C16 (s7, fonte terza, non confermata)",
+      "opening_hours_note": "dalle 05.00 alle 21.00",
+      "status": "active",
+      "source_key": "s1"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "program_id": "direct-NAP",
+      "cost_eur": 44,
+      "cost_note": "Prezzo scritto in pagina con validità 'Fino al 31/10/2026 e previa disponibilità': validità SCADUTA alla data di raccolta (2026-11-13), pagina non aggiornata. Acquisto esclusivamente al desk della sala",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "acquisto esclusivamente al desk di accoglienza della sala",
+        "previa disponibilità"
+      ],
+      "source_key": "s1",
+      "valid_to": "2026-10-31"
+    }
+  ],
+  "new_programs": [
+    {
+      "id": "direct-NAP",
+      "type": "direct",
+      "name": "Acquisto diretto NAP",
+      "issuer": "GESAC (Aeroporto di Napoli)",
+      "network": "none"
+    }
+  ],
+  "links": [
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "type": "official",
+      "url": "https://www.aeroportodinapoli.it/it/sala-vip",
+      "publisher": "Aeroporto di Napoli (GESAC)"
+    },
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "type": "official",
+      "url": "https://www.prioritypass.com/en/lounges/italy/naples-international/nap2-pearl-lounge",
+      "publisher": "Priority Pass"
+    },
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "type": "booking",
+      "url": "https://www.loungepair.com/at/NAP/naples-international-airport-pearl-lounge/?currency=EUR",
+      "publisher": "LoungePair"
+    },
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "type": "review",
+      "url": "https://www.theflightclub.it/2024/11/recensione-pearl-lounge-napoli-come-un-pesce-nellacquario/",
+      "publisher": "The Flight Club"
+    },
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "type": "review",
+      "url": "https://loungereview.com/lounges/pearl-lounge-nap",
+      "publisher": "LoungeReview"
+    }
+  ],
+  "notes": {
+    "reliable_sources": [
+      "aeroportodinapoli.it/it/sala-vip (ufficiale, ma prezzo con validità scaduta al 31/10/2026)",
+      "americanexpress.com lounge finder (versione en-nz leggibile; posizione e max 3 ore)"
+    ],
+    "unreliable_sources": [
+      "eshop.aeroportodinapoli.it: il link ACQUISTA con serviceType=VIP_LOUNGE non mostra alcun prodotto lounge",
+      "Ricerca DragonPass per 'Pearl Lounge': restituisce lounge omonime di altri aeroporti (Sharm, Victoria Falls)",
+      "Gate di riferimento discordante tra fonti: C16 (LoungePair), C17 (Amex)",
+      "airportloungelist.com, loungepair.com: terze parti, usate solo per note"
+    ],
+    "blocked": [
+      "prioritypass.com: pagina lounge renderizzata via JS, WebFetch restituisce solo navigazione (3 tentativi: en, pt-BR, senza locale); fetch diretto via curl non eseguito (bloccato come aggiramento bot-check)",
+      "loungekey.com: URL tentato 404, nessuna pagina NAP trovata",
+      "dragonpass.com: nessuna pagina NAP individuata",
+      "americanexpress.com en-us: errore 'Header overflow'",
+      "loungereview.com: HTTP 402",
+      "theflightclub.it: HTTP 403"
+    ],
+    "open_questions": [
+      "Prezzo diretto dopo il 31/10/2026: la pagina ufficiale non è stata aggiornata; €44 va riverificato (telefono +39 3453582525 o desk)",
+      "Gestore: la pagina ufficiale usa un contatto @menziesaviation.com, ma non dichiara esplicitamente l'operatore; operator lasciato null",
+      "Area Schengen/non-Schengen: solo LoungePair (terza parte) indica Schengen Departures area; non confermato da fonte ufficiale",
+      "Priority Pass: la pagina nap2-pearl-lounge esiste ma i contenuti (orari, condizioni) non sono leggibili; nessuna regola d'accesso registrata finché non verificata",
+      "LoungeKey / DragonPass / Diners: inclusione citata solo da snippet di ricerca e directory terze, nessuna pagina network letta; nessuna regola registrata",
+      "Amex Platinum: lounge finder Amex elenca la Pearl Lounge ma la pagina letta è la versione NZ; serve la versione IT per una regola 'amex-platinum-it'",
+      "LoungePair vende un pass 3 ore a €30 (fonte rivenditore): decidere se modellare i rivenditori come programma",
+      "Max 3 ore indicato da Amex (s4); il sito ufficiale non indica limite né penali di overstay",
+      "Sala Amica (citata da directory terze) non è sulla pagina Sala Vip: verificare se esiste e se è una lounge o un'area di attesa assistenza"
+    ]
+  },
+  "effort": {
+    "pages_fetched": 19
+  }
+}
