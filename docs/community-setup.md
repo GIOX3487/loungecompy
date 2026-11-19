@@ -39,7 +39,7 @@ Da verificare su Supabase (sola lettura), checklist:
 
 ## 3. Diventare admin per provare i check-in ovunque
 
-Il check-in normale funziona solo entro 6 km dall'aeroporto. Gli admin possono farlo da qualsiasi posto, utile per i test.
+Il check-in normale funziona solo entro 6 km dall'aeroporto. Gli admin possono farlo da qualsiasi posto **se lo decide il server**: l'app non ha nessuna scorciatoia e invia sempre la posizione del dispositivo (senza posizione non si fa né check-in né voto, nemmeno da admin).
 
 1. Su Supabase apri **Table Editor → `admin_invites`**.
 2. Inserisci una riga con l'email di chi deve provare, **prima** che quella persona si registri nell'app.
