@@ -144,3 +144,30 @@ Privacy e Termini sono le pagine già pubblicate dal sito: `https://lounge-compy
 - Predefinito: **francese formale (vous)**, le altre lingue informali (come erano scritte). La scelta si fa nel pannello della lingua (pulsante «IT» in alto), sotto l'elenco delle lingue, ed è salvata **solo su questo dispositivo** (`lc.formality.v1`, una scelta per lingua).
 - Nei file `src/i18n/locales/*.json` la chiave `x` è la forma **informale** e `x_formal` la variante formale (convenzione del contesto di i18next; plurali `x_formal_one`). Solo le frasi che si rivolgono direttamente all'utente hanno la variante, e **in it/es/de/fr le hanno tutte**: dove una lingua è già neutra la variante formale è uguale alla base. I test (`src/domain/formality.test.ts`) verificano parità tra le quattro lingue, assenza di varianti orfane o in en/pl, stessi segnaposto e francese formale di default.
 - Deviazione dichiarata: invece di passare `context` a ogni `t()`, `applyFormality` ricostruisce il bundle della lingua (le varianti prendono il posto delle chiavi base) e lo ricarica al cambio di scelta: nessun punto d'uso deve cambiare. Per aggiungere una frase rivolta all'utente: scrivere la base informale e, in tutte e quattro le lingue, la `_formal`.
+
+## 11. Sincronizzazione del wallet con l'account
+
+Usa la tabella esistente `public.user_wallet` (`user_id` con predefinito `auth.uid()`, `items text[]`, `updated_at`; RLS «il mio wallet»: solo la propria riga). **Non si crea né modifica nulla nel database.** La riga sparisce con l'account (cascata lato backend).
+
+**Privacy.**
+- **Ospite: il wallet resta solo sul dispositivo e non viene mai inviato** (nessuna chiamata a `user_wallet`, nemmeno in lettura).
+- Per chi è collegato la sincronizzazione è un **interruttore facoltativo, spento di default** (Account → «Sincronizza il wallet con l'account»), con la nota «Spenta: il wallet resta solo su questo dispositivo…». La scelta è per account e per dispositivo (`lc.walletSync.v1`); non si attiva da sola dopo l'accesso.
+- Si sincronizzano **solo gli id dei programmi** scelti (`items`). **Carte personalizzate («Altra carta»), contatori degli ingressi usati e «Il mio circuito» restano solo locali**: non rientrano pulitamente in `items text[]` (le carte personalizzate hanno id locali e parametri propri), quindi non vengono inviati. Nella schermata Wallet, con la sincronizzazione attiva, la nota dice che carte sincronizzate e contatori/altre carte locali sono cose distinte.
+
+**Regola di unione** (`src/domain/walletSync.ts`, testata): all'attivazione e a ogni riavvio con l'interruttore acceso si legge la riga e si decide con `lastSyncAt` (ultima sincronizzazione riuscita di questo dispositivo) e l'ultima modifica locale (`lc.walletChangedAt.v1`):
+
+| Situazione | Risultato |
+|---|---|
+| nessuna riga sul server | vale il locale, si crea la riga |
+| mai sincronizzato su questo dispositivo | **unione** degli id (non si perde nulla) |
+| cambiato solo il server dopo `lastSyncAt` | vince il server (arrivano anche le rimozioni) |
+| cambiato solo il locale | vince il locale (partono anche le rimozioni) |
+| cambiati entrambi | **unione** |
+
+Le modifiche successive partono con attesa di 0,8 s (debounce) con `upsert` su `user_id`; ogni giro rilegge il server, quindi un'altra sessione non viene sovrascritta alla cieca. Limite noto: il confronto usa gli orari dei dispositivi, che si assumono ragionevolmente allineati. Id sconosciuti all'app (per esempio scritti dal vecchio sito) si conservano e si ignorano nel calcolo.
+
+**Uscita, spegnimento, eliminazione.** Uscendo dall'account la copia locale resta e la sincronizzazione si ferma (anche se un altro account usa lo stesso dispositivo: l'interruttore vale per l'account che l'ha acceso). Spegnendo l'interruttore la sincronizzazione si ferma subito e un foglio di conferma propone «Elimina la copia» sull'account o «Tieni la copia»; il wallet sul dispositivo non si tocca mai.
+
+**Errori:** solo codici fissi → messaggi tradotti (`walletSync.error.network|generic|unavailable`), mai il testo del server. Senza backend configurato (`.env`) l'interruttore non compare e non parte nessuna chiamata. Se l'attivazione fallisce l'interruttore resta spento e il wallet locale è intatto.
+
+**Non verificato dal vivo** (serve un account): lettura/scrittura reali di `user_wallet`, la cancellazione della copia e il comportamento fra due dispositivi.

@@ -484,5 +484,22 @@
     "privacy": "Prywatność",
     "terms": "Regulamin",
     "signUpLead": "Rejestrując się, akceptujesz Prywatność i Regulamin."
+  },
+  "walletSync": {
+    "title": "Synchronizuj portfel z kontem",
+    "note": "Wyłączone: portfel zostaje tylko na tym urządzeniu. Włączone: lista wybranych programów (bez liczników i własnych kart) jest zapisywana na koncie.",
+    "on": "Portfel zsynchronizowany",
+    "syncing": "Synchronizacja…",
+    "syncedNotice": "Wybrane karty są zsynchronizowane z kontem. Liczniki i własne karty zostają tylko na tym telefonie.",
+    "error": {
+      "network": "Brak połączenia: synchronizacja nie powiodła się. Portfel na urządzeniu jest nienaruszony.",
+      "generic": "Synchronizacja nie powiodła się. Portfel na urządzeniu jest nienaruszony.",
+      "unavailable": "Synchronizacja jest niedostępna w tej instalacji."
+    },
+    "offTitle": "Usunąć też kopię na koncie?",
+    "offBody": "Synchronizacja jest wyłączona. Kopię zapisaną na koncie można usunąć; portfel na urządzeniu zostaje.",
+    "deleteCopy": "Usuń kopię",
+    "keepCopy": "Zachowaj kopię",
+    "copyDeleted": "Kopia usunięta."
   }
 }

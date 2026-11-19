@@ -476,5 +476,22 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "signUpLead": "By signing up you accept the Privacy policy and the Terms."
+  },
+  "walletSync": {
+    "title": "Sync the wallet with your account",
+    "note": "Off: the wallet stays only on this device. On, the list of chosen programs (not counters or custom cards) is saved to the account.",
+    "on": "Wallet synchronized",
+    "syncing": "Syncing…",
+    "syncedNotice": "The chosen cards are synced with the account. Counters and custom cards stay only on this phone.",
+    "error": {
+      "network": "No connection: sync failed. The wallet on the device is untouched.",
+      "generic": "Sync failed. The wallet on the device is untouched.",
+      "unavailable": "Sync is not available on this installation."
+    },
+    "offTitle": "Delete the copy on the account too?",
+    "offBody": "Sync is off. The copy saved on the account can be deleted; the wallet on the device stays.",
+    "deleteCopy": "Delete the copy",
+    "keepCopy": "Keep the copy",
+    "copyDeleted": "Copy deleted."
   }
 }

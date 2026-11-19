@@ -14,7 +14,7 @@ Il progetto Supabase LoungeCompy (identificativo `yavlmzltdosimuzfksak`) **ha gi
 - `checkins(id, user_id, lounge_id, occupancy 'empty'|'normal'|'full', queue_minutes 0–180, geo_verified, created_at)`.
 - `reports(id, user_id, target_type 'rating'|'photo'|'lounge_data', target_ref, reason ≤ 500, status 'open'|'resolved'|'dismissed', …)`; per un voto `target_ref = '<user_id>|<lounge_id>'`.
 - Verificato: `ratings.user_id` e `reports.user_id` hanno il valore predefinito `auth.uid()` (letto dal database). Per questo `saveRating` e `reportRating` correttamente NON inviano `user_id`.
-- `photos`, `favorites`, `user_wallet`, `events`, `flights`, `push_subscriptions`, `admin_invites`, `admin_log`: **fuori da questo lavoro**. In particolare `user_wallet` esiste ma **non va usato**: il wallet resta solo sul dispositivo.
+- `photos`, `favorites`, `user_wallet`, `events`, `flights`, `push_subscriptions`, `admin_invites`, `admin_log`: **fuori da questo lavoro**. `user_wallet` è ora usato SOLO per la sincronizzazione facoltativa del wallet di chi è collegato (spenta di default, vedi `docs/community-setup.md` §11); il wallet dell'ospite resta solo sul dispositivo.
 
 **Regole di sicurezza (RLS)**
 - `ratings`: lettura di tutti i voti non nascosti (più i propri, e tutti per gli admin) — quindi `user_id` è pubblico; **insert solo se esiste un check-in dello stesso utente su quella lounge**; update/delete solo propri (l'update richiede `hidden = false`); gli admin possono nascondere.

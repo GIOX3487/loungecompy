@@ -547,5 +547,22 @@
     "terms": "Conditions",
     "signUpLead": "En t'inscrivant, tu acceptes la Confidentialité et les Conditions.",
     "signUpLead_formal": "En vous inscrivant, vous acceptez la Confidentialité et les Conditions."
+  },
+  "walletSync": {
+    "title": "Synchroniser le portefeuille avec le compte",
+    "note": "Désactivée : le portefeuille reste uniquement sur cet appareil. Activée, la liste des programmes choisis (ni compteurs ni «Autre carte») est enregistrée sur le compte.",
+    "on": "Portefeuille synchronisé",
+    "syncing": "Synchronisation…",
+    "syncedNotice": "Les cartes choisies sont synchronisées avec le compte. Compteurs et autres cartes restent uniquement sur ce téléphone.",
+    "error": {
+      "network": "Pas de connexion : la synchronisation a échoué. Le portefeuille de l'appareil est intact.",
+      "generic": "La synchronisation a échoué. Le portefeuille de l'appareil est intact.",
+      "unavailable": "Synchronisation indisponible sur cette installation."
+    },
+    "offTitle": "Supprimer aussi la copie sur le compte ?",
+    "offBody": "La synchronisation est désactivée. La copie enregistrée sur le compte peut être supprimée ; le portefeuille de l'appareil reste.",
+    "deleteCopy": "Supprimer la copie",
+    "keepCopy": "Garder la copie",
+    "copyDeleted": "Copie supprimée."
   }
 }

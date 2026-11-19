@@ -547,5 +547,22 @@
     "terms": "Termini",
     "signUpLead": "Registrandoti accetti la Privacy e i Termini.",
     "signUpLead_formal": "Registrandosi accetta la Privacy e i Termini."
+  },
+  "walletSync": {
+    "title": "Sincronizza il wallet con l'account",
+    "note": "Spenta: il wallet resta solo su questo dispositivo. Accesa, l'elenco dei programmi scelti (non contatori né «Altra carta») viene salvato sull'account.",
+    "on": "Wallet sincronizzato",
+    "syncing": "Sincronizzazione…",
+    "syncedNotice": "Le carte scelte sono sincronizzate con l'account. Contatori e altre carte restano solo su questo telefono.",
+    "error": {
+      "network": "Connessione assente: sincronizzazione non riuscita. Il wallet sul dispositivo è intatto.",
+      "generic": "Sincronizzazione non riuscita. Il wallet sul dispositivo è intatto.",
+      "unavailable": "Sincronizzazione non disponibile su questa installazione."
+    },
+    "offTitle": "Eliminare anche la copia sull'account?",
+    "offBody": "La sincronizzazione è spenta. La copia salvata sull'account si può eliminare; il wallet sul dispositivo resta.",
+    "deleteCopy": "Elimina la copia",
+    "keepCopy": "Tieni la copia",
+    "copyDeleted": "Copia eliminata."
   }
 }

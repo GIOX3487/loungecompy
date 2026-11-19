@@ -16,6 +16,7 @@ import { Splash } from '@/components/Splash';
 import { restoreLanguage } from '@/i18n';
 import { AuthProvider } from '@/state/auth';
 import { LocalStateProvider } from '@/state/local';
+import { WalletSyncProvider } from '@/state/walletSync';
 import { colors } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -46,6 +47,7 @@ export default function RootLayout() {
   return (
     <LocalStateProvider>
       <AuthProvider>
+      <WalletSyncProvider>
       <StatusBar style="dark" />
         <View style={{ flex: 1, backgroundColor: colors.bg }}>
           {/* Ogni schermata disegna la propria barra superiore (TopBar), quindi niente header nativo. */}
@@ -59,6 +61,7 @@ export default function RootLayout() {
           </Stack>
           {showSplash && <Splash onDone={endSplash} />}
         </View>
+      </WalletSyncProvider>
       </AuthProvider>
     </LocalStateProvider>
   );

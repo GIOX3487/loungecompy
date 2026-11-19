@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { CodeForm } from '@/components/CodeForm';
 import { LegalLinks } from '@/components/LegalLinks';
+import { WalletSyncSection } from '@/components/WalletSyncSection';
 import { TopBar } from '@/components/TopBar';
 import { Button, Field, Screen, Sheet, Text } from '@/components/ui';
 import { validateEmail, validateNickname } from '@/domain/community';
@@ -140,6 +141,7 @@ function SignedIn() {
           <Text variant="heading">{email}</Text>
         </View>
       )}
+      <WalletSyncSection />
       {notice && <Text accessibilityRole="alert">{notice}</Text>}
       {error && <FieldError text={t(`account.error.${error}`)} />}
       {!editing && <Button label={t('account.changeName')} kind="secondary" onPress={startEdit} disabled={busy} />}

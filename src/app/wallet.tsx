@@ -14,6 +14,7 @@ import { formatDate, formatMoney } from '@/i18n';
 import { programName } from '@/lib/programName';
 import { MAX_CUSTOM, useLocalState } from '@/state/local';
 import { useWallet } from '@/state/useWallet';
+import { useWalletSync } from '@/state/walletSync';
 import { colors, font, space } from '@/theme/tokens';
 
 // La vendita diretta non va nel wallet: vale per tutti.
@@ -23,6 +24,7 @@ export default function WalletScreen() {
   const { t } = useTranslation();
   const { walletIds, toggleProgram, counters, adjustUsed, customCards, addCustomCard, removeCustomCard, setPrimary } = useLocalState();
   const { wallet, programs, primaryId, visitsError, verifiedVisits } = useWallet();
+  const { enabled: synced } = useWalletSync();
   const [sheet, setSheet] = useState(false);
   const today = new Date().toISOString().slice(0, 10);
 
@@ -67,7 +69,7 @@ export default function WalletScreen() {
           <View style={styles.priv}>
             <Ionicons name="lock-closed-outline" size={18} color={colors.gold} style={{ marginTop: 2 }} />
             <Text variant="label" muted style={{ flex: 1, fontFamily: font.light, lineHeight: 20 }}>
-              {t('wallet.localNotice')}
+              {t(synced ? 'walletSync.syncedNotice' : 'wallet.localNotice')}
             </Text>
           </View>
           <Text muted>{t('wallet.intro')}</Text>

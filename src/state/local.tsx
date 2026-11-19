@@ -12,6 +12,7 @@ const RECENT_KEY = 'lc.recentAirports.v1';
 const USED_KEY = 'lc.quotaUsed.v1';
 const CUSTOM_KEY = 'lc.customCards.v1';
 const PRIMARY_KEY = 'lc.primaryProgram.v1';
+const CHANGED_KEY = 'lc.walletChangedAt.v1';
 const MAX_RECENT = 2;
 export const MAX_CUSTOM = 10;
 
@@ -19,6 +20,10 @@ interface LocalState {
   ready: boolean;
   walletIds: string[];
   toggleProgram: (id: string) => void;
+  /** ultima modifica locale dell'elenco dei programmi (ISO), per la sincronizzazione; null = mai modificato */
+  walletChangedAt: string | null;
+  /** sostituisce l'elenco con quello arrivato dall'account (non conta come modifica locale) */
+  applyRemoteWallet: (ids: string[]) => void;
   recent: string[];
   pushRecent: (iata: string) => void;
   /** contatori manuali degli ingressi usati, solo su questo dispositivo: chiave «<programma>@<periodo>» */
@@ -77,15 +82,17 @@ export function LocalStateProvider({ children }: { children: ReactNode }) {
   const [counters, setCounters] = useState<Record<string, number>>({});
   const [customCards, setCustomCards] = useState<CustomCard[]>([]);
   const [primaryId, setPrimaryId] = useState<string | null>(null);
+  const [walletChangedAt, setWalletChangedAt] = useState<string | null>(null);
 
   useEffect(() => {
-    Promise.all([read(WALLET_KEY), read(RECENT_KEY), readJson(USED_KEY), readJson(CUSTOM_KEY), readJson(PRIMARY_KEY)]).then(
-      ([w, r, used, custom, primary]) => {
+    Promise.all([read(WALLET_KEY), read(RECENT_KEY), readJson(USED_KEY), readJson(CUSTOM_KEY), readJson(PRIMARY_KEY), readJson(CHANGED_KEY)]).then(
+      ([w, r, used, custom, primary, changed]) => {
         setWalletIds(w);
         setRecent(r);
         setCounters(readCounters(used));
         setCustomCards(readCustom(custom));
         setPrimaryId(typeof primary === 'string' ? primary : null);
+        setWalletChangedAt(typeof changed === 'string' ? changed : null);
         setReady(true);
       },
     );
@@ -146,6 +153,17 @@ export function LocalStateProvider({ children }: { children: ReactNode }) {
       write(WALLET_KEY, next);
       return next;
     });
+    // le carte personalizzate non si sincronizzano: la loro scelta non conta come modifica
+    if (!id.startsWith('custom-')) {
+      const now = new Date().toISOString();
+      setWalletChangedAt(now);
+      write(CHANGED_KEY, now);
+    }
+  }, []);
+
+  const applyRemoteWallet = useCallback((ids: string[]) => {
+    setWalletIds(ids);
+    write(WALLET_KEY, ids);
   }, []);
 
   const pushRecent = useCallback((iata: string) => {
@@ -157,8 +175,8 @@ export function LocalStateProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ ready, walletIds, toggleProgram, recent, pushRecent, counters, adjustUsed, customCards, addCustomCard, removeCustomCard, primaryId, setPrimary }),
-    [ready, walletIds, toggleProgram, recent, pushRecent, counters, adjustUsed, customCards, addCustomCard, removeCustomCard, primaryId, setPrimary],
+    () => ({ ready, walletIds, toggleProgram, walletChangedAt, applyRemoteWallet, recent, pushRecent, counters, adjustUsed, customCards, addCustomCard, removeCustomCard, primaryId, setPrimary }),
+    [ready, walletIds, toggleProgram, walletChangedAt, applyRemoteWallet, recent, pushRecent, counters, adjustUsed, customCards, addCustomCard, removeCustomCard, primaryId, setPrimary],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

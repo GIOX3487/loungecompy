@@ -547,5 +547,22 @@
     "terms": "Términos",
     "signUpLead": "Al registrarte aceptas la Privacidad y los Términos.",
     "signUpLead_formal": "Al registrarse acepta la Privacidad y los Términos."
+  },
+  "walletSync": {
+    "title": "Sincronizar la cartera con la cuenta",
+    "note": "Desactivada: la cartera se queda solo en este dispositivo. Activada, la lista de programas elegidos (no contadores ni «Otra tarjeta») se guarda en la cuenta.",
+    "on": "Cartera sincronizada",
+    "syncing": "Sincronizando…",
+    "syncedNotice": "Las tarjetas elegidas están sincronizadas con la cuenta. Contadores y otras tarjetas se quedan solo en este teléfono.",
+    "error": {
+      "network": "Sin conexión: la sincronización ha fallado. La cartera del dispositivo está intacta.",
+      "generic": "La sincronización ha fallado. La cartera del dispositivo está intacta.",
+      "unavailable": "Sincronización no disponible en esta instalación."
+    },
+    "offTitle": "¿Eliminar también la copia de la cuenta?",
+    "offBody": "La sincronización está desactivada. La copia guardada en la cuenta se puede eliminar; la cartera del dispositivo se queda.",
+    "deleteCopy": "Eliminar la copia",
+    "keepCopy": "Mantener la copia",
+    "copyDeleted": "Copia eliminada."
   }
 }

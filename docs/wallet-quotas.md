@@ -35,7 +35,7 @@ Un programma illimitato e un 🟢 restano comunque prima di un 🟡.
 ## Altra carta
 
 L'utente aggiunge una carta scegliendo circuito (Priority Pass, LoungeKey, DragonPass), ingressi gratis (0–50) e periodo (anno o trimestre).
-Salvata solo in locale (`lc.customCards.v1`, max 10). Nessuna sincronizzazione con l'account: non esiste ancora un meccanismo di sync del wallet.
+Salvata solo in locale (`lc.customCards.v1`, max 10). Non si sincronizza con l'account (vedi «Sincronizzazione del wallet» in `docs/community-setup.md` §11: solo gli id dei programmi).
 
 ## Prezzi in valuta
 

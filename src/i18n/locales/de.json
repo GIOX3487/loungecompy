@@ -547,5 +547,22 @@
     "terms": "Nutzungsbedingungen",
     "signUpLead": "Mit der Registrierung akzeptierst du den Datenschutz und die Nutzungsbedingungen.",
     "signUpLead_formal": "Mit der Registrierung akzeptieren Sie den Datenschutz und die Nutzungsbedingungen."
+  },
+  "walletSync": {
+    "title": "Wallet mit dem Konto synchronisieren",
+    "note": "Aus: Das Wallet bleibt nur auf diesem Gerät. An: Die Liste der gewählten Programme (nicht Zähler oder «Andere Karte») wird im Konto gespeichert.",
+    "on": "Wallet synchronisiert",
+    "syncing": "Synchronisierung…",
+    "syncedNotice": "Die gewählten Karten sind mit dem Konto synchronisiert. Zähler und andere Karten bleiben nur auf diesem Handy.",
+    "error": {
+      "network": "Keine Verbindung: Synchronisierung fehlgeschlagen. Das Wallet auf dem Gerät ist unverändert.",
+      "generic": "Synchronisierung fehlgeschlagen. Das Wallet auf dem Gerät ist unverändert.",
+      "unavailable": "Synchronisierung ist in dieser Installation nicht verfügbar."
+    },
+    "offTitle": "Auch die Kopie im Konto löschen?",
+    "offBody": "Die Synchronisierung ist aus. Die im Konto gespeicherte Kopie lässt sich löschen; das Wallet auf dem Gerät bleibt.",
+    "deleteCopy": "Kopie löschen",
+    "keepCopy": "Kopie behalten",
+    "copyDeleted": "Kopie gelöscht."
   }
 }
