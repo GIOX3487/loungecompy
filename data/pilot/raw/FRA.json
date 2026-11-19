@@ -1,31 +1,167 @@
 {
   "airport": "FRA",
-  "fetched_on": "2026-11-13",
+  "fetched_on": "2026-11-17",
   "sources": [
-    { "key": "s1", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/lounges.html", "note": "Pagina lounge ufficiale Fraport: nel testo statico mostra solo la nuova Air France & KLM lounge (T3, Schengen, Pier H); l'elenco completo sembra caricato via JS" },
-    { "key": "s2", "type": "airport_site", "url": "https://www.frankfurt-airport.com/de/lokationen/a/air-france-lounge/air-france-lounge.html", "note": "Scheda Air France / KLM Lounge: T3, Bereich H, Ebene 5, Schengen, orari, accesso Business e frequent flyer" },
-    { "key": "s3", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/priority-lounge.html", "note": "Priority Lounge T3: posizione, orari, prezzi ingresso, Priority Pass, Lounge Key, Diners, compagnie partner" },
-    { "key": "s4", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/luxxlounge.html", "note": "LuxxLounge T1: posizione, orari, prezzo 39 EUR/3h, Priority Pass, Lounge Key, Diners" },
-    { "key": "s5", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/l/luxx-lounge.html", "note": "Scheda location Luxx-Lounge: T1 Area C Level 3, 39 EUR/3h o 90 EUR day pass" },
-    { "key": "s6", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-senator-lounge.html", "note": "3 location Lufthansa Senator Lounge con area, livello, orari" },
-    { "key": "s7", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge.html", "note": "7 location Lufthansa Business Lounge (incl. Panorama A26 e Bistro Non-Schengen) con area, livello, orari" },
-    { "key": "s8", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-first-class-lounge.html", "note": "2 location Lufthansa First Class Lounge con area, livello, orari" },
-    { "key": "s9", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lufthansa-bistro-lounge-non-schengen.html", "note": "Lufthansa Bistro Lounge (Non-Schengen) T1 Area C Level 2" },
-    { "key": "s10", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-welcome-lounge.html", "note": "Lufthansa Welcome Lounge (arrivi) T1 Area B Level 1, condizioni d'accesso" },
-    { "key": "s11", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-2.html", "note": "Lufthansa Panorama Lounge A26: T1 Area A Level 2, orari" },
-    { "key": "s12", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/e/emirates-lounge.html", "note": "Emirates Lounge T3 Area J Level 5, orari, condizioni (classe, Skywards Gold/Platinum, Qantas Gold/Platinum)" },
-    { "key": "s13", "type": "airport_site", "url": "https://www.frankfurt-airport.com/en/locations/p/primeclass-lounge.html", "note": "Primeclass Lounge: aperta a tutti, 45 EUR per 3 ore, bambini sotto 6 anni gratis; terminal e orari non indicati" },
-    { "key": "s14", "type": "network", "url": "https://www.prioritypass.com/en/lounges/germany/frankfurt", "note": "Elenco Priority Pass FRA: Air France Lounge T3, SkyTeam Lounge T3, Priority Lounge T3, LuxxLounge T1" },
-    { "key": "s15", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra17-air-france-lounge", "note": "PP Air France Lounge T3: Schengen, 5th level, 05:00-20:00, max 3 ore" },
-    { "key": "s16", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra16-skyteam-lounge", "note": "PP SkyTeam Lounge T3: Non-Schengen, level 4, 06:30-22:00, solo voli SkyTeam, max 3 ore" },
-    { "key": "s17", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra15-priority-lounge", "note": "PP Priority Lounge T3: level 5, 06:15-21:15, max 3 ore" },
-    { "key": "s18", "type": "network", "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra3-luxxlounge", "note": "PP LuxxLounge T1: prima dei controlli, 06:30-21:30, max 3 ore" },
-    { "key": "s19", "type": "network", "url": "https://www.dragonpass.com/explore/airport/A10010", "note": "DragonPass FRA: elenca solo LuxxLounge T1 (contenuto visibile)" },
-    { "key": "s20", "type": "network", "url": "https://www.dragonpass.com/explore/lounge/A10010/N03530", "note": "DragonPass LuxxLounge T1: landside, prima di passaporti e security, 06:30-21:30" }
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/lounges.html",
+      "note": "Pagina lounge ufficiale Fraport: nel testo statico mostra solo la nuova Air France & KLM lounge (T3, Schengen, Pier H); l'elenco completo sembra caricato via JS"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/de/lokationen/a/air-france-lounge/air-france-lounge.html",
+      "note": "Scheda Air France / KLM Lounge: T3, Bereich H, Ebene 5, Schengen, orari, accesso Business e frequent flyer"
+    },
+    {
+      "key": "s3",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/priority-lounge.html",
+      "note": "Priority Lounge T3: posizione, orari, prezzi ingresso, Priority Pass, Lounge Key, Diners, compagnie partner"
+    },
+    {
+      "key": "s4",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/luxxlounge.html",
+      "note": "LuxxLounge T1: posizione, orari, prezzo 39 EUR/3h, Priority Pass, Lounge Key, Diners"
+    },
+    {
+      "key": "s5",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/luxx-lounge.html",
+      "note": "Scheda location Luxx-Lounge: T1 Area C Level 3, 39 EUR/3h o 90 EUR day pass"
+    },
+    {
+      "key": "s6",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-senator-lounge.html",
+      "note": "3 location Lufthansa Senator Lounge con area, livello, orari"
+    },
+    {
+      "key": "s7",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge.html",
+      "note": "7 location Lufthansa Business Lounge (incl. Panorama A26 e Bistro Non-Schengen) con area, livello, orari"
+    },
+    {
+      "key": "s8",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-first-class-lounge.html",
+      "note": "2 location Lufthansa First Class Lounge con area, livello, orari"
+    },
+    {
+      "key": "s9",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lufthansa-bistro-lounge-non-schengen.html",
+      "note": "Lufthansa Bistro Lounge (Non-Schengen) T1 Area C Level 2"
+    },
+    {
+      "key": "s10",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-welcome-lounge.html",
+      "note": "Lufthansa Welcome Lounge (arrivi) T1 Area B Level 1, condizioni d'accesso"
+    },
+    {
+      "key": "s11",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-2.html",
+      "note": "Lufthansa Panorama Lounge A26: T1 Area A Level 2, orari"
+    },
+    {
+      "key": "s12",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/e/emirates-lounge.html",
+      "note": "Emirates Lounge T3 Area J Level 5, orari, condizioni (classe, Skywards Gold/Platinum, Qantas Gold/Platinum)"
+    },
+    {
+      "key": "s13",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com/en/locations/p/primeclass-lounge.html",
+      "note": "Primeclass Lounge: aperta a tutti, 45 EUR per 3 ore, bambini sotto 6 anni gratis; terminal e orari non indicati"
+    },
+    {
+      "key": "s14",
+      "type": "network",
+      "url": "https://www.prioritypass.com/en/lounges/germany/frankfurt",
+      "note": "Elenco Priority Pass FRA: Air France Lounge T3, SkyTeam Lounge T3, Priority Lounge T3, LuxxLounge T1"
+    },
+    {
+      "key": "s15",
+      "type": "network",
+      "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra17-air-france-lounge",
+      "note": "PP Air France Lounge T3: Schengen, 5th level, 05:00-20:00, max 3 ore"
+    },
+    {
+      "key": "s16",
+      "type": "network",
+      "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra16-skyteam-lounge",
+      "note": "PP SkyTeam Lounge T3: Non-Schengen, level 4, 06:30-22:00, solo voli SkyTeam, max 3 ore"
+    },
+    {
+      "key": "s17",
+      "type": "network",
+      "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra15-priority-lounge",
+      "note": "PP Priority Lounge T3: level 5, 06:15-21:15, max 3 ore"
+    },
+    {
+      "key": "s18",
+      "type": "network",
+      "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra3-luxxlounge",
+      "note": "PP LuxxLounge T1: prima dei controlli, 06:30-21:30, max 3 ore"
+    },
+    {
+      "key": "s19",
+      "type": "network",
+      "url": "https://www.dragonpass.com/explore/airport/A10010",
+      "note": "DragonPass FRA: elenca solo LuxxLounge T1 (contenuto visibile)"
+    },
+    {
+      "key": "s20",
+      "type": "network",
+      "url": "https://www.dragonpass.com/explore/lounge/A10010/N03530",
+      "note": "DragonPass LuxxLounge T1: landside, prima di passaporti e security, 06:30-21:30"
+    },
+    {
+      "key": "s21",
+      "type": "review",
+      "url": "https://borderlyai.com",
+      "note": "borderlyai.com (fonte secondaria) – letto 17/11/2026"
+    },
+    {
+      "key": "s22",
+      "type": "airport_site",
+      "url": "https://www.frankfurt-airport.com",
+      "note": "frankfurt-airport.com – letto 17/11/2026"
+    },
+    {
+      "key": "s23",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s24",
+      "type": "review",
+      "url": "https://awardwallet.com",
+      "note": "awardwallet.com (fonte secondaria) – letto 17/11/2026"
+    },
+    {
+      "key": "s25",
+      "type": "review",
+      "url": "https://travelingformiles.com",
+      "note": "travelingformiles.com (fonte secondaria) – letto 17/11/2026"
+    }
   ],
   "terminals": [
-    { "code": "T1", "name": null },
-    { "code": "T3", "name": null }
+    {
+      "code": "T1",
+      "name": null
+    },
+    {
+      "code": "T3",
+      "name": null
+    }
   ],
   "lounges": [
     {
@@ -42,7 +178,7 @@
     },
     {
       "key": "fra-priority-lounge",
-      "name": "Priority Lounge",
+      "name": "Priority Lounge (T3)",
       "terminal_code": "T3",
       "operator": null,
       "area": null,
@@ -66,7 +202,7 @@
     },
     {
       "key": "fra-skyteam-lounge",
-      "name": "SkyTeam Lounge",
+      "name": "SkyTeam Lounge (T3)",
       "terminal_code": "T3",
       "operator": null,
       "area": "non_schengen",
@@ -78,7 +214,7 @@
     },
     {
       "key": "fra-emirates-lounge",
-      "name": "Emirates Lounge",
+      "name": "Emirates Lounge (T3)",
       "terminal_code": "T3",
       "operator": "Emirates",
       "area": null,
@@ -255,6 +391,25 @@
       "opening_hours_note": "Mon.-Sun., 05:15-12:30",
       "status": "active",
       "source_key": "s10"
+    },
+    {
+      "key": "fra-air-france-lounge-t3",
+      "name": "Air France Lounge (T3)",
+      "terminal_code": null,
+      "operator": "Air France con Global Lounge Network",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T3 · airside · Schengen — T3, zona Schengen, livello 5",
+      "opening_hours_note": "05:00-21:30 (Air France); con PP 05:00-20:00",
+      "status": "active",
+      "source_key": "s23",
+      "amenities": {
+        "food": "Zona ristorante da 50 posti, cucina francese",
+        "bar": "Alcolici standard e premium (PP); champagne",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "500 mq, vista pista, area Flying Blue Ultimate"
+      }
     }
   ],
   "access_rules": [
@@ -265,7 +420,10 @@
       "cost_note": "39 EUR per permanenza fino a 3 ore, contanti o carta di credito (s4). La scheda location (s5) indica anche day pass 90 EUR",
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["max 3 ore", "accesso indipendente dalla compagnia aerea"],
+      "conditions": [
+        "max 3 ore",
+        "accesso indipendente dalla compagnia aerea"
+      ],
       "source_key": "s4"
     },
     {
@@ -275,7 +433,12 @@
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["max 3 ore", "bambini sotto 2 anni gratis", "accesso soggetto a disponibilita' di spazio", "champagne e vini premium a pagamento"],
+      "conditions": [
+        "max 3 ore",
+        "bambini sotto 2 anni gratis",
+        "accesso soggetto a disponibilita' di spazio",
+        "champagne e vini premium a pagamento"
+      ],
       "source_key": "s18"
     },
     {
@@ -295,7 +458,9 @@
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["bambini sotto 2 anni gratis"],
+      "conditions": [
+        "bambini sotto 2 anni gratis"
+      ],
       "source_key": "s20"
     },
     {
@@ -315,7 +480,10 @@
       "cost_note": "Lounge ticket per persona per 3 ore: adulti 69 EUR, bambini 4-12 anni 49 EUR, under 3 gratis; contanti o carta di credito",
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["max 3 ore", "per passeggeri non in volo con compagnie partner"],
+      "conditions": [
+        "max 3 ore",
+        "per passeggeri non in volo con compagnie partner"
+      ],
       "source_key": "s3"
     },
     {
@@ -325,7 +493,12 @@
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["max 3 ore", "bambini sotto 2 anni gratis", "day bed e quiet area soggetti a disponibilita'", "alcolici premium a pagamento"],
+      "conditions": [
+        "max 3 ore",
+        "bambini sotto 2 anni gratis",
+        "day bed e quiet area soggetti a disponibilita'",
+        "alcolici premium a pagamento"
+      ],
       "source_key": "s17"
     },
     {
@@ -355,7 +528,10 @@
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["max 3 ore", "bambini sotto 2 anni gratis"],
+      "conditions": [
+        "max 3 ore",
+        "bambini sotto 2 anni gratis"
+      ],
       "source_key": "s15"
     },
     {
@@ -365,7 +541,12 @@
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["solo passeggeri su voli SkyTeam o codeshare SkyTeam", "max 3 ore", "dress code smart casual", "bambini sotto 12 anni gratis, max 1 per titolare"],
+      "conditions": [
+        "solo passeggeri su voli SkyTeam o codeshare SkyTeam",
+        "max 3 ore",
+        "dress code smart casual",
+        "bambini sotto 12 anni gratis, max 1 per titolare"
+      ],
       "source_key": "s16"
     },
     {
@@ -375,7 +556,10 @@
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["solo passeggeri Emirates", "vale anche per Economy con tessera Skywards Gold o Platinum"],
+      "conditions": [
+        "solo passeggeri Emirates",
+        "vale anche per Economy con tessera Skywards Gold o Platinum"
+      ],
       "source_key": "s12"
     },
     {
@@ -385,7 +569,9 @@
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["solo passeggeri Emirates"],
+      "conditions": [
+        "solo passeggeri Emirates"
+      ],
       "source_key": "s12"
     },
     {
@@ -395,45 +581,387 @@
       "cost_note": "45 EUR per tre ore; bambini sotto 6 anni gratis. Pagina location Fraport, attualita' non verificata",
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": ["max 3 ore", "aperta a tutti indipendentemente da compagnia e classe"],
+      "conditions": [
+        "max 3 ore",
+        "aperta a tutti indipendentemente da compagnia e classe"
+      ],
       "source_key": "s13"
+    },
+    {
+      "lounge_key": "fra-luxxlounge",
+      "program_id": "direct-FRA",
+      "cost_eur": null,
+      "cost_note": "≈ €39 alla porta (fonte secondaria); listino ufficiale non trovato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s21"
+    },
+    {
+      "lounge_key": "fra-priority-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s22"
+    },
+    {
+      "lounge_key": "fra-priority-lounge",
+      "program_id": "direct-FRA",
+      "cost_eur": 69,
+      "cost_note": "€69 per 3 h (Fraport); bambini 4–12 anni €49, fino a 3 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s22"
+    },
+    {
+      "lounge_key": "fra-air-france-lounge-t3",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s23"
+    },
+    {
+      "lounge_key": "fra-air-france-lounge-t3",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s23"
+    },
+    {
+      "lounge_key": "fra-air-france-lounge-t3",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s23"
+    },
+    {
+      "lounge_key": "fra-air-france-lounge-t3",
+      "program_id": "direct-FRA",
+      "cost_eur": null,
+      "cost_note": "No",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s23"
+    },
+    {
+      "lounge_key": "fra-skyteam-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s23"
+    },
+    {
+      "lounge_key": "fra-skyteam-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s23"
+    },
+    {
+      "lounge_key": "fra-skyteam-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s23"
+    },
+    {
+      "lounge_key": "fra-skyteam-lounge",
+      "program_id": "direct-FRA",
+      "cost_eur": null,
+      "cost_note": "No",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s24"
+    },
+    {
+      "lounge_key": "fra-emirates-lounge",
+      "program_id": "direct-FRA",
+      "cost_eur": null,
+      "cost_note": "Da verificare",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s25"
     }
   ],
   "new_programs": [
-    { "id": "direct-FRA-luxx", "type": "direct", "name": "Ingresso a pagamento LuxxLounge FRA", "issuer": null, "network": "none" },
-    { "id": "direct-FRA-priority", "type": "direct", "name": "Lounge ticket Priority Lounge FRA", "issuer": null, "network": "none" },
-    { "id": "direct-FRA-primeclass", "type": "direct", "name": "Ingresso a pagamento Primeclass Lounge FRA", "issuer": null, "network": "none" },
-    { "id": "diners-club", "type": "card", "name": "Diners Club card", "issuer": "Diners Club", "network": "none" },
-    { "id": "emirates-skywards-gold-platinum", "type": "airline_status", "name": "Emirates Skywards Gold / Platinum", "issuer": "Emirates", "network": "own" },
-    { "id": "qantas-ff-gold-platinum", "type": "airline_status", "name": "Qantas Gold / Platinum", "issuer": "Qantas", "network": "own" }
+    {
+      "id": "direct-FRA-luxx",
+      "type": "direct",
+      "name": "Ingresso a pagamento LuxxLounge FRA",
+      "issuer": null,
+      "network": "none"
+    },
+    {
+      "id": "direct-FRA-priority",
+      "type": "direct",
+      "name": "Lounge ticket Priority Lounge FRA",
+      "issuer": null,
+      "network": "none"
+    },
+    {
+      "id": "direct-FRA-primeclass",
+      "type": "direct",
+      "name": "Ingresso a pagamento Primeclass Lounge FRA",
+      "issuer": null,
+      "network": "none"
+    },
+    {
+      "id": "diners-club",
+      "type": "card",
+      "name": "Diners Club card",
+      "issuer": "Diners Club",
+      "network": "none"
+    },
+    {
+      "id": "emirates-skywards-gold-platinum",
+      "type": "airline_status",
+      "name": "Emirates Skywards Gold / Platinum",
+      "issuer": "Emirates",
+      "network": "own"
+    },
+    {
+      "id": "qantas-ff-gold-platinum",
+      "type": "airline_status",
+      "name": "Qantas Gold / Platinum",
+      "issuer": "Qantas",
+      "network": "own"
+    },
+    {
+      "id": "direct-FRA",
+      "type": "direct",
+      "name": "Acquisto diretto FRA",
+      "issuer": null,
+      "network": null
+    }
   ],
   "links": [
-    { "lounge_key": "fra-luxxlounge", "type": "official", "url": "http://www.luxxlounge.de/en/", "publisher": "LuxxLounge (link dalla pagina Fraport; sito non raggiungibile al fetch)" },
-    { "lounge_key": "fra-luxxlounge", "type": "official", "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/luxxlounge.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-luxxlounge", "type": "maps", "url": "https://map.frankfurt-airport.com/?poi=luxx-lounge&sidebar=false&", "publisher": "Fraport" },
-    { "lounge_key": "fra-luxxlounge", "type": "booking", "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra3-luxxlounge", "publisher": "Priority Pass" },
-    { "lounge_key": "fra-luxxlounge", "type": "booking", "url": "https://www.dragonpass.com/explore/lounge/A10010/N03530", "publisher": "DragonPass" },
-    { "lounge_key": "fra-priority-lounge", "type": "official", "url": "https://prioritylounge.de", "publisher": "Priority Lounge" },
-    { "lounge_key": "fra-priority-lounge", "type": "official", "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/priority-lounge.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-priority-lounge", "type": "booking", "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra15-priority-lounge", "publisher": "Priority Pass" },
-    { "lounge_key": "fra-air-france-klm-lounge", "type": "official", "url": "https://www.frankfurt-airport.com/de/lokationen/a/air-france-lounge/air-france-lounge.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-air-france-klm-lounge", "type": "booking", "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra17-air-france-lounge", "publisher": "Priority Pass" },
-    { "lounge_key": "fra-skyteam-lounge", "type": "booking", "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra16-skyteam-lounge", "publisher": "Priority Pass" },
-    { "lounge_key": "fra-emirates-lounge", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/e/emirates-lounge.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-primeclass-lounge", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/p/primeclass-lounge.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-business-b2-a", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-1.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-business-b2-b", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-panorama-a26", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-2.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-business-z3", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-3.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-business-a3", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-4.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-business-a2", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-5.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-bistro-non-schengen", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lufthansa-bistro-lounge-non-schengen.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-senator-b3", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-senator-lounge/lh-senator.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-senator-z3", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-senator-lounge/lh-senator-3.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-senator-a2", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-senator-lounge/lh-senator-4.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-first-a2", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-first-class-lounge/lh-firstclass-lounge-1.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-first-b2", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-first-class-lounge/lh-firstclass-lounge.html", "publisher": "Fraport" },
-    { "lounge_key": "fra-lh-welcome", "type": "official", "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-welcome-lounge/lh-welcome-lounge.html", "publisher": "Fraport" }
+    {
+      "lounge_key": "fra-luxxlounge",
+      "type": "official",
+      "url": "http://www.luxxlounge.de/en/",
+      "publisher": "LuxxLounge (link dalla pagina Fraport; sito non raggiungibile al fetch)"
+    },
+    {
+      "lounge_key": "fra-luxxlounge",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/luxxlounge.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-luxxlounge",
+      "type": "maps",
+      "url": "https://map.frankfurt-airport.com/?poi=luxx-lounge&sidebar=false&",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-luxxlounge",
+      "type": "booking",
+      "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra3-luxxlounge",
+      "publisher": "Priority Pass"
+    },
+    {
+      "lounge_key": "fra-luxxlounge",
+      "type": "booking",
+      "url": "https://www.dragonpass.com/explore/lounge/A10010/N03530",
+      "publisher": "DragonPass"
+    },
+    {
+      "lounge_key": "fra-priority-lounge",
+      "type": "official",
+      "url": "https://prioritylounge.de",
+      "publisher": "Priority Lounge"
+    },
+    {
+      "lounge_key": "fra-priority-lounge",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/at-the-airport/facilities-services/priority-lounge.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-priority-lounge",
+      "type": "booking",
+      "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra15-priority-lounge",
+      "publisher": "Priority Pass"
+    },
+    {
+      "lounge_key": "fra-air-france-klm-lounge",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/de/lokationen/a/air-france-lounge/air-france-lounge.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-air-france-klm-lounge",
+      "type": "booking",
+      "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra17-air-france-lounge",
+      "publisher": "Priority Pass"
+    },
+    {
+      "lounge_key": "fra-skyteam-lounge",
+      "type": "booking",
+      "url": "https://www.prioritypass.com/en-GB/lounges/germany/frankfurt/fra16-skyteam-lounge",
+      "publisher": "Priority Pass"
+    },
+    {
+      "lounge_key": "fra-emirates-lounge",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/e/emirates-lounge.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-primeclass-lounge",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/p/primeclass-lounge.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-business-b2-a",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-1.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-business-b2-b",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-panorama-a26",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-2.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-business-z3",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-3.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-business-a3",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-4.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-business-a2",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lh-business-lounge-5.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-bistro-non-schengen",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-business-lounge/lufthansa-bistro-lounge-non-schengen.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-senator-b3",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-senator-lounge/lh-senator.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-senator-z3",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-senator-lounge/lh-senator-3.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-senator-a2",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-senator-lounge/lh-senator-4.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-first-a2",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-first-class-lounge/lh-firstclass-lounge-1.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-first-b2",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-first-class-lounge/lh-firstclass-lounge.html",
+      "publisher": "Fraport"
+    },
+    {
+      "lounge_key": "fra-lh-welcome",
+      "type": "official",
+      "url": "https://www.frankfurt-airport.com/en/locations/l/lufthansa-welcome-lounge/lh-welcome-lounge.html",
+      "publisher": "Fraport"
+    }
   ],
   "notes": {
     "reliable_sources": [
@@ -468,7 +996,28 @@
       "Lounge Pass (Luxx, Priority Lounge) e inviti di compagnie partner non modellati come programmi",
       "Lufthansa: regole d'accesso (classe, Senator, HON Circle, Star Alliance) non modellate: le pagine Fraport dicono solo 'eligible/authorized passengers'; Welcome Lounge indica HON Circle, First/Business, Senator e Frequent Traveller in arrivo su volo intercontinentale Lufthansa",
       "Area Schengen/non-Schengen e airside/landside delle lounge Lufthansa non indicate dalle pagine lette (salvo Bistro Non-Schengen)"
+    ],
+    "fra-luxxlounge": [
+      "È prima della sicurezza: va bene per qualunque volo dal T1 ma poi si rifanno i controlli. Chi è in transito deve uscire dall'area transiti. Bambini sotto 12 anni possono essere limitati ad aree dedicate. Nella pagina PP c'è un refuso: chiede carta d'imbarco 'in partenza da JFK'.",
+      "Tel: +49 69 69767386",
+      "Email: info@luxxlounge.de"
+    ],
+    "fra-priority-lounge": [
+      "Aperta con il T3 (aprile 2026). Sostituisce la Priority Lounge del T2, chiuso a giugno 2026.",
+      "Tel: +49 69 690 32401",
+      "Email: info@prioritylounge-fra.com"
+    ],
+    "fra-air-france-lounge-t3": [
+      "Aperta il 1/9/2026: prima e unica lounge dell'area Schengen del T3, ed è nel circuito Priority Pass."
+    ],
+    "fra-skyteam-lounge": [
+      "Prima lounge SkyTeam in Europa, aperta ad aprile 2026."
+    ],
+    "fra-emirates-lounge": [
+      "Aperta con il T3; solo citata da fonti secondarie."
     ]
   },
-  "effort": { "pages_fetched": 46 }
+  "effort": {
+    "pages_fetched": 46
+  }
 }

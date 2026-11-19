@@ -1,0 +1,526 @@
+{
+  "airport": "BCN",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://serviciosvip.aena.es",
+      "note": "serviciosvip.aena.es – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "bcn-sala-vip-pau-casals",
+      "name": "Sala VIP Pau Casals",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T1 · airside · Schengen — T1, piano 2, zona gate A, B e C (scendere verso lo Sky Center, poi segnaletica VIP)",
+      "opening_hours_note": "04:30 fino all'ultimo volo (Aena); PP 04:30-23:50",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Accesso disabili; monitor voli. Premiata 'Best Lounge' Priority Pass 2013"
+      }
+    },
+    {
+      "key": "bcn-sala-vip-joan-miro",
+      "name": "Sala VIP Joan Miró",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T1 · airside · extra-Schengen · dopo i passaporti — T1, piano 2, zona gate D ed E (scale davanti a Burger King)",
+      "opening_hours_note": "05:00 fino all'ultimo volo (Aena); PP 06:00-21:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "bcn-sala-vip-colomer",
+      "name": "Sala VIP Colomer",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T1 · corridoio Puente Aéreo · airside · Schengen (nazionale) — T1, piano 1, corridoio Barcellona-Madrid (dopo i controlli a sinistra fino in fondo)",
+      "opening_hours_note": "06:00-21:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "bcn-sala-vip-canudas",
+      "name": "Sala VIP Canudas",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T2 · airside · area non indicata da Aena — T2, piano 1, zona d'imbarco gate U (dopo il duty free a sinistra)",
+      "opening_hours_note": "06:00-23:00 (Aena); PP 06:00-21:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "bcn-premium-vip-lounge-sleep-fly",
+      "name": "Premium VIP Lounge (Sleep & Fly)",
+      "terminal_code": null,
+      "operator": "Sleep & Fly (da verificare)",
+      "area": null,
+      "side": "landside",
+      "location_note": "T1 · landside · prima della sicurezza — Dalla sala arrivi seguire 'Business Center', stessa area del Puente Aéreo",
+      "opening_hours_note": "07:00-22:00 (PP)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Palestra; strutture per conferenze; bambini sotto 12 anni gratis (PP)"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "bcn-sala-vip-pau-casals",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-pau-casals",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-pau-casals",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-pau-casals",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-pau-casals",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-pau-casals",
+      "program_id": "direct-BCN",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-joan-miro",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-joan-miro",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-joan-miro",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-joan-miro",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-joan-miro",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-joan-miro",
+      "program_id": "direct-BCN",
+      "cost_eur": 51.26,
+      "cost_note": "€51,26 online Aena; bambini 6–10 anni €24,55, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-colomer",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-colomer",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-colomer",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-colomer",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-colomer",
+      "program_id": "direct-BCN",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-canudas",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-canudas",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-canudas",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-canudas",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-sala-vip-canudas",
+      "program_id": "direct-BCN",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bcn-premium-vip-lounge-sleep-fly",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "bcn-premium-vip-lounge-sleep-fly",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "bcn-premium-vip-lounge-sleep-fly",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "bcn-premium-vip-lounge-sleep-fly",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "bcn-premium-vip-lounge-sleep-fly",
+      "program_id": "direct-BCN",
+      "cost_eur": null,
+      "cost_note": "Listino ufficiale non trovato.",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    }
+  ],
+  "notes": {
+    "bcn-sala-vip-pau-casals": [
+      "Tel: +34 932 596 430",
+      "Email: SalasVIP@aena.es"
+    ],
+    "bcn-sala-vip-joan-miro": [
+      "Tel: +34 932 596 428",
+      "Email: SalasVIP@aena.es"
+    ],
+    "bcn-sala-vip-colomer": [
+      "Solo passeggeri del Puente Aéreo Barcellona-Madrid.",
+      "Tel: +34 932 596 429",
+      "Email: SalasVIP@aena.es"
+    ],
+    "bcn-sala-vip-canudas": [
+      "Tel: +34 932596427",
+      "Email: SalasVIP@aena.es"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-BCN",
+      "type": "direct",
+      "name": "Acquisto diretto BCN",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

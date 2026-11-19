@@ -1,0 +1,217 @@
+{
+  "airport": "AGP",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://serviciosvip.aena.es",
+      "note": "serviciosvip.aena.es – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "agp-sala-vip-costa-del-sol-ex-sala-vip-t3",
+      "name": "Sala VIP Costa del Sol (ex Sala VIP T3)",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T3 · airside · Schengen ed extra-Schengen · prima dei passaporti — T3, zona d'imbarco, piano 2, vicino ai gate D (scale o ascensore); accessibile anche da T2",
+      "opening_hours_note": "04:00-23:59 (Aena); PP 05:30-22:30",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Accesso disabili; dress code smart casual; 'Highly Commended' Priority Pass"
+      }
+    },
+    {
+      "key": "agp-sala-vip-relax-go",
+      "name": "Sala VIP Relax&GO",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T3 · airside — n.d.",
+      "opening_hours_note": "11:00-19:00 (quando aperta)",
+      "status": "temp_closed",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "agp-sala-vip-costa-del-sol-ex-sala-vip-t3",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-costa-del-sol-ex-sala-vip-t3",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-costa-del-sol-ex-sala-vip-t3",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-costa-del-sol-ex-sala-vip-t3",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-costa-del-sol-ex-sala-vip-t3",
+      "program_id": "direct-AGP",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-relax-go",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-relax-go",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-relax-go",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-relax-go",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "agp-sala-vip-relax-go",
+      "program_id": "direct-AGP",
+      "cost_eur": null,
+      "cost_note": "Chiusa temporaneamente (listino Aena 48 EUR)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    }
+  ],
+  "notes": {
+    "agp-sala-vip-costa-del-sol-ex-sala-vip-t3": [
+      "Tel: +34 952 048 854",
+      "Email: SalasVIP@aena.es"
+    ],
+    "agp-sala-vip-relax-go": [
+      "Chiusa temporaneamente. Aena la elenca ancora tra le sale aperte nella pagina generale, ma la scheda dice chiusa temporaneamente.",
+      "Tel: +34 952 048 854",
+      "Email: SalasVIP@aena.es"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-AGP",
+      "type": "direct",
+      "name": "Acquisto diretto AGP",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

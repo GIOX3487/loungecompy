@@ -1,0 +1,752 @@
+{
+  "airport": "ATH",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "review",
+      "url": "https://lotusmileslounges.vietnamairlines.com",
+      "note": "lotusmileslounges.vietnamairlines.com (rivenditore) – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.aia.gr",
+      "note": "aia.gr – letto 17/11/2026"
+    },
+    {
+      "key": "s4",
+      "type": "review",
+      "url": "https://loungepair.com",
+      "note": "loungepair.com (rivenditore) – letto 17/11/2026"
+    },
+    {
+      "key": "s5",
+      "type": "review",
+      "url": "https://layoverindex.pages.dev",
+      "note": "layoverindex.pages.dev (fonte secondaria) – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "ath-goldair-handling-lounge-intra",
+      "name": "Goldair Handling Lounge Intra",
+      "terminal_code": null,
+      "operator": "Goldair Handling",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Area B · airside · Schengen — Area B, livello 1, di fronte al gate B13",
+      "opening_hours_note": "24 ore (PP); orario AIA non pubblicato",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet freddo (PP)",
+        "bar": "Alcolici standard e premium (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "ath-skyserv-melina-merkouri-lounge",
+      "name": "Skyserv Melina Merkouri Lounge",
+      "terminal_code": null,
+      "operator": "Skyserv Handling Services",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Area B · airside · Schengen — Di fronte al gate B11, area intra-Schengen",
+      "opening_hours_note": "06:00-21:00 (AIA)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Strutture per conferenze; accesso disabili; dress code"
+      }
+    },
+    {
+      "key": "ath-goldair-handling-lounge-extra",
+      "name": "Goldair Handling Lounge Extra",
+      "terminal_code": null,
+      "operator": "Goldair Handling",
+      "area": null,
+      "side": "airside",
+      "location_note": "Area A · airside · extra-Schengen · dopo i passaporti — Area A, 2° piano, nella zona negozi prima dei gate",
+      "opening_hours_note": "07:00-22:00 (PP); orario AIA non leggibile",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard e premium (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Accesso disabili"
+      }
+    },
+    {
+      "key": "ath-skyserv-aristotle-onassis-lounge",
+      "name": "Skyserv Aristotle Onassis Lounge",
+      "terminal_code": null,
+      "operator": "Skyserv Handling Services",
+      "area": null,
+      "side": "airside",
+      "location_note": "Area A · airside · extra-Schengen · dopo i passaporti — Area A, 2° piano, dopo il duty free, vicino al gate A7",
+      "opening_hours_note": "06:00-20:00 (AIA)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Strutture per conferenze; accesso disabili; dress code"
+      }
+    },
+    {
+      "key": "ath-goldair-handling-x-aia-lounge",
+      "name": "Goldair Handling x AIA Lounge",
+      "terminal_code": null,
+      "operator": "Goldair Handling con AIA",
+      "area": null,
+      "side": "airside",
+      "location_note": "Terminal satellite · airside · Schengen ed extra-Schengen · prima dei passaporti — Terminal satellite, 2° piano, dopo la sicurezza e prima dei passaporti; 10-15 minuti a piedi dal terminal principale; vicino al gate C34 (blog)",
+      "opening_hours_note": "06:00-22:00 (AIA)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Snack, cibo caldo e freddo (rivenditore); buffet freddo (PP)",
+        "bar": "Alcolici standard e premium (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "ath-swissport-lounge",
+      "name": "Swissport Lounge",
+      "terminal_code": null,
+      "operator": "Swissport",
+      "area": null,
+      "side": "airside",
+      "location_note": "Area A · airside · extra-Schengen — Area A, 2° piano",
+      "opening_hours_note": "08:00-22:00 (AIA)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "ath-aegean-business-lounge-area-a",
+      "name": "Aegean Business Lounge (Area A)",
+      "terminal_code": null,
+      "operator": "Aegean Airlines",
+      "area": null,
+      "side": "airside",
+      "location_note": "Area A · airside · extra-Schengen — 3° piano",
+      "opening_hours_note": "05:00-00:00 (AIA)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "ath-aegean-business-lounge-area-b",
+      "name": "Aegean Business Lounge (Area B)",
+      "terminal_code": null,
+      "operator": "Aegean Airlines",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Area B · airside · Schengen — n.d.",
+      "opening_hours_note": "04:00-23:30 (AIA)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "ath-lufthansa-business-lounge",
+      "name": "Lufthansa Business Lounge",
+      "terminal_code": null,
+      "operator": "Lufthansa",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Area B · airside · Schengen — n.d.",
+      "opening_hours_note": "04:30-20:00 (AIA)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "ath-goldair-handling-lounge-intra",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-intra",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-intra",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-intra",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-intra",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-intra",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "≈ €37 per 3 h (rivenditori); listino ufficiale non trovato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ath-skyserv-melina-merkouri-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-melina-merkouri-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-melina-merkouri-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-melina-merkouri-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-melina-merkouri-lounge",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-melina-merkouri-lounge",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "≈ €46 per 3 h (rivenditori); bambini sotto i 3 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-extra",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-extra",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-extra",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-extra",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-extra",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-lounge-extra",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "≈ €37 per 3 h (rivenditori)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ath-skyserv-aristotle-onassis-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-aristotle-onassis-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-aristotle-onassis-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-aristotle-onassis-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-aristotle-onassis-lounge",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-skyserv-aristotle-onassis-lounge",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "≈ €46 per 3 h (rivenditori); bambini sotto i 3 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-x-aia-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-x-aia-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-x-aia-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-x-aia-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-x-aia-lounge",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-goldair-handling-x-aia-lounge",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "≈ €37 per 3 h (rivenditori); sotto i 6 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ath-swissport-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-swissport-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-swissport-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-swissport-lounge",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "Ingresso a pagamento possibile (fonte secondaria), importo non pubblicato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s5"
+    },
+    {
+      "lounge_key": "ath-aegean-business-lounge-area-a",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "Da verificare",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-aegean-business-lounge-area-b",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "Da verificare",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ath-lufthansa-business-lounge",
+      "program_id": "direct-ATH",
+      "cost_eur": null,
+      "cost_note": "No",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    }
+  ],
+  "notes": {
+    "ath-skyserv-melina-merkouri-lounge": [
+      "Solo voli Schengen da area B: chi parte dall'area A o dal satellite non entra. Bambini sotto i 3 anni gratis (PP)."
+    ],
+    "ath-skyserv-aristotle-onassis-lounge": [
+      "Chi parte dall'area B o dal satellite non entra. Bambini sotto i 3 anni gratis."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-ATH",
+      "type": "direct",
+      "name": "Acquisto diretto ATH",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

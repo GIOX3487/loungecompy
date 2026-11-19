@@ -1,0 +1,180 @@
+{
+  "airport": "CDG",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.extime.com",
+      "note": "extime.com – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "cdg-yotelair-paris-cdg-lounge",
+      "name": "YotelAir Paris CDG (lounge)",
+      "terminal_code": null,
+      "operator": "YOTEL",
+      "area": null,
+      "side": "airside",
+      "location_note": "T2E · gate L · airside · extra-Schengen — T2E: navetta per il gate L, seguire 'Instant Paris/YOTEL'",
+      "opening_hours_note": "24 ore (PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Sala fumatori; dress code smart casual"
+      }
+    },
+    {
+      "key": "cdg-extime-lounge-2b-2d",
+      "name": "Extime Lounge 2B/2D",
+      "terminal_code": null,
+      "operator": "Groupe ADP / Extime",
+      "area": null,
+      "side": "airside",
+      "location_note": "T2B/2D · airside — Terminal 2B e 2D",
+      "opening_hours_note": "06:00-21:00 (Extime)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet a volontà (Extime)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "Sì, a pagamento",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "cdg-extime-lounge-t1",
+      "name": "Extime Lounge T1",
+      "terminal_code": null,
+      "operator": "Groupe ADP / Extime",
+      "area": null,
+      "side": "airside",
+      "location_note": "T1 · airside · extra-Schengen · dopo i passaporti — T1, partenze internazionali, vicino ai gate 26-38 (recensione)",
+      "opening_hours_note": "06:00-21:00 (Extime); può variare con i voli",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet a volontà (Extime)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "Sì, a pagamento (+EUR 20 online)",
+        "other": "Area bambini; accessibile PMR"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "cdg-yotelair-paris-cdg-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cdg-yotelair-paris-cdg-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cdg-yotelair-paris-cdg-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cdg-yotelair-paris-cdg-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cdg-extime-lounge-2b-2d",
+      "program_id": "direct-CDG",
+      "cost_eur": 95,
+      "cost_note": "€95 online, €110 alla porta; con doccia €115 online / €132 alla porta. Bambini 5–12 anni €47,50 online, sotto i 5 gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (fonte stampa)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "cdg-extime-lounge-t1",
+      "program_id": "direct-CDG",
+      "cost_eur": 95,
+      "cost_note": "€95 online, €110 alla porta; con doccia €115 online / €132 alla porta. Bambini 5–12 anni €47,50 online, sotto i 5 gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (fonte stampa)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    }
+  ],
+  "notes": {
+    "cdg-yotelair-paris-cdg-lounge": [
+      "Solo partenze non Schengen e transiti. Dai gate K e M si arriva con la navetta: calcolare il ritorno. È l'unico punto PP di CDG."
+    ],
+    "cdg-extime-lounge-2b-2d": [
+      "Area Schengen/non Schengen non indicata nella pagina letta."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-CDG",
+      "type": "direct",
+      "name": "Acquisto diretto CDG",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "airport": "CPH",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.cph.dk",
+      "note": "cph.dk – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "review",
+      "url": "https://layoverindex.com",
+      "note": "LayoverIndex – 08/05/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "cph-aspire-lounge",
+      "name": "Aspire Lounge",
+      "terminal_code": null,
+      "operator": "Swissport (Aspire)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T2 · tra molo A e B · airside · Schengen — 1° piano tra molo A e B, a destra, di fronte a La Place",
+      "opening_hours_note": "06:00-22:00 (PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "cph-carlsberg-aviator-lounge",
+      "name": "Carlsberg Aviator Lounge",
+      "terminal_code": null,
+      "operator": "Aviator",
+      "area": null,
+      "side": "airside",
+      "location_note": "T2 · tra molo A e B · airside — Dopo la sicurezza tra gate A e B, sopra O'Learys",
+      "opening_hours_note": "05:00-20:30 (PP); sabato fino alle 20:00 (blog); orari speciali festività",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet con opzioni senza lattosio e senza glutine",
+        "bar": "n.d.",
+        "beer": "alla spina (Carlsberg, fonte blog)",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "cph-danske-bank-aviator-business-lounge",
+      "name": "Danske Bank Aviator Business Lounge",
+      "terminal_code": null,
+      "operator": "Aviator",
+      "area": null,
+      "side": "airside",
+      "location_note": "T2 · tra molo A e B · airside — Accanto alla Carlsberg Aviator, 1° piano, ingresso condiviso",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "cph-pearl-lounge-ex-eventyr",
+      "name": "Pearl Lounge (ex Eventyr)",
+      "terminal_code": null,
+      "operator": "Plaza Premium Group (Pearl)",
+      "area": null,
+      "side": "airside",
+      "location_note": "T3 · molo C · airside · extra-Schengen · dopo i passaporti — Molo C vicino al gate C26",
+      "opening_hours_note": "07:30-20:00 (PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Oltre 180 posti; area silenzio; postazioni lavoro; fasciatoio"
+      }
+    },
+    {
+      "key": "cph-sas-lounge",
+      "name": "SAS Lounge",
+      "terminal_code": null,
+      "operator": "SAS",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Molo C · airside · Schengen — n.d.",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s3",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "cph-aspire-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cph-aspire-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cph-aspire-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cph-aspire-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cph-aspire-lounge",
+      "program_id": "direct-CPH",
+      "cost_eur": null,
+      "cost_note": "DKK 339 a persona, adulti e bambini (sito dell'aeroporto); upgrade Aspire Suite 199 DKK per 3 h",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "cph-carlsberg-aviator-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "cph-carlsberg-aviator-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "cph-carlsberg-aviator-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "cph-carlsberg-aviator-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "cph-carlsberg-aviator-lounge",
+      "program_id": "direct-CPH",
+      "cost_eur": null,
+      "cost_note": "DKK 229 fino a 3 h, se c'è posto (sito dell'aeroporto)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "cph-danske-bank-aviator-business-lounge",
+      "program_id": "direct-CPH",
+      "cost_eur": null,
+      "cost_note": "≈ DKK 289 alla porta (fonte secondaria)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "cph-pearl-lounge-ex-eventyr",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cph-pearl-lounge-ex-eventyr",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cph-pearl-lounge-ex-eventyr",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cph-pearl-lounge-ex-eventyr",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "cph-pearl-lounge-ex-eventyr",
+      "program_id": "direct-CPH",
+      "cost_eur": null,
+      "cost_note": "≈ €39 per 3 h (rivenditori)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "cph-sas-lounge",
+      "program_id": "direct-CPH",
+      "cost_eur": null,
+      "cost_note": "≈ DKK 199 online con carta d'imbarco SAS o SkyTeam (fonte secondaria)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    }
+  ],
+  "notes": {
+    "cph-aspire-lounge": [
+      "Accesso PP limitabile 12:00-16:00 nei picchi."
+    ],
+    "cph-danske-bank-aviator-business-lounge": [
+      "Clienti Danske Bank World Elite e premium di alcune compagnie (blog). Riaperta a gennaio 2025."
+    ],
+    "cph-pearl-lounge-ex-eventyr": [
+      "Rinominata Pearl Lounge (ex Eventyr) nel 2026."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-CPH",
+      "type": "direct",
+      "name": "Acquisto diretto CPH",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

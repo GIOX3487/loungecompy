@@ -1,0 +1,239 @@
+{
+  "airport": "WAW",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s5",
+      "type": "review",
+      "url": "https://loungepair.com",
+      "note": "LoungePair"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "waw-preludium-executive-lounge",
+      "name": "Preludium Executive Lounge",
+      "terminal_code": null,
+      "operator": "Lotnisko Chopina (PPL)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Terminal A · livello 0 · airside · Schengen — Livello 0 vicino ai gate 34-35",
+      "opening_hours_note": "05:00-22:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Area giochi bambini separata; bambini sotto 3 anni gratis"
+      }
+    },
+    {
+      "key": "waw-etiuda-executive-lounge",
+      "name": "Etiuda Executive Lounge",
+      "terminal_code": null,
+      "operator": "Lotnisko Chopina (PPL)",
+      "area": null,
+      "side": "airside",
+      "location_note": "Terminal A · livello 0 · airside · extra-Schengen — Livello 0 vicino ai gate 7-8",
+      "opening_hours_note": "06:30-22:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "waw-preludium-executive-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-preludium-executive-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-preludium-executive-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-preludium-executive-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-preludium-executive-lounge",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-preludium-executive-lounge",
+      "program_id": "direct-WAW",
+      "cost_eur": null,
+      "cost_note": "≈ €28–50 (rivenditori); listino ufficiale non trovato. Sotto i 3 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s5"
+    },
+    {
+      "lounge_key": "waw-etiuda-executive-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-etiuda-executive-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-etiuda-executive-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-etiuda-executive-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-etiuda-executive-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "waw-etiuda-executive-lounge",
+      "program_id": "direct-WAW",
+      "cost_eur": null,
+      "cost_note": "≈ €28 (rivenditori); listino ufficiale non trovato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    }
+  ],
+  "notes": {},
+  "new_programs": [
+    {
+      "id": "direct-WAW",
+      "type": "direct",
+      "name": "Acquisto diretto WAW",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

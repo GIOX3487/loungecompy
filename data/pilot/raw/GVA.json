@@ -1,0 +1,307 @@
+{
+  "airport": "GVA",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://www.gva.ch",
+      "note": "gva.ch – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "review",
+      "url": "https://loungepair.com",
+      "note": "LoungePair"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "gva-swissport-horizon-lounge",
+      "name": "Swissport Horizon Lounge",
+      "terminal_code": null,
+      "operator": "Swissport",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Terminal 1 · mezzanino · airside · Schengen — Dopo la sicurezza, scale a destra dell'area transiti, mezzanino",
+      "opening_hours_note": "06:00-20:30 (aeroporto); un'altra pagina aeroporto dice 06:00-21:30",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "gva-marhaba-lounge",
+      "name": "Marhaba Lounge East Wing",
+      "terminal_code": null,
+      "operator": "dnata (Marhaba)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Terminal 1 · mezzanino · airside · Schengen — Dopo la sicurezza a sinistra, scale mobili al mezzanino, a destra",
+      "opening_hours_note": "06:30-20:00 (aeroporto); PP 09:00-18:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Sala preghiera; vista sul piazzale; massimo 2 bambini per famiglia (PP)"
+      }
+    },
+    {
+      "key": "gva-crystal-lounge-by-aspire",
+      "name": "Crystal Lounge by Aspire",
+      "terminal_code": null,
+      "operator": "Swissport (Aspire)",
+      "area": null,
+      "side": "airside",
+      "location_note": "Ala Est · zona C · airside · extra-Schengen — Edificio principale ala Est, sopra i gate C53-C54",
+      "opening_hours_note": "Lun, mar, gio 07:00-21:00; mer, ven, sab, dom 07:00-22:00 (aeroporto, Pack VIP); 07:00-18:00 (altra pagina aeroporto e PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Dress code smart casual"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "gva-swissport-horizon-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-swissport-horizon-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-swissport-horizon-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-swissport-horizon-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-swissport-horizon-lounge",
+      "program_id": "direct-GVA",
+      "cost_eur": null,
+      "cost_note": "CHF 45 sul posto (sito dell'aeroporto); stesso prezzo con il VIP Pack (lounge + Priority Lane)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-marhaba-lounge",
+      "program_id": "direct-GVA",
+      "cost_eur": null,
+      "cost_note": "CHF 45 con il VIP Pack dell'aeroporto (lounge + Priority Lane); rivenditori circa 34 EUR",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "gva-crystal-lounge-by-aspire",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-crystal-lounge-by-aspire",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-crystal-lounge-by-aspire",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-crystal-lounge-by-aspire",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "gva-crystal-lounge-by-aspire",
+      "program_id": "direct-GVA",
+      "cost_eur": null,
+      "cost_note": "CHF 45 con il VIP Pack dell'aeroporto (lounge + Priority Lane); rivenditori circa 57 USD",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    }
+  ],
+  "notes": {
+    "gva-marhaba-lounge": [
+      "Solo voli non Schengen dai gate C."
+    ],
+    "gva-crystal-lounge-by-aspire": [
+      "Solo voli intercontinentali e alcuni per il Regno Unito dai gate C."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-GVA",
+      "type": "direct",
+      "name": "Acquisto diretto GVA",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

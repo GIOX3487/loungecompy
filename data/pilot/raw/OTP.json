@@ -1,0 +1,227 @@
+{
+  "airport": "OTP",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "review",
+      "url": "https://layoverindex.com",
+      "note": "layoverindex.com (fonte secondaria) – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "otp-schengen-business-lounge",
+      "name": "Schengen Business Lounge",
+      "terminal_code": null,
+      "operator": "CNAB (Aeroporturi București)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Terminale partenze · 2° piano sopra il gate 3 · airside · Schengen — Un livello sopra, vicino/sopra il gate 3",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "otp-satellite-business-lounge",
+      "name": "Satellite Business Lounge",
+      "terminal_code": null,
+      "operator": "CNAB con Alpha Rocas",
+      "area": null,
+      "side": "airside",
+      "location_note": "Satellite · mezzanino · airside · extra-Schengen · dopo i passaporti — Mezzanino dopo i passaporti, vicino al gate 9",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "otp-schengen-business-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-schengen-business-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-schengen-business-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-schengen-business-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-schengen-business-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-schengen-business-lounge",
+      "program_id": "direct-OTP",
+      "cost_eur": null,
+      "cost_note": "Nessun ingresso giornaliero pubblicato; un rivenditore indica circa 52 USD",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-satellite-business-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (rivenditore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-satellite-business-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (rivenditore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-satellite-business-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (rivenditore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-satellite-business-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (rivenditore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-satellite-business-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (rivenditore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "otp-satellite-business-lounge",
+      "program_id": "direct-OTP",
+      "cost_eur": null,
+      "cost_note": "Nessun ingresso giornaliero pubblicato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (rivenditore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    }
+  ],
+  "notes": {
+    "otp-schengen-business-lounge": [
+      "Orari pubblicati in conflitto (blog). Non presente nell'elenco Priority Pass letto il 17/11/2026 (0 lounge per OTP)."
+    ],
+    "otp-satellite-business-lounge": [
+      "Lounge di compagnie come British Airways, Qatar, TAROM, El Al (blog)."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-OTP",
+      "type": "direct",
+      "name": "Acquisto diretto OTP",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

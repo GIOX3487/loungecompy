@@ -1,0 +1,340 @@
+{
+  "airport": "DUS",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "Priority Pass, lista DUS – letta 17/11/2026"
+    },
+    {
+      "key": "s5",
+      "type": "airport_site",
+      "url": "https://www.dus.com",
+      "note": "dus.com, pagina lounge – letta 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "operator_site",
+      "url": "https://www.lufthansa.com",
+      "note": "lufthansa.com, directory lounge e regole di accesso – letta 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "operator_site",
+      "url": "https://www.emirates.com",
+      "note": "Emirates, comunicato stampa 19/12/2023 – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "dus-dus-rhein-lounge",
+      "name": "DUS Rhein Lounge",
+      "terminal_code": null,
+      "operator": null,
+      "area": null,
+      "side": "airside",
+      "location_note": "Molo B · dopo la sicurezza, in area Schengen (chi vola extra-Schengen entra e poi passa il controllo passaporti) — Molo B, subito dopo i controlli di sicurezza, a destra; due livelli",
+      "opening_hours_note": "05:00–21:00 tutti i giorni (12/12/2026 chiude alle 19:30)",
+      "status": "temp_closed",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Niente buffet classico: circa 20 piatti freschi su quattro linee (vegetariana, regionale, internazionale, a rotazione), menu digitale via QR; opzioni vegetariane e senza lattosio. Catering Klüh",
+        "bar": "Caffè, soft drink e una selezione di alcolici",
+        "beer": "n.d.",
+        "shower": "No, al momento fuori servizio per lavori",
+        "other": "Terrazza con vista sul piazzale, area gioco bambini al piano inferiore, zone lavoro e relax, Wi-Fi, giornali, mostre d'arte, circa 935 m² su due livelli"
+      }
+    },
+    {
+      "key": "dus-dus-sky-lounge",
+      "name": "DUS Sky Lounge",
+      "terminal_code": null,
+      "operator": null,
+      "area": null,
+      "side": "airside",
+      "location_note": "Molo C · dopo sicurezza e controllo passaporti, oltre il duty free (area extra-Schengen) — Al centro del Molo C, dopo il duty free",
+      "opening_hours_note": "05:00–21:00 tutti i giorni (12/12/2026 chiude alle 18:30)",
+      "status": "temp_closed",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Piatti caldi e freddi",
+        "bar": "Selezione di bevande",
+        "beer": "n.d.",
+        "shower": "Sì, incluse",
+        "other": "Mini Lounge by Little Pippa (area bambini con giochi e libri), Wi-Fi, riviste; 465 m² e 152 posti"
+      }
+    },
+    {
+      "key": "dus-lufthansa-business-lounge",
+      "name": "Lufthansa Business Lounge",
+      "terminal_code": null,
+      "operator": null,
+      "area": null,
+      "side": "airside",
+      "location_note": "Molo A · mezzanino, vicino al gate A50 — Mezzanino del Molo A, vicino al gate A50, con ascensore o scale",
+      "opening_hours_note": "Lun–Ven e Dom 05:15–20:45 · Sab 05:15–20:00",
+      "status": "temp_closed",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Snack",
+        "bar": "Bevande",
+        "beer": "n.d.",
+        "shower": "No (le docce sono solo nella Senator Lounge)",
+        "other": "Sala fumatori, area lavoro, stampante, armadietti, TV, giornali, Wi-Fi, accessibile"
+      }
+    },
+    {
+      "key": "dus-lufthansa-senator-lounge",
+      "name": "Lufthansa Senator Lounge",
+      "terminal_code": null,
+      "operator": null,
+      "area": null,
+      "side": "airside",
+      "location_note": "Molo A · mezzanino, vicino al gate A50 — Mezzanino del Molo A, vicino al gate A50, con ascensore o scale",
+      "opening_hours_note": "Lun–Ven e Dom 05:15–20:45 · Sab 05:15–20:00",
+      "status": "temp_closed",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "Sì, incluse",
+        "other": "Area lavoro, stampante, armadietti, TV, giornali, Wi-Fi, accessibile"
+      }
+    },
+    {
+      "key": "dus-emirates-lounge",
+      "name": "Emirates Lounge",
+      "terminal_code": null,
+      "operator": null,
+      "area": null,
+      "side": "airside",
+      "location_note": "Molo C · area extra-Schengen — Al centro del Molo C",
+      "opening_hours_note": "12:25–15:25 e 18:15–21:15 tutti i giorni (circa 3 h prima dei voli Emirates per Dubai)",
+      "status": "temp_closed",
+      "source_key": "s5",
+      "amenities": {
+        "food": "Piatti caldi e freddi che cambiano ogni mese, molte opzioni vegane (catering DO & CO)",
+        "bar": "Bar incluso",
+        "beer": "n.d.",
+        "shower": "Sì, docce private incluse",
+        "other": "Wi-Fi"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "dus-dus-rhein-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h dall'ingresso"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "dus-dus-rhein-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h dall'ingresso"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "dus-dus-rhein-lounge",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h dall'ingresso"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "dus-dus-rhein-lounge",
+      "program_id": "direct-DUS",
+      "cost_eur": 49,
+      "cost_note": "Online su dus.com: adulti da €49, bambini 2–11 anni €21, sotto i 2 anni gratis; Family Special 2+1 da €109 (in un'altra pagina del sito €99). Prezzo alla porta non pubblicato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h dall'ingresso"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s5"
+    },
+    {
+      "lounge_key": "dus-dus-sky-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h dall'ingresso"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "dus-dus-sky-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h dall'ingresso"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "dus-dus-sky-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h dall'ingresso"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "dus-dus-sky-lounge",
+      "program_id": "direct-DUS",
+      "cost_eur": 49,
+      "cost_note": "Online su dus.com: adulti da €49, bambini 2–11 anni €21, sotto i 2 anni gratis; Family Special 2+1 da €99. Offerte in corso con ticket senza data: 2 adulti €69, famiglia 2+1 €79. Prezzo alla porta non pubblicato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h dall'ingresso"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s5"
+    },
+    {
+      "lounge_key": "dus-lufthansa-business-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "dus-lufthansa-business-lounge",
+      "program_id": "direct-DUS",
+      "cost_eur": 39,
+      "cost_note": "Ingresso acquistabile su lufthansa.com da €39 (con biglietto Economy Lufthansa Group/Star Alliance)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "dus-lufthansa-senator-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "dus-lufthansa-senator-lounge",
+      "program_id": "direct-DUS",
+      "cost_eur": null,
+      "cost_note": "No",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "dus-emirates-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s5"
+    },
+    {
+      "lounge_key": "dus-emirates-lounge",
+      "program_id": "direct-DUS",
+      "cost_eur": null,
+      "cost_note": "Ingresso a pagamento possibile, importo non pubblicato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    }
+  ],
+  "notes": {
+    "dus-dus-rhein-lounge": [
+      "Ex Hugo Junkers Lounge (rinominata il 23/02/2026, Priority Pass usa ancora il vecchio nome); di nuovo completamente aperta da metà giugno 2026. Docce chiuse per lavori anche se i circuiti le indicano disponibili"
+    ],
+    "dus-dus-sky-lounge": [
+      "Ex Open Sky Lounge (rinominata il 23/02/2026). Servono carta d'imbarco e documento. Priority Pass e LoungeKey la dicono accessibile anche a chi vola Schengen, il sito dell'aeroporto no: da verificare col gestore"
+    ],
+    "dus-lufthansa-business-lounge": [
+      "Lounge di compagnia: entri con carta d'imbarco Lufthansa Group, Star Alliance o codeshare del giorno in First o Business, oppure con status HON Circle, Senator, Frequent Traveller o Star Alliance Gold"
+    ],
+    "dus-lufthansa-senator-lounge": [
+      "Non in vendita. Lounge di compagnia: entri solo in First (Lufthansa/SWISS o Star Alliance) o con status HON Circle, Senator o Star Alliance Gold. La Business senza status non basta"
+    ],
+    "dus-emirates-lounge": [
+      "Lounge di compagnia: entri in First o Business Emirates, o in Economy con status Skywards Gold o Platinum. Dati su catering e accesso dal comunicato Emirates del 19/12/2023, da riconfermare"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-DUS",
+      "type": "direct",
+      "name": "Acquisto diretto DUS",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

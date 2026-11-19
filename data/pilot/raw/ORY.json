@@ -1,0 +1,316 @@
+{
+  "airport": "ORY",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "review",
+      "url": "https://lotusmileslounges.vietnamairlines.com",
+      "note": "lotusmileslounges.vietnamairlines.com (rivenditore) – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.extime.com",
+      "note": "extime.com – letto 17/11/2026"
+    },
+    {
+      "key": "s4",
+      "type": "operator_site",
+      "url": "https://www.flycorsair.com",
+      "note": "flycorsair.com – letto 17/11/2026"
+    },
+    {
+      "key": "s5",
+      "type": "review",
+      "url": "https://layoverindex.com",
+      "note": "LayoverIndex – 13/05/2026"
+    },
+    {
+      "key": "s6",
+      "type": "review",
+      "url": "https://layoverindex.pages.dev",
+      "note": "layoverindex.pages.dev (fonte secondaria) – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "ory-premium-traveller-lounge",
+      "name": "Premium Traveller Lounge",
+      "terminal_code": null,
+      "operator": "Da verificare",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Orly 1 · zona A · airside · Schengen — Orly 1, piano terra/livello 1 hall, vicino ai gate A1-A5",
+      "opening_hours_note": "06:00-21:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Caldo e freddo, opzioni vegetariane (rivenditore)",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Dress code smart casual, no t-shirt"
+      }
+    },
+    {
+      "key": "ory-extime-lounge-orly-4",
+      "name": "Extime Lounge Orly 4",
+      "terminal_code": null,
+      "operator": "Groupe ADP / Extime",
+      "area": null,
+      "side": "airside",
+      "location_note": "Orly 4 · gate F · airside — Orly 4, gate F",
+      "opening_hours_note": "06:00-21:30 tutti i giorni (variabile)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet a volontà (Extime)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "Docce temporaneamente chiuse (Extime), anche se si vende l'opzione con doccia",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "ory-primeclass-lounge-orly-4",
+      "name": "Primeclass Lounge Orly 4",
+      "terminal_code": null,
+      "operator": "Primeclass",
+      "area": null,
+      "side": "airside",
+      "location_note": "Orly 4 · airside · internazionale — n.d.",
+      "opening_hours_note": "07:00-21:00 (quando aperta, rivenditore)",
+      "status": "temp_closed",
+      "source_key": "s4",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "ory-transavia-lounge-orly-2",
+      "name": "Transavia Lounge (Orly 2)",
+      "terminal_code": null,
+      "operator": "Transavia",
+      "area": null,
+      "side": "airside",
+      "location_note": "Orly 2 · airside — n.d.",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s6",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "ory-premium-traveller-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore con PP/Amex; 3 ore con pass acquistato"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ory-premium-traveller-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore con PP/Amex; 3 ore con pass acquistato"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ory-premium-traveller-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 2 ore con PP/Amex; 3 ore con pass acquistato"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ory-premium-traveller-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore con PP/Amex; 3 ore con pass acquistato"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ory-premium-traveller-lounge",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 2 ore con PP/Amex; 3 ore con pass acquistato"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ory-premium-traveller-lounge",
+      "program_id": "direct-ORY",
+      "cost_eur": null,
+      "cost_note": "≈ €38 per 3 h (rivenditori); listino ufficiale non trovato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore con PP/Amex; 3 ore con pass acquistato"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ory-extime-lounge-orly-4",
+      "program_id": "direct-ORY",
+      "cost_eur": 72,
+      "cost_note": "€72 online (prezzo pieno €80); con doccia €92, ma le docce sono al momento chiuse. Bambini 5–12 anni €35, sotto i 5 gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 ore (fonte stampa)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ory-primeclass-lounge-orly-4",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ory-primeclass-lounge-orly-4",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ory-primeclass-lounge-orly-4",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ory-primeclass-lounge-orly-4",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ory-primeclass-lounge-orly-4",
+      "program_id": "direct-ORY",
+      "cost_eur": null,
+      "cost_note": "Chiusa per lavori fino al 31/12/2026 (prima circa 37 GBP per 3 h, rivenditori)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s5"
+    },
+    {
+      "lounge_key": "ory-transavia-lounge-orly-2",
+      "program_id": "direct-ORY",
+      "cost_eur": null,
+      "cost_note": "Da verificare",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s6"
+    }
+  ],
+  "notes": {
+    "ory-premium-traveller-lounge": [
+      "Solo per partenze dalla zona A: non accessibile da Orly 2, 3 e 4. Unica lounge Priority Pass di Orly."
+    ],
+    "ory-primeclass-lounge-orly-4": [
+      "Chiusa per lavori dal 7/9 al 31/12/2026. Chiusa per ristrutturazione dal 7 settembre al 31 dicembre 2026 (Corsair). Clienti premium di Corsair, Air Caraïbes, Air Algérie, La Compagnie."
+    ],
+    "ory-transavia-lounge-orly-2": [
+      "Aperta il 6/5/2026 negli ex spazi Air France (blog)."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-ORY",
+      "type": "direct",
+      "name": "Acquisto diretto ORY",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

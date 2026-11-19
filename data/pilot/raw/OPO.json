@@ -1,0 +1,115 @@
+{
+  "airport": "OPO",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "opo-ana-lounge-porto",
+      "name": "ANA Lounge Porto",
+      "terminal_code": null,
+      "operator": "ANA Aeroportos de Portugal (VINCI)",
+      "area": null,
+      "side": "airside",
+      "location_note": "Terminal unico · airside · area n.d. — Livello 3, vicino ai gate 31-32, dopo i controlli di sicurezza",
+      "opening_hours_note": "04:00-21:00 (PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "opo-ana-lounge-porto",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "opo-ana-lounge-porto",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "opo-ana-lounge-porto",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "opo-ana-lounge-porto",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "opo-ana-lounge-porto",
+      "program_id": "direct-OPO",
+      "cost_eur": null,
+      "cost_note": "Da verificare: listino non pubblicato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    }
+  ],
+  "notes": {
+    "opo-ana-lounge-porto": [
+      "Bambini sotto 1 anno gratis (PP). Usata anche da TAP per business e status."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-OPO",
+      "type": "direct",
+      "name": "Acquisto diretto OPO",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

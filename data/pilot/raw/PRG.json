@@ -1,0 +1,223 @@
+{
+  "airport": "PRG",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s4",
+      "type": "review",
+      "url": "https://layoverindex.com",
+      "note": "LayoverIndex – 27/06/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.prg.aero",
+      "note": "prg.aero – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "prg-erste-premier-lounge-t1-ex-mastercard-lounge",
+      "name": "Erste Premier Lounge T1 (ex Mastercard Lounge)",
+      "terminal_code": null,
+      "operator": "Letiště Praha",
+      "area": null,
+      "side": "airside",
+      "location_note": "T1 · livello 1 · airside · extra-Schengen · dopo i passaporti — T1, dopo i passaporti, scala mobile a sinistra al livello 1",
+      "opening_hours_note": "05:30-22:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "prg-erste-premier-lounge-t2",
+      "name": "Erste Premier Lounge T2",
+      "terminal_code": null,
+      "operator": "Letiště Praha",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T2 · livello 3 · airside · Schengen — Dopo la sicurezza a destra, circa 100 m, piano 2/3, scale o ascensore",
+      "opening_hours_note": "05:00-22:00 (PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "prg-erste-premier-lounge-t1-ex-mastercard-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t1-ex-mastercard-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "No (Mastercard ha chiuso la partnership dal 1/7/2026)",
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t1-ex-mastercard-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t1-ex-mastercard-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t1-ex-mastercard-lounge",
+      "program_id": "direct-PRG",
+      "cost_eur": null,
+      "cost_note": "≈ €35 (rivenditori); listino ufficiale del T1 non letto. Prenotazione gratuita dal 1/10/2026",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t2",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t2",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t2",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t2",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "prg-erste-premier-lounge-t2",
+      "program_id": "direct-PRG",
+      "cost_eur": null,
+      "cost_note": "CZK 1030 per 2 ore, IVA inclusa (sito dell'aeroporto; un'altra pagina indica 860 CZK). Sotto i 3 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    }
+  ],
+  "notes": {
+    "prg-erste-premier-lounge-t1-ex-mastercard-lounge": [
+      "Rinominata da Mastercard Lounge a Erste Premier Lounge il 1/7/2026; Priority Pass la chiama ancora 'Mastercard Lounge'. Unica lounge del T1."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-PRG",
+      "type": "direct",
+      "name": "Acquisto diretto PRG",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "airport": "NAP",
-  "fetched_on": "2026-11-13",
+  "fetched_on": "2026-11-15",
   "sources": [
     {
       "key": "s1",
@@ -55,6 +55,12 @@
       "type": "network",
       "url": "https://www.dragonpass.com/explore/lounge/A10830/N04605",
       "note": "Risultato di ricerca 'Pearl Lounge' DragonPass: in realtà è Victoria Falls, NON Napoli. Scartato"
+    },
+    {
+      "key": "s10",
+      "type": "operator_site",
+      "url": "https://www.menziesaviation.com",
+      "note": "Menzies Aviation, gestore della lounge – email del 15/11/2026 (conferma operatore)"
     }
   ],
   "terminals": [
@@ -73,7 +79,7 @@
       "side": "airside",
       "location_note": "Dopo i controlli di sicurezza (s1). Amex: 1st Floor, opposite Gate C17 (s4). LoungePair dice Schengen Departures area, opposite Gate C16 (s7, fonte terza, non confermata)",
       "opening_hours_note": "dalle 05.00 alle 21.00",
-      "status": "active",
+      "status": "temp_closed",
       "source_key": "s1"
     }
   ],
@@ -91,6 +97,62 @@
       ],
       "source_key": "s1",
       "valid_to": "2026-10-31"
+    },
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 h (oltre si paga, tornelli in uscita)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s10"
+    },
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 h (oltre si paga, tornelli in uscita)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s10"
+    },
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 h (oltre si paga, tornelli in uscita)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s10"
+    },
+    {
+      "lounge_key": "nap-pearl-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "3 h (oltre si paga, tornelli in uscita)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s10"
     }
   ],
   "new_programs": [
@@ -163,6 +225,9 @@
       "LoungePair vende un pass 3 ore a €30 (fonte rivenditore): decidere se modellare i rivenditori come programma",
       "Max 3 ore indicato da Amex (s4); il sito ufficiale non indica limite né penali di overstay",
       "Sala Amica (citata da directory terze) non è sulla pagina Sala Vip: verificare se esiste e se è una lounge o un'area di attesa assistenza"
+    ],
+    "nap-pearl-lounge": [
+      "Unica lounge dello scalo. Accetta anche Lounge Pass e i passeggeri delle compagnie aeree convenzionate. Il 14/11 non compariva sul sito Priority Pass, ma il gestore conferma che Priority Pass è accettato."
     ]
   },
   "effort": {

@@ -1,0 +1,247 @@
+{
+  "airport": "BER",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "airport_site",
+      "url": "https://ber.berlin-airport.de",
+      "note": "BER.Berlin-Airport.de – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "review",
+      "url": "https://wandernundmehr.at",
+      "note": "wandernundmehr.at (fonte secondaria) – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "ber-ber-lounge-tegel",
+      "name": "BER Lounge Tegel",
+      "terminal_code": null,
+      "operator": "Flughafen Berlin Brandenburg (catering Feinkost Käfer)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T1 · Main Pier · airside · Schengen — Di fronte ai gate B17-B18, livello E1; raggiungibile anche dal T2",
+      "opening_hours_note": "05:00-21:00 (PP); condizioni d'uso PDF: dom-ven 08:00-18:00 (versione vecchia?)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet caldo e freddo",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "Sì; kit doccia a pagamento",
+        "other": "Sale conferenze a pagamento"
+      }
+    },
+    {
+      "key": "ber-ber-lounge-tempelhof",
+      "name": "BER Lounge Tempelhof",
+      "terminal_code": null,
+      "operator": "Flughafen Berlin Brandenburg (catering Feinkost Käfer)",
+      "area": null,
+      "side": "airside",
+      "location_note": "T1 · Main Pier · airside · Schengen con desk passaporti dedicato — Gate A20, livello E1",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s3",
+      "amenities": {
+        "food": "Buffet caldo e freddo",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "Sì",
+        "other": "Vista sul piazzale e sulla pista sud; family room (recensione); desk passaporti esclusivo all'uscita"
+      }
+    },
+    {
+      "key": "ber-lufthansa-business-lounge",
+      "name": "Lufthansa Business Lounge",
+      "terminal_code": null,
+      "operator": "Lufthansa",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T1 · airside · Schengen — Livello 1, vicino al gate B20 (fonte secondaria)",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "ber-ber-lounge-tegel",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3,5 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tegel",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3,5 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tegel",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3,5 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tegel",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3,5 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tegel",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3,5 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tegel",
+      "program_id": "direct-BER",
+      "cost_eur": 36,
+      "cost_note": "€36 online (sito BER)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3,5 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tempelhof",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tempelhof",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tempelhof",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ber-ber-lounge-tempelhof",
+      "program_id": "direct-BER",
+      "cost_eur": 48,
+      "cost_note": "€48 (sito BER); bambini fino a 3 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ber-lufthansa-business-lounge",
+      "program_id": "direct-BER",
+      "cost_eur": null,
+      "cost_note": "No",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    }
+  ],
+  "notes": {
+    "ber-ber-lounge-tegel": [
+      "Unica lounge Priority Pass del BER. Per tornare ai gate non Schengen (B, C, D) si ripassa il controllo passaporti.",
+      "Email: premiumservices@berlin-airport.de"
+    ],
+    "ber-ber-lounge-tempelhof": [
+      "Tutti i gate raggiungibili direttamente: il controllo passaporti è davanti all'uscita della lounge."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-BER",
+      "type": "direct",
+      "name": "Acquisto diretto BER",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

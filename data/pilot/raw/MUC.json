@@ -1,0 +1,337 @@
+{
+  "airport": "MUC",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://www.munich-airport.com",
+      "note": "munich-airport.com – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.munich-airport.de",
+      "note": "munich-airport.de – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "review",
+      "url": "https://lotusmileslounges.vietnamairlines.com",
+      "note": "lotusmileslounges.vietnamairlines.com (rivenditore) – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "muc-airport-lounge-world",
+      "name": "Airport Lounge World",
+      "terminal_code": null,
+      "operator": "Flughafen München GmbH",
+      "area": null,
+      "side": "airside",
+      "location_note": "T1 · Pier (gate A) · airside · extra-Schengen · dopo i passaporti — T1, nuovo molo (gate A), livello 04; due livelli",
+      "opening_hours_note": "05:00-21:45 tutti i giorni (aeroporto)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet freddo (PP)",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "Sì, gratuite (rivenditore), soggette a disponibilità",
+        "other": "1.200 mq su due livelli, 200 posti; sala fumatori; area bambini; lettini e stanze di meditazione; sale conferenze a pagamento"
+      }
+    },
+    {
+      "key": "muc-airport-lounge-europe",
+      "name": "Airport Lounge Europe",
+      "terminal_code": null,
+      "operator": "Flughafen München GmbH",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T1 · modulo D · airside · Schengen — T1, modulo D, livello 05",
+      "opening_hours_note": "05:30-20:00 dal 9/11/2026 (LoungeKey); prima 05:00-21:00",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Buffet: cibo freddo e snack caldi leggeri (rivenditore)",
+        "bar": "Alcolici standard",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "muc-air-france-lounge-t1",
+      "name": "Air France Lounge (T1)",
+      "terminal_code": null,
+      "operator": "Air France",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T1 · modulo D · airside · Schengen — Modulo D, livello 5, vicino al gate D12",
+      "opening_hours_note": "05:30-20:15 (rivenditore)",
+      "status": "active",
+      "source_key": "s3",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "muc-airport-lounge-world",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima della partenza; massimo 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-world",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso da 3 ore prima della partenza; massimo 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-world",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso da 3 ore prima della partenza; massimo 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-world",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima della partenza; massimo 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-world",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso da 3 ore prima della partenza; massimo 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-world",
+      "program_id": "direct-MUC",
+      "cost_eur": 72,
+      "cost_note": "€72 online (sito dell'aeroporto); rivenditori da €46; sotto i 2 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima della partenza; massimo 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-europe",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso al massimo 3 ore prima; massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-europe",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso al massimo 3 ore prima; massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-europe",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso al massimo 3 ore prima; massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-europe",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso al massimo 3 ore prima; massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-europe",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso al massimo 3 ore prima; massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "muc-airport-lounge-europe",
+      "program_id": "direct-MUC",
+      "cost_eur": 52,
+      "cost_note": "€52 (sito dell'aeroporto); rivenditori da €42; sotto i 2 anni gratis",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso al massimo 3 ore prima; massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "muc-air-france-lounge-t1",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "muc-air-france-lounge-t1",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "muc-air-france-lounge-t1",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "muc-air-france-lounge-t1",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "muc-air-france-lounge-t1",
+      "program_id": "direct-MUC",
+      "cost_eur": null,
+      "cost_note": "Da verificare: venduta da rivenditori, importo non pubblicato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    }
+  ],
+  "notes": {
+    "muc-airport-lounge-world": [
+      "Aperta ad aprile 2026 nel nuovo molo del T1: sostituisce la vecchia Lounge World (modulo B, livello 06).",
+      "Tel: +49 89 975 213 24",
+      "Email: airportloungeworld@munich-airport.de"
+    ],
+    "muc-airport-lounge-europe": [
+      "L'aeroporto segnala restrizioni PP 'fino a nuovo avviso' (solo Condor, Finnair, Icelandair, Widerøe, Eurowings): avviso sulla pagina ufficiale, data non indicata. Bambini sotto 2 anni gratis (LK)."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-MUC",
+      "type": "direct",
+      "name": "Acquisto diretto MUC",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

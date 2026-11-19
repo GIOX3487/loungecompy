@@ -1,0 +1,341 @@
+{
+  "airport": "AMS",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "review",
+      "url": "https://amsterdamtips.com",
+      "note": "amsterdamtips.com (fonte secondaria) – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "review",
+      "url": "https://layoverindex.pages.dev",
+      "note": "layoverindex.pages.dev (fonte secondaria) – letto 17/11/2026"
+    },
+    {
+      "key": "s4",
+      "type": "review",
+      "url": "https://amsterdamtourism.org",
+      "note": "amsterdamtourism.org (fonte secondaria) – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "ams-aspire-lounge-26",
+      "name": "Aspire Lounge 26",
+      "terminal_code": null,
+      "operator": "Swissport (Aspire / Executive Lounges)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Departures 1-2 · Panorama Deck · airside · Schengen — Livello superiore, segnaletica 'Lounge 26'; non accessibile dai gate M",
+      "opening_hours_note": "06:00-21:00 (porte chiuse alle 21:00)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard, solo maggiorenni",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Dress code smart casual"
+      }
+    },
+    {
+      "key": "ams-aspire-lounge-41",
+      "name": "Aspire Lounge 41",
+      "terminal_code": null,
+      "operator": "Swissport (Aspire / Executive Lounges)",
+      "area": null,
+      "side": "airside",
+      "location_note": "Departures 2 · Panorama Deck 3° piano · airside · extra-Schengen · dopo i passaporti — 3° piano tra i gate D ed E; non accessibile dai gate M",
+      "opening_hours_note": "06:00-21:00 (PP); 06:00-22:00 (altre fonti)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Cibo caldo e freddo (rivenditore)",
+        "bar": "Alcolici, solo maggiorenni",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "625 mq, 180 posti (blog)"
+      }
+    },
+    {
+      "key": "ams-star-alliance-lounge-27",
+      "name": "Star Alliance Lounge 27",
+      "terminal_code": null,
+      "operator": "Star Alliance (gestione Aspire/Swissport)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Departures 2 · airside · Schengen — Accanto all'Aspire 26, livello Panorama",
+      "opening_hours_note": "05:30-21:00 (blog)",
+      "status": "active",
+      "source_key": "s3",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "ams-privium-clublounge",
+      "name": "Privium ClubLounge",
+      "terminal_code": null,
+      "operator": "Schiphol (Privium)",
+      "area": null,
+      "side": "landside",
+      "location_note": "Landside tra Departures 1 e 2 — n.d.",
+      "opening_hours_note": "05:30-21:00 (blog)",
+      "status": "active",
+      "source_key": "s4",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "ams-aspire-lounge-26",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-26",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-26",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso fino a 3 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-26",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-26",
+      "program_id": "direct-AMS",
+      "cost_eur": null,
+      "cost_note": "≈ €50 alla porta, meno online (fonte secondaria); listino ufficiale non letto",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-41",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-41",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-41",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-41",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-aspire-lounge-41",
+      "program_id": "direct-AMS",
+      "cost_eur": null,
+      "cost_note": "≈ €50 (fonte secondaria); listino ufficiale non letto",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso fino a 3 ore prima"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "ams-star-alliance-lounge-27",
+      "program_id": "direct-AMS",
+      "cost_eur": null,
+      "cost_note": "≈ €50 per 3 h con voucher: solo passeggeri Star Alliance in economy e se c'è posto (fonti secondarie)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "ams-privium-clublounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ams-privium-clublounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ams-privium-clublounge",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ams-privium-clublounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "ams-privium-clublounge",
+      "program_id": "direct-AMS",
+      "cost_eur": null,
+      "cost_note": "≈ €45–65 con voucher (fonte secondaria)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    }
+  ],
+  "notes": {
+    "ams-aspire-lounge-26": [
+      "Accesso PP limitabile nei picchi stagionali."
+    ],
+    "ams-privium-clublounge": [
+      "Esistono anche Privium ClubLounge West (non Schengen) e Privium ExpressLounge (Schengen): non censite singolarmente."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-AMS",
+      "type": "direct",
+      "name": "Acquisto diretto AMS",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

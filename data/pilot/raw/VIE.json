@@ -1,0 +1,253 @@
+{
+  "airport": "VIE",
+  "fetched_on": "2026-11-16",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "Priority Pass, lista VIE – letta 14/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "airport_site",
+      "url": "https://www.viennaairport.com",
+      "note": "Flughafen Wien AG, Business Lounges & Services – email del 16/11/2026 (conferma operatore)"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "vie-vienna-lounge",
+      "name": "VIENNA Lounge",
+      "terminal_code": null,
+      "operator": null,
+      "area": null,
+      "side": "airside",
+      "location_note": "T1 · dopo la sicurezza, prima del controllo passaporti (area Schengen, accessibile a tutti i voli) — Livello 2, prima dei passaporti; vicina ai gate C e D",
+      "opening_hours_note": "04:30–22:00 (confermato dall'operatore)",
+      "status": "temp_closed",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Colazione 04:30–11:00 (dolce e salata, calda e fredda: panini freschi, pasticceria, affettati, formaggi); dalle 11:00 a chiusura pranzo/cena con insalate, un piatto caldo vegetariano, un piatto caldo di carne e dessert. Caffè viennese con dolci austriaci. Catering DON; in più un dessert caldo",
+        "bar": "Soft drink, caffè, vini austriaci e superalcolici, tutto incluso",
+        "beer": "n.d.",
+        "shower": "Sì, docce incluse con asciugamani",
+        "other": "Tutto incluso, nessun extra. Opere di Klimt e Schiele (Leopold Museum), terrazza con area fumatori, vista pista, area famiglie, zona relax con lettini, deposito bagagli e guardaroba, sala di preghiera, Wi-Fi, postazioni di lavoro, giornali, accessibile"
+      }
+    },
+    {
+      "key": "vie-sky-lounge",
+      "name": "SKY Lounge",
+      "terminal_code": null,
+      "operator": null,
+      "area": null,
+      "side": "airside",
+      "location_note": "T3 · dopo la sicurezza, prima del controllo passaporti (area Schengen, accessibile a tutti i voli) — Livello 2, prima dei passaporti, vicino ai gate F",
+      "opening_hours_note": "04:30–23:00 (confermato dall'operatore)",
+      "status": "temp_closed",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Colazione 04:30–11:00 (dolce e salata, calda e fredda: panini freschi, pasticceria, affettati, formaggi); dalle 11:00 a chiusura pranzo/cena con insalate, un piatto caldo vegetariano, un piatto caldo di carne e dessert. Caffè viennese con dolci austriaci. Catering DON",
+        "bar": "Soft drink, caffè, vini austriaci e superalcolici, tutto incluso",
+        "beer": "n.d.",
+        "shower": "Sì, docce incluse con asciugamani",
+        "other": "Tutto incluso, nessun extra. Controllo passaporti automatico dentro la lounge per chi vola extra-Schengen con passaporto UE. Opere di Klimt e Schiele (Leopold Museum), Wi-Fi, postazioni di lavoro, fasciatoio, giornali, accessibile"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "vie-vienna-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-vienna-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-vienna-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-vienna-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-vienna-lounge",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-vienna-lounge",
+      "program_id": "direct-VIE",
+      "cost_eur": 59,
+      "cost_note": "€59 a persona (confermato dall'operatore, 16/11/2026); bambini 4–14 anni €31 da fonti precedenti, non confermato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "vie-sky-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-sky-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-sky-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-sky-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-sky-lounge",
+      "program_id": "diners-club",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "vie-sky-lounge",
+      "program_id": "direct-VIE",
+      "cost_eur": 49,
+      "cost_note": "€49 a persona (confermato dall'operatore, 16/11/2026); bambini 4–14 anni €27 da fonti precedenti, non confermato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Fino a 3 h; ingresso da 3,5 h prima del volo, con carta d'imbarco del giorno"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    }
+  ],
+  "notes": {
+    "vie-vienna-lounge": [
+      "Lounge of the Year Europa 2026 per Priority Pass; ex JET Lounge. L'operatore conferma ingresso gratuito o scontato per classi premium, status e varie carte, ma rimanda al sito per l'elenco dei circuiti"
+    ],
+    "vie-sky-lounge": [
+      "La porta a pagamento più economica di VIE. L'operatore rimanda al sito per l'elenco dei circuiti accettati"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-VIE",
+      "type": "direct",
+      "name": "Acquisto diretto VIE",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

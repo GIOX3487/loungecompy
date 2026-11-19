@@ -1,0 +1,883 @@
+{
+  "airport": "MAD",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://serviciosvip.aena.es",
+      "note": "serviciosvip.aena.es – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "airport_site",
+      "url": "https://www.aena.es",
+      "note": "aena.es – letto 17/11/2026"
+    },
+    {
+      "key": "s4",
+      "type": "operator_site",
+      "url": "https://www.iberia.com",
+      "note": "iberia.com – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "mad-sala-vip-cibeles",
+      "name": "Sala VIP Cibeles",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T1 · airside · extra-Schengen · dopo i passaporti — T1, 2° piano, zona d'imbarco, tra i gate B26 e B29",
+      "opening_hours_note": "24 ore",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Catering; menù salas VIP firmato dallo chef Rodrigo de la Calle (fonte stampa)",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Area fumatori interna (PP); accesso disabili"
+      }
+    },
+    {
+      "key": "mad-sala-vip-puerta-de-alcala",
+      "name": "Sala VIP Puerta de Alcalá",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T2 · airside · Schengen/nazionali — T2, zona d'imbarco, vicino al gate D60 (PP: 2° piano; Aena: planta 1)",
+      "opening_hours_note": "24 ore",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Strutture per conferenze; accesso disabili"
+      }
+    },
+    {
+      "key": "mad-sala-vip-puerta-del-sol",
+      "name": "Sala VIP Puerta del Sol",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T3 · airside · Schengen/nazionali — T3, 2° piano, zona d'imbarco, gate E69 (PP: 1° piano tramite scale)",
+      "opening_hours_note": "04:30-21:30 (Aena)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "1.082 mq (RACE)"
+      }
+    },
+    {
+      "key": "mad-sala-vip-plaza-mayor",
+      "name": "Sala VIP Plaza Mayor",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T4 · airside · Schengen — T4, 1° piano, adiacente alla sala espositiva AENA (PP)",
+      "opening_hours_note": "05:00-22:00 (PP)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Strutture per conferenze; accesso disabili"
+      }
+    },
+    {
+      "key": "mad-sala-vip-neptuno",
+      "name": "Sala VIP Neptuno",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T4S · airside · extra-Schengen · dopo i passaporti — T4 Satellite, 2° piano (PP: settore giallo), zona d'imbarco",
+      "opening_hours_note": "24 ore",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Strutture per conferenze; accesso disabili"
+      }
+    },
+    {
+      "key": "mad-sala-vip-retiro",
+      "name": "Sala VIP Retiro",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T4 · airside · area non indicata — T4, 2° piano, zona d'imbarco, vicino ai filtri di sicurezza",
+      "opening_hours_note": "05:00-00:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "122 posti e docce (blog)"
+      }
+    },
+    {
+      "key": "mad-sala-altitude",
+      "name": "Sala Altitude",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T1 · airside · extra-Schengen · dopo i passaporti — Zona non Schengen del T1, accanto alla Sala VIP Cibeles",
+      "opening_hours_note": "24 ore, tutto l'anno",
+      "status": "active",
+      "source_key": "s3",
+      "amenities": {
+        "food": "Offerta gastronomica premium con menù à la carte (piatti locali e internazionali)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Primo livello 'premium' della rete Aena: ambiente più selezionato e servizio personalizzato"
+      }
+    },
+    {
+      "key": "mad-sala-vip-gran-via",
+      "name": "Sala VIP Gran Vía",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "T4S · airside · extra-Schengen · dopo i passaporti — T4S, piano 0, vicino ai gate S127-S128 (sotto la Neptuno)",
+      "opening_hours_note": "05:00-00:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Ristorazione per fasce orarie, opzioni per diete speciali",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "Sì (inclusa/a pagamento n.d.)",
+        "other": "530 mq su due livelli, 110 posti; deposito bagagli; sala allattamento e fasciatoio; bagni accessibili"
+      }
+    },
+    {
+      "key": "mad-iberia-dali-premium-lounge",
+      "name": "Iberia Dalí Premium Lounge",
+      "terminal_code": null,
+      "operator": "Iberia",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T4 · airside · Schengen — T4",
+      "opening_hours_note": "05:30-23:00",
+      "status": "active",
+      "source_key": "s4",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "2.000 mq, 455 posti"
+      }
+    },
+    {
+      "key": "mad-iberia-velazquez-premium-lounge",
+      "name": "Iberia Velázquez Premium Lounge",
+      "terminal_code": null,
+      "operator": "Iberia",
+      "area": null,
+      "side": "airside",
+      "location_note": "T4S · airside · extra-Schengen — T4S",
+      "opening_hours_note": "06:00-01:00",
+      "status": "active",
+      "source_key": "s4",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "2.500 mq, fino a 500 persone, area bambini con console"
+      }
+    },
+    {
+      "key": "mad-iberia-emerald-lounge-sorolla",
+      "name": "Iberia Emerald Lounge Sorolla",
+      "terminal_code": null,
+      "operator": "Iberia",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "T4 · airside · Schengen (gate H, J, K, M) — Subito dopo i controlli del T4, sopra i gate della zona centrale",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s4",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "800 mq, 128 persone, barra 360°"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "mad-sala-vip-cibeles",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-cibeles",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-cibeles",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-cibeles",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-cibeles",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-cibeles",
+      "program_id": "direct-MAD",
+      "cost_eur": 51.26,
+      "cost_note": "€51,26 online Aena; bambini 6–10 anni €24,55, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-de-alcala",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-de-alcala",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-de-alcala",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-de-alcala",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-de-alcala",
+      "program_id": "direct-MAD",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-del-sol",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-del-sol",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-del-sol",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-del-sol",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-puerta-del-sol",
+      "program_id": "direct-MAD",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-plaza-mayor",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mad-sala-vip-plaza-mayor",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mad-sala-vip-plaza-mayor",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mad-sala-vip-plaza-mayor",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mad-sala-vip-plaza-mayor",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "mad-sala-vip-plaza-mayor",
+      "program_id": "direct-MAD",
+      "cost_eur": null,
+      "cost_note": "Non in vendita online su Aena al 17/11/2026; prezzo alla porta non pubblicato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-neptuno",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-neptuno",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-neptuno",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-neptuno",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-neptuno",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-neptuno",
+      "program_id": "direct-MAD",
+      "cost_eur": 51.26,
+      "cost_note": "€51,26 online Aena; bambini 6–10 anni €24,55, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi). PP: ingresso max 3 ore prima (4 in transito), nome PP = nome carta d'imbarco, 1 solo ospite, accesso limitabile per capienza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-retiro",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-retiro",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-retiro",
+      "program_id": "direct-MAD",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-altitude",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "mad-sala-altitude",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "mad-sala-altitude",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "mad-sala-altitude",
+      "program_id": "direct-MAD",
+      "cost_eur": 81.5,
+      "cost_note": "€81,50 online Aena; bambini 6–10 anni €54,80, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-gran-via",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-gran-via",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-gran-via",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-sala-vip-gran-via",
+      "program_id": "direct-MAD",
+      "cost_eur": 51.26,
+      "cost_note": "€51,26 online Aena; bambini 6–10 anni €24,55, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto valido 3 mesi; permanenza max 3 ore immediatamente prima del volo (può variare nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "mad-iberia-dali-premium-lounge",
+      "program_id": "direct-MAD",
+      "cost_eur": null,
+      "cost_note": "No",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "mad-iberia-velazquez-premium-lounge",
+      "program_id": "direct-MAD",
+      "cost_eur": null,
+      "cost_note": "No",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    },
+    {
+      "lounge_key": "mad-iberia-emerald-lounge-sorolla",
+      "program_id": "direct-MAD",
+      "cost_eur": null,
+      "cost_note": "No",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s4"
+    }
+  ],
+  "notes": {
+    "mad-sala-vip-cibeles": [
+      "Solo voli non Schengen con carta d'imbarco per il T1.",
+      "Tel: +34 913245112",
+      "Email: SalasVIP@aena.es"
+    ],
+    "mad-sala-vip-puerta-de-alcala": [
+      "Con Priority Pass: solo partenze nazionali o Schengen dai T2 e T3, zone C e D.",
+      "Tel: +34 913 937 154",
+      "Email: SalasVIP@aena.es"
+    ],
+    "mad-sala-vip-puerta-del-sol": [
+      "Tel: +34 913 243 564",
+      "Email: SalasVIP@aena.es"
+    ],
+    "mad-sala-vip-plaza-mayor": [
+      "Aena ha annunciato un ampliamento (data n.d.).",
+      "Email: SalasVIP@aena.es"
+    ],
+    "mad-sala-vip-neptuno": [
+      "Solo carta d'imbarco T4S, voli non Schengen.",
+      "Tel: +34 917 438 689",
+      "Email: SalasVIP@aena.es"
+    ],
+    "mad-sala-vip-retiro": [
+      "Aperta a fine 2025. Area Schengen/non Schengen non indicata da Aena: probabilmente Schengen (T4 principale), da confermare.",
+      "Tel: +34 917466224",
+      "Email: SalasVIP@aena.es"
+    ],
+    "mad-sala-altitude": [
+      "Nuova (2026). Non presente negli elenchi PP/LoungeKey.",
+      "Tel: +34 91 321 10 00 (servizi VIP Aena)",
+      "Email: SalasVIP@aena.es"
+    ],
+    "mad-sala-vip-gran-via": [
+      "Aperta nel 2026 (comunicato Aena di luglio).",
+      "Tel: +34 917466212",
+      "Email: SalasVIP@aena.es"
+    ],
+    "mad-iberia-dali-premium-lounge": [
+      "Business Iberia/oneworld e status. Fuori perimetro carte."
+    ],
+    "mad-iberia-emerald-lounge-sorolla": [
+      "Nuova dall'11/09/2026. Solo status Iberia Platino, Platino Prime, Infinita, Infinita Prime, Singular."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-MAD",
+      "type": "direct",
+      "name": "Acquisto diretto MAD",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

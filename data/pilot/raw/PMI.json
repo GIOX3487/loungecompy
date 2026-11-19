@@ -1,0 +1,487 @@
+{
+  "airport": "PMI",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://serviciosvip.aena.es",
+      "note": "serviciosvip.aena.es – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "network",
+      "url": "https://www.dragonpass.com",
+      "note": "dragonpass.com – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "pmi-sala-vip-llevant",
+      "name": "Sala VIP Llevant",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "Modulo A · airside · extra-Schengen · dopo i passaporti — Modulo A, 1° piano, di fronte ai gate A20-A21",
+      "opening_hours_note": "05:00-00:00 in stagione; chiusa in inverno dal 4 novembre al 29 marzo (PP)",
+      "status": "temp_closed",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "pmi-sala-vip-valldemossa",
+      "name": "Sala VIP Valldemossa",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "Area imbarchi · airside · Schengen ed extra-Schengen (Aena) — Piano 4 partenze (Aena); area imbarchi davanti ai gate B (PP)",
+      "opening_hours_note": "05:30-22:00 (Aena); PP 05:00-22:00",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "pmi-sala-vip-mediterraneo",
+      "name": "Sala VIP Mediterráneo",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "Modulo C · airside · Schengen ed extra-Schengen (Aena) — Modulo C, piano 0, imbarchi",
+      "opening_hours_note": "05:30-22:00",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Catering con cibo caldo e menù stagionale (comunicato Aena all'apertura)",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "pmi-sala-vip-mestral",
+      "name": "Sala VIP Mestral",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "Modulo B · airside · Schengen ed extra-Schengen — Zona d'imbarco del modulo B, piano 0",
+      "opening_hours_note": "05:30-22:00 (Aena); 05:00-00:00 (sito informativo non ufficiale)",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Docce, area bambini, sala allattamento, cibo kosher/halal (fonte secondaria)"
+      }
+    },
+    {
+      "key": "pmi-sala-vip-formentor",
+      "name": "Sala VIP Formentor",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "Modulo D · airside — n.d.",
+      "opening_hours_note": "n.d.",
+      "status": "temp_closed",
+      "source_key": "s3",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "pmi-sala-vip-llevant",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-llevant",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-llevant",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-llevant",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-llevant",
+      "program_id": "direct-PMI",
+      "cost_eur": null,
+      "cost_note": "Chiusa in inverno, dal 4 novembre al 29 marzo (rivenditori circa 48–52 EUR)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-valldemossa",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-valldemossa",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-valldemossa",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-valldemossa",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-valldemossa",
+      "program_id": "direct-PMI",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mediterraneo",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mediterraneo",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mediterraneo",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mediterraneo",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mediterraneo",
+      "program_id": "direct-PMI",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mestral",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mestral",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mestral",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mestral",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-mestral",
+      "program_id": "direct-PMI",
+      "cost_eur": 48,
+      "cost_note": "€48 online Aena; bambini 6–10 anni €22,20, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-formentor",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-formentor",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-formentor",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-formentor",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    },
+    {
+      "lounge_key": "pmi-sala-vip-formentor",
+      "program_id": "direct-PMI",
+      "cost_eur": null,
+      "cost_note": "Chiusa per lavori",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3"
+    }
+  ],
+  "notes": {
+    "pmi-sala-vip-llevant": [
+      "Chiusa per la stagione invernale fino al 29 marzo. Non compare nell'elenco Aena delle sale aperte: coerente con la chiusura invernale. Rinnovata nel 2025 (rivenditore)."
+    ],
+    "pmi-sala-vip-valldemossa": [
+      "Bambini non ammessi secondo Priority Pass. Una versione inglese del sito PP la dava chiusa per lavori, ma la pagina italiana e Aena la danno aperta.",
+      "Tel: +34 971 787 433",
+      "Email: SalasVIP@aena.es"
+    ],
+    "pmi-sala-vip-mediterraneo": [
+      "Tel: +34 971 787 471",
+      "Email: SalasVIP@aena.es"
+    ],
+    "pmi-sala-vip-mestral": [
+      "Non è nella lista PP; PP la indicava come sala alternativa durante la chiusura della Valldemossa.",
+      "Tel: +34 971787566",
+      "Email: SalasVIP@aena.es"
+    ],
+    "pmi-sala-vip-formentor": [
+      "Chiusa per lavori. Chiusa per lavori: DragonPass indicava riapertura a luglio 2026 ma che resta chiusa nonostante la riapertura del modulo D. Non nell'elenco Aena delle sale aperte."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-PMI",
+      "type": "direct",
+      "name": "Acquisto diretto PMI",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

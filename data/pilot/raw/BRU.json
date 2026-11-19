@@ -1,0 +1,213 @@
+{
+  "airport": "BRU",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://www.brusselsairport.be",
+      "note": "brusselsairport.be – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "bru-diamond-lounge",
+      "name": "Diamond Lounge",
+      "terminal_code": null,
+      "operator": "Brussels Airport Company",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Molo A · airside · Schengen — Vicino al gate A42, livello +1, scala mobile",
+      "opening_hours_note": "04:30-21:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet freddo (PP)",
+        "bar": "Alcolici standard (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "bru-the-view-lounge",
+      "name": "The View Lounge",
+      "terminal_code": null,
+      "operator": "Brussels Airport Company",
+      "area": null,
+      "side": "airside",
+      "location_note": "Molo B · airside · extra-Schengen · dopo i passaporti — Tra i gate B012 e B05, livello +4, scale o ascensore vicino al B04",
+      "opening_hours_note": "05:00-22:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet freddo (PP)",
+        "bar": "Alcolici standard",
+        "beer": "Birre belghe (Stella Artois, Leffe), formato n.d.",
+        "shower": "Sì, due suite doccia (recensione)",
+        "other": "2.000 mq dal febbraio 2025; ex lounge British Airways"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "bru-diamond-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore; oltre si paga di nuovo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-diamond-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore; oltre si paga di nuovo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-diamond-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore; oltre si paga di nuovo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-diamond-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore; oltre si paga di nuovo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-diamond-lounge",
+      "program_id": "direct-BRU",
+      "cost_eur": 39,
+      "cost_note": "€39 IVA inclusa (Lounge Pass dell'aeroporto); rivenditori da €43",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore; oltre si paga di nuovo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-the-view-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-the-view-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria",
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-the-view-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-the-view-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "bru-the-view-lounge",
+      "program_id": "direct-BRU",
+      "cost_eur": 45,
+      "cost_note": "€45 IVA inclusa (Lounge Pass dell'aeroporto)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    }
+  ],
+  "notes": {
+    "bru-diamond-lounge": [
+      "Email: customer.care@brusselsairport.be"
+    ],
+    "bru-the-view-lounge": [
+      "Email: customer.care@brusselsairport.be"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-BRU",
+      "type": "direct",
+      "name": "Acquisto diretto BRU",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

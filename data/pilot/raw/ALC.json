@@ -1,0 +1,120 @@
+{
+  "airport": "ALC",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://serviciosvip.aena.es",
+      "note": "serviciosvip.aena.es – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "alc-sala-vip-costa-blanca",
+      "name": "Sala VIP Costa Blanca",
+      "terminal_code": null,
+      "operator": "Aena",
+      "area": null,
+      "side": "airside",
+      "location_note": "Terminale unico · airside · Schengen ed extra-Schengen — Piano 1, zona d'imbarco (Aena); piano terra vicino ai gate C45-C46 (PP)",
+      "opening_hours_note": "04:00-23:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "Alcolici self service (PP)",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Area giochi bambini; accesso disabili"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "alc-sala-vip-costa-blanca",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "alc-sala-vip-costa-blanca",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "alc-sala-vip-costa-blanca",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "alc-sala-vip-costa-blanca",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "alc-sala-vip-costa-blanca",
+      "program_id": "direct-ALC",
+      "cost_eur": 45.95,
+      "cost_note": "€45,95 online Aena; bambini 6–10 anni €21,25, sotto i 6 gratis. IVA non indicata",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Acquisto Aena valido 3 mesi; permanenza max 3 ore prima del volo (variabile nei picchi)."
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    }
+  ],
+  "notes": {
+    "alc-sala-vip-costa-blanca": [
+      "Tel: +34 966 919 149",
+      "Email: SalasVIP@aena.es"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-ALC",
+      "type": "direct",
+      "name": "Acquisto diretto ALC",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

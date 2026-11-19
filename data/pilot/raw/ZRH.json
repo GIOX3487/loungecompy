@@ -1,0 +1,293 @@
+{
+  "airport": "ZRH",
+  "fetched_on": "2026-11-17",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://www.flughafen-zuerich.ch",
+      "note": "flughafen-zuerich.ch – letto 17/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "zrh-aspire-lounge-airside-center",
+      "name": "Aspire Lounge (Airside Center)",
+      "terminal_code": null,
+      "operator": "Swissport (Aspire)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Airside Center · 3° piano · airside · Schengen — Airside Center 3° piano, dopo i controlli 1 o 2, a sinistra verso i gate B",
+      "opening_hours_note": "05:15-21:00 (PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "zrh-marhaba-lounge",
+      "name": "Marhaba Lounge",
+      "terminal_code": null,
+      "operator": "dnata (Marhaba)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Airside Center · 2° piano · airside · Schengen — Airside Center, 2° piano, vista sul piazzale",
+      "opening_hours_note": "05:15-20:00 (PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d.",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "n.d."
+      }
+    },
+    {
+      "key": "zrh-aspire-lounge-e-midfield",
+      "name": "Aspire Lounge E (Midfield)",
+      "terminal_code": null,
+      "operator": "Swissport (Aspire)",
+      "area": null,
+      "side": "airside",
+      "location_note": "Dock E · 3° piano · airside · extra-Schengen · dopo i passaporti — Gate E52, 3° piano (ascensore/scale dal 2° piano partenze)",
+      "opening_hours_note": "06:00-21:00",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Piatti caldi e freddi, vini regionali",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Vista diretta sulla pista; sala fumatori; dress code"
+      }
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "zrh-aspire-lounge-airside-center",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-airside-center",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-airside-center",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-airside-center",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-airside-center",
+      "program_id": "direct-ZRH",
+      "cost_eur": null,
+      "cost_note": "≈ CHF 38 (rivenditori); l'aeroporto indica 80 CHF per l'ingresso senza prenotazione nelle lounge Aspire",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-marhaba-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-marhaba-lounge",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-marhaba-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-marhaba-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-marhaba-lounge",
+      "program_id": "direct-ZRH",
+      "cost_eur": null,
+      "cost_note": "Listino ufficiale non trovato",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 4 ore (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-e-midfield",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-e-midfield",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-e-midfield",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "fonte secondaria"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-e-midfield",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    },
+    {
+      "lounge_key": "zrh-aspire-lounge-e-midfield",
+      "program_id": "direct-ZRH",
+      "cost_eur": null,
+      "cost_note": "CHF 48 adulti (da 10 anni), bambini 7–9 anni 24 CHF, fino a 6 anni gratis (sito dell'aeroporto)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2"
+    }
+  ],
+  "notes": {
+    "zrh-aspire-lounge-airside-center": [
+      "Non accessibile ai passeggeri in transito. Bambini <2 gratis. Rinnovata a fine 2024 (Amex)."
+    ],
+    "zrh-marhaba-lounge": [
+      "Bambini non ammessi (PP). Wi-Fi gratis 4 ore."
+    ],
+    "zrh-aspire-lounge-e-midfield": [
+      "Tel: +41 43 815 09 68"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-ZRH",
+      "type": "direct",
+      "name": "Acquisto diretto ZRH",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}
