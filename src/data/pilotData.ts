@@ -1,9 +1,35 @@
 // GENERATO da scripts/gen-pilot-index.mjs — non modificare a mano.
 import type { RawPilot } from './pilot';
+import AGP from '../../data/pilot/raw/AGP.json';
+import ALC from '../../data/pilot/raw/ALC.json';
+import AMS from '../../data/pilot/raw/AMS.json';
+import ARN from '../../data/pilot/raw/ARN.json';
+import ATH from '../../data/pilot/raw/ATH.json';
+import BCN from '../../data/pilot/raw/BCN.json';
+import BER from '../../data/pilot/raw/BER.json';
 import BGY from '../../data/pilot/raw/BGY.json';
+import BRU from '../../data/pilot/raw/BRU.json';
+import BUD from '../../data/pilot/raw/BUD.json';
+import CDG from '../../data/pilot/raw/CDG.json';
+import CPH from '../../data/pilot/raw/CPH.json';
+import DUS from '../../data/pilot/raw/DUS.json';
 import FCO from '../../data/pilot/raw/FCO.json';
 import FRA from '../../data/pilot/raw/FRA.json';
+import GVA from '../../data/pilot/raw/GVA.json';
+import HEL from '../../data/pilot/raw/HEL.json';
+import LIS from '../../data/pilot/raw/LIS.json';
+import MAD from '../../data/pilot/raw/MAD.json';
+import MUC from '../../data/pilot/raw/MUC.json';
 import MXP from '../../data/pilot/raw/MXP.json';
 import NAP from '../../data/pilot/raw/NAP.json';
+import OPO from '../../data/pilot/raw/OPO.json';
+import ORY from '../../data/pilot/raw/ORY.json';
+import OSL from '../../data/pilot/raw/OSL.json';
+import OTP from '../../data/pilot/raw/OTP.json';
+import PMI from '../../data/pilot/raw/PMI.json';
+import PRG from '../../data/pilot/raw/PRG.json';
+import VIE from '../../data/pilot/raw/VIE.json';
+import WAW from '../../data/pilot/raw/WAW.json';
+import ZRH from '../../data/pilot/raw/ZRH.json';
 
-export const pilotRaw = [BGY, FCO, FRA, MXP, NAP] as unknown as RawPilot[];
+export const pilotRaw = [AGP, ALC, AMS, ARN, ATH, BCN, BER, BGY, BRU, BUD, CDG, CPH, DUS, FCO, FRA, GVA, HEL, LIS, MAD, MUC, MXP, NAP, OPO, ORY, OSL, OTP, PMI, PRG, VIE, WAW, ZRH] as unknown as RawPilot[];
