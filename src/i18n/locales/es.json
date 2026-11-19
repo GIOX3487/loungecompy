@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Cartera",
     "home": "Buscar",
-    "back": "Atrás"
+    "back": "Atrás",
+    "account": "Cuenta"
   },
   "home": {
     "subtitle": "Elige el aeropuerto: te decimos qué salas VIP te abren la puerta con lo que llevas en el bolsillo.",
@@ -127,11 +128,126 @@
   "language": {
     "title": "Idioma"
   },
-  "crowd": {
+  "checkin": {
+    "title": "Estoy en la sala VIP",
     "question": "¿Cómo está ahora?",
-    "empty": "Vacía",
-    "normal": "Normal",
-    "full": "Llena",
-    "thanks": "Gracias. Por ahora se queda solo en este teléfono: compartir entre viajeros empieza con la beta."
+    "level": {
+      "empty": "Vacía",
+      "normal": "Normal",
+      "full": "Llena"
+    },
+    "privacy": "La ubicación solo sirve para verificar que estás en el aeropuerto y no se guarda.",
+    "confirm": "Confirmar check-in",
+    "checking": "Verificando…",
+    "cta": "Estoy en la sala VIP",
+    "done": "Estás en la sala: ya puedes votar",
+    "unavailableLounge": "Aún no disponible para esta sala",
+    "ok": "Check-in registrado",
+    "okUnverified": "Check-in registrado, ubicación no verificada (admin)",
+    "far": "Estás a {{km}} km del aeropuerto: el check-in funciona dentro de 6 km",
+    "farNoKm": "Estás demasiado lejos del aeropuerto: el check-in funciona dentro de 6 km",
+    "duplicate": "Ya hiciste el check-in aquí en las últimas 2 horas",
+    "error": {
+      "permission": "Se necesita el permiso de ubicación para verificar que estás en el aeropuerto.",
+      "position": "No puedo leer tu ubicación. Inténtalo de nuevo en un momento.",
+      "network": "Sin conexión: inténtalo de nuevo en un momento.",
+      "generic": "Algo ha fallado. Inténtalo de nuevo."
+    }
+  },
+  "account": {
+    "title": "Cuenta",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "email": "Correo electrónico",
+    "nickname": "Apodo",
+    "publicNotice": "Tu nombre, valoraciones y comentarios son públicos.",
+    "signOut": "Cerrar sesión",
+    "unavailable": "La comunidad aún no está activa en esta instalación",
+    "error": {
+      "invalidCode": "Código no válido o caducado. Compruébalo e inténtalo de nuevo, o solicita uno nuevo.",
+      "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+      "network": "Sin conexión o conexión inestable. Inténtalo de nuevo.",
+      "unknown": "Algo ha salido mal. Inténtalo de nuevo.",
+      "notAvailable": "Función aún no activa en el servidor."
+    },
+    "nicknameError": {
+      "length": "El apodo debe tener entre 3 y 20 caracteres.",
+      "chars": "Usa solo letras, números, punto, guion y guion bajo.",
+      "reserved": "Este apodo no está disponible."
+    },
+    "emailError": {
+      "invalid": "Introduce un correo electrónico válido."
+    },
+    "sendCode": "Enviar el código",
+    "codeTitle": "Introduce el código",
+    "codeSentSignIn": "Si la dirección está registrada, te hemos enviado un código. Escríbelo aquí en menos de una hora.",
+    "codeSentSignUp": "Te hemos enviado un código por correo. Escríbelo aquí en menos de una hora.",
+    "codeLabel": "Código",
+    "codeConfirm": "Confirmar",
+    "codeResend": "Reenviar el código",
+    "codeResendIn": "Reenviar el código en {{seconds}} s",
+    "codeResent": "Código reenviado. Revisa también el spam.",
+    "codeChangeEmail": "Cambiar dirección",
+    "noAccount": "¿No tienes cuenta? Regístrate",
+    "deleteAccount": "Eliminar cuenta",
+    "deleteTitle": "¿Eliminar la cuenta?",
+    "deleteBody": "Se eliminarán tu cuenta, tu nombre público, tus votos, comentarios y check-ins. No se puede deshacer.",
+    "deleteConfirm": "Eliminar definitivamente",
+    "deleteCancel": "Cancelar",
+    "changeName": "Cambiar nombre",
+    "saveName": "Guardar",
+    "cancel": "Cancelar",
+    "nameSaved": "Nombre actualizado."
+  },
+  "community": {
+    "title": "Valoraciones y comentarios",
+    "noRatings": "Aún no hay valoraciones",
+    "signInToVote": "Inicia sesión para valorar",
+    "needCheckin": "Haz primero el check-in para valorar",
+    "yourRating": "Tu valoración",
+    "commentPlaceholder": "Escribe un comentario (opcional)",
+    "publish": "Publicar",
+    "update": "Actualizar",
+    "publishing": "Enviando…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Mostrar más",
+    "noComments": "Aún no hay comentarios",
+    "thanks": "Gracias, valoración publicada",
+    "anonymous": "Anónimo",
+    "retry": "Reintentar",
+    "loadError": "No puedo cargar los datos.",
+    "ofFive": "{{n}} de 5",
+    "loading": "Cargando…",
+    "publicNotice": "Tu nombre, valoración y comentario serán públicos.",
+    "ratingCount_one": "{{count}} valoración",
+    "ratingCount_other": "{{count}} valoraciones",
+    "error": {
+      "tooLong": "El comentario puede tener como máximo {{max}} caracteres.",
+      "network": "Sin conexión: inténtalo de nuevo en un momento. El texto no se ha perdido.",
+      "generic": "Algo ha fallado. Inténtalo de nuevo: el texto no se ha perdido.",
+      "reasonTooLong": "El motivo puede tener como máximo {{max}} caracteres.",
+      "networkAction": "Sin conexión: inténtalo de nuevo en un momento.",
+      "genericAction": "Algo ha fallado. Inténtalo de nuevo."
+    },
+    "report": "Denunciar",
+    "reported": "Denunciado",
+    "reportTitle": "Denunciar este comentario",
+    "reportBody": "Si este comentario te parece ofensivo o inapropiado, avísanos y lo revisaremos.",
+    "reportReason": "Motivo (opcional)",
+    "reportReasonPlaceholder": "Cuéntanos brevemente qué ocurre",
+    "reportSend": "Enviar denuncia",
+    "reportSending": "Enviando…",
+    "reportThanks": "Gracias, lo revisaremos",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteTitle": "¿Eliminar tu valoración?",
+    "deleteBody": "Se eliminarán tu valoración y tu comentario. Podrás volver a valorar más adelante.",
+    "deleteConfirm": "Eliminar valoración",
+    "deleting": "Eliminando…",
+    "you": "Tú",
+    "inReview": "Tu valoración está en revisión",
+    "inReviewBody": "Por ahora no es visible para los demás y no se puede editar. Puedes eliminarla."
   }
 }

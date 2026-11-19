@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Wallet",
     "home": "Search",
-    "back": "Back"
+    "back": "Back",
+    "account": "Account"
   },
   "home": {
     "subtitle": "Pick the airport: we tell you which lounges open their doors with what's in your pocket.",
@@ -127,11 +128,126 @@
   "language": {
     "title": "Language"
   },
-  "crowd": {
+  "checkin": {
+    "title": "I'm in the lounge",
     "question": "How is it right now?",
-    "empty": "Empty",
-    "normal": "Normal",
-    "full": "Full",
-    "thanks": "Thanks. For now it stays on this phone only: sharing between travellers starts with the beta."
+    "level": {
+      "empty": "Empty",
+      "normal": "Normal",
+      "full": "Full"
+    },
+    "privacy": "Your location is only used to verify you are at the airport and is not saved.",
+    "confirm": "Confirm check-in",
+    "checking": "Checking…",
+    "cta": "I'm in the lounge",
+    "done": "You're in the lounge: you can now vote",
+    "unavailableLounge": "Not yet available for this lounge",
+    "ok": "Check-in recorded",
+    "okUnverified": "Check-in recorded, location not verified (admin)",
+    "far": "You are {{km}} km from the airport: check-in works within 6 km",
+    "farNoKm": "You are too far from the airport: check-in works within 6 km",
+    "duplicate": "You already checked in here in the last 2 hours",
+    "error": {
+      "permission": "Location permission is needed to verify you are at the airport.",
+      "position": "I can't read your location. Please try again shortly.",
+      "network": "No connection: please try again shortly.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "account": {
+    "title": "Account",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "email": "Email",
+    "nickname": "Nickname",
+    "publicNotice": "Your name, ratings and comments are public.",
+    "signOut": "Sign out",
+    "unavailable": "Community features are not active on this installation yet",
+    "error": {
+      "invalidCode": "Invalid or expired code. Check it and try again, or request a new one.",
+      "rateLimited": "Too many attempts. Try again in a few minutes.",
+      "network": "No or unstable connection. Try again.",
+      "unknown": "Something went wrong. Try again.",
+      "notAvailable": "Feature not yet active on the server."
+    },
+    "nicknameError": {
+      "length": "The nickname must be 3 to 20 characters long.",
+      "chars": "Use only letters, numbers, dot, hyphen and underscore.",
+      "reserved": "This nickname is not available."
+    },
+    "emailError": {
+      "invalid": "Enter a valid email address."
+    },
+    "sendCode": "Send the code",
+    "codeTitle": "Enter the code",
+    "codeSentSignIn": "If this address is registered, we've sent you a code. Enter it here within an hour.",
+    "codeSentSignUp": "We've emailed you a code. Enter it here within an hour.",
+    "codeLabel": "Code",
+    "codeConfirm": "Confirm",
+    "codeResend": "Resend the code",
+    "codeResendIn": "Resend the code in {{seconds}} s",
+    "codeResent": "Code sent again. Check your spam folder too.",
+    "codeChangeEmail": "Change address",
+    "noAccount": "Don't have an account? Sign up",
+    "deleteAccount": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteBody": "Your account, public name, votes, comments and check-ins will be deleted. This cannot be undone.",
+    "deleteConfirm": "Delete permanently",
+    "deleteCancel": "Cancel",
+    "changeName": "Change name",
+    "saveName": "Save",
+    "cancel": "Cancel",
+    "nameSaved": "Name updated."
+  },
+  "community": {
+    "title": "Ratings and comments",
+    "noRatings": "No ratings yet",
+    "signInToVote": "Sign in to rate",
+    "needCheckin": "Check in first to rate",
+    "yourRating": "Your rating",
+    "commentPlaceholder": "Write a comment (optional)",
+    "publish": "Publish",
+    "update": "Update",
+    "publishing": "Sending…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Show more",
+    "noComments": "No comments yet",
+    "thanks": "Thanks, your rating is published",
+    "anonymous": "Anonymous",
+    "retry": "Try again",
+    "loadError": "Could not load the data.",
+    "ofFive": "{{n}} out of 5",
+    "loading": "Loading…",
+    "publicNotice": "Your name, rating and comment will be public.",
+    "ratingCount_one": "{{count}} rating",
+    "ratingCount_other": "{{count}} ratings",
+    "error": {
+      "tooLong": "The comment can be at most {{max}} characters.",
+      "network": "No connection: try again shortly. Your text is not lost.",
+      "generic": "Something went wrong. Try again: your text is not lost.",
+      "reasonTooLong": "The reason can be at most {{max}} characters.",
+      "networkAction": "No connection: try again shortly.",
+      "genericAction": "Something went wrong. Try again."
+    },
+    "report": "Report",
+    "reported": "Reported",
+    "reportTitle": "Report this comment",
+    "reportBody": "If this comment seems offensive or out of place, let us know and we will review it.",
+    "reportReason": "Reason (optional)",
+    "reportReasonPlaceholder": "Tell us briefly what is wrong",
+    "reportSend": "Send report",
+    "reportSending": "Sending…",
+    "reportThanks": "Thanks, we will look into it",
+    "close": "Close",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete your rating?",
+    "deleteBody": "Your rating and comment will be removed. You can rate again later.",
+    "deleteConfirm": "Delete rating",
+    "deleting": "Deleting…",
+    "you": "You",
+    "inReview": "Your rating is under review",
+    "inReviewBody": "It is not visible to others for now and cannot be edited. You can delete it."
   }
 }

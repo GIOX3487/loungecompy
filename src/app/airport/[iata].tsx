@@ -11,6 +11,10 @@ import { parseAsk, type FilterKey } from '@/domain/askParser';
 import type { Lounge } from '@/domain/types';
 import { getAirports, getLounges } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
+import { getAirportStats } from '@/data/community';
+import { formatAverage, listRating } from '@/domain/community';
+import { useLoader } from '@/components/useLoader';
+import { communityAvailable } from '@/lib/supabase';
 import { useLocalState } from '@/state/local';
 import { colors, font, radius, space } from '@/theme/tokens';
 
@@ -46,12 +50,15 @@ const matches = (f: FilterKey, l: Lounge, a: AccessResult) => {
 const ORDER = { free: 0, paid: 1, unknown: 2, none: 3 } as const;
 
 export default function AirportScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { iata = '' } = useLocalSearchParams<{ iata: string }>();
   const code = iata.toUpperCase();
   const { walletIds } = useLocalState();
   const airports = useAsync(getAirports, []);
   const lounges = useAsync(() => getLounges(code), [code]);
+  // Medie voti: una sola chiamata per aeroporto, dopo l'elenco; un errore resta silenzioso (nessuna media).
+  const loungeIds = lounges.data?.map((l) => l.id) ?? [];
+  const stats = useLoader(() => getAirportStats(code, loungeIds), code, communityAvailable && !!lounges.data && loungeIds.length > 0);
   const [active, setActive] = useState<FilterKey[]>([]);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [askText, setAskText] = useState('');
@@ -284,6 +291,11 @@ export default function AirportScreen() {
                       .filter(Boolean)
                       .join(' · ')}
                   </Text>
+                  <ListRating
+                    stats={stats.data?.get(lounge.id)}
+                    lng={i18n.language}
+                    label={(r) => `${t('community.ofFive', { n: formatAverage(r.average, i18n.language) })}, ${t('community.ratingCount', { count: r.count })}`}
+                  />
                 </View>
                 <View style={{ maxWidth: 150, flexShrink: 0 }}>
                   <AccessBadge result={access} align="right" />
@@ -328,6 +340,27 @@ export default function AirportScreen() {
           <Button label={`${t('filter.show')} · ${rows.length}`} onPress={() => setSheetOpen(false)} />
         </View>
       </Sheet>
+    </View>
+  );
+}
+
+function ListRating({
+  stats,
+  lng,
+  label,
+}: {
+  stats: Parameters<typeof listRating>[0];
+  lng: string;
+  label: (r: { average: number; count: number }) => string;
+}) {
+  const r = listRating(stats);
+  if (!r) return null;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }} accessible accessibilityLabel={label(r)}>
+      <Ionicons name="airplane" size={14} color={colors.gold} />
+      <Text variant="caption" muted>
+        {formatAverage(r.average, lng)} ({r.count})
+      </Text>
     </View>
   );
 }

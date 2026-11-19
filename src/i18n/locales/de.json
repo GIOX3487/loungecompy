@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Wallet",
     "home": "Suchen",
-    "back": "Zurück"
+    "back": "Zurück",
+    "account": "Konto"
   },
   "home": {
     "subtitle": "Wähle den Flughafen: Wir sagen dir, welche Lounges dir mit dem, was du in der Tasche hast, die Tür öffnen.",
@@ -127,11 +128,126 @@
   "language": {
     "title": "Sprache"
   },
-  "crowd": {
+  "checkin": {
+    "title": "Ich bin in der Lounge",
     "question": "Wie ist es gerade?",
-    "empty": "Leer",
-    "normal": "Normal",
-    "full": "Voll",
-    "thanks": "Danke. Vorerst bleibt es nur auf diesem Handy: Das Teilen unter Reisenden startet mit der Beta."
+    "level": {
+      "empty": "Leer",
+      "normal": "Normal",
+      "full": "Voll"
+    },
+    "privacy": "Der Standort dient nur der Prüfung, dass du am Flughafen bist, und wird nicht gespeichert.",
+    "confirm": "Check-in bestätigen",
+    "checking": "Prüfe…",
+    "cta": "Ich bin in der Lounge",
+    "done": "Du bist in der Lounge: jetzt kannst du bewerten",
+    "unavailableLounge": "Für diese Lounge noch nicht verfügbar",
+    "ok": "Check-in erfasst",
+    "okUnverified": "Check-in erfasst, Standort nicht geprüft (Admin)",
+    "far": "Du bist {{km}} km vom Flughafen entfernt: Check-in funktioniert im Umkreis von 6 km",
+    "farNoKm": "Du bist zu weit vom Flughafen entfernt: Check-in funktioniert im Umkreis von 6 km",
+    "duplicate": "Du hast hier in den letzten 2 Stunden bereits eingecheckt",
+    "error": {
+      "permission": "Die Standortberechtigung ist nötig, um zu prüfen, dass du am Flughafen bist.",
+      "position": "Dein Standort kann nicht gelesen werden. Versuche es gleich noch einmal.",
+      "network": "Keine Verbindung: Versuche es gleich noch einmal.",
+      "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+    }
+  },
+  "account": {
+    "title": "Konto",
+    "signIn": "Anmelden",
+    "signUp": "Registrieren",
+    "email": "E-Mail",
+    "nickname": "Nickname",
+    "publicNotice": "Name, Bewertungen und Kommentare sind öffentlich.",
+    "signOut": "Abmelden",
+    "unavailable": "Die Community ist auf dieser Installation noch nicht aktiv",
+    "error": {
+      "invalidCode": "Ungültiger oder abgelaufener Code. Prüfe ihn und versuche es erneut oder fordere einen neuen an.",
+      "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut.",
+      "network": "Keine oder instabile Verbindung. Versuche es erneut.",
+      "unknown": "Etwas ist schiefgelaufen. Versuche es erneut.",
+      "notAvailable": "Funktion auf dem Server noch nicht aktiv."
+    },
+    "nicknameError": {
+      "length": "Der Nickname muss 3 bis 20 Zeichen lang sein.",
+      "chars": "Verwende nur Buchstaben, Ziffern, Punkt, Bindestrich und Unterstrich.",
+      "reserved": "Dieser Nickname ist nicht verfügbar."
+    },
+    "emailError": {
+      "invalid": "Gib eine gültige E-Mail-Adresse ein."
+    },
+    "sendCode": "Code senden",
+    "codeTitle": "Code eingeben",
+    "codeSentSignIn": "Wenn die Adresse registriert ist, haben wir dir einen Code geschickt. Gib ihn innerhalb einer Stunde hier ein.",
+    "codeSentSignUp": "Wir haben dir einen Code per E-Mail geschickt. Gib ihn innerhalb einer Stunde hier ein.",
+    "codeLabel": "Code",
+    "codeConfirm": "Bestätigen",
+    "codeResend": "Code erneut senden",
+    "codeResendIn": "Code erneut senden in {{seconds}} s",
+    "codeResent": "Code erneut gesendet. Prüfe auch den Spam-Ordner.",
+    "codeChangeEmail": "Adresse ändern",
+    "noAccount": "Noch kein Konto? Registrieren",
+    "deleteAccount": "Konto löschen",
+    "deleteTitle": "Konto löschen?",
+    "deleteBody": "Dein Konto, dein öffentlicher Name, deine Bewertungen, Kommentare und Check-ins werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteConfirm": "Endgültig löschen",
+    "deleteCancel": "Abbrechen",
+    "changeName": "Namen ändern",
+    "saveName": "Speichern",
+    "cancel": "Abbrechen",
+    "nameSaved": "Name aktualisiert."
+  },
+  "community": {
+    "title": "Bewertungen und Kommentare",
+    "noRatings": "Noch keine Bewertungen",
+    "signInToVote": "Zum Bewerten anmelden",
+    "needCheckin": "Zum Bewerten zuerst einchecken",
+    "yourRating": "Deine Bewertung",
+    "commentPlaceholder": "Kommentar schreiben (optional)",
+    "publish": "Veröffentlichen",
+    "update": "Aktualisieren",
+    "publishing": "Wird gesendet…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Mehr anzeigen",
+    "noComments": "Noch keine Kommentare",
+    "thanks": "Danke, deine Bewertung ist veröffentlicht",
+    "anonymous": "Anonym",
+    "retry": "Erneut versuchen",
+    "loadError": "Die Daten konnten nicht geladen werden.",
+    "ofFive": "{{n}} von 5",
+    "loading": "Wird geladen…",
+    "publicNotice": "Dein Name, deine Bewertung und dein Kommentar sind öffentlich.",
+    "ratingCount_one": "{{count}} Bewertung",
+    "ratingCount_other": "{{count}} Bewertungen",
+    "error": {
+      "tooLong": "Der Kommentar darf höchstens {{max}} Zeichen haben.",
+      "network": "Keine Verbindung: versuche es gleich noch einmal. Dein Text ist nicht verloren.",
+      "generic": "Etwas ist schiefgelaufen. Versuche es erneut: Dein Text ist nicht verloren.",
+      "reasonTooLong": "Der Grund darf höchstens {{max}} Zeichen haben.",
+      "networkAction": "Keine Verbindung: versuche es gleich noch einmal.",
+      "genericAction": "Etwas ist schiefgelaufen. Versuche es erneut."
+    },
+    "report": "Melden",
+    "reported": "Gemeldet",
+    "reportTitle": "Diesen Kommentar melden",
+    "reportBody": "Wenn dir dieser Kommentar beleidigend oder unpassend erscheint, melde ihn uns, wir prüfen ihn.",
+    "reportReason": "Grund (optional)",
+    "reportReasonPlaceholder": "Schreibe kurz, was nicht stimmt",
+    "reportSend": "Meldung senden",
+    "reportSending": "Wird gesendet…",
+    "reportThanks": "Danke, wir prüfen das",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteTitle": "Deine Bewertung löschen?",
+    "deleteBody": "Bewertung und Kommentar werden entfernt. Du kannst später erneut bewerten.",
+    "deleteConfirm": "Bewertung löschen",
+    "deleting": "Wird gelöscht…",
+    "you": "Du",
+    "inReview": "Deine Bewertung wird geprüft",
+    "inReviewBody": "Sie ist derzeit für andere nicht sichtbar und kann nicht bearbeitet werden. Du kannst sie löschen."
   }
 }

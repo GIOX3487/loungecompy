@@ -1,0 +1,97 @@
+# Community: come attivarla (progetto Supabase esistente)
+
+La community (account, check-in, voti e commenti) usa il progetto Supabase LoungeCompy che esiste già. **Non si crea nulla e non si modifica nulla nel database**: l'app parla solo con ciò che c'è. Senza questi passi l'app funziona lo stesso e nella scheda lounge mostra "La community non è ancora attiva su questa installazione".
+
+## 1. Collegare l'app al progetto
+
+1. Apri il progetto LoungeCompy su supabase.com → **Project Settings → API**.
+2. Copia **Project URL** e la chiave **anon / public**.
+3. Nella cartella del progetto crea il file `.env` (è già ignorato da git, non finisce mai nel repository):
+
+```
+EXPO_PUBLIC_SUPABASE_URL=https://<il-tuo-progetto>.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=<chiave anon>
+```
+
+Usa **solo** la chiave anon/public. Mai la `service_role`: darebbe pieno accesso al database.
+
+4. Riavvia l'app (`npx expo start`).
+
+## 2. Accesso con codice via e-mail
+
+L'app non usa password né link: si accede e ci si registra **solo con il codice** che arriva per e-mail.
+
+1. Nella scheda **Accedi** si scrive l'e-mail; nella scheda **Registrati** l'e-mail e il nome pubblico (3–20 caratteri: lettere, numeri, `.`, `_`, `-`). Poi «Invia il codice».
+2. Arriva un'e-mail con il codice (template del progetto: «Confirm sign up» per chi si registra, «Magic link or OTP» per chi accede). Il codice **vale un'ora**.
+3. Si scrive il codice nell'app e si è collegati. «Invia di nuovo il codice» è disponibile dopo 60 secondi.
+
+Per l'app **non c'è niente da configurare** in Authentication → URL Configuration (né Redirect URLs né Site URL) e non serve toccare **Confirm email**: l'app non apre link di ritorno e non legge mai token dall'indirizzo (`detectSessionInUrl: false`). «Accedi» non crea mai un utente: un indirizzo sconosciuto riceve la stessa risposta neutra («Se l'indirizzo è registrato, ti abbiamo mandato un codice»), così il modulo non rivela chi è registrato.
+
+Da verificare su Supabase (sola lettura), checklist:
+
+- [ ] **Allow new users to sign up** deve essere **attivo** (Authentication → Sign In / Providers): senza, «Registrati» non crea nessun utente.
+- [ ] **Email OTP Length**: consigliato **8** cifre (l'app accetta da 6 a 10).
+- [ ] **Email OTP Expiration**: consigliata breve, per esempio **10 minuti** (l'app dice «entro un'ora» solo se resta il valore predefinito: aggiornare il testo se si cambia).
+- [ ] **Rate Limits → Token verifications**: limite dei tentativi di verifica del codice, per frenare chi prova i codici a caso.
+- [ ] **Authentication → Rate Limits** e **SMTP Settings**: vedi sotto.
+
+**Authentication → Rate Limits** (quante e-mail all'ora il progetto può inviare) e **Authentication → SMTP Settings**. Con il server e-mail predefinito di Supabase il limite è molto basso e i codici possono non arrivare durante le prove: per l'uso reale serve un SMTP proprio.
+
+## 3. Diventare admin per provare i check-in ovunque
+
+Il check-in normale funziona solo entro 6 km dall'aeroporto. Gli admin possono farlo da qualsiasi posto, utile per i test.
+
+1. Su Supabase apri **Table Editor → `admin_invites`**.
+2. Inserisci una riga con l'email di chi deve provare, **prima** che quella persona si registri nell'app.
+3. La persona si registra nell'app e scrive il codice ricevuto: il suo ruolo diventa `admin` automaticamente.
+
+Se si è già registrata prima dell'inserimento, la riga non ha effetto.
+
+## 4. Come funzionano i voti
+
+1. Dalla scheda lounge si fa il **check-in** ("sono in lounge"): l'app chiede la posizione solo in quel momento e si sceglie l'affollamento (vuota / normale / piena).
+2. Il check-in vale solo entro **6 km** dall'aeroporto e **uno ogni 2 ore** per lounge. La posizione non viene salvata.
+3. Dopo il check-in si può votare da **1 a 5** con un commento facoltativo di **massimo 280 caratteri**. Un voto per persona per lounge, modificabile e cancellabile.
+4. Voti e commenti sono **pubblici con il nome visibile**.
+
+## 5. Moderazione
+
+Dalla dashboard Supabase:
+
+1. **Table Editor → `reports`**: guarda le righe con `status = open`. Per un voto, `target_ref` è `<user_id>|<id lounge del database>`.
+2. Per nascondere un voto, apri **`ratings`**, trova la riga e imposta `hidden = true`. L'autore lo vede ancora, con l'etichetta "in revisione".
+3. Segna la segnalazione come `resolved` o `dismissed`.
+
+Non c'è nascondimento automatico.
+
+## 6. Lounge senza community
+
+16 lounge dell'app non hanno controparte nel database e mostrano "Non ancora disponibile per questa lounge": le lounge Lufthansa di Francoforte (FRA), Air France/KLM e Primeclass di Francoforte, e la Lufthansa di Malpensa (MXP). Le altre 123 sono abbinate (mappa in `data/community-lounge-ids.json`).
+
+## Da riferire al proprietario del backend
+
+Non li abbiamo toccati; sono osservazioni sul progetto esistente:
+
+1. **`profiles` è leggibile da chiunque abbia la chiave pubblica, ruolo incluso**: si vedono i nomi degli admin.
+2. **Il nome pubblico predefinito è la parte prima della `@` dell'email**, quindi può rivelare parte dell'email. L'app passa sempre un nome scelto dall'utente.
+3. **Le righe di `ratings` mostrano `user_id`**: con i nomi pubblici si può ricostruire chi ha votato cosa e quando.
+4. **Il check-in si fida delle coordinate inviate dal telefono**: chi falsifica la posizione può votare senza essere in aeroporto.
+5. **La policy di UPDATE su `profiles` («aggiorna solo il proprio») potrebbe permettere a un utente di cambiare il proprio `role`** (per esempio `update profiles set role = 'admin' where id = <me>`), diventando admin. Da verificare e, se serve, limitare le colonne aggiornabili (permesso di colonna solo su `display_name`/`avatar_url`, oppure un trigger che rifiuta i cambi di `role`). Verificare anche che l'autore non possa impostare `hidden` sui propri voti.
+6. **I `WITH CHECK` di `ratings` e `reports` dovrebbero fissare `user_id = auth.uid()`**. Le colonne `ratings.user_id` e `reports.user_id` hanno già come valore predefinito `auth.uid()` (l'app non invia `user_id`), ma un controllo esplicito impedisce di scrivere a nome di altri.
+7. **`reports` non ha né vincolo di unicità né limite di frequenza**: la stessa persona può segnalare lo stesso voto all'infinito. Consigliati un vincolo unico su `(user_id, target_type, target_ref)` e un limite di segnalazioni per utente.
+8. **Non esiste una funzione per eliminare l'account**. È **obbligatoria prima della pubblicazione sull'App Store** (linea guida 5.1.1(v): chi può creare un account deve poterlo eliminare dall'app) ed è richiesta dal GDPR (diritto alla cancellazione). Vedi «Eliminazione dell'account» qui sotto: la migrazione pronta è `docs/backend/delete-my-account.sql`.
+9. **Squatting del nome pubblico**: «Registrati» accetta qualunque indirizzo e-mail e il nome pubblico non è univoco, quindi si può registrare l'e-mail di un'altra persona (o scegliere il nome di un altro) per occupare un nome. Mitigazione consigliata: codici a **8 cifre** e scadenza breve, più il limite sulle verifiche.
+10. **I vecchi file `supabase/migrations/20261113*` e `supabase/seed.sql` nel repository non sono usati e non vanno applicati al progetto condiviso** (niente `supabase db push` / `db reset` verso questo progetto): descrivono un database diverso da quello esistente.
+
+## 7. Eliminazione dell'account
+
+L'app ha «Elimina account» (schermata Account, da collegati) che chiama la funzione `public.delete_my_account()` sul server. La funzione **non esiste ancora** sul progetto: è pronta in `docs/backend/delete-my-account.sql`, da **revisionare e applicare a cura del proprietario del backend** (noi non modifichiamo il progetto condiviso). Elimina i voti, i check-in e le segnalazioni dell'utente, il profilo e l'utente di autenticazione; non tocca `user_wallet`.
+
+**Va applicata prima della pubblicazione sugli store** (App Store 5.1.1(v), GDPR). Finché manca, l'app risponde «Funzione non ancora attiva sul server.» e non elimina nulla.
+
+Prova manuale (dopo l'applicazione, su un utente di prova):
+1. Registrati con un'e-mail di prova, fai un check-in e un voto con commento.
+2. Account → **Elimina account** → conferma. L'app torna alla vista «ospite».
+3. Su Supabase verifica che sparisca la riga in `auth.users`, `profiles`, `ratings`, `checkins`, `reports` per quell'utente.
+4. Prova «Accedi» con la stessa e-mail: non deve più entrare (risposta neutra) e il vecchio nome non compare più nei voti.
+5. Senza la funzione applicata: il pulsante deve mostrare «Funzione non ancora attiva sul server.» e l'utente restare collegato.

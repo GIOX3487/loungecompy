@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Portfel",
     "home": "Szukaj",
-    "back": "Wstecz"
+    "back": "Wstecz",
+    "account": "Konto"
   },
   "language": {
     "title": "Język"
@@ -133,11 +134,128 @@
       "direct": "Zakup bezpośredni"
     }
   },
-  "crowd": {
+  "checkin": {
+    "title": "Jestem w salonie",
     "question": "Jak jest teraz?",
-    "empty": "Pusto",
-    "normal": "Normalnie",
-    "full": "Pełno",
-    "thanks": "Dziękuję. Na razie zostaje tylko w tym telefonie: dzielenie się między podróżnymi ruszy w becie."
+    "level": {
+      "empty": "Pusto",
+      "normal": "Normalnie",
+      "full": "Pełno"
+    },
+    "privacy": "Lokalizacja służy tylko do sprawdzenia, że jesteś na lotnisku, i nie jest zapisywana.",
+    "confirm": "Potwierdź check-in",
+    "checking": "Sprawdzam…",
+    "cta": "Jestem w salonie",
+    "done": "Jesteś w salonie: możesz już ocenić",
+    "unavailableLounge": "Jeszcze niedostępne dla tego salonu",
+    "ok": "Check-in zapisany",
+    "okUnverified": "Check-in zapisany, lokalizacja niezweryfikowana (admin)",
+    "far": "Jesteś {{km}} km od lotniska: check-in działa w promieniu 6 km",
+    "farNoKm": "Jesteś za daleko od lotniska: check-in działa w promieniu 6 km",
+    "duplicate": "Już się tu zameldowałeś w ciągu ostatnich 2 godzin",
+    "error": {
+      "permission": "Do sprawdzenia, że jesteś na lotnisku, potrzebna jest zgoda na lokalizację.",
+      "position": "Nie mogę odczytać Twojej lokalizacji. Spróbuj ponownie za chwilę.",
+      "network": "Brak połączenia: spróbuj ponownie za chwilę.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
+  },
+  "account": {
+    "title": "Konto",
+    "signIn": "Zaloguj się",
+    "signUp": "Zarejestruj się",
+    "email": "E-mail",
+    "nickname": "Pseudonim",
+    "publicNotice": "Nazwa, oceny i komentarze są publiczne.",
+    "signOut": "Wyloguj się",
+    "unavailable": "Społeczność nie jest jeszcze aktywna w tej instalacji",
+    "error": {
+      "invalidCode": "Nieprawidłowy lub wygasły kod. Sprawdź go i spróbuj ponownie albo poproś o nowy.",
+      "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
+      "network": "Brak połączenia lub jest niestabilne. Spróbuj ponownie.",
+      "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
+      "notAvailable": "Funkcja nie jest jeszcze aktywna na serwerze."
+    },
+    "nicknameError": {
+      "length": "Pseudonim musi mieć od 3 do 20 znaków.",
+      "chars": "Używaj tylko liter, cyfr, kropki, myślnika i podkreślenia.",
+      "reserved": "Ten pseudonim jest niedostępny."
+    },
+    "emailError": {
+      "invalid": "Podaj prawidłowy adres e-mail."
+    },
+    "sendCode": "Wyślij kod",
+    "codeTitle": "Wpisz kod",
+    "codeSentSignIn": "Jeśli adres jest zarejestrowany, wysłaliśmy na niego kod. Wpisz go tutaj w ciągu godziny.",
+    "codeSentSignUp": "Wysłaliśmy Ci kod e-mailem. Wpisz go tutaj w ciągu godziny.",
+    "codeLabel": "Kod",
+    "codeConfirm": "Potwierdź",
+    "codeResend": "Wyślij kod ponownie",
+    "codeResendIn": "Wyślij kod ponownie za {{seconds}} s",
+    "codeResent": "Kod wysłany ponownie. Sprawdź też folder ze spamem.",
+    "codeChangeEmail": "Zmień adres",
+    "noAccount": "Nie masz konta? Zarejestruj się",
+    "deleteAccount": "Usuń konto",
+    "deleteTitle": "Usunąć konto?",
+    "deleteBody": "Twoje konto, nazwa publiczna, oceny, komentarze i zameldowania zostaną usunięte. Tej operacji nie można cofnąć.",
+    "deleteConfirm": "Usuń na stałe",
+    "deleteCancel": "Anuluj",
+    "changeName": "Zmień nazwę",
+    "saveName": "Zapisz",
+    "cancel": "Anuluj",
+    "nameSaved": "Nazwa zaktualizowana."
+  },
+  "community": {
+    "title": "Oceny i komentarze",
+    "noRatings": "Brak ocen",
+    "signInToVote": "Zaloguj się, aby ocenić",
+    "needCheckin": "Aby ocenić, najpierw zrób check-in",
+    "yourRating": "Twoja ocena",
+    "commentPlaceholder": "Napisz komentarz (opcjonalnie)",
+    "publish": "Opublikuj",
+    "update": "Zaktualizuj",
+    "publishing": "Wysyłanie…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Pokaż więcej",
+    "noComments": "Brak komentarzy",
+    "thanks": "Dziękujemy, ocena opublikowana",
+    "anonymous": "Anonim",
+    "retry": "Spróbuj ponownie",
+    "loadError": "Nie udało się wczytać danych.",
+    "ofFive": "{{n}} z 5",
+    "loading": "Wczytywanie…",
+    "publicNotice": "Twoja nazwa, ocena i komentarz będą publiczne.",
+    "ratingCount_one": "{{count}} ocena",
+    "ratingCount_few": "{{count}} oceny",
+    "ratingCount_many": "{{count}} ocen",
+    "ratingCount_other": "{{count}} ocen",
+    "error": {
+      "tooLong": "Komentarz może mieć najwyżej {{max}} znaków.",
+      "network": "Brak połączenia: spróbuj za chwilę. Tekst nie zginął.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie: tekst nie zginął.",
+      "reasonTooLong": "Powód może mieć najwyżej {{max}} znaków.",
+      "networkAction": "Brak połączenia: spróbuj za chwilę.",
+      "genericAction": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "report": "Zgłoś",
+    "reported": "Zgłoszono",
+    "reportTitle": "Zgłoś ten komentarz",
+    "reportBody": "Jeśli ten komentarz wydaje Ci się obraźliwy lub nie na miejscu, zgłoś go, a my to sprawdzimy.",
+    "reportReason": "Powód (opcjonalnie)",
+    "reportReasonPlaceholder": "Napisz krótko, co jest nie tak",
+    "reportSend": "Wyślij zgłoszenie",
+    "reportSending": "Wysyłanie…",
+    "reportThanks": "Dziękujemy, sprawdzimy to",
+    "close": "Zamknij",
+    "cancel": "Anuluj",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "deleteTitle": "Usunąć Twoją ocenę?",
+    "deleteBody": "Ocena i komentarz zostaną usunięte. Później możesz ocenić ponownie.",
+    "deleteConfirm": "Usuń ocenę",
+    "deleting": "Usuwanie…",
+    "you": "Ty",
+    "inReview": "Twoja ocena jest w trakcie weryfikacji",
+    "inReviewBody": "Na razie nie jest widoczna dla innych i nie można jej edytować. Możesz ją usunąć."
   }
 }

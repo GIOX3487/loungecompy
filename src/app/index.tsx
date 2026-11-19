@@ -70,6 +70,15 @@ export default function Home() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.xs }}>
             <LanguageButton />
             <Pressable
+              onPress={() => router.push('/account')}
+              accessibilityRole="button"
+              accessibilityLabel={t('nav.account')}
+              hitSlop={6}
+              style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.goldSoft }]}
+            >
+              <Ionicons name="person-circle-outline" size={24} color={colors.navy} />
+            </Pressable>
+            <Pressable
               onPress={() => router.push('/wallet')}
               accessibilityRole="button"
               accessibilityLabel={t('nav.wallet')}

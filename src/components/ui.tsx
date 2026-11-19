@@ -13,6 +13,7 @@ import {
   type TextProps,
   type ViewStyle,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, contentMaxWidth, font, radius, space, type } from '@/theme/tokens';
 
@@ -52,7 +53,7 @@ export function Button({
   kind = 'primary',
   icon,
   ...rest
-}: PressableProps & { label: string; kind?: 'primary' | 'secondary' | 'ghost'; icon?: ReactNode }) {
+}: PressableProps & { label: string; kind?: 'primary' | 'secondary' | 'ghost' | 'destructive'; icon?: ReactNode }) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -62,6 +63,7 @@ export function Button({
         kind === 'primary' && styles.buttonPrimary,
         kind === 'secondary' && styles.buttonSecondary,
         kind === 'ghost' && styles.buttonGhost,
+        kind === 'destructive' && styles.buttonDestructive,
         pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] },
         rest.disabled && { opacity: 0.5 },
       ]}
@@ -69,7 +71,10 @@ export function Button({
       {icon}
       <Text
         variant="heading"
-        style={{ color: kind === 'primary' ? colors.textOnNavy : colors.navy, fontSize: 16 }}
+        style={{
+          color: kind === 'primary' ? colors.textOnNavy : kind === 'destructive' ? colors.access.none.fg : colors.navy,
+          fontSize: 16,
+        }}
         numberOfLines={1}
       >
         {label}
@@ -101,10 +106,11 @@ export function Toggle({ on }: { on: boolean }) {
 
 /** Pannello che sale dal basso, con velo scuro; si chiude toccando il velo. */
 export function Sheet({ visible, onClose, children }: { visible: boolean; onClose: () => void; children: ReactNode }) {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
-      <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel="Chiudi" />
+      <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel={t('community.close')} />
       <View style={[styles.sheet, { paddingBottom: insets.bottom + space.lg }]}>
         <View style={styles.grab} />
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
@@ -146,6 +152,7 @@ const styles = StyleSheet.create({
   buttonPrimary: { backgroundColor: colors.navy },
   buttonSecondary: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.navy, borderRadius: radius.lg },
   buttonGhost: { backgroundColor: 'transparent' },
+  buttonDestructive: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.access.none.fg, borderRadius: radius.lg },
   field: {
     minHeight: 48,
     borderBottomWidth: 1,

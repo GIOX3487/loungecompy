@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Portefeuille",
     "home": "Rechercher",
-    "back": "Retour"
+    "back": "Retour",
+    "account": "Compte"
   },
   "home": {
     "subtitle": "Choisis l'aéroport : on te dit quels salons t'ouvrent leurs portes avec ce que tu as en poche.",
@@ -127,11 +128,126 @@
   "language": {
     "title": "Langue"
   },
-  "crowd": {
-    "question": "Comment est-ce maintenant ?",
-    "empty": "Vide",
-    "normal": "Normal",
-    "full": "Plein",
-    "thanks": "Merci. Pour l'instant ça reste sur ce téléphone : le partage entre voyageurs démarre avec la bêta."
+  "checkin": {
+    "title": "Je suis au salon",
+    "question": "Comment est-ce en ce moment ?",
+    "level": {
+      "empty": "Vide",
+      "normal": "Normal",
+      "full": "Plein"
+    },
+    "privacy": "La position sert uniquement à vérifier que vous êtes à l'aéroport et n'est pas enregistrée.",
+    "confirm": "Confirmer le check-in",
+    "checking": "Vérification…",
+    "cta": "Je suis au salon",
+    "done": "Vous êtes au salon : vous pouvez maintenant voter",
+    "unavailableLounge": "Pas encore disponible pour ce salon",
+    "ok": "Check-in enregistré",
+    "okUnverified": "Check-in enregistré, position non vérifiée (admin)",
+    "far": "Vous êtes à {{km}} km de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
+    "farNoKm": "Vous êtes trop loin de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
+    "duplicate": "Vous avez déjà fait le check-in ici ces 2 dernières heures",
+    "error": {
+      "permission": "L'autorisation de localisation est nécessaire pour vérifier que vous êtes à l'aéroport.",
+      "position": "Impossible de lire votre position. Réessayez dans un instant.",
+      "network": "Pas de connexion : réessayez dans un instant.",
+      "generic": "Une erreur s'est produite. Réessayez."
+    }
+  },
+  "account": {
+    "title": "Compte",
+    "signIn": "Se connecter",
+    "signUp": "S'inscrire",
+    "email": "E-mail",
+    "nickname": "Pseudo",
+    "publicNotice": "Votre nom, vos notes et vos commentaires sont publics.",
+    "signOut": "Se déconnecter",
+    "unavailable": "La communauté n'est pas encore active sur cette installation",
+    "error": {
+      "invalidCode": "Code non valide ou expiré. Vérifiez-le et réessayez, ou demandez-en un nouveau.",
+      "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "network": "Connexion absente ou instable. Réessayez.",
+      "unknown": "Une erreur s'est produite. Réessayez.",
+      "notAvailable": "Fonction pas encore active sur le serveur."
+    },
+    "nicknameError": {
+      "length": "Le pseudo doit comporter de 3 à 20 caractères.",
+      "chars": "Utilisez uniquement des lettres, chiffres, point, tiret et tiret bas.",
+      "reserved": "Ce pseudo n'est pas disponible."
+    },
+    "emailError": {
+      "invalid": "Saisissez une adresse e-mail valide."
+    },
+    "sendCode": "Envoyer le code",
+    "codeTitle": "Saisissez le code",
+    "codeSentSignIn": "Si l'adresse est enregistrée, nous vous avons envoyé un code. Saisissez-le ici dans l'heure.",
+    "codeSentSignUp": "Nous vous avons envoyé un code par e-mail. Saisissez-le ici dans l'heure.",
+    "codeLabel": "Code",
+    "codeConfirm": "Confirmer",
+    "codeResend": "Renvoyer le code",
+    "codeResendIn": "Renvoyer le code dans {{seconds}} s",
+    "codeResent": "Code renvoyé. Vérifiez aussi vos spams.",
+    "codeChangeEmail": "Changer d'adresse",
+    "noAccount": "Pas encore de compte ? Inscrivez-vous",
+    "deleteAccount": "Supprimer le compte",
+    "deleteTitle": "Supprimer le compte ?",
+    "deleteBody": "Ton compte, ton nom public, tes votes, commentaires et check-ins seront supprimés. Cette action est irréversible.",
+    "deleteConfirm": "Supprimer définitivement",
+    "deleteCancel": "Annuler",
+    "changeName": "Changer de nom",
+    "saveName": "Enregistrer",
+    "cancel": "Annuler",
+    "nameSaved": "Nom mis à jour."
+  },
+  "community": {
+    "title": "Notes et commentaires",
+    "noRatings": "Aucune note pour le moment",
+    "signInToVote": "Connectez-vous pour noter",
+    "needCheckin": "Faites d'abord le check-in pour noter",
+    "yourRating": "Votre note",
+    "commentPlaceholder": "Écrivez un commentaire (facultatif)",
+    "publish": "Publier",
+    "update": "Mettre à jour",
+    "publishing": "Envoi…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Afficher plus",
+    "noComments": "Aucun commentaire pour le moment",
+    "thanks": "Merci, votre note est publiée",
+    "anonymous": "Anonyme",
+    "retry": "Réessayer",
+    "loadError": "Impossible de charger les données.",
+    "ofFive": "{{n}} sur 5",
+    "loading": "Chargement…",
+    "publicNotice": "Votre nom, votre note et votre commentaire seront publics.",
+    "ratingCount_one": "{{count}} note",
+    "ratingCount_other": "{{count}} notes",
+    "error": {
+      "tooLong": "Le commentaire peut contenir au maximum {{max}} caractères.",
+      "network": "Pas de connexion : réessayez dans un instant. Votre texte n'est pas perdu.",
+      "generic": "Un problème est survenu. Réessayez : votre texte n'est pas perdu.",
+      "reasonTooLong": "Le motif peut contenir au maximum {{max}} caractères.",
+      "networkAction": "Pas de connexion : réessayez dans un instant.",
+      "genericAction": "Un problème est survenu. Réessayez."
+    },
+    "report": "Signaler",
+    "reported": "Signalé",
+    "reportTitle": "Signaler ce commentaire",
+    "reportBody": "Si ce commentaire vous semble offensant ou déplacé, signalez-le-nous : nous le vérifierons.",
+    "reportReason": "Motif (facultatif)",
+    "reportReasonPlaceholder": "Dites-nous brièvement ce qui ne va pas",
+    "reportSend": "Envoyer le signalement",
+    "reportSending": "Envoi…",
+    "reportThanks": "Merci, nous allons le vérifier",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer votre note ?",
+    "deleteBody": "Votre note et votre commentaire seront retirés. Vous pourrez noter à nouveau plus tard.",
+    "deleteConfirm": "Supprimer la note",
+    "deleting": "Suppression…",
+    "you": "Vous",
+    "inReview": "Votre note est en cours de vérification",
+    "inReviewBody": "Elle n'est pas visible par les autres pour le moment et ne peut pas être modifiée. Vous pouvez la supprimer."
   }
 }

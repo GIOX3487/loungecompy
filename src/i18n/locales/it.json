@@ -6,7 +6,8 @@
   "nav": {
     "wallet": "Wallet",
     "home": "Cerca",
-    "back": "Indietro"
+    "back": "Indietro",
+    "account": "Account"
   },
   "home": {
     "subtitle": "Scegli l'aeroporto: ti diciamo quali lounge ti aprono la porta con quello che hai in tasca.",
@@ -127,11 +128,126 @@
   "language": {
     "title": "Lingua"
   },
-  "crowd": {
+  "checkin": {
+    "title": "Sono in lounge",
     "question": "Com'è adesso qui?",
-    "empty": "Vuota",
-    "normal": "Normale",
-    "full": "Piena",
-    "thanks": "Grazie. Per ora resta solo su questo telefono: la condivisione tra viaggiatori parte con la beta."
+    "level": {
+      "empty": "Vuota",
+      "normal": "Normale",
+      "full": "Piena"
+    },
+    "privacy": "La posizione serve solo a verificare che sei in aeroporto e non viene salvata.",
+    "confirm": "Conferma check-in",
+    "checking": "Verifico…",
+    "cta": "Sono in lounge",
+    "done": "Sei in lounge: ora puoi votare",
+    "unavailableLounge": "Non ancora disponibile per questa lounge",
+    "ok": "Check-in registrato",
+    "okUnverified": "Check-in registrato, posizione non verificata (admin)",
+    "far": "Sei a {{km}} km dallo scalo: il check-in funziona entro 6 km",
+    "farNoKm": "Sei troppo lontano dallo scalo: il check-in funziona entro 6 km",
+    "duplicate": "Hai già fatto il check-in qui nelle ultime 2 ore",
+    "error": {
+      "permission": "Serve il permesso di posizione per verificare che sei in aeroporto.",
+      "position": "Non riesco a leggere la tua posizione. Riprova tra poco.",
+      "network": "Connessione assente: riprova tra poco.",
+      "generic": "Qualcosa non ha funzionato. Riprova."
+    }
+  },
+  "account": {
+    "title": "Account",
+    "signIn": "Accedi",
+    "signUp": "Registrati",
+    "email": "E-mail",
+    "nickname": "Nickname",
+    "publicNotice": "Nome, voti e commenti sono pubblici.",
+    "signOut": "Esci",
+    "unavailable": "La community non è ancora attiva su questa installazione",
+    "error": {
+      "invalidCode": "Codice non valido o scaduto. Controlla e riprova, oppure chiedine uno nuovo.",
+      "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
+      "network": "Connessione assente o instabile. Riprova.",
+      "unknown": "Qualcosa è andato storto. Riprova.",
+      "notAvailable": "Funzione non ancora attiva sul server."
+    },
+    "nicknameError": {
+      "length": "Il nickname deve avere da 3 a 20 caratteri.",
+      "chars": "Usa solo lettere, numeri, punto, trattino e trattino basso.",
+      "reserved": "Questo nickname non è disponibile."
+    },
+    "emailError": {
+      "invalid": "Inserisci un indirizzo e-mail valido."
+    },
+    "sendCode": "Invia il codice",
+    "codeTitle": "Inserisci il codice",
+    "codeSentSignIn": "Se l'indirizzo è registrato, ti abbiamo mandato un codice. Scrivilo qui entro un'ora.",
+    "codeSentSignUp": "Ti abbiamo mandato un codice per e-mail. Scrivilo qui entro un'ora.",
+    "codeLabel": "Codice",
+    "codeConfirm": "Conferma",
+    "codeResend": "Invia di nuovo il codice",
+    "codeResendIn": "Invia di nuovo il codice tra {{seconds}} s",
+    "codeResent": "Codice inviato di nuovo. Controlla anche lo spam.",
+    "codeChangeEmail": "Cambia indirizzo",
+    "noAccount": "Non hai un account? Registrati",
+    "deleteAccount": "Elimina account",
+    "deleteTitle": "Eliminare l'account?",
+    "deleteBody": "Verranno eliminati il tuo account, il nome pubblico, i voti, i commenti e i check-in. L'operazione è irreversibile.",
+    "deleteConfirm": "Elimina definitivamente",
+    "deleteCancel": "Annulla",
+    "changeName": "Cambia nome",
+    "saveName": "Salva",
+    "cancel": "Annulla",
+    "nameSaved": "Nome aggiornato."
+  },
+  "community": {
+    "title": "Voti e commenti",
+    "noRatings": "Nessun voto ancora",
+    "signInToVote": "Accedi per votare",
+    "needCheckin": "Fai prima il check-in per votare",
+    "yourRating": "Il tuo voto",
+    "commentPlaceholder": "Scrivi un commento (facoltativo)",
+    "publish": "Pubblica",
+    "update": "Aggiorna",
+    "publishing": "Invio…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Mostra altri",
+    "noComments": "Ancora nessun commento",
+    "thanks": "Grazie, voto pubblicato",
+    "anonymous": "Anonimo",
+    "retry": "Riprova",
+    "loadError": "Non riesco a caricare i dati.",
+    "ofFive": "{{n}} su 5",
+    "loading": "Caricamento…",
+    "publicNotice": "Il tuo nome, il voto e il commento saranno pubblici.",
+    "ratingCount_one": "{{count}} voto",
+    "ratingCount_other": "{{count}} voti",
+    "error": {
+      "tooLong": "Il commento può avere al massimo {{max}} caratteri.",
+      "network": "Connessione assente: riprova tra poco. Il testo non è andato perso.",
+      "generic": "Qualcosa non ha funzionato. Riprova: il testo non è andato perso.",
+      "reasonTooLong": "Il motivo può avere al massimo {{max}} caratteri.",
+      "networkAction": "Connessione assente: riprova tra poco.",
+      "genericAction": "Qualcosa non ha funzionato. Riprova."
+    },
+    "report": "Segnala",
+    "reported": "Segnalato",
+    "reportTitle": "Segnala questo commento",
+    "reportBody": "Se questo commento ti sembra offensivo o fuori luogo, segnalacelo: lo controlleremo.",
+    "reportReason": "Motivo (facoltativo)",
+    "reportReasonPlaceholder": "Spiegaci in breve cosa non va",
+    "reportSend": "Invia segnalazione",
+    "reportSending": "Invio…",
+    "reportThanks": "Grazie, lo controlleremo",
+    "close": "Chiudi",
+    "cancel": "Annulla",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare il tuo voto?",
+    "deleteBody": "Il voto e il commento saranno rimossi. Potrai votare di nuovo in seguito.",
+    "deleteConfirm": "Elimina il voto",
+    "deleting": "Eliminazione…",
+    "you": "Tu",
+    "inReview": "Il tuo voto è in revisione",
+    "inReviewBody": "Al momento non è visibile agli altri e non si può modificare. Puoi eliminarlo."
   }
 }

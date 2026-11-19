@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -6,13 +5,14 @@ import type { Lounge, LoungeLinkType } from '@/domain/types';
 import { useTranslation } from 'react-i18next';
 import { AccessBadge } from '@/components/AccessBadge';
 import { TopBar } from '@/components/TopBar';
+import { CommunitySection } from '@/components/CommunitySection';
 import { Screen, SectionTitle, Text } from '@/components/ui';
 import { computeAccess } from '@/domain/access';
 import { getLounge } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
 import { formatDate, formatPrice } from '@/i18n';
 import { useLocalState } from '@/state/local';
-import { colors, font, radius, space } from '@/theme/tokens';
+import { colors, font, space } from '@/theme/tokens';
 
 export default function LoungeScreen() {
   const { t, i18n } = useTranslation();
@@ -146,7 +146,7 @@ export default function LoungeScreen() {
           </>
         )}
 
-        <CrowdReport />
+        <CommunitySection localKey={lounge.id} airportIata={lounge.airportIata} />
 
         {lounge.links.length > 0 && (
           <>
@@ -175,39 +175,6 @@ export default function LoungeScreen() {
           </>
         )}
       </Screen>
-    </View>
-  );
-}
-
-/**
- * Micro-contributo affollamento (vuota / normale / piena).
- * Per ora NON viene inviato a nessuno: resta in questo stato di schermata e il testo lo dice chiaramente.
- * Il dato live degli altri viaggiatori (e l'invio) arrivano con gli account, nella beta.
- */
-function CrowdReport() {
-  const { t } = useTranslation();
-  const [level, setLevel] = useState<'empty' | 'normal' | 'full' | null>(null);
-  return (
-    <View style={styles.crowd}>
-      <Text style={{ fontSize: 16 }}>{t('crowd.question')}</Text>
-      <View style={styles.three}>
-        {(['empty', 'normal', 'full'] as const).map((k) => (
-          <Pressable
-            key={k}
-            onPress={() => setLevel(k)}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: level === k }}
-            style={({ pressed }) => [styles.threeBtn, level === k && { borderColor: colors.gold }, pressed && { transform: [{ scale: 0.97 }] }]}
-          >
-            <Text style={{ fontSize: 14, color: level === k ? colors.gold : colors.navy }}>{t(`crowd.${k}`)}</Text>
-          </Pressable>
-        ))}
-      </View>
-      {level && (
-        <Text variant="caption" muted style={{ marginTop: space.md }}>
-          {t('crowd.thanks')}
-        </Text>
-      )}
     </View>
   );
 }
@@ -266,16 +233,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
-  },
-  crowd: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: 18 },
-  three: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  threeBtn: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingVertical: 12,
-    alignItems: 'center',
   },
   linkRow: {
     flexDirection: 'row',
