@@ -375,3 +375,90 @@ test('AMS-2: srcP "—" (nessuna fonte per il prezzo) con un € reale (50) → 
 test('AMS-2: forma complessiva valida (enum, url, source_key, niente prezzi da fonte non ufficiale)', () => {
   assertShape(buildLoungeRecord(AMS_2, KEYS));
 });
+
+// --- Fixture 5 (reale, trovata dal reviewer): srcA e srcS entrambi vuoti → senza fallback su
+// srcP, lounge.source_key sarebbe null. scripts/artifact-import/source/db.json, id "cph-5".
+const CPH_5 = {
+  id: 'cph-5',
+  ap: 'CPH',
+  name: 'SAS Lounge',
+  ta: 'Molo C · airside · Schengen',
+  area: 'schengen',
+  side: 'airside',
+  pos: 'n.d.',
+  hours: 'n.d.',
+  acc: {
+    pp: 'No',
+    lk: 'No',
+    dp: 'No',
+    amex: 'No',
+    diners: 'No',
+  },
+  price: "≈ DKK 199 online con carta d'imbarco SAS o SkyTeam (fonte secondaria)",
+  stay: 'n.d.',
+  food: 'n.d.',
+  bar: 'n.d.',
+  beer: 'n.d.',
+  shower: 'n.d.',
+  other: 'n.d.',
+  note: '',
+  srcA: '',
+  srcP: 'layoverindex.com (fonte secondaria) – letto 17/11/2026',
+  srcS: '',
+  checked: '2026-11-17',
+  aliases: [],
+  operator: 'SAS',
+  status: 'aperta',
+  contacts: { email: null, phone: null },
+};
+
+test('CPH-5: srcA e srcS vuoti → lounge.source_key ricade su srcP (layoverindex.com), non null', () => {
+  const { lounge, sources } = buildLoungeRecord(CPH_5, KEYS);
+  assert.notEqual(lounge.source_key, null, 'srcP risolve: source_key non deve restare null');
+  const cited = sources.find((s) => s.key === lounge.source_key);
+  assert.equal(cited.url, 'https://layoverindex.com');
+  assert.equal(cited.type, 'review');
+});
+
+test('CPH-5: forma complessiva valida (enum, url, source_key)', () => {
+  assertShape(buildLoungeRecord(CPH_5, KEYS));
+});
+
+// --- Fixture 6 (SINTETICA — nessuna entry reale in db.json ha srcA/srcS/srcP tutti non
+// risolvibili: verificato scansionando tutte le 123 entry con la stessa resolveLines/
+// firstNonNull usata da buildLoungeRecord). Copre il ramo "nessuna fonte risolvibile" che deve
+// lanciare un errore invece di produrre silenziosamente source_key: null.
+const NO_SOURCE_SYNTHETIC = {
+  id: 'zzz-synthetic-no-source',
+  ap: 'ZZZ',
+  name: 'Synthetic No-Source Lounge',
+  ta: 'n.d.',
+  area: 'schengen',
+  side: 'airside',
+  pos: 'n.d.',
+  hours: 'n.d.',
+  acc: { pp: 'No', lk: 'No', dp: 'No', amex: 'No', diners: 'No' },
+  price: 'n.d.',
+  stay: 'n.d.',
+  food: 'n.d.',
+  bar: 'n.d.',
+  beer: 'n.d.',
+  shower: 'n.d.',
+  other: 'n.d.',
+  note: '',
+  srcA: '',
+  srcP: '',
+  srcS: '',
+  checked: '2026-11-17',
+  aliases: [],
+  operator: null,
+  status: 'aperta',
+  contacts: { email: null, phone: null },
+};
+
+test('Synthetic: srcA, srcP e srcS tutti vuoti/non risolvibili → buildLoungeRecord lancia invece di scrivere source_key null', () => {
+  assert.throws(
+    () => buildLoungeRecord(NO_SOURCE_SYNTHETIC, KEYS),
+    /nessuna fonte risolvibile/,
+  );
+});

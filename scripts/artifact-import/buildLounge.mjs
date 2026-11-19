@@ -73,8 +73,14 @@ export function buildLoungeRecord(entry, programIdByKey) {
   const srcPKeys = srcPResolved.map((r) => registerSource(registry, r));
   const srcSKeys = srcSResolved.map((r) => registerSource(registry, r));
 
-  // source_key della lounge: la fonte di srcA, o quella di srcS se srcA non risolve a nulla.
-  const primaryKey = firstNonNull(srcAKeys) ?? firstNonNull(srcSKeys);
+  // source_key della lounge: la fonte di srcA, poi quella di srcS, infine (fallback) quella di
+  // srcP — la citazione del prezzo può essere l'unica fonte disponibile per l'intera entry (es.
+  // cph-5, dove srcA e srcS sono entrambi vuoti). Se nessuna delle tre risolve, non scriviamo
+  // silenziosamente source_key: null: è un dato mancante, non un default accettabile.
+  const primaryKey = firstNonNull(srcAKeys) ?? firstNonNull(srcSKeys) ?? firstNonNull(srcPKeys);
+  if (primaryKey === null) {
+    throw new Error(`buildLoungeRecord: nessuna fonte risolvibile per ${entry.name} (${entry.id})`);
+  }
   // fonte citata dalla regola diretta: quella di srcP; se non risolve, ricade sulla fonte
   // primaria della lounge (meglio una fonte generica che una regola senza alcuna fonte).
   const priceSourceKey = firstNonNull(srcPKeys) ?? primaryKey;
