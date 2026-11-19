@@ -87,3 +87,7 @@ test('statsFromRecent: riepilogo parziale dalle ultime visite', () => {
   assert.deepEqual(statsFromRecent(list), { checkins: 7, lounges: 3, airports: 2 });
   assert.deepEqual(statsFromRecent([]), { checkins: 0, lounges: 0, airports: 0 });
 });
+
+test('mapRecent: scarta last_at non valido (formatDate lancerebbe)', () => {
+  assert.deepEqual(mapRecent([{ lounge_id: 'a', name: 'S', airport_iata: 'FCO', visits: 1, last_at: 'ieri' }]), []);
+});

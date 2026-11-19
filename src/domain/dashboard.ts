@@ -58,7 +58,7 @@ export function mapRecent(data: unknown): RecentVisit[] {
     const r = obj(raw);
     if (!r) continue;
     const visits = num(r.visits);
-    if (typeof r.lounge_id !== 'string' || typeof r.name !== 'string' || typeof r.airport_iata !== 'string' || typeof r.last_at !== 'string' || !Number.isFinite(visits)) continue;
+    if (typeof r.lounge_id !== 'string' || typeof r.name !== 'string' || typeof r.airport_iata !== 'string' || typeof r.last_at !== 'string' || Number.isNaN(Date.parse(r.last_at)) || !Number.isFinite(visits)) continue;
     out.push({ loungeId: r.lounge_id, name: r.name, airport: r.airport_iata, visits, lastAt: r.last_at });
   }
   return out;
