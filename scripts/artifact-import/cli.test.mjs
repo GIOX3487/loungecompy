@@ -13,6 +13,9 @@ import { run } from '../import-artifact-pilot.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.join(here, '../..');
+// Stato del repo PRIMA dell'import (commit e813455), congelato: i file vivi data/pilot/raw/FCO.json,
+// data/airports.json e data/programs.json sono ormai l'output dell'import stesso.
+const preImportDir = path.join(here, '__fixtures__/pre-import');
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
@@ -36,16 +39,16 @@ function setupTmpRoot() {
 
   const tmpRawDir = path.join(tmpRoot, 'data/pilot/raw');
   fs.mkdirSync(tmpRawDir, { recursive: true });
-  fs.copyFileSync(path.join(repoRoot, 'data/pilot/raw/FCO.json'), path.join(tmpRawDir, 'FCO.json'));
+  fs.copyFileSync(path.join(preImportDir, 'FCO.json'), path.join(tmpRawDir, 'FCO.json'));
 
-  fs.copyFileSync(path.join(repoRoot, 'data/airports.json'), path.join(tmpRoot, 'data/airports.json'));
-  fs.copyFileSync(path.join(repoRoot, 'data/programs.json'), path.join(tmpRoot, 'data/programs.json'));
+  fs.copyFileSync(path.join(preImportDir, 'airports.json'), path.join(tmpRoot, 'data/airports.json'));
+  fs.copyFileSync(path.join(preImportDir, 'programs.json'), path.join(tmpRoot, 'data/programs.json'));
 
   return tmpRoot;
 }
 
-const originalAirports = readJson(path.join(repoRoot, 'data/airports.json'));
-const originalPrograms = readJson(path.join(repoRoot, 'data/programs.json'));
+const originalAirports = readJson(path.join(preImportDir, 'airports.json'));
+const originalPrograms = readJson(path.join(preImportDir, 'programs.json'));
 
 const tmpRoot = setupTmpRoot();
 run({ rootDir: tmpRoot });
@@ -125,7 +128,7 @@ test('data/airports.json ha 31 entry, le 5 originali invariate', () => {
 
   // Le 5 originali devono restare anche byte-identiche e nello stesso ordine in testa al file:
   // la CLI non deve riscrivere né riordinare quanto già presente, solo accodare.
-  const originalText = fs.readFileSync(path.join(repoRoot, 'data/airports.json'), 'utf8');
+  const originalText = fs.readFileSync(path.join(preImportDir, 'airports.json'), 'utf8');
   const updatedText = fs.readFileSync(path.join(tmpRoot, 'data/airports.json'), 'utf8');
   const originalHead = originalText.slice(0, originalText.lastIndexOf('}') + 1);
   assert.equal(updatedText.slice(0, originalHead.length), originalHead);
@@ -143,7 +146,7 @@ test('data/programs.json ha 8 entry, le 6 originali invariate, più amex-platinu
     assert.deepEqual(byId.get(orig.id), orig, `${orig.id}: entry originale modificata`);
   }
 
-  const originalText = fs.readFileSync(path.join(repoRoot, 'data/programs.json'), 'utf8');
+  const originalText = fs.readFileSync(path.join(preImportDir, 'programs.json'), 'utf8');
   const updatedText = fs.readFileSync(path.join(tmpRoot, 'data/programs.json'), 'utf8');
   const originalHead = originalText.slice(0, originalText.lastIndexOf('}') + 1);
   assert.equal(updatedText.slice(0, originalHead.length), originalHead);

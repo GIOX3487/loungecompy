@@ -8,11 +8,13 @@ import { mergeAirportFile } from './mergeAirport.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
-// Dati REALI del pilota, come stanno nel repo oggi (non copie a mano): se questi file cambiano
-// forma, questi test lo segnalano.
-const existingFCO = readJson(path.join(here, '../../data/pilot/raw/FCO.json'));
-const existingBGY = readJson(path.join(here, '../../data/pilot/raw/BGY.json'));
-const existingFRA = readJson(path.join(here, '../../data/pilot/raw/FRA.json'));
+// Dati REALI del pilota com'erano nel repo PRIMA dell'import (commit e813455), congelati in
+// __fixtures__/pre-import/: i file vivi in data/pilot/raw/ sono ormai l'OUTPUT dell'import, quindi
+// leggerli qui renderebbe i test dipendenti dall'ultimo run della CLI (e rossi dopo ogni import).
+const preImportDir = path.join(here, '__fixtures__/pre-import');
+const existingFCO = readJson(path.join(preImportDir, 'FCO.json'));
+const existingBGY = readJson(path.join(preImportDir, 'BGY.json'));
+const existingFRA = readJson(path.join(preImportDir, 'FRA.json'));
 
 // -----------------------------------------------------------------------------------------
 // Fixture: output REALE di buildLoungeRecord (Task 5, già approvato) per entry REALI di

@@ -1,0 +1,8 @@
+[
+  { "id": "priority-pass", "type": "network", "name": "Priority Pass", "issuer": "Collinson", "network": "priority_pass" },
+  { "id": "loungekey", "type": "network", "name": "LoungeKey", "issuer": "Collinson", "network": "loungekey" },
+  { "id": "dragonpass", "type": "network", "name": "DragonPass", "issuer": "DragonPass", "network": "dragonpass" },
+  { "id": "revolut-ultra", "type": "bank_account", "name": "Revolut Ultra", "issuer": "Revolut", "network": null },
+  { "id": "n26-metal", "type": "bank_account", "name": "N26 Metal", "issuer": "N26", "network": null },
+  { "id": "hype-premium", "type": "bank_account", "name": "HYPE Premium", "issuer": "HYPE", "network": null }
+]

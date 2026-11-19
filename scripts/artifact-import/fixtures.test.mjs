@@ -12,7 +12,9 @@ const airports = readJson(path.join(here, 'source/airports.json'));
 const programs = readJson(path.join(here, 'source/programs.json'));
 const metadata = readJson(path.join(here, 'airport-metadata.json'));
 const lookup = readJson(path.join(here, 'source-lookup.json'));
-const existingAirports = readJson(path.join(here, '../../data/airports.json'));
+// Anagrafica com'era PRIMA dell'import (5 aeroporti pilota), congelata: data/airports.json vivo
+// contiene già i 26 aeroporti aggiunti dall'import, quindi non può più fare da riferimento.
+const existingAirports = readJson(path.join(here, '__fixtures__/pre-import/airports.json'));
 
 test('db.json ha 123 lounge su 31 aeroporti', () => {
   assert.equal(db.length, 123);

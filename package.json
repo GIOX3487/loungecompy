@@ -38,6 +38,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "node --test src/domain/*.test.ts",
+    "test:import": "node --test scripts/artifact-import/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "pilot:index": "node scripts/gen-pilot-index.mjs"
