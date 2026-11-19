@@ -50,4 +50,5 @@ export interface Lounge {
   lastVerifiedAt: string | null;
   rules: (AccessRule & { programName: string; sourceUrl: string | null })[];
   links: LoungeLink[];
+  amenities?: { shower: string | null; bar: string | null; beer: string | null; food: string | null; other: string | null };
 }

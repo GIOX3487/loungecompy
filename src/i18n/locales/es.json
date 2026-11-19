@@ -71,6 +71,14 @@
     "location": "Ubicación",
     "hours": "Horario",
     "accessTitle": "Cómo entras",
+    "amenitiesTitle": "Servicios",
+    "amenity": {
+      "shower": "Ducha",
+      "bar": "Bar",
+      "beer": "Cerveza de barril",
+      "food": "Comida caliente",
+      "other": "Otros"
+    },
     "notFound": "Sala no encontrada.",
     "missing": "Aún no disponible",
     "links": "Enlaces útiles",

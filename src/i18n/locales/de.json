@@ -71,6 +71,14 @@
     "location": "Lage",
     "hours": "Öffnungszeiten",
     "accessTitle": "So kommst du rein",
+    "amenitiesTitle": "Ausstattung",
+    "amenity": {
+      "shower": "Dusche",
+      "bar": "Bar",
+      "beer": "Bier vom Fass",
+      "food": "Warmes Essen",
+      "other": "Sonstiges"
+    },
     "notFound": "Lounge nicht gefunden.",
     "missing": "Noch nicht verfügbar",
     "links": "Nützliche Links",

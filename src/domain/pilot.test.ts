@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { pilotLounges } from '../data/pilot.ts';
+import type { RawPilot } from '../data/pilot.ts';
 
 const dir = new URL('../../data/pilot/raw/', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
@@ -55,3 +57,63 @@ for (const f of files) {
     }
   });
 }
+
+// ---------------------------------------------------------------------------------------------
+// Task 9: amenities (servizi lounge) deve attraversare pilotLounges() intatto, dal RawPilot
+// grezzo all'oggetto Lounge del dominio.
+// ---------------------------------------------------------------------------------------------
+
+test('pilotLounges() copia amenities della lounge grezza intatto sull\'oggetto Lounge risultante', () => {
+  const raw: RawPilot = {
+    airport: 'XXX',
+    fetched_on: '2026-11-19',
+    sources: [{ key: 's1', type: 'airport_site', url: 'https://example.com' }],
+    lounges: [
+      {
+        key: 'xxx-test-lounge',
+        name: 'Test Lounge',
+        terminal_code: null,
+        operator: null,
+        area: null,
+        side: null,
+        location_note: null,
+        opening_hours_note: null,
+        status: 'active',
+        source_key: 's1',
+        amenities: { food: 'Buffet caldo', bar: 'n.d.', beer: null, shower: 'Sì, gratis', other: 'Wi-Fi' },
+      },
+    ],
+    access_rules: [],
+  };
+
+  const [lounge] = pilotLounges([raw], []);
+
+  assert.deepEqual(lounge.amenities, { food: 'Buffet caldo', bar: 'n.d.', beer: null, shower: 'Sì, gratis', other: 'Wi-Fi' });
+});
+
+test('pilotLounges() lascia amenities undefined quando la lounge grezza non lo riporta', () => {
+  const raw: RawPilot = {
+    airport: 'XXX',
+    fetched_on: '2026-11-19',
+    sources: [{ key: 's1', type: 'airport_site', url: 'https://example.com' }],
+    lounges: [
+      {
+        key: 'xxx-no-amenities',
+        name: 'No Amenities Lounge',
+        terminal_code: null,
+        operator: null,
+        area: null,
+        side: null,
+        location_note: null,
+        opening_hours_note: null,
+        status: 'active',
+        source_key: 's1',
+      },
+    ],
+    access_rules: [],
+  };
+
+  const [lounge] = pilotLounges([raw], []);
+
+  assert.equal(lounge.amenities, undefined);
+});

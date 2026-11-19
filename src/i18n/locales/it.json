@@ -71,6 +71,14 @@
     "location": "Dove si trova",
     "hours": "Orari",
     "accessTitle": "Come entri",
+    "amenitiesTitle": "Servizi",
+    "amenity": {
+      "shower": "Doccia",
+      "bar": "Bar",
+      "beer": "Birra alla spina",
+      "food": "Cibo caldo",
+      "other": "Altro"
+    },
     "notFound": "Lounge non trovata.",
     "missing": "Non ancora disponibile",
     "links": "Link utili",

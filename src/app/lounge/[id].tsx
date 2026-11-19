@@ -1,7 +1,7 @@
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import type { LoungeLinkType } from '@/domain/types';
+import type { Lounge, LoungeLinkType } from '@/domain/types';
 import { useTranslation } from 'react-i18next';
 import { AccessBadge } from '@/components/AccessBadge';
 import { Card, SectionTitle, Screen, Text } from '@/components/ui';
@@ -86,6 +86,17 @@ export default function LoungeScreen() {
           );
         })}
 
+        {hasAmenities(lounge.amenities) && (
+          <>
+            <SectionTitle>{t('lounge.amenitiesTitle')}</SectionTitle>
+            <Card>
+              {AMENITY_KEYS.filter((k) => isRealAmenityValue(lounge.amenities![k])).map((k) => (
+                <Info key={k} label={t(`lounge.amenity.${k}`)} value={lounge.amenities![k]!} />
+              ))}
+            </Card>
+          </>
+        )}
+
         {lounge.links.length > 0 && (
           <>
             <SectionTitle>{t('lounge.links')}</SectionTitle>
@@ -119,6 +130,17 @@ export default function LoungeScreen() {
       </Screen>
     </>
   );
+}
+
+// "n.d." (non documentato) non è un valore reale da mostrare: equivale ad assente, come null.
+const AMENITY_KEYS = ['shower', 'bar', 'beer', 'food', 'other'] as const;
+
+function isRealAmenityValue(value: string | null): value is string {
+  return value !== null && value.trim() !== '' && value.trim().toLowerCase() !== 'n.d.';
+}
+
+function hasAmenities(amenities: Lounge['amenities']): amenities is NonNullable<Lounge['amenities']> {
+  return !!amenities && AMENITY_KEYS.some((k) => isRealAmenityValue(amenities[k]));
 }
 
 const LINK_ICON: Record<LoungeLinkType, keyof typeof Ionicons.glyphMap> = {

@@ -22,6 +22,7 @@ export interface RawPilot {
     opening_hours_note: string | null;
     status: 'active' | 'closed' | 'temp_closed';
     source_key: string;
+    amenities?: { shower: string | null; bar: string | null; beer: string | null; food: string | null; other: string | null } | null;
   }[];
   access_rules: {
     lounge_key: string;
@@ -89,6 +90,7 @@ export function pilotLounges(raws: RawPilot[], programs: Program[]): Lounge[] {
       links: (r.links ?? [])
         .filter((k) => k.lounge_key === l.key)
         .map((k) => ({ type: k.type, url: k.url, publisher: k.publisher, title: null, rating: null, ratingCount: null })),
+      amenities: l.amenities ?? undefined,
     }));
   });
 }

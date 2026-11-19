@@ -71,6 +71,14 @@
     "location": "Emplacement",
     "hours": "Horaires",
     "accessTitle": "Comment entrer",
+    "amenitiesTitle": "Services",
+    "amenity": {
+      "shower": "Douche",
+      "bar": "Bar",
+      "beer": "Bière pression",
+      "food": "Plats chauds",
+      "other": "Autre"
+    },
     "notFound": "Salon introuvable.",
     "missing": "Pas encore disponible",
     "links": "Liens utiles",

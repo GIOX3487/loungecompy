@@ -71,6 +71,14 @@
     "location": "Where it is",
     "hours": "Opening hours",
     "accessTitle": "How you get in",
+    "amenitiesTitle": "Amenities",
+    "amenity": {
+      "shower": "Shower",
+      "bar": "Bar",
+      "beer": "Draft beer",
+      "food": "Hot food",
+      "other": "Other"
+    },
     "notFound": "Lounge not found.",
     "missing": "Not available yet",
     "links": "Useful links",

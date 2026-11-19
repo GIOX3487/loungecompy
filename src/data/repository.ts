@@ -103,5 +103,8 @@ function mapLounge(row: any): Lounge {
       rating: l.rating === null ? null : Number(l.rating),
       ratingCount: l.rating_count,
     })),
+    // Supabase non ha ancora questo campo (schema non toccato in questa fase, Task 9):
+    // niente amenities mostrate lato Supabase finché lo schema non cambia.
+    amenities: undefined,
   };
 }
