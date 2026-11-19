@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { AccessBadge } from '@/components/AccessBadge';
+import { FavoriteButton } from '@/components/FavoriteButton';
 import { TopBar } from '@/components/TopBar';
 import { Button, Card, Screen, Sheet, SectionTitle, Text } from '@/components/ui';
 import { computeAccess, type AccessResult } from '@/domain/access';
@@ -302,6 +303,7 @@ export default function AirportScreen() {
                 <View style={{ maxWidth: 150, flexShrink: 0 }}>
                   <AccessBadge result={access} programs={programs} align="right" />
                 </View>
+                <FavoriteButton localKey={lounge.id} />
               </Pressable>
             ))}
           </View>

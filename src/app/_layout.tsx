@@ -15,6 +15,7 @@ import {
 import { Splash } from '@/components/Splash';
 import { restoreLanguage } from '@/i18n';
 import { AuthProvider } from '@/state/auth';
+import { FavoritesProvider } from '@/state/favorites';
 import { LocalStateProvider } from '@/state/local';
 import { WalletSyncProvider } from '@/state/walletSync';
 import { colors } from '@/theme/tokens';
@@ -48,6 +49,7 @@ export default function RootLayout() {
     <LocalStateProvider>
       <AuthProvider>
       <WalletSyncProvider>
+      <FavoritesProvider>
       <StatusBar style="dark" />
         <View style={{ flex: 1, backgroundColor: colors.bg }}>
           {/* Ogni schermata disegna la propria barra superiore (TopBar), quindi niente header nativo. */}
@@ -57,10 +59,12 @@ export default function RootLayout() {
             <Stack.Screen name="lounge/[id]" />
             <Stack.Screen name="wallet" />
             <Stack.Screen name="account" />
+            <Stack.Screen name="dashboard" />
             <Stack.Screen name="admin" />
           </Stack>
           {showSplash && <Splash onDone={endSplash} />}
         </View>
+      </FavoritesProvider>
       </WalletSyncProvider>
       </AuthProvider>
     </LocalStateProvider>

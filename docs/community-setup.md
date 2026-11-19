@@ -171,3 +171,58 @@ Le modifiche successive partono con attesa di 0,8 s (debounce) con `upsert` su `
 **Errori:** solo codici fissi → messaggi tradotti (`walletSync.error.network|generic|unavailable`), mai il testo del server. Senza backend configurato (`.env`) l'interruttore non compare e non parte nessuna chiamata. Se l'attivazione fallisce l'interruttore resta spento e il wallet locale è intatto.
 
 **Non verificato dal vivo** (serve un account): lettura/scrittura reali di `user_wallet`, la cancellazione della copia e il comportamento fra due dispositivi.
+
+## 12. Foto con moderazione
+
+Usa la tabella `photos` e il bucket pubblico `lounge-photos` del backend esistente (nessuna modifica al database).
+
+**Chi può.** Solo chi è collegato **e** ha un check-in su quella lounge (lo esige la RLS di `photos`: l'inserimento richiede una riga in `checkins` dello stesso utente), **al massimo 10 foto al giorno**. Gli ospiti vedono la galleria in sola lettura e un invito ad accedere; chi non ha il check-in vede «serve prima un check-in».
+
+**Flusso.**
+1. «Aggiungi una foto»: galleria su iOS/Android (`expo-image-picker`), selettore file sul web.
+2. **Tipo**: ammessi JPEG, PNG, WebP (dal tipo MIME, o dall'estensione se manca); altro → «Formato non supportato».
+3. **Ridimensionamento e compressione** sul dispositivo (`expo-image-manipulator`): lato lungo massimo **1600 px**, JPEG qualità **0,8**; se pesa più di 1,5 MB si ritenta con 0,65 e poi 0,5; dopo l'ultimo tentativo il tetto è 3 MB (limite del bucket), oltre → «troppo pesante».
+4. **Privacy, EXIF e GPS**: la foto è **ricodificata da zero** (bitmap → nuovo JPEG), quindi i metadati dell'originale (EXIF, posizione GPS, modello del telefono) non finiscono nel file caricato; il picker non li richiede (`exif: false`). Su iOS i file HEIC vengono convertiti dal sistema in JPEG compatibile prima.
+5. **Caricamento** in `lounge-photos/<user_id>/<id lounge del database>-<millisecondi>.jpg` (stessa convenzione del vecchio sito; la policy del bucket permette di scrivere solo nella propria cartella e solo `image/jpeg`, 3 MB), poi `insert` in `photos` con `lounge_id` e `path`: `approved` resta `false` (valore predefinito, e la RLS lo esige). Se l'inserimento fallisce (check-in mancante o limite giornaliero) il file appena caricato viene tolto dal bucket.
+6. **Moderazione**: la foto resta invisibile agli altri finché un admin non la approva (pannello admin → «Foto da moderare», `admin_moderate_photo`; se rifiutata il file viene tolto dal bucket). L'autore la vede subito con l'etichetta «In attesa di approvazione».
+7. **Eliminare**: l'autore può eliminare le proprie foto (riga con RLS «cancello le mie foto», poi file nel proprio percorso, controllato prima di chiamare il bucket).
+
+Errori (codici fissi, mai il testo del server): formato, troppo pesante, «non caricata: serve un check-in in questa lounge e il limite è di 10 foto al giorno» (RLS 42501 / 401 / 403: l'app non distingue i due casi), rete, generico.
+
+**Segnalare una foto.** Non è possibile dall'app: `reports` accetta `target_type = 'photo'` ma il backend non ha una tabella/funzione pensata per gli utenti che permetta di ritrovare la foto in modo sicuro, e non vogliamo inventarne. **Le segnalazioni di foto passano solo dalla moderazione degli admin**: ogni foto è pubblicata solo dopo approvazione, e un admin può eliminare in seguito una foto già pubblicata (`admin_resolve_report` con `delete_photo`).
+
+**Non verificato dal vivo** (serve un accesso e un check-in): carico reale nel bucket, inserimento in `photos`, eliminazione, e il comportamento del picker/manipolatore su un dispositivo reale. La sola lettura della galleria (foto approvate) è stata provata in lettura sul progetto.
+
+## 13. Scheda da condividere
+
+Dopo aver pubblicato (e per il proprio voto non nascosto) il riquadro «Il tuo voto» ha **Condividi**. Si apre un foglio con l'anteprima della scheda: nome della lounge, aeroporto (codice IATA), gli aerei, un estratto del commento (al massimo ~110 caratteri, tagliato a parola), il marchio LoungeCompy e il link `https://lounge-compy.com`.
+
+- **iOS/Android**: la scheda diventa un PNG con `react-native-view-shot` e si apre il foglio di sistema con `expo-sharing` (Instagram, LinkedIn…). Se l'immagine non si può creare o condividere si ripiega sul testo (titolo + estratto + link) con la condivisione nativa.
+- **Web**: la scheda è disegnata su canvas e condivisa con la **Web Share API** (con il file se il browser lo consente); senza file, solo testo + link; senza Web Share (tipicamente desktop) **il testo con il link si copia negli appunti**. Nota: sul web l'immagine condivisa è disegnata dal codice (non catturata dall'anteprima), quindi può differire di qualche dettaglio tipografico.
+- **Evento `share`**: come il vecchio sito, a ogni tocco su «Condividi» si inserisce una riga in `events` con `type = 'share'`, `ref` = id lounge del database, `user_id` = utente collegato (o nullo), `lang` = prime due lettere della lingua; al massimo uno al minuto per lounge. La policy («tutti registrano eventi») ammette l'inserimento anche anonimo e solo gli admin leggono: il pannello admin mostra il conteggio nella statistica «Condivisioni» (`shares_30d`). Ogni errore dell'evento è ignorato (le statistiche non disturbano l'utente).
+
+**Non verificato dal vivo**: l'apertura del foglio di condivisione su dispositivo reale, la cattura PNG di view-shot, la Web Share con file, l'inserimento dell'evento.
+
+## 14. Presenza («N viaggiatori presenti nelle ultime 3 ore»)
+
+Sulla scheda lounge, per chi è collegato, compare una riga dalla funzione esistente `live_occupancy(p_lounge)`: **solo conteggi aggregati, mai identificativi**. Il server risponde con una riga solo a chi ha fatto **un check-in con affollamento nelle ultime 24 ore** («chi contribuisce vede il dato live»); agli altri nessuna riga e l'app mostra «Il dato è visibile a chi ha fatto un check-in nelle ultime 24 ore». Con una riga a 0: «Nessun viaggiatore registrato nelle ultime 3 ore». Se la funzione manca o c'è un errore, non si mostra nulla. La riga si rilegge dopo un check-in.
+
+**Scostamenti dichiarati.** (1) `reports` conta i check-in con affollamento delle ultime 3 ore, **anche non verificati** (admin) e fino a due per utente (la regola è un check-in ogni 2 ore per lounge): è un'approssimazione dei viaggiatori, non persone distinte. (2) Non esiste una lettura pubblica per gli ospiti: per mostrarla a tutti servirebbe una funzione `SECURITY DEFINER` (per esempio `lounge_presence(p_lounge text) → bigint`) che conti i `checkins` delle ultime 3 ore con `geo_verified` **senza** il controllo «hai contribuito»; **non l'abbiamo inventata**. (3) Il selettore «vuota / normale / piena» resta solo come campo del check-in (`do_checkin` lo richiede): non si mostra più alcuna sintesi di affollamento.
+
+## 15. Dashboard (Account → «Visite, preferiti e statistiche», rotta `/dashboard`)
+
+Quattro sezioni in un pager orizzontale: si scorre con lo swipe oppure con i pulsanti in alto (quindi anche con il solo mouse sul web). Solo letture; nessuna modifica al database.
+
+| Sezione | Chi | Fonte |
+|---|---|---|
+| Visite | collegati | `my_recent()` (ultime 20 lounge con numero di visite e data) e `my_year_visits()` (ingressi verificati dell'anno per circuito: Priority Pass, LoungeKey, DragonPass) |
+| Preferiti | tutti | ospite: **solo sul dispositivo** (`lc.favorites.v1`, id lounge dell'app, mai inviati); collegato: tabella `favorites` (RLS «i miei preferiti») |
+| Classifica live | tutti | `lounge_ranking(p_by, p_limit)`, pubblica: «più visitate» (check-in degli ultimi 30 giorni) e «più amate» (preferiti); solo punteggi > 0 |
+| Statistiche | collegati | `my_stats()` (visite, lounge, aeroporti, paesi, voti, preferiti, lounge più visitata) e, per «lounge visitate quest'anno», `my_recent()` |
+
+- **Preferiti**: il cuore compare nella scheda lounge e nelle righe dell'elenco aeroporto. Da collegati i preferiti sono quelli dell'account e solo per le 123 lounge con corrispondenza nel database (le altre 16 non mostrano il cuore); da ospiti qualunque lounge, in locale. **I due elenchi sono separati: all'accesso i preferiti locali non vengono caricati sull'account.** Ogni salvataggio ha guardia anti doppio tocco e, se il server fallisce, l'elenco torna com'era con un messaggio.
+- **Statistiche**: se `my_stats` non è disponibile si ricade su un riepilogo parziale dalle ultime 20 lounge (numeri col «+»). «Lounge visitate quest'anno» è un **minimo** quando l'elenco è al limite di 20 righe, tutte dell'anno (il backend non espone altro): il numero porta «+» con una nota. Il numero di *visite* dell'anno non è esposto dal backend (`my_recent` dà il totale per lounge), quindi non lo mostriamo.
+- Gli ospiti vedono Preferiti (locali) e Classifica; per Visite e Statistiche un invito ad accedere.
+- La logica (mappature, conteggi, pagina dallo scorrimento) è pura e testata in `src/domain/dashboard.ts`, `favorites.ts`.
+
+**Non verificato dal vivo** (serve un accesso): Visite, Statistiche, preferiti dell'account. Verificati in sola lettura da ospite: la classifica (`lounge_ranking`), la galleria foto vuota e i preferiti locali nel browser.

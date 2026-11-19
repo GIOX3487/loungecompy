@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { AccessBadge } from '@/components/AccessBadge';
 import { TopBar } from '@/components/TopBar';
 import { CommunitySection } from '@/components/CommunitySection';
+import { FavoriteButton } from '@/components/FavoriteButton';
 import { Screen, SectionTitle, Text } from '@/components/ui';
 import { computeAccess } from '@/domain/access';
 import { getLounge } from '@/data/repository';
@@ -55,6 +56,7 @@ export default function LoungeScreen() {
           <Text variant="title" accessibilityRole="header" style={{ marginTop: 8 }}>
             {lounge.name}
           </Text>
+          <FavoriteButton localKey={lounge.id} withLabel />
           <View style={styles.bigv}>
             <View style={[styles.ring, { borderColor: tone.dot }]}>
               <View style={[styles.ringDot, { backgroundColor: tone.dot }]} />
@@ -152,7 +154,7 @@ export default function LoungeScreen() {
           </>
         )}
 
-        <CommunitySection localKey={lounge.id} airportIata={lounge.airportIata} />
+        <CommunitySection localKey={lounge.id} airportIata={lounge.airportIata} loungeName={lounge.name} />
 
         {lounge.links.length > 0 && (
           <>

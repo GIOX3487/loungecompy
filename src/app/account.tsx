@@ -31,6 +31,7 @@ export default function AccountScreen() {
           ) : (
             <Guest />
           )}
+          <Button label={t('dashboard.entry')} kind="secondary" onPress={() => router.push('/dashboard')} />
           <LegalLinks />
         </View>
       </Screen>
