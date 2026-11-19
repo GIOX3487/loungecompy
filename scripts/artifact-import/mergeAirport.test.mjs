@@ -476,6 +476,139 @@ const ZRH_3_ASPIRE = {
 
 const newRecordsForZRH = [ZRH_3_ASPIRE];
 
+// -----------------------------------------------------------------------------------------
+// Caso reale GVA (Task 7, re-apertura Task 6): aeroporto nuovo (existing=null), 4 lounge
+// distinte nell'artefatto — "Marhaba Lounge" (gva-2, Schengen, mezzanino T1) e "Marhaba Lounge
+// East Wing" (gva-3, extra-Schengen, zona C, orari/prezzo diversi) sono lounge fisicamente
+// diverse, non un duplicato. Il bug reale (controller, su data/pilot/raw/GVA.json già
+// committato): findMatchIndex cercava dentro l'array `lounges` che cresce man mano che i
+// newRecords senza match vengono aggiunti nello stesso loop, quindi "Marhaba Lounge" (aggiunta
+// per prima, senza nulla con cui confrontarsi) veniva poi trovata come match secondario
+// (isWordBoundaryPrefix) di "Marhaba Lounge East Wing", producendo un'unica lounge ibrida
+// (key/area della prima, nome della seconda). Fixture generate con lo stesso mini-script
+// throwaway (buildLoungeRecord + programIdByKey del Task 3) usato per le altre, da db.json
+// id gva-1/gva-2/gva-3/gva-4.
+const GVA_1_HORIZON = {
+  lounge: {
+    key: 'gva-swissport-horizon-lounge',
+    name: 'Swissport Horizon Lounge',
+    terminal_code: null,
+    operator: 'Swissport',
+    area: 'schengen',
+    side: 'airside',
+    location_note: "Terminal 1 · mezzanino · airside · Schengen — Dopo la sicurezza, scale a destra dell'area transiti, mezzanino",
+    opening_hours_note: "06:00-20:30 (aeroporto); un'altra pagina aeroporto dice 06:00-21:30",
+    status: 'active',
+    source_key: 's1',
+    aliases: ['Horizon Lounge'],
+    amenities: { food: 'n.d.', bar: 'n.d.', beer: 'n.d.', shower: 'n.d.', other: 'n.d.' },
+  },
+  sources: [
+    { key: 's1', type: 'airport_site', url: 'https://www.gva.ch', note: 'gva.ch – letto 17/11/2026' },
+    { key: 's2', type: 'network', url: 'https://www.prioritypass.com', note: 'prioritypass.com – letto 17/11/2026' },
+    { key: 's3', type: 'network', url: 'https://www.americanexpress.ch', note: 'Amex Svizzera – ago 2025' },
+  ],
+  access_rules: [
+    { lounge_key: 'gva-swissport-horizon-lounge', program_id: 'priority-pass', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-swissport-horizon-lounge', program_id: 'loungekey', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-swissport-horizon-lounge', program_id: 'dragonpass', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-swissport-horizon-lounge', program_id: 'diners-club', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-swissport-horizon-lounge', program_id: 'direct-GVA', cost_eur: null, cost_note: "CHF 45 sul posto (sito dell'aeroporto); stesso prezzo con il VIP Pack (lounge + Priority Lane)", guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+  ],
+  notes: [],
+};
+
+const GVA_2_MARHABA = {
+  lounge: {
+    key: 'gva-marhaba-lounge',
+    name: 'Marhaba Lounge',
+    terminal_code: null,
+    operator: 'dnata (Marhaba)',
+    area: 'schengen',
+    side: 'airside',
+    location_note: 'Terminal 1 · mezzanino · airside · Schengen — Dopo la sicurezza a sinistra, scale mobili al mezzanino, a destra',
+    opening_hours_note: '06:30-20:00 (aeroporto); PP 09:00-18:00',
+    status: 'active',
+    source_key: 's1',
+    aliases: ['GVAJET'],
+    amenities: { food: 'n.d.', bar: 'n.d.', beer: 'n.d.', shower: 'n.d.', other: 'Sala preghiera; vista sul piazzale; massimo 2 bambini per famiglia (PP)' },
+  },
+  sources: [
+    { key: 's1', type: 'airport_site', url: 'https://www.gva.ch', note: 'gva.ch – letto 17/11/2026' },
+    { key: 's2', type: 'network', url: 'https://www.prioritypass.com', note: 'prioritypass.com – letto 17/11/2026' },
+    { key: 's3', type: 'review', url: 'https://loungepair.com', note: 'LoungePair' },
+  ],
+  access_rules: [
+    { lounge_key: 'gva-marhaba-lounge', program_id: 'priority-pass', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-marhaba-lounge', program_id: 'loungekey', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-marhaba-lounge', program_id: 'dragonpass', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-marhaba-lounge', program_id: 'diners-club', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-marhaba-lounge', program_id: 'direct-GVA', cost_eur: null, cost_note: "CHF 45 con il VIP Pack dell'aeroporto (lounge + Priority Lane); rivenditori circa 34 EUR", guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's3' },
+  ],
+  notes: [],
+};
+
+const GVA_3_MARHABA_EAST = {
+  lounge: {
+    key: 'gva-marhaba-lounge-east-wing',
+    name: 'Marhaba Lounge East Wing',
+    terminal_code: null,
+    operator: 'dnata (Marhaba)',
+    area: null, // 'extra' non è nella taxonomy AREAS (schengen/non_schengen/mixed): resta null, mai un default "comodo"
+    side: 'airside',
+    location_note: 'Ala Est · zona C · airside · extra-Schengen — Verso il gate C54, ascensore o scale al 1° piano',
+    opening_hours_note: 'Ven e dom 05:45-20:30 (aeroporto); PP 07:45-20:30',
+    status: 'active',
+    source_key: 's1',
+    aliases: ['GVA3'],
+    amenities: { food: 'n.d.', bar: 'n.d.', beer: 'n.d.', shower: 'n.d.', other: 'Lettini' },
+  },
+  sources: [
+    { key: 's1', type: 'airport_site', url: 'https://www.gva.ch', note: 'gva.ch – letto 17/11/2026' },
+    { key: 's2', type: 'network', url: 'https://www.prioritypass.com', note: 'prioritypass.com – letto 17/11/2026' },
+    { key: 's3', type: 'review', url: 'https://loungepair.com', note: 'LoungePair' },
+  ],
+  access_rules: [
+    { lounge_key: 'gva-marhaba-lounge-east-wing', program_id: 'priority-pass', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-marhaba-lounge-east-wing', program_id: 'loungekey', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-marhaba-lounge-east-wing', program_id: 'dragonpass', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-marhaba-lounge-east-wing', program_id: 'diners-club', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-marhaba-lounge-east-wing', program_id: 'direct-GVA', cost_eur: null, cost_note: "CHF 45 con il VIP Pack dell'aeroporto (lounge + Priority Lane); rivenditori circa 39 CHF", guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's3' },
+  ],
+  notes: ['Solo voli non Schengen dai gate C.'],
+};
+
+const GVA_4_CRYSTAL = {
+  lounge: {
+    key: 'gva-crystal-lounge-by-aspire',
+    name: 'Crystal Lounge by Aspire',
+    terminal_code: null,
+    operator: 'Swissport (Aspire)',
+    area: null,
+    side: 'airside',
+    location_note: 'Ala Est · zona C · airside · extra-Schengen — Edificio principale ala Est, sopra i gate C53-C54',
+    opening_hours_note: 'Lun, mar, gio 07:00-21:00; mer, ven, sab, dom 07:00-22:00 (aeroporto, Pack VIP); 07:00-18:00 (altra pagina aeroporto e PP)',
+    status: 'active',
+    source_key: 's1',
+    aliases: ['Crystal Aspire Lounge', 'GVA2'],
+    amenities: { food: 'n.d.', bar: 'n.d.', beer: 'n.d.', shower: 'n.d.', other: 'Dress code smart casual' },
+  },
+  sources: [
+    { key: 's1', type: 'airport_site', url: 'https://www.gva.ch', note: 'gva.ch – letto 17/11/2026' },
+    { key: 's2', type: 'network', url: 'https://www.prioritypass.com', note: 'prioritypass.com – letto 17/11/2026' },
+    { key: 's3', type: 'review', url: 'https://loungepair.com', note: 'LoungePair' },
+    { key: 's4', type: 'review', url: 'https://loungereview.com', note: 'LoungeReview' },
+  ],
+  access_rules: [
+    { lounge_key: 'gva-crystal-lounge-by-aspire', program_id: 'priority-pass', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-crystal-lounge-by-aspire', program_id: 'loungekey', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-crystal-lounge-by-aspire', program_id: 'dragonpass', cost_eur: 0, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['fonte secondaria', 'Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-crystal-lounge-by-aspire', program_id: 'diners-club', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'gva-crystal-lounge-by-aspire', program_id: 'direct-GVA', cost_eur: null, cost_note: "CHF 45 con il VIP Pack dell'aeroporto (lounge + Priority Lane); rivenditori circa 57 USD", guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore'], valid_from: null, valid_to: null, source_key: 's3' },
+  ],
+  notes: ['Solo voli intercontinentali e alcuni per il Regno Unito dai gate C.'],
+};
+
 // ===========================================================================================
 
 test('aeroporto nuovo (existing=null): avvolge semplicemente i nuovi record', () => {
@@ -491,6 +624,75 @@ test('aeroporto nuovo (existing=null): avvolge semplicemente i nuovi record', ()
   // del record (s2, s3, citate solo nelle condizioni testuali) non compaiono in sources.
   assert.equal(out.sources.length, 1);
   assert.equal(out.sources[0].url, 'https://www.flughafen-zuerich.ch');
+});
+
+// ===========================================================================================
+// Bug reale GVA (Task 7, re-apertura Task 6): due lounge NUOVE nello stesso batch (stesso
+// aeroporto, existing=null) non devono mai essere confrontate l'una con l'altra da
+// findMatchIndex — solo le lounge già presenti nel repo PRIMA del merge sono candidate al
+// matching. "Marhaba Lounge" (gva-2) e "Marhaba Lounge East Wing" (gva-3) sono due lounge
+// fisicamente distinte (aree, orari, prezzi diversi); senza il fix, "Marhaba Lounge" veniva
+// aggiunta prima (nessun'altra lounge con cui confrontarsi) e poi matchata per errore contro
+// "Marhaba Lounge East Wing" via isWordBoundaryPrefix, producendo un'unica lounge ibrida.
+// ===========================================================================================
+
+test('GVA (existing=null): due lounge nuove nello stesso batch con nomi in prefisso-a-confine-di-parola ("Marhaba Lounge" / "Marhaba Lounge East Wing") restano due lounge distinte, non una lounge ibrida', () => {
+  const out = mergeAirportFile(null, [GVA_2_MARHABA, GVA_3_MARHABA_EAST], 'GVA', '2026-11-19');
+
+  assert.equal(out.lounges.length, 2, 'devono restare due lounge separate, non fuse in una ibrida');
+
+  const marhaba = out.lounges.find((l) => l.key === 'gva-marhaba-lounge');
+  const east = out.lounges.find((l) => l.key === 'gva-marhaba-lounge-east-wing');
+  assert.ok(marhaba, '"Marhaba Lounge" deve esistere con la sua key originale');
+  assert.ok(east, '"Marhaba Lounge East Wing" deve esistere con la sua key originale');
+
+  // Niente ibrido: ciascuna lounge mantiene il proprio nome e la propria area, non quelli
+  // dell'altra (il bug reale produceva key/area della prima con il nome della seconda).
+  assert.equal(marhaba.name, 'Marhaba Lounge');
+  assert.equal(marhaba.area, 'schengen');
+  assert.equal(east.name, 'Marhaba Lounge East Wing');
+  assert.equal(east.area, null);
+
+  // access_rules: ciascuna lounge ha le proprie 5 regole (una per programma + direct-GVA), con
+  // lounge_key corretta — nessuna persa per il dedup su program_id che vedrebbe "già presenti"
+  // i program_id della prima lounge se finissero fusi sotto la stessa lounge_key.
+  const marhabaRules = out.access_rules.filter((r) => r.lounge_key === 'gva-marhaba-lounge');
+  const eastRules = out.access_rules.filter((r) => r.lounge_key === 'gva-marhaba-lounge-east-wing');
+  assert.equal(marhabaRules.length, GVA_2_MARHABA.access_rules.length);
+  assert.equal(eastRules.length, GVA_3_MARHABA_EAST.access_rules.length);
+  assert.ok(eastRules.some((r) => r.program_id === 'loungekey' && r.cost_eur === null));
+
+  // notes: la nota di "Marhaba Lounge East Wing" resta sotto la sua key, non sotto quella di
+  // "Marhaba Lounge" (che non ha note nel suo record).
+  assert.deepEqual(out.notes['gva-marhaba-lounge-east-wing'], ['Solo voli non Schengen dai gate C.']);
+  assert.equal(out.notes['gva-marhaba-lounge'], undefined);
+});
+
+test('GVA (existing=null): il batch reale completo (4 lounge: Horizon, Marhaba, Marhaba East Wing, Crystal) produce 4 lounge distinte con i campi giusti', () => {
+  const out = mergeAirportFile(
+    null,
+    [GVA_1_HORIZON, GVA_2_MARHABA, GVA_3_MARHABA_EAST, GVA_4_CRYSTAL],
+    'GVA',
+    '2026-11-19',
+  );
+
+  assert.equal(out.lounges.length, 4);
+
+  const byKey = Object.fromEntries(out.lounges.map((l) => [l.key, l]));
+  assert.equal(byKey['gva-swissport-horizon-lounge']?.name, 'Swissport Horizon Lounge');
+  assert.equal(byKey['gva-swissport-horizon-lounge']?.area, 'schengen');
+  assert.equal(byKey['gva-marhaba-lounge']?.name, 'Marhaba Lounge');
+  assert.equal(byKey['gva-marhaba-lounge']?.area, 'schengen');
+  assert.equal(byKey['gva-marhaba-lounge-east-wing']?.name, 'Marhaba Lounge East Wing');
+  assert.equal(byKey['gva-marhaba-lounge-east-wing']?.area, null);
+  assert.equal(byKey['gva-crystal-lounge-by-aspire']?.name, 'Crystal Lounge by Aspire');
+  assert.equal(byKey['gva-crystal-lounge-by-aspire']?.area, null);
+
+  // ciascuna lounge ha esattamente le sue access_rules, nessuna persa/fusa con un'altra.
+  for (const rec of [GVA_1_HORIZON, GVA_2_MARHABA, GVA_3_MARHABA_EAST, GVA_4_CRYSTAL]) {
+    const rules = out.access_rules.filter((r) => r.lounge_key === rec.lounge.key);
+    assert.equal(rules.length, rec.access_rules.length, `access_rules mancanti per ${rec.lounge.key}`);
+  }
 });
 
 test('aeroporto esistente: le lounge già presenti non perdono le loro access_rules originali (fco-prima-vista-portus)', () => {

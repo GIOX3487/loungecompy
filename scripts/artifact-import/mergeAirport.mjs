@@ -105,9 +105,19 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
 
   const resolveSourceKey = createSourceResolver(sources);
 
+  // Snapshot delle sole lounge ORIGINALI (quelle già nel repo prima di questo merge), congelato
+  // prima del loop: findMatchIndex deve cercare solo qui, mai nell'array mutabile `lounges` che
+  // cresce durante il loop. Altrimenti due record nuovi dello stesso batch (entrambi senza match
+  // tra le lounge originali) potrebbero combaciare fra loro via il match secondario a
+  // prefisso-a-confine-di-parola (findMatchIndex), anche se sono due lounge fisicamente distinte
+  // (bug reale: GVA "Marhaba Lounge" / "Marhaba Lounge East Wing", vedi Task 6 report, fix round
+  // 2). Le nuove entry vengono sempre appese in coda a `lounges` (mai inserite altrove), quindi
+  // ogni indice valido nello snapshot resta un indice valido nell'array mutabile.
+  const originalLounges = lounges.slice();
+
   for (const record of newRecords) {
     const { lounge: newLounge, sources: recSources, access_rules: recRules, notes: recNotes } = record;
-    const matchIdx = findMatchIndex(lounges, newLounge);
+    const matchIdx = findMatchIndex(originalLounges, newLounge);
 
     if (matchIdx === -1) {
       // Non trovata → aggiungere lounge/access_rules/sources/notes del nuovo record così come
