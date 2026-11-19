@@ -54,7 +54,9 @@ export function CheckinSheet({
   const { isAdmin } = useAuth();
   const [level, setLevel] = useState<Occupancy>('normal');
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
   const [message, setMessage] = useState<string | null>(null);
+  const alive = useRef(true);
 
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const clearCloseTimer = () => {
@@ -63,21 +65,35 @@ export function CheckinSheet({
   };
 
   // Ogni chiusura azzera messaggio e scelta (alla riapertura niente residui) e annulla il timer.
-  const close = () => {
+  const reset = () => {
     clearCloseTimer();
     setMessage(null);
     setLevel('normal');
     onClose();
   };
-  useEffect(() => clearCloseTimer, []);
+  // Durante la verifica il pannello non si chiude (velo, tasto indietro), come la segnalazione e l'eliminazione:
+  // l'esito arriverebbe su un pannello già chiuso e potrebbe riarmare il timer di chiusura.
+  const close = () => {
+    if (busyRef.current) return;
+    reset();
+  };
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      clearCloseTimer();
+    };
+  }, []);
 
   const confirm = async () => {
-    if (busy) return;
+    if (busyRef.current) return;
+    busyRef.current = true;
     clearCloseTimer();
     setBusy(true);
     setMessage(null);
     try {
       const position = await readPosition();
+      if (!alive.current) return;
       let coords: Coords | null = null;
       if ('coords' in position) coords = position.coords;
       else if (!isAdmin) {
@@ -88,23 +104,26 @@ export function CheckinSheet({
       try {
         result = await checkin(localKey, level, coords);
       } catch (e) {
-        setMessage(t(checkinErrorKey(e instanceof Error ? e.message : 'generic')));
+        if (alive.current) setMessage(t(checkinErrorKey(e instanceof Error ? e.message : 'generic')));
         return;
       }
+      // Smontato nel frattempo (per esempio uscita dall'account): nessun messaggio, nessun timer.
+      if (!alive.current) return;
       const text = t(checkinMessageKey(result), { km: !result.ok && result.reason === 'far' && result.km !== null ? Math.round(result.km) : undefined });
       if (result.ok) {
         onDone();
-        if (result.verified) close();
+        if (result.verified) reset();
         else {
           // admin senza posizione verificata: lascia leggere la nota un attimo prima di chiudere
           setMessage(text);
-          closeTimer.current = setTimeout(close, 2200);
+          closeTimer.current = setTimeout(reset, 2200);
         }
       } else {
         setMessage(text);
       }
     } finally {
-      setBusy(false);
+      busyRef.current = false;
+      if (alive.current) setBusy(false);
     }
   };
 

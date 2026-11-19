@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "LoungeCompy używa Twojej lokalizacji, aby zaproponować najbliższe lotnisko, a podczas check-inu, aby sprawdzić, że jesteś na lotnisku. Lokalizacja nie jest zapisywana."
+  }
+}

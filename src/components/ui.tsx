@@ -13,6 +13,7 @@ import {
   type TextProps,
   type ViewStyle,
 } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, contentMaxWidth, font, radius, space, type } from '@/theme/tokens';
 
@@ -101,10 +102,11 @@ export function Toggle({ on }: { on: boolean }) {
 
 /** Pannello che sale dal basso, con velo scuro; si chiude toccando il velo. */
 export function Sheet({ visible, onClose, children }: { visible: boolean; onClose: () => void; children: ReactNode }) {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} statusBarTranslucent>
-      <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel="Chiudi" />
+      <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel={t('community.close')} />
       <View style={[styles.sheet, { paddingBottom: insets.bottom + space.lg }]}>
         <View style={styles.grab} />
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>

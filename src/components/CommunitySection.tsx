@@ -224,10 +224,15 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
   else if (first.data === null) list = <Loading />;
   else list = <CommentsList localKey={localKey} firstPage={first.data} resetKey={commentsEpoch} signedIn={signedIn} />;
 
+  // Check-in ripetuto: chi ha già votato può segnalare di nuovo «sono in lounge» (il database applica la regola delle 2 ore).
+  // Nascosto quando il riquadro «senza check-in» o il modulo con «needCheckin» offrono già lo stesso pulsante.
+  const repeatCheckin = signedIn && canVote && !needsCheckinAction(errorKey);
+
   return (
     <>
       {header}
       {account}
+      {repeatCheckin && <Button kind="secondary" label={t('checkin.cta')} onPress={() => setSheet(true)} />}
       {signedIn && (
         <CheckinSheet
           localKey={localKey}

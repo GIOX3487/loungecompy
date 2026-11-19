@@ -39,10 +39,18 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "LoungeCompy usa la tua posizione solo per proporti l’aeroporto più vicino."
+          "locationWhenInUsePermission": "LoungeCompy usa la tua posizione per proporti l’aeroporto più vicino e, quando fai il check-in, per verificare che tu sia in aeroporto. Non viene salvata."
         }
       ]
     ],
+    "locales": {
+      "it": "./locales/it.json",
+      "en": "./locales/en.json",
+      "es": "./locales/es.json",
+      "de": "./locales/de.json",
+      "fr": "./locales/fr.json",
+      "pl": "./locales/pl.json"
+    },
     "scheme": "loungecompy",
     "experiments": {
       "typedRoutes": true

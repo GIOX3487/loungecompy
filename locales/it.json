@@ -1,0 +1,5 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "LoungeCompy usa la tua posizione per proporti l’aeroporto più vicino e, quando fai il check-in, per verificare che tu sia in aeroporto. Non viene salvata."
+  }
+}
