@@ -207,7 +207,7 @@
     "done": "You're in the lounge: you can now vote",
     "unavailableLounge": "Not yet available for this lounge",
     "ok": "Check-in recorded",
-    "okUnverified": "Check-in recorded, location not verified (admin)",
+    "okUnverified": "Check-in recorded, location not verified",
     "far": "You are {{km}} km from the airport: check-in works within 6 km",
     "farNoKm": "You are too far from the airport: check-in works within 6 km",
     "duplicate": "You already checked in here in the last 2 hours",
@@ -493,5 +493,98 @@
     "deleteCopy": "Delete the copy",
     "keepCopy": "Keep the copy",
     "copyDeleted": "Copy deleted."
+  },
+  "photos": {
+    "title": "Traveller photos",
+    "empty": "No approved photos yet.",
+    "add": "Add a photo",
+    "preparing": "Preparing the photo…",
+    "uploading": "Uploading the photo…",
+    "added": "Photo uploaded: it will appear after approval.",
+    "pending": "Awaiting approval",
+    "alt": "Lounge photo",
+    "delete": "Delete photo",
+    "deleteTitle": "Delete the photo?",
+    "deleteBody": "The photo will be removed for good.",
+    "deleteConfirm": "Delete",
+    "deleting": "Deleting…",
+    "needCheckin": "A check-in at this lounge is needed before adding a photo.",
+    "signIn": "Sign in to add a photo",
+    "rules": "JPEG, PNG or WebP photos, up to 10 a day. Before upload the photo is resized and hidden data, such as the GPS location, is removed. No faces of other people: every photo is published only after an admin review.",
+    "error": {
+      "type": "Unsupported format: JPEG, PNG or WebP photos only.",
+      "tooLarge": "The photo is too large, even after compression.",
+      "denied": "Photo not uploaded: a check-in at this lounge is required and the limit is 10 photos a day."
+    }
+  },
+  "share": {
+    "action": "Share",
+    "title": "Share the rating",
+    "headline": "{{lounge}} · {{airport}}: {{n}} out of 5 on LoungeCompy",
+    "send": "Share",
+    "sending": "Preparing…",
+    "copied": "Text copied to the clipboard.",
+    "failed": "Sharing was not possible.",
+    "hint": "The share menu opens: pick Instagram, LinkedIn or another app."
+  },
+  "presence": {
+    "line_one": "{{count}} traveller present in the last 3 hours",
+    "line_other": "{{count}} travellers present in the last 3 hours",
+    "none": "No travellers recorded in the last 3 hours",
+    "locked": "The figure is visible to people who checked in during the last 24 hours."
+  },
+  "favorites": {
+    "add": "Add to favourites",
+    "remove": "Remove from favourites",
+    "saved": "In favourites",
+    "error": "Favourites could not be updated."
+  },
+  "dashboard": {
+    "entry": "Visits, favourites and stats",
+    "title": "My dashboard",
+    "section": {
+      "visits": "Visits",
+      "favorites": "Favourites",
+      "ranking": "Ranking",
+      "stats": "Stats"
+    },
+    "guestNotice": "Sign in to see your visits and stats.",
+    "unavailable": "Not yet available on this server.",
+    "visits": {
+      "empty": "No visits yet: your check-ins appear here.",
+      "count_one": "{{count}} visit",
+      "count_other": "{{count}} visits",
+      "last": "Last visit {{date}}",
+      "note": "The last 20 lounges visited.",
+      "yearTitle": "Verified entries this year"
+    },
+    "favorites": {
+      "empty": "No favourites: the heart on a lounge saves it here.",
+      "local": "Favourites saved on this device only.",
+      "account": "Account favourites."
+    },
+    "ranking": {
+      "title": "Live ranking",
+      "visited": "Most visited",
+      "loved": "Most loved",
+      "visitsNote": "Check-ins from the last 30 days.",
+      "lovedNote": "Lounges saved as favourites by users.",
+      "empty": "No data in this ranking yet.",
+      "scoreVisits_one": "{{count}} visit",
+      "scoreVisits_other": "{{count}} visits",
+      "scoreLoved": "♥ {{count}}"
+    },
+    "stats": {
+      "checkins": "Visits",
+      "lounges": "Lounges",
+      "airports": "Airports",
+      "countries": "Countries",
+      "ratings": "Ratings",
+      "favorites": "Favourites",
+      "thisYear": "Lounges visited this year",
+      "top": "Most visited",
+      "partial": "Partial counts: based on the last 20 lounges.",
+      "yearPartial": "The number is a minimum: only the last 20 lounges are read."
+    }
   }
 }

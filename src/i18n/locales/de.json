@@ -235,7 +235,7 @@
     "done": "Du bist in der Lounge: jetzt kannst du bewerten",
     "unavailableLounge": "Für diese Lounge noch nicht verfügbar",
     "ok": "Check-in erfasst",
-    "okUnverified": "Check-in erfasst, Standort nicht geprüft (Admin)",
+    "okUnverified": "Check-in erfasst, Standort nicht geprüft",
     "far": "Du bist {{km}} km vom Flughafen entfernt: Check-in funktioniert im Umkreis von 6 km",
     "farNoKm": "Du bist zu weit vom Flughafen entfernt: Check-in funktioniert im Umkreis von 6 km",
     "duplicate": "Du hast hier in den letzten 2 Stunden bereits eingecheckt",
@@ -564,5 +564,103 @@
     "deleteCopy": "Kopie löschen",
     "keepCopy": "Kopie behalten",
     "copyDeleted": "Kopie gelöscht."
+  },
+  "photos": {
+    "title": "Fotos von Reisenden",
+    "empty": "Noch keine freigegebenen Fotos.",
+    "add": "Foto hinzufügen",
+    "preparing": "Foto wird vorbereitet…",
+    "uploading": "Foto wird hochgeladen…",
+    "added": "Foto hochgeladen: Es erscheint nach der Freigabe.",
+    "pending": "Wartet auf Freigabe",
+    "alt": "Foto der Lounge",
+    "delete": "Foto löschen",
+    "deleteTitle": "Foto löschen?",
+    "deleteBody": "Das Foto wird endgültig entfernt.",
+    "deleteConfirm": "Löschen",
+    "deleting": "Wird gelöscht…",
+    "needCheckin": "Für ein Foto ist zuerst ein Check-in in dieser Lounge nötig.",
+    "signIn": "Melde dich an, um ein Foto hinzuzufügen",
+    "signIn_formal": "Melden Sie sich an, um ein Foto hinzuzufügen",
+    "rules": "JPEG-, PNG- oder WebP-Fotos, höchstens 10 pro Tag. Vor dem Senden wird das Foto verkleinert und versteckte Daten wie der GPS-Standort werden entfernt. Keine Gesichter anderer Personen: Jedes Foto wird erst nach der Prüfung durch die Admins veröffentlicht.",
+    "error": {
+      "type": "Format nicht unterstützt: nur JPEG-, PNG- oder WebP-Fotos.",
+      "tooLarge": "Das Foto ist auch nach der Komprimierung zu groß.",
+      "denied": "Foto nicht hochgeladen: Es ist ein Check-in in dieser Lounge nötig, und das Limit liegt bei 10 Fotos pro Tag."
+    }
+  },
+  "share": {
+    "action": "Teilen",
+    "title": "Bewertung teilen",
+    "headline": "{{lounge}} · {{airport}}: {{n}} von 5 bei LoungeCompy",
+    "send": "Teilen",
+    "sending": "Wird vorbereitet…",
+    "copied": "Text in die Zwischenablage kopiert.",
+    "failed": "Teilen war nicht möglich.",
+    "hint": "Das Teilen-Menü öffnet sich: Wähle Instagram, LinkedIn oder eine andere App.",
+    "hint_formal": "Das Teilen-Menü öffnet sich: Wählen Sie Instagram, LinkedIn oder eine andere App."
+  },
+  "presence": {
+    "line_one": "{{count}} Reisender in den letzten 3 Stunden anwesend",
+    "line_other": "{{count}} Reisende in den letzten 3 Stunden anwesend",
+    "none": "Keine Reisenden in den letzten 3 Stunden erfasst",
+    "locked": "Die Zahl sehen alle, die in den letzten 24 Stunden eingecheckt haben."
+  },
+  "favorites": {
+    "add": "Zu Favoriten hinzufügen",
+    "add_formal": "Zu Favoriten hinzufügen",
+    "remove": "Aus Favoriten entfernen",
+    "remove_formal": "Aus Favoriten entfernen",
+    "saved": "In den Favoriten",
+    "error": "Die Favoriten konnten nicht aktualisiert werden."
+  },
+  "dashboard": {
+    "entry": "Besuche, Favoriten und Statistiken",
+    "title": "Mein Dashboard",
+    "section": {
+      "visits": "Besuche",
+      "favorites": "Favoriten",
+      "ranking": "Rangliste",
+      "stats": "Statistiken"
+    },
+    "guestNotice": "Melde dich an, um deine Besuche und Statistiken zu sehen.",
+    "guestNotice_formal": "Melden Sie sich an, um Ihre Besuche und Statistiken zu sehen.",
+    "unavailable": "Auf diesem Server noch nicht verfügbar.",
+    "visits": {
+      "empty": "Noch keine Besuche: Check-ins erscheinen hier.",
+      "count_one": "{{count}} Besuch",
+      "count_other": "{{count}} Besuche",
+      "last": "Letzter Besuch {{date}}",
+      "note": "Die letzten 20 besuchten Lounges.",
+      "yearTitle": "Verifizierte Zutritte dieses Jahr"
+    },
+    "favorites": {
+      "empty": "Keine Favoriten: Das Herz bei einer Lounge speichert sie hier.",
+      "local": "Favoriten nur auf diesem Gerät gespeichert.",
+      "account": "Favoriten des Kontos."
+    },
+    "ranking": {
+      "title": "Live-Rangliste",
+      "visited": "Meistbesucht",
+      "loved": "Beliebteste",
+      "visitsNote": "Check-ins der letzten 30 Tage.",
+      "lovedNote": "Von Nutzern als Favorit gespeicherte Lounges.",
+      "empty": "Noch keine Daten in dieser Rangliste.",
+      "scoreVisits_one": "{{count}} Besuch",
+      "scoreVisits_other": "{{count}} Besuche",
+      "scoreLoved": "♥ {{count}}"
+    },
+    "stats": {
+      "checkins": "Besuche",
+      "lounges": "Lounges",
+      "airports": "Flughäfen",
+      "countries": "Länder",
+      "ratings": "Bewertungen",
+      "favorites": "Favoriten",
+      "thisYear": "Dieses Jahr besuchte Lounges",
+      "top": "Am häufigsten besucht",
+      "partial": "Teilweise Zahlen: berechnet aus den letzten 20 Lounges.",
+      "yearPartial": "Die Zahl ist ein Mindestwert: Es werden nur die letzten 20 Lounges gelesen."
+    }
   }
 }

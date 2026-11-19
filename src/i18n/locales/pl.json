@@ -213,7 +213,7 @@
     "done": "Jesteś w salonie: możesz już ocenić",
     "unavailableLounge": "Jeszcze niedostępne dla tego salonu",
     "ok": "Check-in zapisany",
-    "okUnverified": "Check-in zapisany, lokalizacja niezweryfikowana (admin)",
+    "okUnverified": "Check-in zapisany, lokalizacja niezweryfikowana",
     "far": "Jesteś {{km}} km od lotniska: check-in działa w promieniu 6 km",
     "farNoKm": "Jesteś za daleko od lotniska: check-in działa w promieniu 6 km",
     "duplicate": "Już się tu zameldowałeś w ciągu ostatnich 2 godzin",
@@ -501,5 +501,104 @@
     "deleteCopy": "Usuń kopię",
     "keepCopy": "Zachowaj kopię",
     "copyDeleted": "Kopia usunięta."
+  },
+  "photos": {
+    "title": "Zdjęcia podróżnych",
+    "empty": "Brak jeszcze zatwierdzonych zdjęć.",
+    "add": "Dodaj zdjęcie",
+    "preparing": "Przygotowuję zdjęcie…",
+    "uploading": "Wysyłam zdjęcie…",
+    "added": "Zdjęcie wysłane: pojawi się po zatwierdzeniu.",
+    "pending": "Czeka na zatwierdzenie",
+    "alt": "Zdjęcie poczekalni",
+    "delete": "Usuń zdjęcie",
+    "deleteTitle": "Usunąć zdjęcie?",
+    "deleteBody": "Zdjęcie zostanie usunięte na stałe.",
+    "deleteConfirm": "Usuń",
+    "deleting": "Usuwam…",
+    "needCheckin": "Aby dodać zdjęcie, potrzebny jest wcześniej check-in w tej poczekalni.",
+    "signIn": "Zaloguj się, aby dodać zdjęcie",
+    "rules": "Zdjęcia JPEG, PNG lub WebP, najwyżej 10 dziennie. Przed wysłaniem zdjęcie jest zmniejszane, a ukryte dane, jak lokalizacja GPS, są usuwane. Bez twarzy innych osób: każde zdjęcie jest publikowane dopiero po sprawdzeniu przez administratorów.",
+    "error": {
+      "type": "Nieobsługiwany format: tylko zdjęcia JPEG, PNG lub WebP.",
+      "tooLarge": "Zdjęcie jest za duże, nawet po kompresji.",
+      "denied": "Zdjęcie nie zostało wysłane: potrzebny jest check-in w tej poczekalni, a limit to 10 zdjęć dziennie."
+    }
+  },
+  "share": {
+    "action": "Udostępnij",
+    "title": "Udostępnij ocenę",
+    "headline": "{{lounge}} · {{airport}}: {{n}} na 5 w LoungeCompy",
+    "send": "Udostępnij",
+    "sending": "Przygotowuję…",
+    "copied": "Tekst skopiowany do schowka.",
+    "failed": "Nie udało się udostępnić.",
+    "hint": "Otworzy się menu udostępniania: wybierz Instagram, LinkedIn lub inną aplikację."
+  },
+  "presence": {
+    "line_one": "{{count}} podróżny w ciągu ostatnich 3 godzin",
+    "line_few": "{{count}} podróżnych w ciągu ostatnich 3 godzin",
+    "line_many": "{{count}} podróżnych w ciągu ostatnich 3 godzin",
+    "line_other": "{{count}} podróżnych w ciągu ostatnich 3 godzin",
+    "none": "Brak podróżnych w ciągu ostatnich 3 godzin",
+    "locked": "Liczbę widzą osoby, które zrobiły check-in w ciągu ostatnich 24 godzin."
+  },
+  "favorites": {
+    "add": "Dodaj do ulubionych",
+    "remove": "Usuń z ulubionych",
+    "saved": "W ulubionych",
+    "error": "Nie udało się zaktualizować ulubionych."
+  },
+  "dashboard": {
+    "entry": "Wizyty, ulubione i statystyki",
+    "title": "Mój panel",
+    "section": {
+      "visits": "Wizyty",
+      "favorites": "Ulubione",
+      "ranking": "Ranking",
+      "stats": "Statystyki"
+    },
+    "guestNotice": "Zaloguj się, aby zobaczyć swoje wizyty i statystyki.",
+    "unavailable": "Jeszcze niedostępne na tym serwerze.",
+    "visits": {
+      "empty": "Brak wizyt: tu pojawią się Twoje check-iny.",
+      "count_one": "{{count}} wizyta",
+      "count_few": "{{count}} wizyty",
+      "count_many": "{{count}} wizyt",
+      "count_other": "{{count}} wizyt",
+      "last": "Ostatnia wizyta {{date}}",
+      "note": "Ostatnie 20 odwiedzonych poczekalni.",
+      "yearTitle": "Zweryfikowane wejścia w tym roku"
+    },
+    "favorites": {
+      "empty": "Brak ulubionych: serce przy poczekalni zapisze ją tutaj.",
+      "local": "Ulubione zapisane tylko na tym urządzeniu.",
+      "account": "Ulubione konta."
+    },
+    "ranking": {
+      "title": "Ranking na żywo",
+      "visited": "Najczęściej odwiedzane",
+      "loved": "Najbardziej lubiane",
+      "visitsNote": "Check-iny z ostatnich 30 dni.",
+      "lovedNote": "Poczekalnie zapisane w ulubionych przez użytkowników.",
+      "empty": "W tym rankingu nie ma jeszcze danych.",
+      "scoreVisits_one": "{{count}} wizyta",
+      "scoreVisits_few": "{{count}} wizyty",
+      "scoreVisits_many": "{{count}} wizyt",
+      "scoreVisits_other": "{{count}} wizyt",
+      "scoreLoved": "♥ {{count}}"
+    },
+    "stats": {
+      "checkins": "Wizyty",
+      "lounges": "Poczekalnie",
+      "airports": "Lotniska",
+      "countries": "Kraje",
+      "ratings": "Oceny",
+      "favorites": "Ulubione",
+      "thisYear": "Poczekalnie odwiedzone w tym roku",
+      "top": "Najczęściej odwiedzana",
+      "partial": "Liczby częściowe: obliczone z ostatnich 20 poczekalni.",
+      "yearPartial": "Liczba jest minimum: czytane jest tylko ostatnie 20 poczekalni."
+    }
   }
 }

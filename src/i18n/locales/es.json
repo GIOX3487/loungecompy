@@ -235,7 +235,7 @@
     "done": "Estás en la sala: ya puedes votar",
     "unavailableLounge": "Aún no disponible para esta sala",
     "ok": "Check-in registrado",
-    "okUnverified": "Check-in registrado, ubicación no verificada (admin)",
+    "okUnverified": "Check-in registrado, ubicación no verificada",
     "far": "Estás a {{km}} km del aeropuerto: el check-in funciona dentro de 6 km",
     "farNoKm": "Estás demasiado lejos del aeropuerto: el check-in funciona dentro de 6 km",
     "duplicate": "Ya hiciste el check-in aquí en las últimas 2 horas",
@@ -564,5 +564,103 @@
     "deleteCopy": "Eliminar la copia",
     "keepCopy": "Mantener la copia",
     "copyDeleted": "Copia eliminada."
+  },
+  "photos": {
+    "title": "Fotos de los viajeros",
+    "empty": "Aún no hay fotos aprobadas.",
+    "add": "Añadir una foto",
+    "preparing": "Preparando la foto…",
+    "uploading": "Subiendo la foto…",
+    "added": "Foto subida: aparecerá tras la aprobación.",
+    "pending": "Pendiente de aprobación",
+    "alt": "Foto de la sala",
+    "delete": "Eliminar foto",
+    "deleteTitle": "¿Eliminar la foto?",
+    "deleteBody": "La foto se eliminará para siempre.",
+    "deleteConfirm": "Eliminar",
+    "deleting": "Eliminando…",
+    "needCheckin": "Para añadir una foto hace falta un check-in en esta sala.",
+    "signIn": "Inicia sesión para añadir una foto",
+    "signIn_formal": "Inicie sesión para añadir una foto",
+    "rules": "Fotos JPEG, PNG o WebP, como máximo 10 al día. Antes de enviarla, la foto se redimensiona y se eliminan los datos ocultos, como la ubicación GPS. Sin rostros de otras personas: cada foto se publica solo tras la revisión de los administradores.",
+    "error": {
+      "type": "Formato no admitido: solo fotos JPEG, PNG o WebP.",
+      "tooLarge": "La foto pesa demasiado, incluso tras la compresión.",
+      "denied": "Foto no subida: hace falta un check-in en esta sala y el límite es de 10 fotos al día."
+    }
+  },
+  "share": {
+    "action": "Compartir",
+    "title": "Compartir la valoración",
+    "headline": "{{lounge}} · {{airport}}: {{n}} sobre 5 en LoungeCompy",
+    "send": "Compartir",
+    "sending": "Preparando…",
+    "copied": "Texto copiado al portapapeles.",
+    "failed": "No se ha podido compartir.",
+    "hint": "Se abre el menú de compartir: elige Instagram, LinkedIn u otra app.",
+    "hint_formal": "Se abre el menú de compartir: elija Instagram, LinkedIn u otra app."
+  },
+  "presence": {
+    "line_one": "{{count}} viajero presente en las últimas 3 horas",
+    "line_other": "{{count}} viajeros presentes en las últimas 3 horas",
+    "none": "Ningún viajero registrado en las últimas 3 horas",
+    "locked": "El dato lo ven quienes han hecho un check-in en las últimas 24 horas."
+  },
+  "favorites": {
+    "add": "Añadir a favoritos",
+    "add_formal": "Añadir a favoritos",
+    "remove": "Quitar de favoritos",
+    "remove_formal": "Quitar de favoritos",
+    "saved": "En favoritos",
+    "error": "No se han podido actualizar los favoritos."
+  },
+  "dashboard": {
+    "entry": "Visitas, favoritos y estadísticas",
+    "title": "Mi panel",
+    "section": {
+      "visits": "Visitas",
+      "favorites": "Favoritos",
+      "ranking": "Ranking",
+      "stats": "Estadísticas"
+    },
+    "guestNotice": "Inicia sesión para ver tus visitas y estadísticas.",
+    "guestNotice_formal": "Inicie sesión para ver sus visitas y estadísticas.",
+    "unavailable": "Dato aún no disponible en este servidor.",
+    "visits": {
+      "empty": "Aún no hay visitas: los check-in aparecen aquí.",
+      "count_one": "{{count}} visita",
+      "count_other": "{{count}} visitas",
+      "last": "Última visita {{date}}",
+      "note": "Las últimas 20 salas visitadas.",
+      "yearTitle": "Entradas verificadas este año"
+    },
+    "favorites": {
+      "empty": "Sin favoritos: el corazón de una sala la guarda aquí.",
+      "local": "Favoritos guardados solo en este dispositivo.",
+      "account": "Favoritos de la cuenta."
+    },
+    "ranking": {
+      "title": "Ranking en directo",
+      "visited": "Más visitadas",
+      "loved": "Más queridas",
+      "visitsNote": "Check-in de los últimos 30 días.",
+      "lovedNote": "Salas guardadas en favoritos por los usuarios.",
+      "empty": "Aún no hay datos en este ranking.",
+      "scoreVisits_one": "{{count}} visita",
+      "scoreVisits_other": "{{count}} visitas",
+      "scoreLoved": "♥ {{count}}"
+    },
+    "stats": {
+      "checkins": "Visitas",
+      "lounges": "Salas",
+      "airports": "Aeropuertos",
+      "countries": "Países",
+      "ratings": "Valoraciones",
+      "favorites": "Favoritos",
+      "thisYear": "Salas visitadas este año",
+      "top": "La más visitada",
+      "partial": "Recuentos parciales: calculados sobre las últimas 20 salas.",
+      "yearPartial": "La cifra es un mínimo: solo se leen las últimas 20 salas."
+    }
   }
 }

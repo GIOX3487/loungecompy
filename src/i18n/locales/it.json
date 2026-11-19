@@ -235,7 +235,7 @@
     "done": "Sei in lounge: ora puoi votare",
     "unavailableLounge": "Non ancora disponibile per questa lounge",
     "ok": "Check-in registrato",
-    "okUnverified": "Check-in registrato, posizione non verificata (admin)",
+    "okUnverified": "Check-in registrato, posizione non verificata",
     "far": "Sei a {{km}} km dallo scalo: il check-in funziona entro 6 km",
     "farNoKm": "Sei troppo lontano dallo scalo: il check-in funziona entro 6 km",
     "duplicate": "Hai già fatto il check-in qui nelle ultime 2 ore",
@@ -564,5 +564,103 @@
     "deleteCopy": "Elimina la copia",
     "keepCopy": "Tieni la copia",
     "copyDeleted": "Copia eliminata."
+  },
+  "photos": {
+    "title": "Foto dei viaggiatori",
+    "empty": "Ancora nessuna foto approvata.",
+    "add": "Aggiungi una foto",
+    "preparing": "Preparo la foto…",
+    "uploading": "Carico la foto…",
+    "added": "Foto caricata: comparirà dopo l'approvazione.",
+    "pending": "In attesa di approvazione",
+    "alt": "Foto della lounge",
+    "delete": "Elimina foto",
+    "deleteTitle": "Eliminare la foto?",
+    "deleteBody": "La foto verrà rimossa per sempre.",
+    "deleteConfirm": "Elimina",
+    "deleting": "Elimino…",
+    "needCheckin": "Per aggiungere una foto serve prima un check-in in questa lounge.",
+    "signIn": "Accedi per aggiungere una foto",
+    "signIn_formal": "Acceda per aggiungere una foto",
+    "rules": "Foto JPEG, PNG o WebP, al massimo 10 al giorno. Prima dell'invio la foto viene ridimensionata e i dati nascosti, come la posizione GPS, vengono eliminati. Niente volti di altre persone: ogni foto è pubblicata solo dopo il controllo degli amministratori.",
+    "error": {
+      "type": "Formato non supportato: servono foto JPEG, PNG o WebP.",
+      "tooLarge": "La foto è troppo pesante, anche dopo la compressione.",
+      "denied": "Foto non caricata: serve un check-in in questa lounge e il limite è di 10 foto al giorno."
+    }
+  },
+  "share": {
+    "action": "Condividi",
+    "title": "Condividi il voto",
+    "headline": "{{lounge}} · {{airport}}: {{n}} su 5 su LoungeCompy",
+    "send": "Condividi",
+    "sending": "Preparo…",
+    "copied": "Testo copiato negli appunti.",
+    "failed": "Non è stato possibile condividere.",
+    "hint": "Si apre il menu di condivisione: scegli Instagram, LinkedIn o un'altra app.",
+    "hint_formal": "Si apre il menu di condivisione: scelga Instagram, LinkedIn o un'altra app."
+  },
+  "presence": {
+    "line_one": "{{count}} viaggiatore presente nelle ultime 3 ore",
+    "line_other": "{{count}} viaggiatori presenti nelle ultime 3 ore",
+    "none": "Nessun viaggiatore registrato nelle ultime 3 ore",
+    "locked": "Il dato è visibile a chi ha fatto un check-in nelle ultime 24 ore."
+  },
+  "favorites": {
+    "add": "Aggiungi ai preferiti",
+    "add_formal": "Aggiunga ai preferiti",
+    "remove": "Togli dai preferiti",
+    "remove_formal": "Tolga dai preferiti",
+    "saved": "Nei preferiti",
+    "error": "Non è stato possibile aggiornare i preferiti."
+  },
+  "dashboard": {
+    "entry": "Visite, preferiti e statistiche",
+    "title": "La mia dashboard",
+    "section": {
+      "visits": "Visite",
+      "favorites": "Preferiti",
+      "ranking": "Classifica",
+      "stats": "Statistiche"
+    },
+    "guestNotice": "Accedi per vedere le tue visite e statistiche.",
+    "guestNotice_formal": "Acceda per vedere le sue visite e statistiche.",
+    "unavailable": "Dato non ancora disponibile su questo server.",
+    "visits": {
+      "empty": "Ancora nessuna visita: i check-in compaiono qui.",
+      "count_one": "{{count}} visita",
+      "count_other": "{{count}} visite",
+      "last": "Ultima visita {{date}}",
+      "note": "Le ultime 20 lounge visitate.",
+      "yearTitle": "Ingressi verificati quest'anno"
+    },
+    "favorites": {
+      "empty": "Nessun preferito: il cuore su una lounge la salva qui.",
+      "local": "Preferiti salvati solo su questo dispositivo.",
+      "account": "Preferiti dell'account."
+    },
+    "ranking": {
+      "title": "Classifica live",
+      "visited": "Più visitate",
+      "loved": "Più amate",
+      "visitsNote": "Check-in degli ultimi 30 giorni.",
+      "lovedNote": "Lounge salvate tra i preferiti dagli utenti.",
+      "empty": "Ancora nessun dato in questa classifica.",
+      "scoreVisits_one": "{{count}} visita",
+      "scoreVisits_other": "{{count}} visite",
+      "scoreLoved": "♥ {{count}}"
+    },
+    "stats": {
+      "checkins": "Visite",
+      "lounges": "Lounge",
+      "airports": "Aeroporti",
+      "countries": "Paesi",
+      "ratings": "Voti",
+      "favorites": "Preferiti",
+      "thisYear": "Lounge visitate quest'anno",
+      "top": "La più visitata",
+      "partial": "Conteggi parziali: calcolati sulle ultime 20 lounge.",
+      "yearPartial": "Il numero è un minimo: sono lette solo le ultime 20 lounge."
+    }
   }
 }

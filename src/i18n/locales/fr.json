@@ -235,7 +235,7 @@
     "done": "Tu es au salon : tu peux maintenant voter",
     "unavailableLounge": "Pas encore disponible pour ce salon",
     "ok": "Check-in enregistré",
-    "okUnverified": "Check-in enregistré, position non vérifiée (admin)",
+    "okUnverified": "Check-in enregistré, position non vérifiée",
     "far": "Tu es à {{km}} km de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
     "farNoKm": "Tu es trop loin de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
     "duplicate": "Tu as déjà fait le check-in ici ces 2 dernières heures",
@@ -564,5 +564,103 @@
     "deleteCopy": "Supprimer la copie",
     "keepCopy": "Garder la copie",
     "copyDeleted": "Copie supprimée."
+  },
+  "photos": {
+    "title": "Photos des voyageurs",
+    "empty": "Aucune photo approuvée pour l'instant.",
+    "add": "Ajouter une photo",
+    "preparing": "Préparation de la photo…",
+    "uploading": "Envoi de la photo…",
+    "added": "Photo envoyée : elle apparaîtra après l'approbation.",
+    "pending": "En attente d'approbation",
+    "alt": "Photo du salon",
+    "delete": "Supprimer la photo",
+    "deleteTitle": "Supprimer la photo ?",
+    "deleteBody": "La photo sera supprimée définitivement.",
+    "deleteConfirm": "Supprimer",
+    "deleting": "Suppression…",
+    "needCheckin": "Pour ajouter une photo, un check-in dans ce salon est d'abord nécessaire.",
+    "signIn": "Connecte-toi pour ajouter une photo",
+    "signIn_formal": "Connectez-vous pour ajouter une photo",
+    "rules": "Photos JPEG, PNG ou WebP, 10 par jour au maximum. Avant l'envoi, la photo est redimensionnée et les données cachées, comme la position GPS, sont supprimées. Pas de visages d'autres personnes : chaque photo n'est publiée qu'après vérification par les administrateurs.",
+    "error": {
+      "type": "Format non pris en charge : photos JPEG, PNG ou WebP uniquement.",
+      "tooLarge": "La photo est trop lourde, même après compression.",
+      "denied": "Photo non envoyée : un check-in dans ce salon est nécessaire et la limite est de 10 photos par jour."
+    }
+  },
+  "share": {
+    "action": "Partager",
+    "title": "Partager la note",
+    "headline": "{{lounge}} · {{airport}} : {{n}} sur 5 sur LoungeCompy",
+    "send": "Partager",
+    "sending": "Préparation…",
+    "copied": "Texte copié dans le presse-papiers.",
+    "failed": "Le partage n'a pas été possible.",
+    "hint": "Le menu de partage s'ouvre : choisis Instagram, LinkedIn ou une autre appli.",
+    "hint_formal": "Le menu de partage s'ouvre : choisissez Instagram, LinkedIn ou une autre appli."
+  },
+  "presence": {
+    "line_one": "{{count}} voyageur présent ces 3 dernières heures",
+    "line_other": "{{count}} voyageurs présents ces 3 dernières heures",
+    "none": "Aucun voyageur enregistré ces 3 dernières heures",
+    "locked": "Le chiffre est visible par ceux qui ont fait un check-in ces dernières 24 heures."
+  },
+  "favorites": {
+    "add": "Ajouter aux favoris",
+    "add_formal": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "remove_formal": "Retirer des favoris",
+    "saved": "Dans les favoris",
+    "error": "Les favoris n'ont pas pu être mis à jour."
+  },
+  "dashboard": {
+    "entry": "Visites, favoris et statistiques",
+    "title": "Mon tableau de bord",
+    "section": {
+      "visits": "Visites",
+      "favorites": "Favoris",
+      "ranking": "Classement",
+      "stats": "Statistiques"
+    },
+    "guestNotice": "Connecte-toi pour voir tes visites et statistiques.",
+    "guestNotice_formal": "Connectez-vous pour voir vos visites et statistiques.",
+    "unavailable": "Donnée pas encore disponible sur ce serveur.",
+    "visits": {
+      "empty": "Aucune visite pour l'instant : les check-in apparaissent ici.",
+      "count_one": "{{count}} visite",
+      "count_other": "{{count}} visites",
+      "last": "Dernière visite {{date}}",
+      "note": "Les 20 derniers salons visités.",
+      "yearTitle": "Entrées vérifiées cette année"
+    },
+    "favorites": {
+      "empty": "Aucun favori : le cœur sur un salon le garde ici.",
+      "local": "Favoris enregistrés sur cet appareil uniquement.",
+      "account": "Favoris du compte."
+    },
+    "ranking": {
+      "title": "Classement en direct",
+      "visited": "Les plus visités",
+      "loved": "Les plus aimés",
+      "visitsNote": "Check-in des 30 derniers jours.",
+      "lovedNote": "Salons enregistrés en favoris par les utilisateurs.",
+      "empty": "Pas encore de données dans ce classement.",
+      "scoreVisits_one": "{{count}} visite",
+      "scoreVisits_other": "{{count}} visites",
+      "scoreLoved": "♥ {{count}}"
+    },
+    "stats": {
+      "checkins": "Visites",
+      "lounges": "Salons",
+      "airports": "Aéroports",
+      "countries": "Pays",
+      "ratings": "Notes",
+      "favorites": "Favoris",
+      "thisYear": "Salons visités cette année",
+      "top": "Le plus visité",
+      "partial": "Chiffres partiels : calculés sur les 20 derniers salons.",
+      "yearPartial": "Le nombre est un minimum : seuls les 20 derniers salons sont lus."
+    }
   }
 }
