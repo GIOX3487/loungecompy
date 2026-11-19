@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { isRating, formatAverage, type Rating } from '@/domain/community';
+import { isRating, type Rating } from '@/domain/community';
+import { planeLabelValue } from '@/domain/communityMessages';
 import { colors } from '@/theme/tokens';
 
 const STARS: Rating[] = [1, 2, 3, 4, 5];
@@ -9,7 +10,7 @@ const MIN_TARGET = 44;
 
 /**
  * Voto con cinque aerei: pieni fino al valore arrotondato (solo per la vista), contorno per il resto.
- * Con `onChange` ogni aereo è un pulsante radio (area minima 44 px); senza, è un'immagine con etichetta «n su 5».
+ * Con `onChange` ogni aereo è un pulsante radio (area minima 44 px); senza, è un'immagine con etichetta «n su 5» (intero senza decimali).
  */
 export function PlaneRating({
   value,
@@ -24,7 +25,7 @@ export function PlaneRating({
   const shown = Math.max(0, Math.min(5, Math.round(value)));
 
   if (!onChange) {
-    const label = t('community.ofFive', { n: formatAverage(value, i18n.language) });
+    const label = t('community.ofFive', { n: planeLabelValue(value, i18n.language) });
     return (
       <View style={styles.row} accessibilityRole="image" accessibilityLabel={label}>
         {STARS.map((n) => (

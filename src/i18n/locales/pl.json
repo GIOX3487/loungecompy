@@ -223,10 +223,32 @@
     "ratingCount_many": "{{count}} ocen",
     "ratingCount_other": "{{count}} ocen",
     "error": {
-      "empty": "Napisz komentarz lub zostaw pole puste.",
       "tooLong": "Komentarz może mieć najwyżej {{max}} znaków.",
       "network": "Brak połączenia: spróbuj za chwilę. Tekst nie zginął.",
-      "generic": "Coś poszło nie tak. Spróbuj ponownie: tekst nie zginął."
-    }
+      "generic": "Coś poszło nie tak. Spróbuj ponownie: tekst nie zginął.",
+      "reasonTooLong": "Powód może mieć najwyżej {{max}} znaków.",
+      "networkAction": "Brak połączenia: spróbuj za chwilę.",
+      "genericAction": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "report": "Zgłoś",
+    "reported": "Zgłoszono",
+    "reportTitle": "Zgłoś ten komentarz",
+    "reportBody": "Jeśli ten komentarz wydaje Ci się obraźliwy lub nie na miejscu, zgłoś go, a my to sprawdzimy.",
+    "reportReason": "Powód (opcjonalnie)",
+    "reportReasonPlaceholder": "Napisz krótko, co jest nie tak",
+    "reportSend": "Wyślij zgłoszenie",
+    "reportSending": "Wysyłanie…",
+    "reportThanks": "Dziękujemy, sprawdzimy to",
+    "close": "Zamknij",
+    "cancel": "Anuluj",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "deleteTitle": "Usunąć Twoją ocenę?",
+    "deleteBody": "Ocena i komentarz zostaną usunięte. Później możesz ocenić ponownie.",
+    "deleteConfirm": "Usuń ocenę",
+    "deleting": "Usuwanie…",
+    "you": "Ty",
+    "inReview": "Twoja ocena jest w trakcie weryfikacji",
+    "inReviewBody": "Na razie nie jest widoczna dla innych i nie można jej edytować. Możesz ją usunąć."
   }
 }

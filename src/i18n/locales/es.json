@@ -215,10 +215,32 @@
     "ratingCount_one": "{{count}} valoración",
     "ratingCount_other": "{{count}} valoraciones",
     "error": {
-      "empty": "Escribe un comentario o deja el campo vacío.",
       "tooLong": "El comentario puede tener como máximo {{max}} caracteres.",
       "network": "Sin conexión: inténtalo de nuevo en un momento. El texto no se ha perdido.",
-      "generic": "Algo ha fallado. Inténtalo de nuevo: el texto no se ha perdido."
-    }
+      "generic": "Algo ha fallado. Inténtalo de nuevo: el texto no se ha perdido.",
+      "reasonTooLong": "El motivo puede tener como máximo {{max}} caracteres.",
+      "networkAction": "Sin conexión: inténtalo de nuevo en un momento.",
+      "genericAction": "Algo ha fallado. Inténtalo de nuevo."
+    },
+    "report": "Denunciar",
+    "reported": "Denunciado",
+    "reportTitle": "Denunciar este comentario",
+    "reportBody": "Si este comentario te parece ofensivo o inapropiado, avísanos y lo revisaremos.",
+    "reportReason": "Motivo (opcional)",
+    "reportReasonPlaceholder": "Cuéntanos brevemente qué ocurre",
+    "reportSend": "Enviar denuncia",
+    "reportSending": "Enviando…",
+    "reportThanks": "Gracias, lo revisaremos",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "deleteTitle": "¿Eliminar tu valoración?",
+    "deleteBody": "Se eliminarán tu valoración y tu comentario. Podrás volver a valorar más adelante.",
+    "deleteConfirm": "Eliminar valoración",
+    "deleting": "Eliminando…",
+    "you": "Tú",
+    "inReview": "Tu valoración está en revisión",
+    "inReviewBody": "Por ahora no es visible para los demás y no se puede editar. Puedes eliminarla."
   }
 }

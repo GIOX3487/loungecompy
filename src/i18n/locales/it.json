@@ -215,10 +215,32 @@
     "ratingCount_one": "{{count}} voto",
     "ratingCount_other": "{{count}} voti",
     "error": {
-      "empty": "Scrivi un commento oppure lascia vuoto il campo.",
       "tooLong": "Il commento può avere al massimo {{max}} caratteri.",
       "network": "Connessione assente: riprova tra poco. Il testo non è andato perso.",
-      "generic": "Qualcosa non ha funzionato. Riprova: il testo non è andato perso."
-    }
+      "generic": "Qualcosa non ha funzionato. Riprova: il testo non è andato perso.",
+      "reasonTooLong": "Il motivo può avere al massimo {{max}} caratteri.",
+      "networkAction": "Connessione assente: riprova tra poco.",
+      "genericAction": "Qualcosa non ha funzionato. Riprova."
+    },
+    "report": "Segnala",
+    "reported": "Segnalato",
+    "reportTitle": "Segnala questo commento",
+    "reportBody": "Se questo commento ti sembra offensivo o fuori luogo, segnalacelo: lo controlleremo.",
+    "reportReason": "Motivo (facoltativo)",
+    "reportReasonPlaceholder": "Spiegaci in breve cosa non va",
+    "reportSend": "Invia segnalazione",
+    "reportSending": "Invio…",
+    "reportThanks": "Grazie, lo controlleremo",
+    "close": "Chiudi",
+    "cancel": "Annulla",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "deleteTitle": "Eliminare il tuo voto?",
+    "deleteBody": "Il voto e il commento saranno rimossi. Potrai votare di nuovo in seguito.",
+    "deleteConfirm": "Elimina il voto",
+    "deleting": "Eliminazione…",
+    "you": "Tu",
+    "inReview": "Il tuo voto è in revisione",
+    "inReviewBody": "Al momento non è visibile agli altri e non si può modificare. Puoi eliminarlo."
   }
 }

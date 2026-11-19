@@ -215,10 +215,32 @@
     "ratingCount_one": "{{count}} Bewertung",
     "ratingCount_other": "{{count}} Bewertungen",
     "error": {
-      "empty": "Schreibe einen Kommentar oder lass das Feld leer.",
       "tooLong": "Der Kommentar darf höchstens {{max}} Zeichen haben.",
       "network": "Keine Verbindung: versuche es gleich noch einmal. Dein Text ist nicht verloren.",
-      "generic": "Etwas ist schiefgelaufen. Versuche es erneut: Dein Text ist nicht verloren."
-    }
+      "generic": "Etwas ist schiefgelaufen. Versuche es erneut: Dein Text ist nicht verloren.",
+      "reasonTooLong": "Der Grund darf höchstens {{max}} Zeichen haben.",
+      "networkAction": "Keine Verbindung: versuche es gleich noch einmal.",
+      "genericAction": "Etwas ist schiefgelaufen. Versuche es erneut."
+    },
+    "report": "Melden",
+    "reported": "Gemeldet",
+    "reportTitle": "Diesen Kommentar melden",
+    "reportBody": "Wenn dir dieser Kommentar beleidigend oder unpassend erscheint, melde ihn uns, wir prüfen ihn.",
+    "reportReason": "Grund (optional)",
+    "reportReasonPlaceholder": "Schreibe kurz, was nicht stimmt",
+    "reportSend": "Meldung senden",
+    "reportSending": "Wird gesendet…",
+    "reportThanks": "Danke, wir prüfen das",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "deleteTitle": "Deine Bewertung löschen?",
+    "deleteBody": "Bewertung und Kommentar werden entfernt. Du kannst später erneut bewerten.",
+    "deleteConfirm": "Bewertung löschen",
+    "deleting": "Wird gelöscht…",
+    "you": "Du",
+    "inReview": "Deine Bewertung wird geprüft",
+    "inReviewBody": "Sie ist derzeit für andere nicht sichtbar und kann nicht bearbeitet werden. Du kannst sie löschen."
   }
 }
