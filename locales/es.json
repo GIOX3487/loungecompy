@@ -1,5 +1,6 @@
 {
   "ios": {
-    "NSLocationWhenInUseUsageDescription": "LoungeCompy usa tu ubicación para proponerte el aeropuerto más cercano y, cuando haces el check-in, para verificar que estás en el aeropuerto. No se guarda."
+    "NSLocationWhenInUseUsageDescription": "LoungeCompy usa tu ubicación para proponerte el aeropuerto más cercano y, cuando haces el check-in, para verificar que estás en el aeropuerto. No se guarda.",
+    "NSPhotoLibraryUsageDescription": "LoungeCompy accede a tu fototeca solo para que elijas una foto que añadir a una sala VIP. Antes de enviarla, la foto se recodifica sin ubicación ni otros metadatos."
   }
 }

@@ -1,5 +1,6 @@
 {
   "ios": {
-    "NSLocationWhenInUseUsageDescription": "LoungeCompy uses your location to suggest the nearest airport and, when you check in, to verify that you are at the airport. It is not saved."
+    "NSLocationWhenInUseUsageDescription": "LoungeCompy uses your location to suggest the nearest airport and, when you check in, to verify that you are at the airport. It is not saved.",
+    "NSPhotoLibraryUsageDescription": "LoungeCompy accesses your photo library only so you can pick a photo to add to a lounge. Before upload the photo is re-encoded without location or other metadata."
   }
 }

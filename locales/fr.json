@@ -1,5 +1,6 @@
 {
   "ios": {
-    "NSLocationWhenInUseUsageDescription": "LoungeCompy utilise votre position pour vous proposer l’aéroport le plus proche et, lors du check-in, pour vérifier que vous êtes à l’aéroport. Elle n’est pas enregistrée."
+    "NSLocationWhenInUseUsageDescription": "LoungeCompy utilise votre position pour vous proposer l’aéroport le plus proche et, lors du check-in, pour vérifier que vous êtes à l’aéroport. Elle n’est pas enregistrée.",
+    "NSPhotoLibraryUsageDescription": "LoungeCompy accède à ta photothèque uniquement pour te laisser choisir une photo à ajouter à un salon. Avant l’envoi, la photo est réencodée sans position ni autres métadonnées."
   }
 }

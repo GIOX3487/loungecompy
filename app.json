@@ -41,6 +41,14 @@
         {
           "locationWhenInUsePermission": "LoungeCompy usa la tua posizione per proporti l’aeroporto più vicino e, quando fai il check-in, per verificare che tu sia in aeroporto. Non viene salvata."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "LoungeCompy accede alla tua libreria foto solo per farti scegliere una foto da aggiungere a una lounge. Prima dell’invio la foto viene ricodificata senza posizione né altri metadati.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "locales": {

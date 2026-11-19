@@ -1,5 +1,6 @@
 {
   "ios": {
-    "NSLocationWhenInUseUsageDescription": "LoungeCompy używa Twojej lokalizacji, aby zaproponować najbliższe lotnisko, a podczas check-inu, aby sprawdzić, że jesteś na lotnisku. Lokalizacja nie jest zapisywana."
+    "NSLocationWhenInUseUsageDescription": "LoungeCompy używa Twojej lokalizacji, aby zaproponować najbliższe lotnisko, a podczas check-inu, aby sprawdzić, że jesteś na lotnisku. Lokalizacja nie jest zapisywana.",
+    "NSPhotoLibraryUsageDescription": "LoungeCompy korzysta z biblioteki zdjęć tylko po to, abyś mógł wybrać zdjęcie do dodania do poczekalni. Przed wysłaniem zdjęcie jest kodowane od nowa bez lokalizacji i innych metadanych."
   }
 }
