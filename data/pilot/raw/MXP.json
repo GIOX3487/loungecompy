@@ -1,6 +1,6 @@
 {
   "airport": "MXP",
-  "fetched_on": "2026-11-17",
+  "fetched_on": "2026-11-13",
   "sources": [
     {
       "key": "s1",
@@ -107,23 +107,29 @@
     {
       "key": "s18",
       "type": "network",
+      "url": "https://airport.mastercard.com",
+      "note": "airport.mastercard.com – letto 17/11/2026"
+    },
+    {
+      "key": "s19",
+      "type": "network",
       "url": "https://www.prioritypass.com",
       "note": "prioritypass.com – letto 17/11/2026"
     },
     {
-      "key": "s19",
+      "key": "s20",
       "type": "airport_site",
       "url": "https://www.milanairports-shop.com",
       "note": "milanairports-shop.com – letto 17/11/2026"
     },
     {
-      "key": "s20",
+      "key": "s21",
       "type": "review",
       "url": "https://theflightclub.it",
       "note": "theflightclub.it (fonte secondaria) – letto 17/11/2026"
     },
     {
-      "key": "s21",
+      "key": "s22",
       "type": "review",
       "url": "https://varesenews.it",
       "note": "varesenews.it (fonte secondaria) – letto 17/11/2026"
@@ -276,7 +282,7 @@
       "location_note": "T1 · area A · airside · Schengen — Partenze A, dopo i controlli scendere e attraversare il duty free (rivenditore)",
       "opening_hours_note": "n.d.",
       "status": "active",
-      "source_key": "s20",
+      "source_key": "s21",
       "amenities": {
         "food": "Cucina italiana (comunicato 2018)",
         "bar": "n.d.",
@@ -480,7 +486,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s18"
+      "source_key": "s19"
     },
     {
       "lounge_key": "mxp-pergolesi",
@@ -494,7 +500,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s18"
     },
     {
       "lounge_key": "mxp-pergolesi",
@@ -508,7 +514,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s20"
     },
     {
       "lounge_key": "mxp-gae-aulenti",
@@ -522,7 +528,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s20"
     },
     {
       "lounge_key": "mxp-gae-aulenti",
@@ -536,7 +542,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s20"
     },
     {
       "lounge_key": "mxp-monteverdi",
@@ -564,7 +570,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s20"
     },
     {
       "lounge_key": "mxp-monteverdi",
@@ -578,7 +584,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s20"
     },
     {
       "lounge_key": "mxp-alda-merini",
@@ -606,19 +612,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s18"
-    },
-    {
-      "lounge_key": "mxp-lufthansa-business-lounge",
-      "program_id": "direct-MXP",
-      "cost_eur": null,
-      "cost_note": "No",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s20"
+      "source_key": "s19"
     },
     {
       "lounge_key": "mxp-emirates",
@@ -630,7 +624,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s21"
+      "source_key": "s22"
     }
   ],
   "new_programs": [

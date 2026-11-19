@@ -1,6 +1,6 @@
 {
   "airport": "FRA",
-  "fetched_on": "2026-11-17",
+  "fetched_on": "2026-11-13",
   "sources": [
     {
       "key": "s1",
@@ -124,15 +124,15 @@
     },
     {
       "key": "s21",
-      "type": "review",
-      "url": "https://borderlyai.com",
-      "note": "borderlyai.com (fonte secondaria) – letto 17/11/2026"
-    },
-    {
-      "key": "s22",
       "type": "airport_site",
       "url": "https://www.frankfurt-airport.com",
       "note": "frankfurt-airport.com – letto 17/11/2026"
+    },
+    {
+      "key": "s22",
+      "type": "review",
+      "url": "https://borderlyai.com",
+      "note": "borderlyai.com (fonte secondaria) – letto 17/11/2026"
     },
     {
       "key": "s23",
@@ -142,12 +142,6 @@
     },
     {
       "key": "s24",
-      "type": "review",
-      "url": "https://awardwallet.com",
-      "note": "awardwallet.com (fonte secondaria) – letto 17/11/2026"
-    },
-    {
-      "key": "s25",
       "type": "review",
       "url": "https://travelingformiles.com",
       "note": "travelingformiles.com (fonte secondaria) – letto 17/11/2026"
@@ -482,14 +476,16 @@
     {
       "lounge_key": "fra-luxxlounge",
       "program_id": "dragonpass",
-      "cost_eur": 0,
+      "cost_eur": null,
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "bambini sotto 2 anni gratis"
+        "Massimo 3 ore (PP)"
       ],
-      "source_key": "s20"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s21"
     },
     {
       "lounge_key": "fra-luxxlounge",
@@ -565,17 +561,17 @@
     {
       "lounge_key": "fra-skyteam-lounge",
       "program_id": "priority-pass",
-      "cost_eur": 0,
+      "cost_eur": null,
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "solo passeggeri su voli SkyTeam o codeshare SkyTeam",
-        "max 3 ore",
-        "dress code smart casual",
-        "bambini sotto 12 anni gratis, max 1 per titolare"
+        "Solo voli SkyTeam o codeshare SkyTeam",
+        "Massimo 3 ore (PP)"
       ],
-      "source_key": "s16"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s23"
     },
     {
       "lounge_key": "fra-emirates-lounge",
@@ -627,7 +623,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s21"
+      "source_key": "s22"
     },
     {
       "lounge_key": "fra-priority-lounge",
@@ -641,7 +637,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s22"
+      "source_key": "s21"
     },
     {
       "lounge_key": "fra-priority-lounge",
@@ -655,7 +651,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s22"
+      "source_key": "s21"
     },
     {
       "lounge_key": "fra-air-france-lounge-t3",
@@ -700,20 +696,6 @@
       "source_key": "s23"
     },
     {
-      "lounge_key": "fra-air-france-lounge-t3",
-      "program_id": "direct-FRA",
-      "cost_eur": null,
-      "cost_note": "No",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [
-        "Massimo 3 ore (PP)"
-      ],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s23"
-    },
-    {
       "lounge_key": "fra-skyteam-lounge",
       "program_id": "loungekey",
       "cost_eur": null,
@@ -756,20 +738,6 @@
       "source_key": "s23"
     },
     {
-      "lounge_key": "fra-skyteam-lounge",
-      "program_id": "direct-FRA",
-      "cost_eur": null,
-      "cost_note": "No",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [
-        "Massimo 3 ore (PP)"
-      ],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s24"
-    },
-    {
       "lounge_key": "fra-emirates-lounge",
       "program_id": "direct-FRA",
       "cost_eur": null,
@@ -779,7 +747,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s25"
+      "source_key": "s24"
     }
   ],
   "new_programs": [

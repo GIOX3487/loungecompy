@@ -77,7 +77,7 @@
       "name": "Goldair Handling Lounge Extra",
       "terminal_code": null,
       "operator": "Goldair Handling",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Area A · airside · extra-Schengen · dopo i passaporti — Area A, 2° piano, nella zona negozi prima dei gate",
       "opening_hours_note": "07:00-22:00 (PP); orario AIA non leggibile",
@@ -96,7 +96,7 @@
       "name": "Skyserv Aristotle Onassis Lounge",
       "terminal_code": null,
       "operator": "Skyserv Handling Services",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Area A · airside · extra-Schengen · dopo i passaporti — Area A, 2° piano, dopo il duty free, vicino al gate A7",
       "opening_hours_note": "06:00-20:00 (AIA)",
@@ -115,7 +115,7 @@
       "name": "Goldair Handling x AIA Lounge",
       "terminal_code": null,
       "operator": "Goldair Handling con AIA",
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "Terminal satellite · airside · Schengen ed extra-Schengen · prima dei passaporti — Terminal satellite, 2° piano, dopo la sicurezza e prima dei passaporti; 10-15 minuti a piedi dal terminal principale; vicino al gate C34 (blog)",
       "opening_hours_note": "06:00-22:00 (AIA)",
@@ -134,7 +134,7 @@
       "name": "Swissport Lounge",
       "terminal_code": null,
       "operator": "Swissport",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Area A · airside · extra-Schengen — Area A, 2° piano",
       "opening_hours_note": "08:00-22:00 (AIA)",
@@ -153,7 +153,7 @@
       "name": "Aegean Business Lounge (Area A)",
       "terminal_code": null,
       "operator": "Aegean Airlines",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Area A · airside · extra-Schengen — 3° piano",
       "opening_hours_note": "05:00-00:00 (AIA)",
@@ -307,7 +307,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s1"
     },
     {
       "lounge_key": "ath-skyserv-melina-merkouri-lounge",
@@ -483,7 +483,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s1"
     },
     {
       "lounge_key": "ath-skyserv-aristotle-onassis-lounge",
@@ -571,7 +571,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s1"
     },
     {
       "lounge_key": "ath-goldair-handling-x-aia-lounge",
@@ -712,18 +712,6 @@
       "program_id": "direct-ATH",
       "cost_eur": null,
       "cost_note": "Da verificare",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s2"
-    },
-    {
-      "lounge_key": "ath-lufthansa-business-lounge",
-      "program_id": "direct-ATH",
-      "cost_eur": null,
-      "cost_note": "No",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [],

@@ -9,6 +9,24 @@
       "note": "prioritypass.com – letto 17/11/2026"
     },
     {
+      "key": "s3",
+      "type": "network",
+      "url": "https://airport.mastercard.com",
+      "note": "airport.mastercard.com – letto 17/11/2026"
+    },
+    {
+      "key": "s4",
+      "type": "network",
+      "url": "https://www.dragonpass.com",
+      "note": "dragonpass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.americanexpress.com",
+      "note": "americanexpress.com – letto 17/11/2026"
+    },
+    {
       "key": "s5",
       "type": "review",
       "url": "https://loungepair.com",
@@ -40,7 +58,7 @@
       "name": "Etiuda Executive Lounge",
       "terminal_code": null,
       "operator": "Lotnisko Chopina (PPL)",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Terminal A · livello 0 · airside · extra-Schengen — Livello 0 vicino ai gate 7-8",
       "opening_hours_note": "06:30-22:00",
@@ -82,7 +100,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s3"
     },
     {
       "lounge_key": "waw-preludium-executive-lounge",
@@ -96,7 +114,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s4"
     },
     {
       "lounge_key": "waw-preludium-executive-lounge",
@@ -110,7 +128,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "waw-preludium-executive-lounge",
@@ -195,7 +213,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "waw-etiuda-executive-lounge",

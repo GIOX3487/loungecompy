@@ -7,6 +7,12 @@
       "type": "airport_site",
       "url": "https://www.brusselsairport.be",
       "note": "brusselsairport.be – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
     }
   ],
   "lounges": [
@@ -34,7 +40,7 @@
       "name": "The View Lounge",
       "terminal_code": null,
       "operator": "Brussels Airport Company",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Molo B · airside · extra-Schengen · dopo i passaporti — Tra i gate B012 e B05, livello +4, scale o ascensore vicino al B04",
       "opening_hours_note": "05:00-22:00",
@@ -62,7 +68,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bru-diamond-lounge",
@@ -133,7 +139,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bru-the-view-lounge",

@@ -16,12 +16,24 @@
     },
     {
       "key": "s3",
+      "type": "network",
+      "url": "https://airport.mastercard.com",
+      "note": "airport.mastercard.com – letto 17/11/2026"
+    },
+    {
+      "key": "s4",
+      "type": "network",
+      "url": "https://www.dragonpass.com",
+      "note": "dragonpass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s5",
       "type": "airport_site",
       "url": "https://www.aena.es",
       "note": "aena.es – letto 17/11/2026"
     },
     {
-      "key": "s4",
+      "key": "s6",
       "type": "operator_site",
       "url": "https://www.iberia.com",
       "note": "iberia.com – letto 17/11/2026"
@@ -33,7 +45,7 @@
       "name": "Sala VIP Cibeles",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T1 · airside · extra-Schengen · dopo i passaporti — T1, 2° piano, zona d'imbarco, tra i gate B26 e B29",
       "opening_hours_note": "24 ore",
@@ -109,7 +121,7 @@
       "name": "Sala VIP Neptuno",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T4S · airside · extra-Schengen · dopo i passaporti — T4 Satellite, 2° piano (PP: settore giallo), zona d'imbarco",
       "opening_hours_note": "24 ore",
@@ -147,12 +159,12 @@
       "name": "Sala Altitude",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T1 · airside · extra-Schengen · dopo i passaporti — Zona non Schengen del T1, accanto alla Sala VIP Cibeles",
       "opening_hours_note": "24 ore, tutto l'anno",
       "status": "active",
-      "source_key": "s3",
+      "source_key": "s5",
       "amenities": {
         "food": "Offerta gastronomica premium con menù à la carte (piatti locali e internazionali)",
         "bar": "n.d.",
@@ -166,7 +178,7 @@
       "name": "Sala VIP Gran Vía",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T4S · airside · extra-Schengen · dopo i passaporti — T4S, piano 0, vicino ai gate S127-S128 (sotto la Neptuno)",
       "opening_hours_note": "05:00-00:00",
@@ -190,7 +202,7 @@
       "location_note": "T4 · airside · Schengen — T4",
       "opening_hours_note": "05:30-23:00",
       "status": "active",
-      "source_key": "s4",
+      "source_key": "s6",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -204,12 +216,12 @@
       "name": "Iberia Velázquez Premium Lounge",
       "terminal_code": null,
       "operator": "Iberia",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T4S · airside · extra-Schengen — T4S",
       "opening_hours_note": "06:00-01:00",
       "status": "active",
-      "source_key": "s4",
+      "source_key": "s6",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -228,7 +240,7 @@
       "location_note": "T4 · airside · Schengen (gate H, J, K, M) — Subito dopo i controlli del T4, sopra i gate della zona centrale",
       "opening_hours_note": "n.d.",
       "status": "active",
-      "source_key": "s4",
+      "source_key": "s6",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -251,7 +263,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "mad-sala-vip-cibeles",
@@ -265,7 +277,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s3"
     },
     {
       "lounge_key": "mad-sala-vip-cibeles",
@@ -279,7 +291,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s4"
     },
     {
       "lounge_key": "mad-sala-vip-cibeles",
@@ -336,7 +348,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "mad-sala-vip-puerta-de-alcala",
@@ -350,7 +362,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s3"
     },
     {
       "lounge_key": "mad-sala-vip-puerta-de-alcala",
@@ -406,7 +418,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "mad-sala-vip-puerta-del-sol",
@@ -420,7 +432,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s3"
     },
     {
       "lounge_key": "mad-sala-vip-puerta-del-sol",
@@ -490,7 +502,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3"
     },
     {
       "lounge_key": "mad-sala-vip-plaza-mayor",
@@ -561,7 +573,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "mad-sala-vip-neptuno",
@@ -575,7 +587,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s3"
     },
     {
       "lounge_key": "mad-sala-vip-neptuno",
@@ -646,7 +658,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s4"
     },
     {
       "lounge_key": "mad-sala-vip-retiro",
@@ -688,7 +700,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s5"
     },
     {
       "lounge_key": "mad-sala-altitude",
@@ -702,7 +714,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s5"
     },
     {
       "lounge_key": "mad-sala-altitude",
@@ -716,7 +728,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s5"
     },
     {
       "lounge_key": "mad-sala-altitude",
@@ -787,42 +799,6 @@
       "valid_from": null,
       "valid_to": null,
       "source_key": "s1"
-    },
-    {
-      "lounge_key": "mad-iberia-dali-premium-lounge",
-      "program_id": "direct-MAD",
-      "cost_eur": null,
-      "cost_note": "No",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s4"
-    },
-    {
-      "lounge_key": "mad-iberia-velazquez-premium-lounge",
-      "program_id": "direct-MAD",
-      "cost_eur": null,
-      "cost_note": "No",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s4"
-    },
-    {
-      "lounge_key": "mad-iberia-emerald-lounge-sorolla",
-      "program_id": "direct-MAD",
-      "cost_eur": null,
-      "cost_note": "No",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s4"
     }
   ],
   "notes": {

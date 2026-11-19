@@ -9,31 +9,37 @@
       "note": "prioritypass.com – letto 17/11/2026"
     },
     {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.americanexpress.com",
+      "note": "americanexpress.com – letto 17/11/2026"
+    },
+    {
       "key": "s3",
       "type": "review",
       "url": "https://lotusmileslounges.vietnamairlines.com",
       "note": "lotusmileslounges.vietnamairlines.com (rivenditore) – letto 17/11/2026"
     },
     {
-      "key": "s2",
+      "key": "s4",
       "type": "airport_site",
       "url": "https://www.extime.com",
       "note": "extime.com – letto 17/11/2026"
     },
     {
-      "key": "s4",
+      "key": "s5",
       "type": "operator_site",
       "url": "https://www.flycorsair.com",
       "note": "flycorsair.com – letto 17/11/2026"
     },
     {
-      "key": "s5",
+      "key": "s6",
       "type": "review",
       "url": "https://layoverindex.com",
       "note": "LayoverIndex – 13/05/2026"
     },
     {
-      "key": "s6",
+      "key": "s7",
       "type": "review",
       "url": "https://layoverindex.pages.dev",
       "note": "layoverindex.pages.dev (fonte secondaria) – letto 17/11/2026"
@@ -69,7 +75,7 @@
       "location_note": "Orly 4 · gate F · airside — Orly 4, gate F",
       "opening_hours_note": "06:00-21:30 tutti i giorni (variabile)",
       "status": "active",
-      "source_key": "s2",
+      "source_key": "s4",
       "amenities": {
         "food": "Buffet a volontà (Extime)",
         "bar": "n.d.",
@@ -83,12 +89,12 @@
       "name": "Primeclass Lounge Orly 4",
       "terminal_code": null,
       "operator": "Primeclass",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Orly 4 · airside · internazionale — n.d.",
       "opening_hours_note": "07:00-21:00 (quando aperta, rivenditore)",
       "status": "temp_closed",
-      "source_key": "s4",
+      "source_key": "s5",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -107,7 +113,7 @@
       "location_note": "Orly 2 · airside — n.d.",
       "opening_hours_note": "n.d.",
       "status": "active",
-      "source_key": "s6",
+      "source_key": "s7",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -173,7 +179,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "ory-premium-traveller-lounge",
@@ -216,7 +222,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "ory-primeclass-lounge-orly-4",
@@ -228,7 +234,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s5"
     },
     {
       "lounge_key": "ory-primeclass-lounge-orly-4",
@@ -240,7 +246,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s5"
     },
     {
       "lounge_key": "ory-primeclass-lounge-orly-4",
@@ -254,7 +260,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s5"
     },
     {
       "lounge_key": "ory-primeclass-lounge-orly-4",
@@ -266,7 +272,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s5"
     },
     {
       "lounge_key": "ory-primeclass-lounge-orly-4",
@@ -278,7 +284,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s5"
+      "source_key": "s6"
     },
     {
       "lounge_key": "ory-transavia-lounge-orly-2",
@@ -290,7 +296,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s6"
+      "source_key": "s7"
     }
   ],
   "notes": {

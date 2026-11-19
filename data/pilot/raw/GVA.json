@@ -9,6 +9,12 @@
       "note": "gva.ch – letto 17/11/2026"
     },
     {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
       "key": "s3",
       "type": "review",
       "url": "https://loungepair.com",
@@ -59,7 +65,7 @@
       "name": "Marhaba Lounge East Wing",
       "terminal_code": null,
       "operator": "dnata (Marhaba)",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Ala Est · zona C · airside · extra-Schengen — Verso il gate C54, ascensore o scale al 1° piano",
       "opening_hours_note": "Ven e dom 05:45-20:30 (aeroporto); PP 07:45-20:30",
@@ -78,7 +84,7 @@
       "name": "Crystal Lounge by Aspire",
       "terminal_code": null,
       "operator": "Swissport (Aspire)",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Ala Est · zona C · airside · extra-Schengen — Edificio principale ala Est, sopra i gate C53-C54",
       "opening_hours_note": "Lun, mar, gio 07:00-21:00; mer, ven, sab, dom 07:00-22:00 (aeroporto, Pack VIP); 07:00-18:00 (altra pagina aeroporto e PP)",
@@ -106,7 +112,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "gva-swissport-horizon-lounge",
@@ -176,7 +182,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "gva-marhaba-lounge",
@@ -246,7 +252,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "gva-marhaba-lounge-east-wing",
@@ -316,7 +322,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "gva-crystal-lounge-by-aspire",

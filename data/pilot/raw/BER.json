@@ -9,13 +9,19 @@
       "note": "prioritypass.com – letto 17/11/2026"
     },
     {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.americanexpress.com",
+      "note": "americanexpress.com – letto 17/11/2026"
+    },
+    {
       "key": "s3",
       "type": "airport_site",
       "url": "https://ber.berlin-airport.de",
       "note": "BER.Berlin-Airport.de – letto 17/11/2026"
     },
     {
-      "key": "s2",
+      "key": "s4",
       "type": "review",
       "url": "https://wandernundmehr.at",
       "note": "wandernundmehr.at (fonte secondaria) – letto 17/11/2026"
@@ -46,7 +52,7 @@
       "name": "BER Lounge Tempelhof",
       "terminal_code": null,
       "operator": "Flughafen Berlin Brandenburg (catering Feinkost Käfer)",
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "T1 · Main Pier · airside · Schengen con desk passaporti dedicato — Gate A20, livello E1",
       "opening_hours_note": "n.d.",
@@ -70,7 +76,7 @@
       "location_note": "T1 · airside · Schengen — Livello 1, vicino al gate B20 (fonte secondaria)",
       "opening_hours_note": "n.d.",
       "status": "active",
-      "source_key": "s2",
+      "source_key": "s4",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -135,7 +141,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "ber-ber-lounge-tegel",
@@ -212,18 +218,6 @@
       "valid_from": null,
       "valid_to": null,
       "source_key": "s3"
-    },
-    {
-      "lounge_key": "ber-lufthansa-business-lounge",
-      "program_id": "direct-BER",
-      "cost_eur": null,
-      "cost_note": "No",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s2"
     }
   ],
   "notes": {

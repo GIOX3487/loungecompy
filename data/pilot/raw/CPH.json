@@ -84,7 +84,7 @@
       "name": "Pearl Lounge (ex Eventyr)",
       "terminal_code": null,
       "operator": "Plaza Premium Group (Pearl)",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T3 · molo C · airside · extra-Schengen · dopo i passaporti — Molo C vicino al gate C26",
       "opening_hours_note": "07:30-20:00 (PP)",
@@ -193,7 +193,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s1"
     },
     {
       "lounge_key": "cph-carlsberg-aviator-lounge",

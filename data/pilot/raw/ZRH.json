@@ -10,6 +10,12 @@
     },
     {
       "key": "s2",
+      "type": "network",
+      "url": "https://airport.mastercard.com",
+      "note": "airport.mastercard.com – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
       "type": "airport_site",
       "url": "https://www.flughafen-zuerich.ch",
       "note": "flughafen-zuerich.ch – letto 17/11/2026"
@@ -59,12 +65,12 @@
       "name": "Aspire Lounge E (Midfield)",
       "terminal_code": null,
       "operator": "Swissport (Aspire)",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Dock E · 3° piano · airside · extra-Schengen · dopo i passaporti — Gate E52, 3° piano (ascensore/scale dal 2° piano partenze)",
       "opening_hours_note": "06:00-21:00",
       "status": "active",
-      "source_key": "s2",
+      "source_key": "s3",
       "amenities": {
         "food": "Piatti caldi e freddi, vini regionali",
         "bar": "n.d.",
@@ -97,7 +103,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "zrh-aspire-lounge-airside-center",
@@ -217,7 +223,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s1"
     },
     {
       "lounge_key": "zrh-aspire-lounge-e-midfield",
@@ -229,7 +235,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3"
     },
     {
       "lounge_key": "zrh-aspire-lounge-e-midfield",
@@ -243,7 +249,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3"
     },
     {
       "lounge_key": "zrh-aspire-lounge-e-midfield",
@@ -255,7 +261,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3"
     },
     {
       "lounge_key": "zrh-aspire-lounge-e-midfield",
@@ -267,7 +273,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3"
     }
   ],
   "notes": {

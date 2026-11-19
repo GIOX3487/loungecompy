@@ -7,6 +7,12 @@
       "type": "airport_site",
       "url": "https://serviciosvip.aena.es",
       "note": "serviciosvip.aena.es – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
     }
   ],
   "lounges": [
@@ -15,7 +21,7 @@
       "name": "Sala VIP Costa Blanca",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "Terminale unico · airside · Schengen ed extra-Schengen — Piano 1, zona d'imbarco (Aena); piano terra vicino ai gate C45-C46 (PP)",
       "opening_hours_note": "04:00-23:00",
@@ -43,7 +49,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "alc-sala-vip-costa-blanca",

@@ -9,19 +9,25 @@
       "note": "Priority Pass, lista DUS – letta 17/11/2026"
     },
     {
+      "key": "s2",
+      "type": "network",
+      "url": "https://airport.mastercard.com",
+      "note": "LoungeKey (airport.mastercard.com), lista DUS – letta 17/11/2026"
+    },
+    {
       "key": "s5",
       "type": "airport_site",
       "url": "https://www.dus.com",
       "note": "dus.com, pagina lounge – letta 17/11/2026"
     },
     {
-      "key": "s2",
+      "key": "s3",
       "type": "operator_site",
       "url": "https://www.lufthansa.com",
       "note": "lufthansa.com, directory lounge e regole di accesso – letta 17/11/2026"
     },
     {
-      "key": "s3",
+      "key": "s4",
       "type": "operator_site",
       "url": "https://www.emirates.com",
       "note": "Emirates, comunicato stampa 19/12/2023 – letto 17/11/2026"
@@ -33,11 +39,11 @@
       "name": "DUS Rhein Lounge",
       "terminal_code": null,
       "operator": null,
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "Molo B · dopo la sicurezza, in area Schengen (chi vola extra-Schengen entra e poi passa il controllo passaporti) — Molo B, subito dopo i controlli di sicurezza, a destra; due livelli",
       "opening_hours_note": "05:00–21:00 tutti i giorni (12/12/2026 chiude alle 19:30)",
-      "status": "temp_closed",
+      "status": "active",
       "source_key": "s1",
       "amenities": {
         "food": "Niente buffet classico: circa 20 piatti freschi su quattro linee (vegetariana, regionale, internazionale, a rotazione), menu digitale via QR; opzioni vegetariane e senza lattosio. Catering Klüh",
@@ -52,11 +58,11 @@
       "name": "DUS Sky Lounge",
       "terminal_code": null,
       "operator": null,
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Molo C · dopo sicurezza e controllo passaporti, oltre il duty free (area extra-Schengen) — Al centro del Molo C, dopo il duty free",
       "opening_hours_note": "05:00–21:00 tutti i giorni (12/12/2026 chiude alle 18:30)",
-      "status": "temp_closed",
+      "status": "active",
       "source_key": "s1",
       "amenities": {
         "food": "Piatti caldi e freddi",
@@ -75,8 +81,8 @@
       "side": "airside",
       "location_note": "Molo A · mezzanino, vicino al gate A50 — Mezzanino del Molo A, vicino al gate A50, con ascensore o scale",
       "opening_hours_note": "Lun–Ven e Dom 05:15–20:45 · Sab 05:15–20:00",
-      "status": "temp_closed",
-      "source_key": "s2",
+      "status": "active",
+      "source_key": "s3",
       "amenities": {
         "food": "Snack",
         "bar": "Bevande",
@@ -94,8 +100,8 @@
       "side": "airside",
       "location_note": "Molo A · mezzanino, vicino al gate A50 — Mezzanino del Molo A, vicino al gate A50, con ascensore o scale",
       "opening_hours_note": "Lun–Ven e Dom 05:15–20:45 · Sab 05:15–20:00",
-      "status": "temp_closed",
-      "source_key": "s2",
+      "status": "active",
+      "source_key": "s3",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -109,11 +115,11 @@
       "name": "Emirates Lounge",
       "terminal_code": null,
       "operator": null,
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Molo C · area extra-Schengen — Al centro del Molo C",
       "opening_hours_note": "12:25–15:25 e 18:15–21:15 tutti i giorni (circa 3 h prima dei voli Emirates per Dubai)",
-      "status": "temp_closed",
+      "status": "active",
       "source_key": "s5",
       "amenities": {
         "food": "Piatti caldi e freddi che cambiano ogni mese, molte opzioni vegane (catering DO & CO)",
@@ -151,7 +157,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "dus-dus-rhein-lounge",
@@ -208,7 +214,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "dus-dus-sky-lounge",
@@ -248,7 +254,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3"
     },
     {
       "lounge_key": "dus-lufthansa-business-lounge",
@@ -260,7 +266,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3"
     },
     {
       "lounge_key": "dus-lufthansa-senator-lounge",
@@ -272,19 +278,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
-    },
-    {
-      "lounge_key": "dus-lufthansa-senator-lounge",
-      "program_id": "direct-DUS",
-      "cost_eur": null,
-      "cost_note": "No",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3"
     },
     {
       "lounge_key": "dus-emirates-lounge",
@@ -308,7 +302,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s4"
     }
   ],
   "notes": {

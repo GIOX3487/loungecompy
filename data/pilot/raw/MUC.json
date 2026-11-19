@@ -10,12 +10,30 @@
     },
     {
       "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "network",
+      "url": "https://www.americanexpress.ch",
+      "note": "americanexpress.ch – letto 17/11/2026"
+    },
+    {
+      "key": "s4",
       "type": "airport_site",
       "url": "https://www.munich-airport.de",
       "note": "munich-airport.de – letto 17/11/2026"
     },
     {
-      "key": "s3",
+      "key": "s5",
+      "type": "network",
+      "url": "https://airport.mastercard.com",
+      "note": "airport.mastercard.com – letto 17/11/2026"
+    },
+    {
+      "key": "s6",
       "type": "review",
       "url": "https://lotusmileslounges.vietnamairlines.com",
       "note": "lotusmileslounges.vietnamairlines.com (rivenditore) – letto 17/11/2026"
@@ -27,7 +45,7 @@
       "name": "Airport Lounge World",
       "terminal_code": null,
       "operator": "Flughafen München GmbH",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T1 · Pier (gate A) · airside · extra-Schengen · dopo i passaporti — T1, nuovo molo (gate A), livello 04; due livelli",
       "opening_hours_note": "05:00-21:45 tutti i giorni (aeroporto)",
@@ -51,7 +69,7 @@
       "location_note": "T1 · modulo D · airside · Schengen — T1, modulo D, livello 05",
       "opening_hours_note": "05:30-20:00 dal 9/11/2026 (LoungeKey); prima 05:00-21:00",
       "status": "active",
-      "source_key": "s2",
+      "source_key": "s4",
       "amenities": {
         "food": "Buffet: cibo freddo e snack caldi leggeri (rivenditore)",
         "bar": "Alcolici standard",
@@ -70,7 +88,7 @@
       "location_note": "T1 · modulo D · airside · Schengen — Modulo D, livello 5, vicino al gate D12",
       "opening_hours_note": "05:30-20:15 (rivenditore)",
       "status": "active",
-      "source_key": "s3",
+      "source_key": "s6",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -93,7 +111,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "muc-airport-lounge-world",
@@ -137,7 +155,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s3"
     },
     {
       "lounge_key": "muc-airport-lounge-world",
@@ -194,7 +212,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s5"
     },
     {
       "lounge_key": "muc-airport-lounge-europe",
@@ -209,7 +227,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "muc-airport-lounge-europe",
@@ -223,7 +241,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "muc-airport-lounge-europe",
@@ -238,7 +256,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "muc-airport-lounge-europe",
@@ -252,7 +270,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",
@@ -264,7 +282,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s6"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",
@@ -276,7 +294,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s6"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",
@@ -288,7 +306,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s6"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",
@@ -300,7 +318,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s6"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",
@@ -312,7 +330,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s6"
     }
   ],
   "notes": {

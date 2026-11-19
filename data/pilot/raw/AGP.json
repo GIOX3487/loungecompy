@@ -7,6 +7,12 @@
       "type": "airport_site",
       "url": "https://serviciosvip.aena.es",
       "note": "serviciosvip.aena.es – letto 17/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 17/11/2026"
     }
   ],
   "lounges": [
@@ -15,7 +21,7 @@
       "name": "Sala VIP Costa del Sol (ex Sala VIP T3)",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "T3 · airside · Schengen ed extra-Schengen · prima dei passaporti — T3, zona d'imbarco, piano 2, vicino ai gate D (scale o ascensore); accessibile anche da T2",
       "opening_hours_note": "04:00-23:59 (Aena); PP 05:30-22:30",
@@ -62,7 +68,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "agp-sala-vip-costa-del-sol-ex-sala-vip-t3",

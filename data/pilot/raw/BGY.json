@@ -1,6 +1,6 @@
 {
   "airport": "BGY",
-  "fetched_on": "2026-11-17",
+  "fetched_on": "2026-11-13",
   "sources": [
     {
       "key": "s1",
@@ -52,6 +52,18 @@
     },
     {
       "key": "s9",
+      "type": "network",
+      "url": "https://airport.mastercard.com",
+      "note": "airport.mastercard.com – letto 17/11/2026"
+    },
+    {
+      "key": "s10",
+      "type": "network",
+      "url": "https://www.americanexpress.com",
+      "note": "americanexpress.com – letto 17/11/2026"
+    },
+    {
+      "key": "s11",
       "type": "airport_site",
       "url": "https://www.milanbergamoairport.it",
       "note": "milanbergamoairport.it – letto 17/11/2026"
@@ -138,29 +150,30 @@
     {
       "lounge_key": "bgy-landside-vip",
       "program_id": "dragonpass",
-      "cost_eur": 0,
-      "cost_note": "Lounge listed in DragonPass network (as 'VIP Lounge and Fast Track'); real cost depends on user's card/plan",
+      "cost_eur": null,
+      "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "bambini sotto i 2 anni gratis",
-        "fast track sicurezza e check-in privato inclusi",
-        "pasti caldi a pagamento"
+        "Massimo 3 ore"
       ],
-      "source_key": "s5"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s8"
     },
     {
       "lounge_key": "bgy-hellosky",
       "program_id": "dragonpass",
-      "cost_eur": 0,
-      "cost_note": "Lounge listed in DragonPass network (as 'HelloSky VIP Lounge'); real cost depends on user's card/plan",
+      "cost_eur": null,
+      "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "bambini sotto i 2 anni gratis",
-        "doccia a pagamento"
+        "Massimo 3 ore (PP, Amex)"
       ],
-      "source_key": "s4"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s8"
     },
     {
       "lounge_key": "bgy-hellosky",
@@ -189,7 +202,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s8"
+      "source_key": "s9"
     },
     {
       "lounge_key": "bgy-hellosky",
@@ -203,7 +216,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s8"
+      "source_key": "s10"
     },
     {
       "lounge_key": "bgy-hellosky",
@@ -222,7 +235,7 @@
     {
       "lounge_key": "bgy-hellosky",
       "program_id": "direct-BGY",
-      "cost_eur": 36,
+      "cost_eur": null,
       "cost_note": "≈ €36 per 3 h (rivenditore LoungePair); listino ufficiale non pubblicato. Inclusa nel servizio BGY TOP (adulto €155, dal secondo €115). Sotto i 2 anni gratis",
       "guests_allowed": null,
       "guest_cost_eur": null,
@@ -231,7 +244,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s9"
+      "source_key": "s11"
     },
     {
       "lounge_key": "bgy-landside-vip",
@@ -245,7 +258,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s8"
+      "source_key": "s9"
     },
     {
       "lounge_key": "bgy-landside-vip",
@@ -264,7 +277,7 @@
     {
       "lounge_key": "bgy-landside-vip",
       "program_id": "direct-BGY",
-      "cost_eur": 18,
+      "cost_eur": null,
       "cost_note": "≈ €18 online / €20 in aeroporto (dato in archivio, non riconfermato il 17/11/2026). Inclusa anche nel servizio BGY TOP (adulto 155 EUR, dal secondo 115 EUR)",
       "guests_allowed": null,
       "guest_cost_eur": null,
@@ -273,7 +286,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s9"
+      "source_key": "s11"
     }
   ],
   "new_programs": [

@@ -9,16 +9,28 @@
       "note": "prioritypass.com – letto 17/11/2026"
     },
     {
+      "key": "s3",
+      "type": "network",
+      "url": "https://airport.mastercard.com",
+      "note": "airport.mastercard.com – letto 17/11/2026"
+    },
+    {
       "key": "s2",
       "type": "airport_site",
       "url": "https://serviciosvip.aena.es",
       "note": "serviciosvip.aena.es – letto 17/11/2026"
     },
     {
-      "key": "s3",
+      "key": "s4",
       "type": "network",
       "url": "https://www.dragonpass.com",
       "note": "dragonpass.com – letto 17/11/2026"
+    },
+    {
+      "key": "s5",
+      "type": "network",
+      "url": "https://www.americanexpress.com",
+      "note": "americanexpress.com – letto 17/11/2026"
     }
   ],
   "lounges": [
@@ -27,7 +39,7 @@
       "name": "Sala VIP Llevant",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "Modulo A · airside · extra-Schengen · dopo i passaporti — Modulo A, 1° piano, di fronte ai gate A20-A21",
       "opening_hours_note": "05:00-00:00 in stagione; chiusa in inverno dal 4 novembre al 29 marzo (PP)",
@@ -46,7 +58,7 @@
       "name": "Sala VIP Valldemossa",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "Area imbarchi · airside · Schengen ed extra-Schengen (Aena) — Piano 4 partenze (Aena); area imbarchi davanti ai gate B (PP)",
       "opening_hours_note": "05:30-22:00 (Aena); PP 05:00-22:00",
@@ -65,7 +77,7 @@
       "name": "Sala VIP Mediterráneo",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "Modulo C · airside · Schengen ed extra-Schengen (Aena) — Modulo C, piano 0, imbarchi",
       "opening_hours_note": "05:30-22:00",
@@ -84,7 +96,7 @@
       "name": "Sala VIP Mestral",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "Modulo B · airside · Schengen ed extra-Schengen — Zona d'imbarco del modulo B, piano 0",
       "opening_hours_note": "05:30-22:00 (Aena); 05:00-00:00 (sito informativo non ufficiale)",
@@ -108,7 +120,7 @@
       "location_note": "Modulo D · airside — n.d.",
       "opening_hours_note": "n.d.",
       "status": "temp_closed",
-      "source_key": "s3",
+      "source_key": "s4",
       "amenities": {
         "food": "n.d.",
         "bar": "n.d.",
@@ -141,7 +153,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s3"
     },
     {
       "lounge_key": "pmi-sala-vip-llevant",
@@ -191,7 +203,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s1"
     },
     {
       "lounge_key": "pmi-sala-vip-valldemossa",
@@ -262,7 +274,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s1"
     },
     {
       "lounge_key": "pmi-sala-vip-mediterraneo",
@@ -348,7 +360,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "pmi-sala-vip-mestral",
@@ -402,7 +414,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s4"
     },
     {
       "lounge_key": "pmi-sala-vip-formentor",
@@ -414,7 +426,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s4"
     },
     {
       "lounge_key": "pmi-sala-vip-formentor",
@@ -426,7 +438,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s5"
     },
     {
       "lounge_key": "pmi-sala-vip-formentor",
@@ -438,7 +450,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s4"
     },
     {
       "lounge_key": "pmi-sala-vip-formentor",
@@ -450,7 +462,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s4"
     }
   ],
   "notes": {

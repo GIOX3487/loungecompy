@@ -40,7 +40,7 @@
       "name": "Sala VIP Joan Miró",
       "terminal_code": null,
       "operator": "Aena",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T1 · airside · extra-Schengen · dopo i passaporti — T1, piano 2, zona gate D ed E (scale davanti a Burger King)",
       "opening_hours_note": "05:00 fino all'ultimo volo (Aena); PP 06:00-21:00",
@@ -125,7 +125,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bcn-sala-vip-pau-casals",
@@ -210,7 +210,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bcn-sala-vip-joan-miro",
@@ -295,7 +295,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bcn-sala-vip-colomer",
@@ -365,7 +365,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bcn-sala-vip-canudas",

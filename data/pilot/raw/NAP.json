@@ -1,6 +1,6 @@
 {
   "airport": "NAP",
-  "fetched_on": "2026-11-15",
+  "fetched_on": "2026-11-13",
   "sources": [
     {
       "key": "s1",
@@ -79,7 +79,7 @@
       "side": "airside",
       "location_note": "Dopo i controlli di sicurezza (s1). Amex: 1st Floor, opposite Gate C17 (s4). LoungePair dice Schengen Departures area, opposite Gate C16 (s7, fonte terza, non confermata)",
       "opening_hours_note": "dalle 05.00 alle 21.00",
-      "status": "temp_closed",
+      "status": "active",
       "source_key": "s1",
       "amenities": {
         "food": "Buffet self-service che cambia nel corso della giornata: colazione intercontinentale, poi pranzo e cena. Primi, secondi, contorni, verdure, finger food, dolci, frutta",

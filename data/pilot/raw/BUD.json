@@ -9,19 +9,25 @@
       "note": "prioritypass.com – letto 17/11/2026"
     },
     {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.americanexpress.com",
+      "note": "americanexpress.com – letto 17/11/2026"
+    },
+    {
       "key": "s3",
       "type": "review",
       "url": "https://loungepair.com",
       "note": "loungepair.com (rivenditore) – letto 17/11/2026"
     },
     {
-      "key": "s2",
+      "key": "s4",
       "type": "airport_site",
       "url": "https://parkolo.bud.hu",
       "note": "parkolo.bud.hu – letto 17/11/2026"
     },
     {
-      "key": "s4",
+      "key": "s5",
       "type": "review",
       "url": "https://sleepinginairports.net",
       "note": "sleepinginairports.net (fonte secondaria) – letto 17/11/2026"
@@ -33,7 +39,7 @@
       "name": "SkyCourt Lounge",
       "terminal_code": null,
       "operator": "Da verificare",
-      "area": null,
+      "area": "mixed",
       "side": "airside",
       "location_note": "T2 SkyCourt · airside · Schengen ed extra-Schengen · prima dei passaporti — Tra T2A e T2B, livello ammezzato (Gallery, 1° piano) nell'area ristoro, dopo il duty free a destra",
       "opening_hours_note": "04:30-21:00 (PP)",
@@ -71,12 +77,12 @@
       "name": "Plaza Premium Lounge (non-Schengen)",
       "terminal_code": null,
       "operator": "Plaza Premium Group",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T2B · airside · extra-Schengen · dopo i passaporti — T2B, piano ammezzato",
       "opening_hours_note": "05:30-22:00 (sito parcheggi/servizi aeroporto); bar 07:00-22:00",
       "status": "active",
-      "source_key": "s2",
+      "source_key": "s4",
       "amenities": {
         "food": "Cucina ungherese tradizionale (rivenditore)",
         "bar": "Alcolici standard (PP); bar dalle 07:00",
@@ -90,7 +96,7 @@
       "name": "Platinum Lounge (non-Schengen)",
       "terminal_code": null,
       "operator": "Çelebi Platinum Services",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T2B · airside · extra-Schengen · dopo i passaporti — T2B, scale o ascensore accanto al gate B7, piano ammezzato",
       "opening_hours_note": "05:00-22:00 (PP)",
@@ -162,7 +168,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bud-skycourt-lounge",
@@ -248,7 +254,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bud-platinum-lounge-schengen",
@@ -291,7 +297,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s1"
     },
     {
       "lounge_key": "bud-plaza-premium-lounge-non-schengen",
@@ -305,7 +311,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "bud-plaza-premium-lounge-non-schengen",
@@ -320,7 +326,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "bud-plaza-premium-lounge-non-schengen",
@@ -348,7 +354,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "bud-plaza-premium-lounge-non-schengen",
@@ -362,7 +368,7 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s4"
     },
     {
       "lounge_key": "bud-platinum-lounge-non-schengen",
@@ -412,7 +418,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s2"
     },
     {
       "lounge_key": "bud-platinum-lounge-non-schengen",
@@ -438,7 +444,7 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s5"
     }
   ],
   "notes": {

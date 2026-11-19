@@ -27,7 +27,7 @@
       "name": "Erste Premier Lounge T1 (ex Mastercard Lounge)",
       "terminal_code": null,
       "operator": "Letiště Praha",
-      "area": null,
+      "area": "non_schengen",
       "side": "airside",
       "location_note": "T1 · livello 1 · airside · extra-Schengen · dopo i passaporti — T1, dopo i passaporti, scala mobile a sinistra al livello 1",
       "opening_hours_note": "05:30-22:00",
