@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import * as Location from 'expo-location';
 import { useTranslation } from 'react-i18next';
@@ -56,8 +56,24 @@ export function CheckinSheet({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const clearCloseTimer = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = undefined;
+  };
+
+  // Ogni chiusura azzera messaggio e scelta (alla riapertura niente residui) e annulla il timer.
+  const close = () => {
+    clearCloseTimer();
+    setMessage(null);
+    setLevel('normal');
+    onClose();
+  };
+  useEffect(() => clearCloseTimer, []);
+
   const confirm = async () => {
     if (busy) return;
+    clearCloseTimer();
     setBusy(true);
     setMessage(null);
     try {
@@ -78,11 +94,11 @@ export function CheckinSheet({
       const text = t(checkinMessageKey(result), { km: !result.ok && result.reason === 'far' && result.km !== null ? Math.round(result.km) : undefined });
       if (result.ok) {
         onDone();
-        if (result.verified) onClose();
+        if (result.verified) close();
         else {
           // admin senza posizione verificata: lascia leggere la nota un attimo prima di chiudere
           setMessage(text);
-          setTimeout(onClose, 2200);
+          closeTimer.current = setTimeout(close, 2200);
         }
       } else {
         setMessage(text);
@@ -93,7 +109,7 @@ export function CheckinSheet({
   };
 
   return (
-    <Sheet visible={visible} onClose={onClose}>
+    <Sheet visible={visible} onClose={close}>
       <Text variant="title" accessibilityRole="header">
         {t('checkin.title')}
       </Text>
