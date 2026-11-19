@@ -32,10 +32,10 @@ test('validateNickname: valido', () => {
 
 test('validateComment', () => {
   assert.equal(validateComment('   '), 'empty');
-  assert.equal(validateComment('x'.repeat(501)), 'tooLong');
-  assert.equal(validateComment('x'.repeat(500)), null);
-  assert.equal(validateComment('😀'.repeat(500)), null);
-  assert.equal(validateComment('😀'.repeat(501)), 'tooLong');
+  assert.equal(validateComment('x'.repeat(281)), 'tooLong');
+  assert.equal(validateComment('x'.repeat(280)), null);
+  assert.equal(validateComment('😀'.repeat(280)), null);
+  assert.equal(validateComment('😀'.repeat(281)), 'tooLong');
 });
 
 test('isRating', () => {

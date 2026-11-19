@@ -1,26 +1,27 @@
 import { supabase, communityAvailable } from '@/lib/supabase';
-import { validateComment, type Rating } from '@/domain/community';
-import { mapComment, mapStats, type CommentRow, type StatsRow } from '@/domain/communityMap';
-import type { CommunityComment, RatingStats } from '@/domain/communityTypes';
+import { isRating, validateComment, type Rating } from '@/domain/community';
+import { mapDataError } from '@/domain/communityErrors';
+import { communityLoungeId } from '@/domain/communityIds';
+import { mapCheckin, mapRating, mapStats, type RatingRow, type StatsRow } from '@/domain/communityMap';
+import type { CheckinResult, CommunityRating, Occupancy, RatingStats } from '@/domain/communityTypes';
 
 const PAGE_SIZE = 20;
+const MAX_REPORT_REASON = 500;
 
 function client() {
   if (!communityAvailable || !supabase) throw new Error('community-unavailable');
   return supabase;
 }
 
-/** Errori di rete (fetch fallita) → 'network'; gli altri → 'generic'. */
-function isNetworkError(e: unknown): boolean {
-  const msg = e instanceof Error ? e.message : typeof e === 'object' && e && 'message' in e ? String((e as { message: unknown }).message) : '';
-  return /network request failed|failed to fetch|fetch failed|load failed/i.test(msg);
+/** Id del database per una lounge dell'app; senza corrispondenza non si fa nessuna chiamata. */
+function dbId(localKey: string): string {
+  const id = communityLoungeId(localKey);
+  if (!id) throw new Error('lounge-unavailable');
+  return id;
 }
 
-const OWN_CODES = ['network', 'generic', 'empty', 'tooLong', 'alreadyReported'];
-
 function fail(error: unknown): never {
-  if (error instanceof Error && OWN_CODES.includes(error.message)) throw error;
-  throw new Error(isNetworkError(error) ? 'network' : 'generic');
+  throw new Error(mapDataError(error));
 }
 
 async function myUserId(): Promise<string | null> {
@@ -28,139 +29,165 @@ async function myUserId(): Promise<string | null> {
   return data.session?.user.id ?? null;
 }
 
-async function requireUserId(): Promise<string> {
-  const id = await myUserId();
-  if (!id) throw new Error('generic');
-  return id;
-}
+const RATING_COLUMNS = 'user_id,lounge_id,stars,comment,hidden,created_at,profiles(display_name)';
 
-export async function getRatingStats(loungeKey: string): Promise<RatingStats> {
+/** Statistiche di tutte le lounge di un aeroporto con una sola chiamata; chiavi = id dell'app. */
+export async function getAirportStats(
+  airportIata: string,
+  localKeys: string[],
+): Promise<Map<string, RatingStats>> {
   const sb = client();
-  try {
-    const { data, error } = await sb
-      .from('lounge_rating_stats')
-      .select('lounge_key,avg_rating,rating_count')
-      .eq('lounge_key', loungeKey)
-      .maybeSingle();
-    if (error) fail(error);
-    return mapStats(data as StatsRow | null, loungeKey);
-  } catch (e) {
-    return fail(e);
+  const wanted = new Map<string, string>(); // id database → id app
+  for (const key of localKeys) {
+    const id = communityLoungeId(key);
+    if (id) wanted.set(id, key);
   }
-}
-
-export async function getRatingStatsMany(loungeKeys: string[]): Promise<Map<string, RatingStats>> {
-  const sb = client();
   const result = new Map<string, RatingStats>();
-  if (loungeKeys.length === 0) return result;
   try {
-    const { data, error } = await sb
-      .from('lounge_rating_stats')
-      .select('lounge_key,avg_rating,rating_count')
-      .in('lounge_key', loungeKeys);
+    const { data, error } = await sb.rpc('lounge_stats', { p_airport: airportIata });
     if (error) fail(error);
-    const byKey = new Map((data as StatsRow[]).map((r) => [r.lounge_key, r]));
-    for (const key of loungeKeys) result.set(key, mapStats(byKey.get(key) ?? null, key));
+    for (const row of (data ?? []) as StatsRow[]) {
+      const localKey = wanted.get(row.lounge_id);
+      if (localKey) result.set(localKey, mapStats(row));
+    }
     return result;
   } catch (e) {
     return fail(e);
   }
 }
 
-/** Commenti di una lounge, più recenti prima, 20 per pagina (page parte da 0). */
-export async function getComments(loungeKey: string, page: number): Promise<CommunityComment[]> {
+/** Voti con commento non vuoto e non nascosti, più recenti prima, 20 per pagina (page parte da 0). */
+export async function getRatings(localKey: string, page: number): Promise<CommunityRating[]> {
   const sb = client();
+  const id = dbId(localKey);
   try {
     const me = await myUserId();
     const from = page * PAGE_SIZE;
     const { data, error } = await sb
-      .from('lounge_comments')
-      .select('id,lounge_key,body,created_at,hidden,user_id,comment_author_nickname')
-      .eq('lounge_key', loungeKey)
+      .from('ratings')
+      .select(RATING_COLUMNS)
+      .eq('lounge_id', id)
+      .eq('hidden', false)
+      .not('comment', 'is', null)
+      .neq('comment', '')
       .order('created_at', { ascending: false })
+      .order('user_id', { ascending: false })
       .range(from, from + PAGE_SIZE - 1);
     if (error) fail(error);
-    return (data as CommentRow[]).map((r) => mapComment(r, me));
+    return ((data ?? []) as unknown as RatingRow[]).map((r) => mapRating(r, me));
   } catch (e) {
     return fail(e);
   }
 }
 
-/** Il voto dell'utente corrente (la policy lascia leggere solo il proprio). */
-export async function getMyRating(loungeKey: string): Promise<Rating | null> {
+/** Il voto dell'utente corrente (anche se nascosto: l'autore lo vede). */
+export async function getMyRating(localKey: string): Promise<CommunityRating | null> {
   const sb = client();
+  const id = dbId(localKey);
   try {
     const me = await myUserId();
     if (!me) return null;
     const { data, error } = await sb
-      .from('lounge_ratings')
-      .select('rating')
-      .eq('lounge_key', loungeKey)
+      .from('ratings')
+      .select(RATING_COLUMNS)
       .eq('user_id', me)
+      .eq('lounge_id', id)
       .maybeSingle();
     if (error) fail(error);
-    return data ? (data.rating as Rating) : null;
+    return data ? mapRating(data as unknown as RatingRow, me) : null;
   } catch (e) {
     return fail(e);
   }
 }
 
-export async function setRating(loungeKey: string, rating: Rating): Promise<void> {
+/** Salva (upsert) il proprio voto. Lancia 'empty' | 'tooLong' (senza rete) o 'needCheckin' (RLS 42501). */
+export async function saveRating(localKey: string, stars: Rating, comment: string | null): Promise<void> {
   const sb = client();
-  try {
-    const userId = await requireUserId();
-    const { error } = await sb
-      .from('lounge_ratings')
-      .upsert({ lounge_key: loungeKey, user_id: userId, rating }, { onConflict: 'lounge_key,user_id' });
-    if (error) fail(error);
-  } catch (e) {
-    fail(e);
+  const id = dbId(localKey);
+  if (!isRating(stars)) throw new Error('generic');
+  const trimmed = comment?.trim() ?? '';
+  if (trimmed.length > 0) {
+    const invalid = validateComment(trimmed);
+    if (invalid) throw new Error(invalid);
   }
-}
-
-/** Pubblica o modifica il proprio commento. Lancia Error('empty' | 'tooLong') senza toccare la rete. */
-export async function saveComment(loungeKey: string, body: string): Promise<void> {
-  const sb = client();
-  const invalid = validateComment(body);
-  if (invalid) throw new Error(invalid);
-  try {
-    const userId = await requireUserId();
-    const { error } = await sb
-      .from('lounge_comments')
-      .upsert({ lounge_key: loungeKey, user_id: userId, body: body.trim() }, { onConflict: 'lounge_key,user_id' });
-    if (error) fail(error);
-  } catch (e) {
-    fail(e);
-  }
-}
-
-/** Cancella voto e commento propri di una lounge. */
-export async function deleteMyReview(loungeKey: string): Promise<void> {
-  const sb = client();
-  try {
-    const userId = await requireUserId();
-    const comment = await sb.from('lounge_comments').delete().eq('lounge_key', loungeKey).eq('user_id', userId);
-    if (comment.error) fail(comment.error);
-    const rating = await sb.from('lounge_ratings').delete().eq('lounge_key', loungeKey).eq('user_id', userId);
-    if (rating.error) fail(rating.error);
-  } catch (e) {
-    fail(e);
-  }
-}
-
-/** Segnala un commento (senza chiedere la riga indietro: la lettura non è permessa). */
-export async function reportComment(commentId: string, reason?: string): Promise<void> {
-  const sb = client();
   try {
     const { error } = await sb
-      .from('review_reports')
-      .insert({ comment_id: commentId, reason: reason?.trim() ? reason.trim() : null });
+      .from('ratings')
+      .upsert(
+        { lounge_id: id, stars, comment: trimmed.length > 0 ? trimmed : null },
+        { onConflict: 'user_id,lounge_id' },
+      );
     if (error) {
-      // 23505 = già segnalato; 42501 = commento nascosto/non segnalabile (RLS)
-      if (error.code === '23505' || error.code === '42501') throw new Error('alreadyReported');
+      if (error.code === '42501') throw new Error('needCheckin');
       fail(error);
     }
   } catch (e) {
     fail(e);
+  }
+}
+
+export async function deleteMyRating(localKey: string): Promise<void> {
+  const sb = client();
+  const id = dbId(localKey);
+  try {
+    const me = await myUserId();
+    if (!me) throw new Error('generic');
+    const { error } = await sb.from('ratings').delete().eq('lounge_id', id).eq('user_id', me);
+    if (error) fail(error);
+  } catch (e) {
+    fail(e);
+  }
+}
+
+/** Segnala un voto altrui (senza chiedere la riga indietro: la lettura di `reports` non è permessa). */
+export async function reportRating(localKey: string, ratedUserId: string, reason?: string): Promise<void> {
+  const sb = client();
+  const id = dbId(localKey);
+  const trimmed = reason?.trim() ?? '';
+  if (Array.from(trimmed).length > MAX_REPORT_REASON) throw new Error('tooLong');
+  try {
+    const { error } = await sb.from('reports').insert({
+      target_type: 'rating',
+      target_ref: `${ratedUserId}|${id}`,
+      reason: trimmed.length > 0 ? trimmed : null,
+    });
+    if (error) fail(error);
+  } catch (e) {
+    fail(e);
+  }
+}
+
+/** Check-in «sono in lounge». Le coordinate vanno solo alla funzione del database e non si registrano. */
+export async function checkin(
+  localKey: string,
+  occupancy: Occupancy,
+  coords: { lat: number; lon: number } | null,
+): Promise<CheckinResult> {
+  const sb = client();
+  const id = dbId(localKey);
+  try {
+    const { data, error } = await sb.rpc('do_checkin', {
+      p_lounge_id: id,
+      p_occupancy: occupancy,
+      p_lat: coords?.lat ?? null,
+      p_lon: coords?.lon ?? null,
+    });
+    if (error) fail(error);
+    return mapCheckin(data);
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** Quanti check-in ho fatto in questa lounge (serve per sapere se posso votare). */
+export async function myCheckinCount(localKey: string): Promise<number> {
+  const sb = client();
+  const id = dbId(localKey);
+  try {
+    const { data, error } = await sb.rpc('my_checkins', { p_lounge: id });
+    if (error) fail(error);
+    return Number(data ?? 0);
+  } catch (e) {
+    return fail(e);
   }
 }

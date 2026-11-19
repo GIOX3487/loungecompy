@@ -1,6 +1,6 @@
 export type Rating = 1 | 2 | 3 | 4 | 5;
 
-export const MAX_COMMENT = 500;
+export const MAX_COMMENT = 280;
 
 export const RESERVED_NICKNAMES: readonly string[] = [
   'admin',
@@ -13,8 +13,6 @@ export const RESERVED_NICKNAMES: readonly string[] = [
   'staff',
   'lounge',
 ];
-
-export const LOUNGE_KEY_RE = /^[a-z0-9-]{3,60}$/;
 
 const NICKNAME_CHARS_RE = /^[A-Za-z0-9_.-]+$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
