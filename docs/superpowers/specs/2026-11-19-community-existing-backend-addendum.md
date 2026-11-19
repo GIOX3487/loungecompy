@@ -1,0 +1,55 @@
+# Community sul backend esistente — addendum al design (2026-11-19)
+
+Stato: **bozza da approvare**. Sostituisce le parti del design `2026-11-19-community-login-ratings-design.md` che riguardano le tabelle e le regole del database. Il resto (account email+password con conferma email, voto con gli aerei, commenti, 6 lingue, nessun dato inventato, wallet sempre locale) resta valido.
+
+## Perché cambia
+
+Il progetto Supabase LoungeCompy (identificativo `yavlmzltdosimuzfksak`) **ha già un backend di community** costruito a mano: voti con commento, check-in, foto, segnalazioni, preferiti, amministratori. Giovanni ha scelto di **usare quello** invece di creare tabelle nostre. La migrazione `supabase/migrations/20261119000000_community.sql` e il design delle tabelle `member_profiles`/`lounge_ratings`/`lounge_comments`/`review_reports` **non si applicano più** e verranno eliminati.
+
+## Contratto del backend (letto dal database in sola lettura)
+
+**Tabelle** (schema `public`; l'id lounge del database è un testo tipo `fco-5`, `ams-1`):
+- `profiles(id → auth.users, display_name ≤ 40, avatar_url, role 'user'|'admin', created_at)`. Un trigger su `auth.users` (`on_auth_user_created` → `handle_new_user`) la riempie alla registrazione: `display_name = full_name` dai metadati, altrimenti la parte prima della `@` dell'email; `role = 'admin'` se l'email è in `admin_invites`.
+- `ratings(user_id, lounge_id → lounges.id, stars 1–5, comment ≤ 280, hidden, created_at, updated_at)`, chiave primaria `(user_id, lounge_id)`: un voto e un commento per persona per lounge. `user_id` ha anche una chiave verso `profiles`, quindi si può incorporare `profiles(display_name)`.
+- `checkins(id, user_id, lounge_id, occupancy 'empty'|'normal'|'full', queue_minutes 0–180, geo_verified, created_at)`.
+- `reports(id, user_id, target_type 'rating'|'photo'|'lounge_data', target_ref, reason ≤ 500, status 'open'|'resolved'|'dismissed', …)`; per un voto `target_ref = '<user_id>|<lounge_id>'`.
+- `photos`, `favorites`, `user_wallet`, `events`, `flights`, `push_subscriptions`, `admin_invites`, `admin_log`: **fuori da questo lavoro**. In particolare `user_wallet` esiste ma **non va usato**: il wallet resta solo sul dispositivo.
+
+**Regole di sicurezza (RLS)**
+- `ratings`: lettura di tutti i voti non nascosti (più i propri, e tutti per gli admin) — quindi `user_id` è pubblico; **insert solo se esiste un check-in dello stesso utente su quella lounge**; update/delete solo propri (l'update richiede `hidden = false`); gli admin possono nascondere.
+- `checkins`: si leggono solo i propri (e gli admin tutti); si scrive **solo tramite la funzione** `do_checkin`.
+- `reports`: insert con `user_id = auth.uid()`; solo gli admin leggono e chiudono.
+- `profiles`: lettura pubblica di tutte le righe (anche del ruolo); aggiorna solo il proprio.
+
+**Funzioni (RPC)**
+- `do_checkin(p_lounge_id text, p_occupancy text, p_lat double, p_lon double) → jsonb`: richiede utente collegato; `occupancy` ∈ empty/normal/full; la posizione deve essere **entro 6 km** dall'aeroporto della lounge (gli admin ovunque); un solo check-in per utente e lounge ogni **2 ore**. Risposte: `{ok:true, verified, km}`, `{ok:false, km, ap}` (troppo lontano), `{ok:false, dup:true}`. La posizione non viene salvata (si salva solo `geo_verified`).
+- `my_checkins(p_lounge text) → bigint`: quanti check-in ho fatto lì (serve per sapere se posso votare).
+- `lounge_stats(p_airport text default null) → (lounge_id, visits_30d, visits_total, favorites, avg_stars, n_ratings)`: medie e conteggi, esclusi i voti nascosti.
+
+**Corrispondenza degli id.** Le lounge dell'app hanno id come `fco-primeclass`; quelle del database `fco-5`. Si abbinano per aeroporto + nome: **123 su 123 abbinate senza ambiguità**; **16 lounge dell'app non esistono nel database** (Lufthansa di Francoforte e Malpensa): per loro la community non è disponibile.
+
+## Comportamento del prodotto (cambia rispetto al design)
+
+1. **Per votare serve il check-in** («sono in lounge», regola del backend): si fa dalla scheda lounge, con la posizione al tocco, scegliendo l'affollamento (vuota / normale / piena). Questo sostituisce il vecchio bottone di affollamento locale, che non inviava nulla.
+2. Voto 1–5 con gli aerei e commento **facoltativo di massimo 280 caratteri** (non 500), uno per persona per lounge, modificabile e cancellabile dall'autore.
+3. **Moderazione**: «Segnala» crea una riga in `reports`; la moderazione la fanno gli admin dal backend. **Non c'è nascondimento automatico** a 3 segnalazioni (era una nostra idea; il backend non lo ha). Un voto nascosto dall'admin lo vede ancora l'autore, con l'etichetta «in revisione».
+4. **Nome pubblico** = `profiles.display_name` (≤ 40, non univoco). Alla registrazione l'app lo imposta con i metadati `full_name`; regole locali: 3–20 caratteri `[A-Za-z0-9_.-]`. Non esiste il controllo «nickname già preso».
+5. **Voti e commenti sono pubblici, con il nome visibile**: la registrazione lo dice chiaramente.
+6. **Posizione**: usata solo al momento del check-in per verificare che si è in aeroporto; l'informativa lo dice. Mai al server in altri momenti.
+7. Le medie nell'elenco aeroporto vengono da `lounge_stats(airport)` con **una sola chiamata** per aeroporto.
+8. Per le lounge senza controparte nel database la sezione community mostra «Non ancora disponibile per questa lounge».
+
+## Non-obiettivi (invariati, più)
+
+Foto (c'è già la tabella `photos`, con regole: dopo un check-in, massimo 10 al giorno, approvazione admin: sarà il passo successivo), preferiti, sincronizzazione del wallet, eventi, voli, notifiche, chat e incontri, login Google/Apple, recupero password resta una fase eliminabile.
+
+## Rilievi di sicurezza sul backend esistente (da riferire al proprietario, non modificati da noi)
+
+- `profiles` è leggibile da chiunque abbia la chiave pubblica, **ruolo incluso**: si vedono i nomi degli admin.
+- Per chi non passa `full_name`, `display_name` diventa la parte prima della `@` dell'email, quindi **pubblica un pezzo dell'email**: l'app passa sempre `full_name`.
+- Le righe di `ratings` mostrano `user_id`: con i nomi pubblici si può ricostruire chi ha votato cosa e quando.
+- Il check-in si fida delle coordinate inviate dal telefono: chi falsifica la posizione può votare senza essere in aeroporto (rischio accettato dal backend).
+
+## Cosa cambia nel piano
+
+Sono già fatti e restano: Task 1 (regole, da adattare: commento 280), Task 2 (link ed errori), Task 4 (client e directory locale, **dati da riscrivere**), Task 5 (account, **da adattare**). Si elimina il Task 3. Nuovi task nel piano `2026-11-19-community-existing-backend.md`.
