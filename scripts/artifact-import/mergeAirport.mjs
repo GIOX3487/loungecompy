@@ -13,14 +13,44 @@ function normalizeName(name) {
     .trim();
 }
 
-// Trova l'indice della lounge esistente che combacia con newLounge per nome o alias (confronto
-// in entrambe le direzioni: nome-esistente↔nome-nuovo, nome-esistente↔alias-nuovo). -1 se nessuna.
+// Vero se `shorter` è un prefisso di `longer` che finisce su un confine di parola (il carattere
+// successivo è uno spazio, oppure `shorter` e `longer` sono identici). Usata dal matching
+// secondario sotto: regola validata contro l'intero dataset reale (vedi findMatchIndex).
+function isWordBoundaryPrefix(shorter, longer) {
+  if (shorter.length === 0) return false;
+  return (
+    shorter === longer.slice(0, shorter.length) &&
+    (longer.length === shorter.length || longer[shorter.length] === ' ')
+  );
+}
+
+// Trova l'indice della lounge esistente che combacia con newLounge.
+//
+// 1) Match primario: nome o alias normalizzato identico (in entrambe le direzioni:
+//    nome-esistente↔nome-nuovo, nome-esistente↔alias-nuovo).
+// 2) Solo se (1) non trova nulla, match secondario: il nome normalizzato esistente è un
+//    prefisso-a-confine-di-parola del nome normalizzato nuovo, o viceversa (es. "Emirates
+//    Lounge" ~ "Emirates Lounge (T3)", "Plaza Premium First" ~ "Plaza Premium First Rome").
+//    Copre i casi in cui un nome reale è l'altro più un suffisso tipo terminal/città tra
+//    parentesi o in coda, che normalizeName da solo non collassa (le parentesi diventano uno
+//    spazio, non vengono rimosse). Non confronta con gli alias: la regola è stata validata (zero
+//    falsi positivi, zero ambiguità) solo sul confronto nome↔nome contro l'intero dataset reale.
+// -1 se nessuna delle due trova un match.
 function findMatchIndex(lounges, newLounge) {
   const newNameNorm = normalizeName(newLounge.name);
   const aliasNorms = (newLounge.aliases ?? []).map(normalizeName);
-  return lounges.findIndex((existingLounge) => {
+
+  const exactIdx = lounges.findIndex((existingLounge) => {
     const existingNorm = normalizeName(existingLounge.name);
     return existingNorm === newNameNorm || aliasNorms.includes(existingNorm);
+  });
+  if (exactIdx !== -1) return exactIdx;
+
+  return lounges.findIndex((existingLounge) => {
+    const existingNorm = normalizeName(existingLounge.name);
+    return (
+      isWordBoundaryPrefix(existingNorm, newNameNorm) || isWordBoundaryPrefix(newNameNorm, existingNorm)
+    );
   });
 }
 
@@ -136,15 +166,17 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
     }
   }
 
+  // Si parte da existing (se c'è) così qualsiasi chiave top-level non conosciuta da questo modulo
+  // (es. "effort", presente in ogni file reale ma fuori dallo schema RawPilot) attraversa il
+  // merge intatta, anche in un merge no-op; poi si sovrascrivono solo i campi che calcoliamo
+  // davvero qui.
   return {
+    ...(existing ?? {}),
     airport: iata,
     fetched_on: fetchedOn,
     sources,
-    ...(base.terminals ? { terminals: base.terminals } : {}),
     lounges,
     access_rules: accessRules,
-    ...(base.new_programs ? { new_programs: base.new_programs } : {}),
-    ...(base.links ? { links: base.links } : {}),
     notes,
   };
 }

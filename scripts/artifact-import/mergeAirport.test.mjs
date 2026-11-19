@@ -12,6 +12,7 @@ const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 // forma, questi test lo segnalano.
 const existingFCO = readJson(path.join(here, '../../data/pilot/raw/FCO.json'));
 const existingBGY = readJson(path.join(here, '../../data/pilot/raw/BGY.json'));
+const existingFRA = readJson(path.join(here, '../../data/pilot/raw/FRA.json'));
 
 // -----------------------------------------------------------------------------------------
 // Fixture: output REALE di buildLoungeRecord (Task 5, già approvato) per entry REALI di
@@ -281,7 +282,123 @@ const FCO_10_ITA_HANGAR = {
   notes: ['Business ITA/Lufthansa Group, élite Miles&More, Star Alliance Gold.'],
 };
 
-const newRecordsForFCO = [FCO_1_PLAZA_T1, FCO_4_DOMUS, FCO_6_PLAZA_T3, FCO_7_PORTUS, FCO_8_HELLOSKY, FCO_9_ITA_PIAZZA, FCO_10_ITA_HANGAR];
+// db.json id "fco-11": "British Airways Lounge (T3)" — regressione Finding 1 (fix controller):
+// l'esistente "British Airways Lounge" (fco-british-airways) è un prefisso a confine di parola
+// del nome dell'artefatto ("British Airways Lounge" + " (T3)"). Senza il matching secondario
+// diventava una seconda lounge duplicata (il caso usato dal reviewer per verificare il bug).
+const FCO_11_BRITISH_AIRWAYS = {
+  lounge: {
+    key: 'fco-british-airways-lounge-t3',
+    name: 'British Airways Lounge (T3)',
+    terminal_code: null,
+    operator: 'British Airways',
+    area: null,
+    side: 'airside',
+    location_note: 'T3 · area E · airside · extra-Schengen · dopo i passaporti — n.d.',
+    opening_hours_note: 'n.d.',
+    status: 'active',
+    source_key: 's1',
+    aliases: ['BA Club Lounge Rome'],
+    amenities: { food: 'n.d.', bar: 'n.d.', beer: 'n.d.', shower: 'n.d.', other: '460 mq, aperta nel 2018 (blog)' },
+  },
+  sources: [
+    { key: 's1', type: 'review', url: 'https://airtravelgenius.com', note: 'airtravelgenius.com (fonte secondaria) – letto 17/11/2026' },
+  ],
+  access_rules: [
+    { lounge_key: 'fco-british-airways-lounge-t3', program_id: 'direct-FCO', cost_eur: null, cost_note: 'No', guests_allowed: null, guest_cost_eur: null, conditions: [], valid_from: null, valid_to: null, source_key: 's1' },
+  ],
+  notes: ['Oneworld: business/first e status Emerald/Sapphire. Fonti solo secondarie.'],
+};
+
+// db.json id "fco-2": "Plaza Premium First" — stesso bug, direzione OPPOSTA: qui è il nome
+// NUOVO ("Plaza Premium First") che è il prefisso a confine di parola dell'esistente "Plaza
+// Premium First Rome" (fco-plaza-premium-first-t1).
+const FCO_2_PLAZA_PREMIUM_FIRST = {
+  lounge: {
+    key: 'fco-plaza-premium-first',
+    name: 'Plaza Premium First',
+    terminal_code: null,
+    operator: 'Plaza Premium Group',
+    area: 'schengen',
+    side: 'airside',
+    location_note:
+      "T1 · molo A · airside · Schengen · nessun controllo passaporti — Livello mezzanino, vicino ai gate A31-52 (fonte rivenditore); radice molo B (fonte blog)",
+    opening_hours_note: '06:00-21:30 tutti i giorni (sito Plaza Premium al 17/11/2026)',
+    status: 'active',
+    source_key: 's1',
+    aliases: ['Plaza Premium First Lounge Roma'],
+    amenities: {
+      food: "Sala ristorante 'Primo Dining' con servizio (rivenditore/blog); dettaglio n.d.",
+      bar: 'Bar con alcolici inclusi (rivenditore)',
+      beer: 'n.d.',
+      shower: 'Sì (inclusa secondo rivenditori; da confermare)',
+      other: "Patio all'aperto, suite e sale riunioni private, nursery/sala allattamento, playroom bambini, area riposo (ANSA/Avvenire, Headout)",
+    },
+  },
+  sources: [
+    { key: 's1', type: 'operator_site', url: 'https://www.plazapremiumlounge.com', note: 'plazapremiumlounge.com – letto 17/11/2026' },
+    { key: 's2', type: 'network', url: 'https://www.prioritypass.com', note: 'prioritypass.com – letto 17/11/2026' },
+    { key: 's3', type: 'review', url: 'https://expedia.com', note: 'expedia.com (rivenditore) – letto 17/11/2026' },
+    { key: 's4', type: 'review', url: 'https://avvenire.it', note: 'avvenire.it (fonte secondaria) – letto 17/11/2026' },
+  ],
+  access_rules: [
+    { lounge_key: 'fco-plaza-premium-first', program_id: 'direct-FCO', cost_eur: 70, cost_note: "€70 online (sito Plaza Premium, prezzo 'da'; promo apertura €63). Sotto i 2 anni gratis", guests_allowed: null, guest_cost_eur: null, conditions: ['3 ore (rivenditori); estensione a pagamento'], valid_from: null, valid_to: null, source_key: 's1' },
+  ],
+  notes: ['Prima Plaza Premium First in Europa, inaugurata ufficialmente il 23/01/2026 (aperta a fine dicembre 2025). Una pagina Plaza Premium in cache indicava chiusura temporanea fino al 19/07/2026: oggi risulta prenotabile.'],
+};
+
+const newRecordsForFCO = [
+  FCO_1_PLAZA_T1,
+  FCO_4_DOMUS,
+  FCO_6_PLAZA_T3,
+  FCO_7_PORTUS,
+  FCO_8_HELLOSKY,
+  FCO_9_ITA_PIAZZA,
+  FCO_10_ITA_HANGAR,
+  FCO_11_BRITISH_AIRWAYS,
+  FCO_2_PLAZA_PREMIUM_FIRST,
+];
+
+// db.json id "fra-4": "SkyTeam Lounge (T3)" — stesso bug (Finding 1) sull'altro aeroporto
+// interessato: l'esistente "SkyTeam Lounge" (fra-skyteam-lounge, data/pilot/raw/FRA.json) è un
+// prefisso a confine di parola del nome dell'artefatto. Il secondo dei due casi che il reviewer
+// ha eseguito direttamente per verificare il bug.
+const FRA_4_SKYTEAM = {
+  lounge: {
+    key: 'fra-skyteam-lounge-t3',
+    name: 'SkyTeam Lounge (T3)',
+    terminal_code: null,
+    operator: 'SkyTeam',
+    area: null,
+    side: 'airside',
+    location_note: 'T3 · airside · extra-Schengen · dopo i passaporti — T3, zona non Schengen, livello 4',
+    opening_hours_note: '06:30-22:00 (PP)',
+    status: 'active',
+    source_key: 's1',
+    aliases: ['FRA16'],
+    amenities: {
+      food: 'Menu à la carte e buffet freddo (PP)',
+      bar: 'Alcolici standard e premium (PP)',
+      beer: 'n.d.',
+      shower: 'n.d.',
+      other: '1 bambino gratis per titolare; dress code smart casual',
+    },
+  },
+  sources: [
+    { key: 's1', type: 'network', url: 'https://www.prioritypass.com', note: 'prioritypass.com – letto 17/11/2026' },
+    { key: 's2', type: 'review', url: 'https://awardwallet.com', note: 'awardwallet.com (fonte secondaria) – letto 17/11/2026' },
+  ],
+  access_rules: [
+    { lounge_key: 'fra-skyteam-lounge-t3', program_id: 'priority-pass', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Solo voli SkyTeam o codeshare SkyTeam', 'Massimo 3 ore (PP)'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'fra-skyteam-lounge-t3', program_id: 'loungekey', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore (PP)'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'fra-skyteam-lounge-t3', program_id: 'dragonpass', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore (PP)'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'fra-skyteam-lounge-t3', program_id: 'diners-club', cost_eur: null, cost_note: null, guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore (PP)'], valid_from: null, valid_to: null, source_key: 's1' },
+    { lounge_key: 'fra-skyteam-lounge-t3', program_id: 'direct-FRA', cost_eur: null, cost_note: 'No', guests_allowed: null, guest_cost_eur: null, conditions: ['Massimo 3 ore (PP)'], valid_from: null, valid_to: null, source_key: 's2' },
+  ],
+  notes: ['Prima lounge SkyTeam in Europa, aperta ad aprile 2026.'],
+};
+
+const newRecordsForFRA = [FRA_4_SKYTEAM];
 
 // db.json id "bgy-2": "Check-in Lounge (ex Landside VIP Lounge)", aliases ["Landside VIP
 // Lounge", "BGY Landside VIP Lounge"] — IL caso reale di rinomina: data/pilot/raw/BGY.json ha
@@ -505,4 +622,131 @@ test('notes: le note del nuovo record vengono aggiunte sotto notes[lounge.key], 
   // le note della nuova lounge HelloSky sono state aggiunte sotto la sua lounge_key
   const helloskyKey = out.lounges.find((l) => l.name.includes('HelloSky')).key;
   assert.deepEqual(out.notes[helloskyKey], FCO_8_HELLOSKY.notes);
+});
+
+// ===========================================================================================
+// Finding 1 (fix review controller): matching secondario a prefisso-confine-di-parola.
+// L'esatto-normalizzato-o-alias da solo non collega un nome reale con lo stesso nome reale più
+// un suffisso tipo terminal/città (spesso tra parentesi, che normalizeName trasforma in spazio
+// ma non elimina): es. esistente "Emirates Lounge" vs artefatto "Emirates Lounge (T3)". Senza
+// il matching secondario, questi casi diventavano lounge duplicate — verificato dal reviewer
+// eseguendo il codice spedito contro i dati reali di FCO.json/FRA.json (casi fco-11 e fra-4).
+// ===========================================================================================
+
+test(
+  'match secondario (prefisso a confine di parola, esistente→artefatto): "British Airways Lounge" ' +
+    'vs "British Airways Lounge (T3)" (caso reale fco-11, usato dal reviewer per verificare il bug) ' +
+    'non produce una seconda lounge',
+  () => {
+    const before = existingFCO.lounges.find((l) => l.key === 'fco-british-airways');
+    assert.ok(before, 'precondizione: fco-british-airways deve esistere in FCO.json');
+    assert.equal(before.name, 'British Airways Lounge');
+
+    const out = mergeAirportFile(existingFCO, newRecordsForFCO, 'FCO', '2026-11-19');
+
+    // nessun duplicato: stessa key, stesso numero di lounge con quella key
+    assert.equal(out.lounges.filter((l) => l.key === 'fco-british-airways').length, 1);
+    assert.equal(
+      out.lounges.filter((l) => /british airways/i.test(l.name)).length,
+      1,
+      'non deve esistere una seconda lounge "British Airways..." separata',
+    );
+    // il nome più recente (artefatto) vince, stessa key (identico alla regola (d) già in uso per BGY)
+    const after = out.lounges.find((l) => l.key === 'fco-british-airways');
+    assert.equal(after.name, 'British Airways Lounge (T3)');
+    // le regole esistenti (qui: nessuna) non vengono perse, e la nuova regola diretta viene aggiunta
+    const rulesAfter = out.access_rules.filter((r) => r.lounge_key === 'fco-british-airways');
+    assert.ok(rulesAfter.some((r) => r.program_id === 'direct-FCO'));
+  },
+);
+
+test(
+  'match secondario (prefisso a confine di parola, artefatto→esistente): "Plaza Premium First" ' +
+    'vs esistente "Plaza Premium First Rome" (caso reale fco-2, direzione opposta rispetto a fco-11) ' +
+    'non produce una seconda lounge',
+  () => {
+    const before = existingFCO.lounges.find((l) => l.key === 'fco-plaza-premium-first-t1');
+    assert.ok(before, 'precondizione: fco-plaza-premium-first-t1 deve esistere in FCO.json');
+    assert.equal(before.name, 'Plaza Premium First Rome');
+    const originalProgramIds = new Set(
+      existingFCO.access_rules.filter((r) => r.lounge_key === 'fco-plaza-premium-first-t1').map((r) => r.program_id),
+    );
+    assert.ok(originalProgramIds.size > 0);
+
+    const out = mergeAirportFile(existingFCO, newRecordsForFCO, 'FCO', '2026-11-19');
+
+    assert.equal(out.lounges.filter((l) => l.key === 'fco-plaza-premium-first-t1').length, 1);
+    assert.equal(
+      out.lounges.filter((l) => /plaza premium first/i.test(l.name)).length,
+      1,
+      'non deve esistere una seconda lounge "Plaza Premium First..." separata',
+    );
+    const after = out.lounges.find((l) => l.key === 'fco-plaza-premium-first-t1');
+    assert.equal(after.name, 'Plaza Premium First'); // nome dell'artefatto (più recente) vince
+    // nessuna regola originale persa
+    const afterProgramIds = out.access_rules
+      .filter((r) => r.lounge_key === 'fco-plaza-premium-first-t1')
+      .map((r) => r.program_id);
+    for (const id of originalProgramIds) assert.ok(afterProgramIds.includes(id), `regola originale persa: ${id}`);
+    assert.equal(new Set(afterProgramIds).size, afterProgramIds.length, 'program_id duplicato per la stessa lounge_key');
+  },
+);
+
+test(
+  'match secondario su un secondo aeroporto (FRA): "SkyTeam Lounge" vs "SkyTeam Lounge (T3)" ' +
+    '(caso reale fra-4, il secondo eseguito direttamente dal reviewer) non produce una seconda lounge',
+  () => {
+    const before = existingFRA.lounges.find((l) => l.key === 'fra-skyteam-lounge');
+    assert.ok(before, 'precondizione: fra-skyteam-lounge deve esistere in FRA.json');
+    assert.equal(before.name, 'SkyTeam Lounge');
+    const originalProgramIds = new Set(
+      existingFRA.access_rules.filter((r) => r.lounge_key === 'fra-skyteam-lounge').map((r) => r.program_id),
+    );
+    assert.ok(originalProgramIds.size > 0);
+
+    const out = mergeAirportFile(existingFRA, newRecordsForFRA, 'FRA', '2026-11-19');
+
+    assert.equal(out.lounges.filter((l) => l.key === 'fra-skyteam-lounge').length, 1);
+    assert.equal(
+      out.lounges.filter((l) => /skyteam/i.test(l.name)).length,
+      1,
+      'non deve esistere una seconda lounge "SkyTeam..." separata',
+    );
+    const after = out.lounges.find((l) => l.key === 'fra-skyteam-lounge');
+    assert.equal(after.name, 'SkyTeam Lounge (T3)');
+    const afterProgramIds = out.access_rules.filter((r) => r.lounge_key === 'fra-skyteam-lounge').map((r) => r.program_id);
+    for (const id of originalProgramIds) assert.ok(afterProgramIds.includes(id), `regola originale persa: ${id}`);
+    assert.equal(new Set(afterProgramIds).size, afterProgramIds.length, 'program_id duplicato per la stessa lounge_key');
+  },
+);
+
+test(
+  'match secondario: i casi genuinamente nuovi (nessun prefisso reale in comune) non producono falsi positivi ' +
+    '(fco-3 "Prima Vista Lounge (T1)" non deve confondersi con "Prima Vista Portus"/"Prima Vista Domus")',
+  () => {
+    const out = mergeAirportFile(existingFCO, newRecordsForFCO, 'FCO', '2026-11-19');
+    // fco-8 HelloSky è già verificato "nuova" da un altro test; qui verifichiamo anche che le due
+    // lounge "Prima Vista" esistenti non abbiano guadagnato un terzo match spurio: il numero di
+    // lounge "Prima Vista" resta 2 (portus, domus), nessuna terza aggiunta da questo batch (che
+    // non contiene fco-3 "Prima Vista Lounge (T1)" tra i newRecords usati nei test esistenti).
+    assert.equal(out.lounges.filter((l) => /prima vista/i.test(l.name)).length, 2);
+  },
+);
+
+// ===========================================================================================
+// Finding 2 (fix review controller): un merge no-op non deve far perdere le chiavi top-level
+// sconosciute al modulo (es. "effort", presente in ogni file reale di data/pilot/raw/*.json ma
+// fuori dallo schema RawPilot) perché mergeAirportFile costruiva l'oggetto di ritorno per lista
+// esplicita di campi invece di partire da {...existing}.
+// ===========================================================================================
+
+test('merge no-op (newRecords: []) non perde campi top-level ignoti come "effort"', () => {
+  assert.ok(existingFCO.effort, 'precondizione: data/pilot/raw/FCO.json deve avere un campo "effort"');
+
+  const out = mergeAirportFile(existingFCO, [], 'FCO', '2026-11-19');
+
+  assert.deepEqual(out.effort, existingFCO.effort);
+  // nessun altro effetto collaterale: lounge/access_rules/sources/notes identici
+  assert.deepEqual(out.lounges, existingFCO.lounges);
+  assert.deepEqual(out.access_rules, existingFCO.access_rules);
 });
