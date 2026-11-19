@@ -1,4 +1,6 @@
 import type { AccessRule, ProgramType } from './access';
+import type { Money } from './money';
+import type { QuotaSpec } from './quota';
 
 export interface Airport {
   iata: string;
@@ -30,7 +32,19 @@ export interface Program {
   type: ProgramType;
   name: string;
   issuer: string | null;
+  /** circuito che dà l'accesso (per carte e conti: es. N26 Metal → dragonpass); own/none/null = nessun circuito */
   network: 'priority_pass' | 'loungekey' | 'dragonpass' | 'own' | 'none' | null;
+  /** ingressi gratis per periodo; assente/null = nessun limite nei dati (mai un tetto inventato) */
+  quota?: QuotaSpec | null;
+  /** tariffa per ingresso a quota finita; null = non verificata */
+  afterQuota?: Money | null;
+  /** testo della fonte sulla tariffa dopo la quota (mostrato com'è) */
+  afterNote?: string | null;
+  /** fonte e data di verifica (YYYY-MM-DD) dei dati di quota */
+  source?: string | null;
+  verifiedAt?: string | null;
+  /** verified (default) · to_reconfirm = fonte secondaria o dato mancante · unverified = nessun dato */
+  dataStatus?: 'verified' | 'to_reconfirm' | 'unverified';
 }
 
 export type LoungeArea = 'schengen' | 'non_schengen' | 'mixed';

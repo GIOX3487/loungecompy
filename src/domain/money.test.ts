@@ -35,7 +35,7 @@ test('prezzo dalla nota: «DKK 339 a persona»', () => {
 test('prezzo dalla nota: «≈ SEK 417» è approssimato', () => {
   assert.deepEqual(moneyFromNote('≈ SEK 417 (rivenditori); alla porta circa 370–399 SEK'), null);
   assert.deepEqual(moneyFromNote('≈ NOK 445, ingresso da 3 h prima del volo (fonte secondaria)'), {
-    price: { amount: 445, currency: 'NOK' },
+    price: { amount: 445, currency: 'NOK', approx: true },
     approx: true,
   });
 });
@@ -58,4 +58,8 @@ test('stessa valuta con decimali e altra valuta nello stesso testo', () => {
 test('sameMoney', () => {
   assert.equal(sameMoney({ amount: 1, currency: 'EUR' }, { amount: 1, currency: 'EUR' }), true);
   assert.equal(sameMoney({ amount: 1, currency: 'EUR' }, { amount: 1, currency: 'SEK' }), false);
+});
+
+test('prezzo indicativo: «≈» davanti alla cifra', () => {
+  assert.match(formatMoney({ amount: 445, currency: 'NOK', approx: true }, 'en'), /^≈ /);
 });
