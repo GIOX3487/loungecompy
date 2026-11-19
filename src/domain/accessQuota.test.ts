@@ -66,8 +66,8 @@ test('quota esaurita ma prezzo dopo quota non noto → paid con prezzo null, mai
   assert.equal(r.quotaExhausted, true);
 });
 
-test('quota sconosciuta (null) → gratis senza limite inventato', () => {
-  const intesa: WalletProgram = { id: 'intesa', network: 'loungekey', quota: null, afterQuota: null, reconfirm: true };
+test('illimitato dichiarato (flag) → gratis senza limite né tetto inventato', () => {
+  const intesa: WalletProgram = { id: 'intesa', network: 'loungekey', quota: null, afterQuota: null, reconfirm: true, unlimited: true };
   const r = computeAccess([rule({ programId: 'loungekey' })], w([intesa], { intesa: 50 }), TODAY);
   assert.equal(r.status, 'free');
   assert.equal(r.limitedVisits, null);
