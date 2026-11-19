@@ -1,22 +1,18 @@
-import { useState, type ReactNode } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import type { Lounge, LoungeLinkType } from '@/domain/types';
 import { useTranslation } from 'react-i18next';
 import { AccessBadge } from '@/components/AccessBadge';
 import { TopBar } from '@/components/TopBar';
-import { CheckinSheet } from '@/components/CheckinSheet';
-import { Button, Screen, SectionTitle, Text } from '@/components/ui';
+import { CommunitySection } from '@/components/CommunitySection';
+import { Screen, SectionTitle, Text } from '@/components/ui';
 import { computeAccess } from '@/domain/access';
-import { communityLoungeId } from '@/domain/communityIds';
-import { communityAvailable } from '@/lib/supabase';
-import { useAuth } from '@/state/auth';
 import { getLounge } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
 import { formatDate, formatPrice } from '@/i18n';
 import { useLocalState } from '@/state/local';
-import { colors, font, radius, space } from '@/theme/tokens';
+import { colors, font, space } from '@/theme/tokens';
 
 export default function LoungeScreen() {
   const { t, i18n } = useTranslation();
@@ -150,7 +146,7 @@ export default function LoungeScreen() {
           </>
         )}
 
-        <CheckinBlock loungeId={lounge.id} />
+        <CommunitySection localKey={lounge.id} airportIata={lounge.airportIata} />
 
         {lounge.links.length > 0 && (
           <>
@@ -181,33 +177,6 @@ export default function LoungeScreen() {
       </Screen>
     </View>
   );
-}
-
-/** Blocco check-in: stati non configurato / lounge senza corrispondenza / ospite / collegato. */
-function CheckinBlock({ loungeId }: { loungeId: string }) {
-  const { t } = useTranslation();
-  const { status } = useAuth();
-  const [open, setOpen] = useState(false);
-  const [done, setDone] = useState(false);
-
-  let body: ReactNode;
-  if (!communityAvailable) body = <Text muted>{t('account.unavailable')}</Text>;
-  else if (communityLoungeId(loungeId) === null) body = <Text muted>{t('checkin.unavailableLounge')}</Text>;
-  else if (status !== 'in')
-    body = <Button kind="secondary" label={t('checkin.signIn')} onPress={() => router.push('/account')} />;
-  else
-    body = (
-      <>
-        {done ? (
-          <Text accessibilityRole="alert">{t('checkin.done')}</Text>
-        ) : (
-          <Button label={t('checkin.cta')} onPress={() => setOpen(true)} />
-        )}
-        <CheckinSheet localKey={loungeId} visible={open} onClose={() => setOpen(false)} onDone={() => setDone(true)} />
-      </>
-    );
-
-  return <View style={styles.crowd}>{body}</View>;
 }
 
 // "n.d." (non documentato) non è un valore reale da mostrare: equivale ad assente, come null.
@@ -265,7 +234,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
-  crowd: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: 18 },
   linkRow: {
     flexDirection: 'row',
     alignItems: 'center',

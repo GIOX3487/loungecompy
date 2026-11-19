@@ -191,5 +191,34 @@
     "emailError": {
       "invalid": "Enter a valid email address."
     }
+  },
+  "community": {
+    "title": "Ratings and comments",
+    "noRatings": "No ratings yet",
+    "signInToVote": "Sign in to rate",
+    "needCheckin": "Check in first to rate",
+    "yourRating": "Your rating",
+    "commentPlaceholder": "Write a comment (optional)",
+    "publish": "Publish",
+    "update": "Update",
+    "publishing": "Sending…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Show more",
+    "noComments": "No comments yet",
+    "thanks": "Thanks, your rating is published",
+    "anonymous": "Anonymous",
+    "retry": "Try again",
+    "loadError": "Could not load the data.",
+    "ofFive": "{{n}} out of 5",
+    "loading": "Loading…",
+    "publicNotice": "Your name, rating and comment will be public.",
+    "ratingCount_one": "{{count}} rating",
+    "ratingCount_other": "{{count}} ratings",
+    "error": {
+      "empty": "Write a comment or leave the field empty.",
+      "tooLong": "The comment can be at most {{max}} characters.",
+      "network": "No connection: try again shortly. Your text is not lost.",
+      "generic": "Something went wrong. Try again: your text is not lost."
+    }
   }
 }

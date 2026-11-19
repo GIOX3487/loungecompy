@@ -197,5 +197,36 @@
     "emailError": {
       "invalid": "Podaj prawidłowy adres e-mail."
     }
+  },
+  "community": {
+    "title": "Oceny i komentarze",
+    "noRatings": "Brak ocen",
+    "signInToVote": "Zaloguj się, aby ocenić",
+    "needCheckin": "Aby ocenić, najpierw zrób check-in",
+    "yourRating": "Twoja ocena",
+    "commentPlaceholder": "Napisz komentarz (opcjonalnie)",
+    "publish": "Opublikuj",
+    "update": "Zaktualizuj",
+    "publishing": "Wysyłanie…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Pokaż więcej",
+    "noComments": "Brak komentarzy",
+    "thanks": "Dziękujemy, ocena opublikowana",
+    "anonymous": "Anonim",
+    "retry": "Spróbuj ponownie",
+    "loadError": "Nie udało się wczytać danych.",
+    "ofFive": "{{n}} z 5",
+    "loading": "Wczytywanie…",
+    "publicNotice": "Twoja nazwa, ocena i komentarz będą publiczne.",
+    "ratingCount_one": "{{count}} ocena",
+    "ratingCount_few": "{{count}} oceny",
+    "ratingCount_many": "{{count}} ocen",
+    "ratingCount_other": "{{count}} ocen",
+    "error": {
+      "empty": "Napisz komentarz lub zostaw pole puste.",
+      "tooLong": "Komentarz może mieć najwyżej {{max}} znaków.",
+      "network": "Brak połączenia: spróbuj za chwilę. Tekst nie zginął.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie: tekst nie zginął."
+    }
   }
 }

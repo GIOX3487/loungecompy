@@ -191,5 +191,34 @@
     "emailError": {
       "invalid": "Introduce un correo electrónico válido."
     }
+  },
+  "community": {
+    "title": "Valoraciones y comentarios",
+    "noRatings": "Aún no hay valoraciones",
+    "signInToVote": "Inicia sesión para valorar",
+    "needCheckin": "Haz primero el check-in para valorar",
+    "yourRating": "Tu valoración",
+    "commentPlaceholder": "Escribe un comentario (opcional)",
+    "publish": "Publicar",
+    "update": "Actualizar",
+    "publishing": "Enviando…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Mostrar más",
+    "noComments": "Aún no hay comentarios",
+    "thanks": "Gracias, valoración publicada",
+    "anonymous": "Anónimo",
+    "retry": "Reintentar",
+    "loadError": "No puedo cargar los datos.",
+    "ofFive": "{{n}} de 5",
+    "loading": "Cargando…",
+    "publicNotice": "Tu nombre, valoración y comentario serán públicos.",
+    "ratingCount_one": "{{count}} valoración",
+    "ratingCount_other": "{{count}} valoraciones",
+    "error": {
+      "empty": "Escribe un comentario o deja el campo vacío.",
+      "tooLong": "El comentario puede tener como máximo {{max}} caracteres.",
+      "network": "Sin conexión: inténtalo de nuevo en un momento. El texto no se ha perdido.",
+      "generic": "Algo ha fallado. Inténtalo de nuevo: el texto no se ha perdido."
+    }
   }
 }

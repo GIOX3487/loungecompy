@@ -191,5 +191,34 @@
     "emailError": {
       "invalid": "Gib eine gültige E-Mail-Adresse ein."
     }
+  },
+  "community": {
+    "title": "Bewertungen und Kommentare",
+    "noRatings": "Noch keine Bewertungen",
+    "signInToVote": "Zum Bewerten anmelden",
+    "needCheckin": "Zum Bewerten zuerst einchecken",
+    "yourRating": "Deine Bewertung",
+    "commentPlaceholder": "Kommentar schreiben (optional)",
+    "publish": "Veröffentlichen",
+    "update": "Aktualisieren",
+    "publishing": "Wird gesendet…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Mehr anzeigen",
+    "noComments": "Noch keine Kommentare",
+    "thanks": "Danke, deine Bewertung ist veröffentlicht",
+    "anonymous": "Anonym",
+    "retry": "Erneut versuchen",
+    "loadError": "Die Daten konnten nicht geladen werden.",
+    "ofFive": "{{n}} von 5",
+    "loading": "Wird geladen…",
+    "publicNotice": "Dein Name, deine Bewertung und dein Kommentar sind öffentlich.",
+    "ratingCount_one": "{{count}} Bewertung",
+    "ratingCount_other": "{{count}} Bewertungen",
+    "error": {
+      "empty": "Schreibe einen Kommentar oder lass das Feld leer.",
+      "tooLong": "Der Kommentar darf höchstens {{max}} Zeichen haben.",
+      "network": "Keine Verbindung: versuche es gleich noch einmal. Dein Text ist nicht verloren.",
+      "generic": "Etwas ist schiefgelaufen. Versuche es erneut: Dein Text ist nicht verloren."
+    }
   }
 }

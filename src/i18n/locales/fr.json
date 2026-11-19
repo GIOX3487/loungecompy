@@ -191,5 +191,34 @@
     "emailError": {
       "invalid": "Saisissez une adresse e-mail valide."
     }
+  },
+  "community": {
+    "title": "Notes et commentaires",
+    "noRatings": "Aucune note pour le moment",
+    "signInToVote": "Connectez-vous pour noter",
+    "needCheckin": "Faites d’abord le check-in pour noter",
+    "yourRating": "Votre note",
+    "commentPlaceholder": "Écrivez un commentaire (facultatif)",
+    "publish": "Publier",
+    "update": "Mettre à jour",
+    "publishing": "Envoi…",
+    "charCount": "{{n}}/{{max}}",
+    "showMore": "Afficher plus",
+    "noComments": "Aucun commentaire pour le moment",
+    "thanks": "Merci, votre note est publiée",
+    "anonymous": "Anonyme",
+    "retry": "Réessayer",
+    "loadError": "Impossible de charger les données.",
+    "ofFive": "{{n}} sur 5",
+    "loading": "Chargement…",
+    "publicNotice": "Votre nom, votre note et votre commentaire seront publics.",
+    "ratingCount_one": "{{count}} note",
+    "ratingCount_other": "{{count}} notes",
+    "error": {
+      "empty": "Écrivez un commentaire ou laissez le champ vide.",
+      "tooLong": "Le commentaire peut contenir au maximum {{max}} caractères.",
+      "network": "Pas de connexion : réessayez dans un instant. Votre texte n’est pas perdu.",
+      "generic": "Un problème est survenu. Réessayez : votre texte n’est pas perdu."
+    }
   }
 }
