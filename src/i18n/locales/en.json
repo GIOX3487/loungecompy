@@ -73,7 +73,14 @@
     "via": "via {{program}}",
     "verified": "Verified {{date}}",
     "source": "Source",
-    "expired": "Price expired on {{date}}: to be verified"
+    "expired": "Price expired on {{date}}: to be verified",
+    "paidUnknown": "Paid (price not verified)",
+    "quotaLeftYear": "{{left}} of {{total}} free entries left this year with {{program}}",
+    "quotaLeftQuarter": "{{left}} of {{total}} free entries left this quarter with {{program}}",
+    "exhaustedYear": "Free entries with {{program}} used up for this year: now you pay",
+    "exhaustedQuarter": "Free entries with {{program}} used up for this quarter: now you pay",
+    "exhaustedZero": "{{program}} includes no free entries: every entry is paid",
+    "reconfirm": "To be reconfirmed"
   },
   "lounge": {
     "area": {
@@ -123,7 +130,61 @@
       "airline_status": "Airline status",
       "direct": "Direct purchase"
     },
-    "done": "Done"
+    "done": "Done",
+    "quota": {
+      "year": "Free entries per year: {{count}}",
+      "quarter": "Free entries per quarter: {{count}}",
+      "none": "No free entries: every entry is paid",
+      "noLimit": "No limit stated in our data"
+    },
+    "used": {
+      "year": "Entries used in {{year}}",
+      "quarter": "Entries used this quarter",
+      "more": "Add a used entry",
+      "less": "Remove a used entry",
+      "verified": "We also count your verified check-ins.",
+      "local": "You count them yourself: the number stays on this phone.",
+      "error": {
+        "network": "Verified check-ins unreachable: using your own count.",
+        "notAvailable": "Verified check-ins not available: using your own count.",
+        "generic": "Verified check-ins could not be read: using your own count."
+      }
+    },
+    "status": {
+      "to_reconfirm": "To be reconfirmed",
+      "unverified": "Data not verified"
+    },
+    "after": {
+      "price": "Then {{price}} per entry",
+      "unknown": "Then paid: price not verified"
+    },
+    "custom": {
+      "title": "Other cards",
+      "intro": "Choose the network your card gives access to and how many free entries your bank includes.",
+      "name": "Other card · {{network}}",
+      "add": "Add another card",
+      "network": "Network",
+      "entries": "Free entries",
+      "period": "Per",
+      "year": "Year",
+      "quarter": "Quarter",
+      "zeroHint": "0 = every entry is paid",
+      "save": "Add to wallet",
+      "remove": "Remove card",
+      "limit": "You can add up to {{count}} cards.",
+      "cancel": "Cancel"
+    },
+    "circuit": {
+      "title": "My network",
+      "hint": "If you hold several equivalent cards, pick which one to count first: lounges that several of them open follow your choice.",
+      "left": "{{left}} of {{total}} free entries left",
+      "none": "Add a card to choose your network."
+    },
+    "network": {
+      "priority_pass": "Priority Pass",
+      "loungekey": "LoungeKey",
+      "dragonpass": "DragonPass"
+    }
   },
   "language": {
     "title": "Language"

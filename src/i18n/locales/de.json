@@ -73,7 +73,14 @@
     "via": "mit {{program}}",
     "verified": "Geprüft am {{date}}",
     "source": "Quelle",
-    "expired": "Preis abgelaufen am {{date}}: wird geprüft"
+    "expired": "Preis abgelaufen am {{date}}: wird geprüft",
+    "paidUnknown": "Kostenpflichtig (Preis nicht verifiziert)",
+    "quotaLeftYear": "{{left}} von {{total}} Gratis-Zutritten in diesem Jahr mit {{program}} übrig",
+    "quotaLeftQuarter": "{{left}} von {{total}} Gratis-Zutritten in diesem Quartal mit {{program}} übrig",
+    "exhaustedYear": "Gratis-Zutritte mit {{program}} für dieses Jahr aufgebraucht: jetzt zahlst du",
+    "exhaustedQuarter": "Gratis-Zutritte mit {{program}} für dieses Quartal aufgebraucht: jetzt zahlst du",
+    "exhaustedZero": "{{program}} enthält keine Gratis-Zutritte: jeder Zutritt kostet",
+    "reconfirm": "Neu bestätigen"
   },
   "lounge": {
     "area": {
@@ -123,7 +130,61 @@
       "airline_status": "Airline-Status",
       "direct": "Direktkauf"
     },
-    "done": "Fertig"
+    "done": "Fertig",
+    "quota": {
+      "year": "Gratis-Zutritte pro Jahr: {{count}}",
+      "quarter": "Gratis-Zutritte pro Quartal: {{count}}",
+      "none": "Keine Gratis-Zutritte: jeder Zutritt kostet",
+      "noLimit": "Kein Limit in unseren Daten angegeben"
+    },
+    "used": {
+      "year": "Genutzte Zutritte {{year}}",
+      "quarter": "Genutzte Zutritte in diesem Quartal",
+      "more": "Genutzten Zutritt hinzufügen",
+      "less": "Genutzten Zutritt entfernen",
+      "verified": "Wir zählen auch deine verifizierten Check-ins.",
+      "local": "Du zählst selbst: die Zahl bleibt auf diesem Handy.",
+      "error": {
+        "network": "Verifizierte Check-ins nicht erreichbar: Es gilt deine Zählung.",
+        "notAvailable": "Verifizierte Check-ins nicht verfügbar: Es gilt deine Zählung.",
+        "generic": "Verifizierte Check-ins konnten nicht gelesen werden: Es gilt deine Zählung."
+      }
+    },
+    "status": {
+      "to_reconfirm": "Neu bestätigen",
+      "unverified": "Daten nicht verifiziert"
+    },
+    "after": {
+      "price": "Danach {{price}} pro Zutritt",
+      "unknown": "Danach kostenpflichtig: Preis nicht verifiziert"
+    },
+    "custom": {
+      "title": "Weitere Karten",
+      "intro": "Wähle das Netzwerk, zu dem deine Karte Zutritt gibt, und wie viele Gratis-Zutritte deine Bank enthält.",
+      "name": "Weitere Karte · {{network}}",
+      "add": "Weitere Karte hinzufügen",
+      "network": "Netzwerk",
+      "entries": "Gratis-Zutritte",
+      "period": "Pro",
+      "year": "Jahr",
+      "quarter": "Quartal",
+      "zeroHint": "0 = jeder Zutritt kostet",
+      "save": "Zum Wallet hinzufügen",
+      "remove": "Karte entfernen",
+      "limit": "Du kannst bis zu {{count}} Karten hinzufügen.",
+      "cancel": "Abbrechen"
+    },
+    "circuit": {
+      "title": "Mein Netzwerk",
+      "hint": "Hast du mehrere gleichwertige Karten, wähle die, die zuerst zählt: Lounges, die mehrere öffnen, folgen deiner Wahl.",
+      "left": "{{left}} von {{total}} Gratis-Zutritten übrig",
+      "none": "Füge eine Karte hinzu, um dein Netzwerk zu wählen."
+    },
+    "network": {
+      "priority_pass": "Priority Pass",
+      "loungekey": "LoungeKey",
+      "dragonpass": "DragonPass"
+    }
   },
   "language": {
     "title": "Sprache"

@@ -73,7 +73,14 @@
     "via": "con {{program}}",
     "verified": "Verificato il {{date}}",
     "source": "Fonte",
-    "expired": "Prezzo scaduto il {{date}}: da verificare"
+    "expired": "Prezzo scaduto il {{date}}: da verificare",
+    "paidUnknown": "A pagamento (tariffa non verificata)",
+    "quotaLeftYear": "{{left}} su {{total}} ingressi gratis rimasti quest'anno con {{program}}",
+    "quotaLeftQuarter": "{{left}} su {{total}} ingressi gratis rimasti in questo trimestre con {{program}}",
+    "exhaustedYear": "Ingressi gratis con {{program}} finiti per quest'anno: ora si paga",
+    "exhaustedQuarter": "Ingressi gratis con {{program}} finiti per questo trimestre: ora si paga",
+    "exhaustedZero": "{{program}} non include ingressi gratis: ogni ingresso si paga",
+    "reconfirm": "Da riconfermare"
   },
   "lounge": {
     "area": {
@@ -123,7 +130,61 @@
       "airline_status": "Status compagnie aeree",
       "direct": "Acquisto diretto"
     },
-    "done": "Fatto"
+    "done": "Fatto",
+    "quota": {
+      "year": "Ingressi gratis l'anno: {{count}}",
+      "quarter": "Ingressi gratis a trimestre: {{count}}",
+      "none": "Nessun ingresso gratis: ogni ingresso si paga",
+      "noLimit": "Nessun limite indicato nei nostri dati"
+    },
+    "used": {
+      "year": "Ingressi usati nel {{year}}",
+      "quarter": "Ingressi usati in questo trimestre",
+      "more": "Aggiungi un ingresso usato",
+      "less": "Togli un ingresso usato",
+      "verified": "Contiamo anche i tuoi check-in verificati.",
+      "local": "Li conti tu: il numero resta su questo telefono.",
+      "error": {
+        "network": "Check-in verificati non raggiungibili: uso il tuo conteggio.",
+        "notAvailable": "Check-in verificati non disponibili: uso il tuo conteggio.",
+        "generic": "Check-in verificati non letti: uso il tuo conteggio."
+      }
+    },
+    "status": {
+      "to_reconfirm": "Da riconfermare",
+      "unverified": "Dati non verificati"
+    },
+    "after": {
+      "price": "Poi {{price}} a ingresso",
+      "unknown": "Poi a pagamento: tariffa non verificata"
+    },
+    "custom": {
+      "title": "Altre carte",
+      "intro": "Scegli il circuito a cui dà accesso la tua carta e quanti ingressi gratis include la tua banca.",
+      "name": "Altra carta · {{network}}",
+      "add": "Aggiungi un'altra carta",
+      "network": "Circuito",
+      "entries": "Ingressi gratis",
+      "period": "Per",
+      "year": "Anno",
+      "quarter": "Trimestre",
+      "zeroHint": "0 = ogni ingresso a pagamento",
+      "save": "Aggiungi al wallet",
+      "remove": "Rimuovi carta",
+      "limit": "Puoi aggiungere al massimo {{count}} carte.",
+      "cancel": "Annulla"
+    },
+    "circuit": {
+      "title": "Il mio circuito",
+      "hint": "Se hai più carte equivalenti, scegli quale contare per prima: le lounge che ne aprono più di una seguono la tua scelta.",
+      "left": "{{left}} su {{total}} ingressi gratis rimasti",
+      "none": "Aggiungi una carta per scegliere il circuito."
+    },
+    "network": {
+      "priority_pass": "Priority Pass",
+      "loungekey": "LoungeKey",
+      "dragonpass": "DragonPass"
+    }
   },
   "language": {
     "title": "Lingua"

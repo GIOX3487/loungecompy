@@ -10,14 +10,14 @@ import { Screen, SectionTitle, Text } from '@/components/ui';
 import { computeAccess } from '@/domain/access';
 import { getLounge } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
-import { formatDate, formatPrice } from '@/i18n';
-import { useLocalState } from '@/state/local';
+import { formatDate, formatMoney, formatPrice } from '@/i18n';
+import { useWallet } from '@/state/useWallet';
 import { colors, font, space } from '@/theme/tokens';
 
 export default function LoungeScreen() {
   const { t, i18n } = useTranslation();
   const { id = '' } = useLocalSearchParams<{ id: string }>();
-  const { walletIds } = useLocalState();
+  const { wallet, programs } = useWallet();
   const { data: lounge, loading } = useAsync(() => getLounge(id), [id]);
 
   if (loading)
@@ -38,7 +38,7 @@ export default function LoungeScreen() {
     );
 
   const today = new Date().toISOString().slice(0, 10);
-  const access = computeAccess(lounge.rules, { programIds: walletIds }, today);
+  const access = computeAccess(lounge.rules, wallet, today);
   const missing = t('lounge.missing');
   const tone = colors.access[access.status];
 
@@ -60,7 +60,7 @@ export default function LoungeScreen() {
               <View style={[styles.ringDot, { backgroundColor: tone.dot }]} />
             </View>
             <View style={{ flex: 1 }}>
-              <AccessBadge result={access} />
+              <AccessBadge result={access} programs={programs} />
             </View>
           </View>
         </View>
@@ -92,7 +92,13 @@ export default function LoungeScreen() {
                       expired && { textDecorationLine: 'line-through', color: colors.textMuted },
                     ]}
                   >
-                    {r.costEur === null ? t('access.unknown') : r.costEur === 0 ? t('access.free') : formatPrice(r.costEur, i18n.language)}
+                    {r.costEur === null
+                      ? r.price
+                        ? formatMoney(r.price, i18n.language)
+                        : t('access.unknown')
+                      : r.costEur === 0
+                        ? t('access.free')
+                        : formatPrice(r.costEur, i18n.language)}
                   </Text>
                 </View>
                 {expired && (

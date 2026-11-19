@@ -16,6 +16,7 @@ import { formatAverage, listRating } from '@/domain/community';
 import { useLoader } from '@/components/useLoader';
 import { communityAvailable } from '@/lib/supabase';
 import { useLocalState } from '@/state/local';
+import { useWallet } from '@/state/useWallet';
 import { colors, font, radius, space } from '@/theme/tokens';
 
 const FILTERS: { key: FilterKey; icon: keyof typeof Ionicons.glyphMap }[] = [
@@ -54,6 +55,7 @@ export default function AirportScreen() {
   const { iata = '' } = useLocalSearchParams<{ iata: string }>();
   const code = iata.toUpperCase();
   const { walletIds } = useLocalState();
+  const { wallet, programs } = useWallet();
   const airports = useAsync(getAirports, []);
   const lounges = useAsync(() => getLounges(code), [code]);
   // Medie voti: una sola chiamata per aeroporto, dopo l'elenco; un errore resta silenzioso (nessuna media).
@@ -74,11 +76,11 @@ export default function AirportScreen() {
   const airport = airports.data?.find((a) => a.iata === code);
 
   const rows = useMemo(() => {
-    const list = (lounges.data ?? []).map((l) => ({ lounge: l, access: computeAccess(l.rules, { programIds: walletIds }) }));
+    const list = (lounges.data ?? []).map((l) => ({ lounge: l, access: computeAccess(l.rules, wallet) }));
     return list
       .filter(({ lounge, access }) => active.every((f) => matches(f, lounge, access)))
       .sort((x, y) => ORDER[x.access.status] - ORDER[y.access.status] || (x.access.costEur ?? 0) - (y.access.costEur ?? 0));
-  }, [lounges.data, walletIds, active]);
+  }, [lounges.data, wallet, active]);
 
   const toggle = (f: FilterKey) => setActive((a) => (a.includes(f) ? a.filter((x) => x !== f) : [...a, f]));
 
@@ -298,7 +300,7 @@ export default function AirportScreen() {
                   />
                 </View>
                 <View style={{ maxWidth: 150, flexShrink: 0 }}>
-                  <AccessBadge result={access} align="right" />
+                  <AccessBadge result={access} programs={programs} align="right" />
                 </View>
               </Pressable>
             ))}

@@ -73,7 +73,14 @@
     "via": "avec {{program}}",
     "verified": "Vérifié le {{date}}",
     "source": "Source",
-    "expired": "Prix expiré le {{date}} : à vérifier"
+    "expired": "Prix expiré le {{date}} : à vérifier",
+    "paidUnknown": "Payant (tarif non vérifié)",
+    "quotaLeftYear": "{{left}} sur {{total}} entrées gratuites restantes cette année avec {{program}}",
+    "quotaLeftQuarter": "{{left}} sur {{total}} entrées gratuites restantes ce trimestre avec {{program}}",
+    "exhaustedYear": "Entrées gratuites avec {{program}} épuisées pour cette année : désormais payant",
+    "exhaustedQuarter": "Entrées gratuites avec {{program}} épuisées pour ce trimestre : désormais payant",
+    "exhaustedZero": "{{program}} n'inclut aucune entrée gratuite : chaque entrée est payante",
+    "reconfirm": "À reconfirmer"
   },
   "lounge": {
     "area": {
@@ -123,7 +130,61 @@
       "airline_status": "Statut compagnie aérienne",
       "direct": "Achat direct"
     },
-    "done": "Terminé"
+    "done": "Terminé",
+    "quota": {
+      "year": "Entrées gratuites par an : {{count}}",
+      "quarter": "Entrées gratuites par trimestre : {{count}}",
+      "none": "Aucune entrée gratuite : chaque entrée est payante",
+      "noLimit": "Aucune limite indiquée dans nos données"
+    },
+    "used": {
+      "year": "Entrées utilisées en {{year}}",
+      "quarter": "Entrées utilisées ce trimestre",
+      "more": "Ajouter une entrée utilisée",
+      "less": "Retirer une entrée utilisée",
+      "verified": "Nous comptons aussi tes check-ins vérifiés.",
+      "local": "Tu les comptes toi-même : le nombre reste sur ce téléphone.",
+      "error": {
+        "network": "Check-ins vérifiés injoignables : on utilise ton décompte.",
+        "notAvailable": "Check-ins vérifiés indisponibles : on utilise ton décompte.",
+        "generic": "Check-ins vérifiés illisibles : on utilise ton décompte."
+      }
+    },
+    "status": {
+      "to_reconfirm": "À reconfirmer",
+      "unverified": "Données non vérifiées"
+    },
+    "after": {
+      "price": "Ensuite {{price}} par entrée",
+      "unknown": "Ensuite payant : tarif non vérifié"
+    },
+    "custom": {
+      "title": "Autres cartes",
+      "intro": "Choisis le réseau auquel ta carte donne accès et combien d'entrées gratuites ta banque inclut.",
+      "name": "Autre carte · {{network}}",
+      "add": "Ajouter une autre carte",
+      "network": "Réseau",
+      "entries": "Entrées gratuites",
+      "period": "Par",
+      "year": "An",
+      "quarter": "Trimestre",
+      "zeroHint": "0 = chaque entrée est payante",
+      "save": "Ajouter au portefeuille",
+      "remove": "Retirer la carte",
+      "limit": "Tu peux ajouter jusqu'à {{count}} cartes.",
+      "cancel": "Annuler"
+    },
+    "circuit": {
+      "title": "Mon réseau",
+      "hint": "Si tu as plusieurs cartes équivalentes, choisis laquelle compter en premier : les salons que plusieurs d'entre elles ouvrent suivent ton choix.",
+      "left": "{{left}} sur {{total}} entrées gratuites restantes",
+      "none": "Ajoute une carte pour choisir ton réseau."
+    },
+    "network": {
+      "priority_pass": "Priority Pass",
+      "loungekey": "LoungeKey",
+      "dragonpass": "DragonPass"
+    }
   },
   "language": {
     "title": "Langue"

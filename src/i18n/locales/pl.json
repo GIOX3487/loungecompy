@@ -80,7 +80,14 @@
     "via": "z {{program}}",
     "verified": "Zweryfikowano {{date}}",
     "source": "Źródło",
-    "expired": "Cena wygasła {{date}}: do weryfikacji"
+    "expired": "Cena wygasła {{date}}: do weryfikacji",
+    "paidUnknown": "Płatne (cena niezweryfikowana)",
+    "quotaLeftYear": "Zostało {{left}} z {{total}} bezpłatnych wejść w tym roku z {{program}}",
+    "quotaLeftQuarter": "Zostało {{left}} z {{total}} bezpłatnych wejść w tym kwartale z {{program}}",
+    "exhaustedYear": "Bezpłatne wejścia z {{program}} wykorzystane w tym roku: teraz płacisz",
+    "exhaustedQuarter": "Bezpłatne wejścia z {{program}} wykorzystane w tym kwartale: teraz płacisz",
+    "exhaustedZero": "{{program}} nie zawiera bezpłatnych wejść: każde wejście jest płatne",
+    "reconfirm": "Do ponownego potwierdzenia"
   },
   "lounge": {
     "area": {
@@ -132,6 +139,60 @@
       "network": "Sieci salonów",
       "airline_status": "Statusy linii lotniczych",
       "direct": "Zakup bezpośredni"
+    },
+    "quota": {
+      "year": "Bezpłatne wejścia rocznie: {{count}}",
+      "quarter": "Bezpłatne wejścia na kwartał: {{count}}",
+      "none": "Brak bezpłatnych wejść: każde wejście jest płatne",
+      "noLimit": "Brak limitu w naszych danych"
+    },
+    "used": {
+      "year": "Wykorzystane wejścia w {{year}}",
+      "quarter": "Wykorzystane wejścia w tym kwartale",
+      "more": "Dodaj wykorzystane wejście",
+      "less": "Odejmij wykorzystane wejście",
+      "verified": "Liczymy też Twoje zweryfikowane check-iny.",
+      "local": "Liczysz je sam: liczba zostaje na tym telefonie.",
+      "error": {
+        "network": "Zweryfikowane check-iny niedostępne: używam Twojego licznika.",
+        "notAvailable": "Zweryfikowane check-iny niedostępne: używam Twojego licznika.",
+        "generic": "Nie udało się odczytać zweryfikowanych check-inów: używam Twojego licznika."
+      }
+    },
+    "status": {
+      "to_reconfirm": "Do ponownego potwierdzenia",
+      "unverified": "Dane niezweryfikowane"
+    },
+    "after": {
+      "price": "Potem {{price}} za wejście",
+      "unknown": "Potem płatne: cena niezweryfikowana"
+    },
+    "custom": {
+      "title": "Inne karty",
+      "intro": "Wybierz sieć, do której daje dostęp Twoja karta, i ile bezpłatnych wejść zawiera Twój bank.",
+      "name": "Inna karta · {{network}}",
+      "add": "Dodaj inną kartę",
+      "network": "Sieć",
+      "entries": "Bezpłatne wejścia",
+      "period": "Na",
+      "year": "Rok",
+      "quarter": "Kwartał",
+      "zeroHint": "0 = każde wejście jest płatne",
+      "save": "Dodaj do portfela",
+      "remove": "Usuń kartę",
+      "limit": "Możesz dodać maksymalnie {{count}} kart.",
+      "cancel": "Anuluj"
+    },
+    "circuit": {
+      "title": "Moja sieć",
+      "hint": "Jeśli masz kilka równoważnych kart, wybierz, którą liczyć jako pierwszą: poczekalnie otwierane przez kilka z nich podążają za Twoim wyborem.",
+      "left": "Zostało {{left}} z {{total}} bezpłatnych wejść",
+      "none": "Dodaj kartę, aby wybrać sieć."
+    },
+    "network": {
+      "priority_pass": "Priority Pass",
+      "loungekey": "LoungeKey",
+      "dragonpass": "DragonPass"
     }
   },
   "checkin": {

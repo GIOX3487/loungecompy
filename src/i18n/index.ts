@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { getLocales } from 'expo-localization';
+import { formatMoney } from '@/domain/money';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import it from './locales/it.json';
@@ -53,8 +54,11 @@ export async function setLanguage(code: LanguageCode) {
 }
 
 export function formatPrice(eur: number, lng: string) {
-  return new Intl.NumberFormat(lng, { style: 'currency', currency: 'EUR', maximumFractionDigits: eur % 1 ? 2 : 0 }).format(eur);
+  return formatMoney({ amount: eur, currency: 'EUR' }, lng);
 }
+
+/** Importo nella sua valuta di origine (SEK, DKK…), mai convertito. */
+export { formatMoney };
 
 export function formatDate(iso: string, lng: string) {
   return new Intl.DateTimeFormat(lng, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));

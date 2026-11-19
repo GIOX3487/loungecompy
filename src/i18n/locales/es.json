@@ -73,7 +73,14 @@
     "via": "con {{program}}",
     "verified": "Verificado el {{date}}",
     "source": "Fuente",
-    "expired": "Precio caducado el {{date}}: por verificar"
+    "expired": "Precio caducado el {{date}}: por verificar",
+    "paidUnknown": "De pago (tarifa no verificada)",
+    "quotaLeftYear": "Quedan {{left}} de {{total}} entradas gratis este año con {{program}}",
+    "quotaLeftQuarter": "Quedan {{left}} de {{total}} entradas gratis este trimestre con {{program}}",
+    "exhaustedYear": "Entradas gratis con {{program}} agotadas este año: ahora se paga",
+    "exhaustedQuarter": "Entradas gratis con {{program}} agotadas este trimestre: ahora se paga",
+    "exhaustedZero": "{{program}} no incluye entradas gratis: cada entrada se paga",
+    "reconfirm": "Por reconfirmar"
   },
   "lounge": {
     "area": {
@@ -123,7 +130,61 @@
       "airline_status": "Estatus de aerolínea",
       "direct": "Compra directa"
     },
-    "done": "Listo"
+    "done": "Listo",
+    "quota": {
+      "year": "Entradas gratis al año: {{count}}",
+      "quarter": "Entradas gratis por trimestre: {{count}}",
+      "none": "Sin entradas gratis: cada entrada se paga",
+      "noLimit": "Sin límite indicado en nuestros datos"
+    },
+    "used": {
+      "year": "Entradas usadas en {{year}}",
+      "quarter": "Entradas usadas este trimestre",
+      "more": "Añadir una entrada usada",
+      "less": "Quitar una entrada usada",
+      "verified": "También contamos tus check-ins verificados.",
+      "local": "Las cuentas tú: el número se queda en este teléfono.",
+      "error": {
+        "network": "No se pueden consultar los check-ins verificados: uso tu recuento.",
+        "notAvailable": "Check-ins verificados no disponibles: uso tu recuento.",
+        "generic": "No se han podido leer los check-ins verificados: uso tu recuento."
+      }
+    },
+    "status": {
+      "to_reconfirm": "Por reconfirmar",
+      "unverified": "Datos no verificados"
+    },
+    "after": {
+      "price": "Después {{price}} por entrada",
+      "unknown": "Después de pago: tarifa no verificada"
+    },
+    "custom": {
+      "title": "Otras tarjetas",
+      "intro": "Elige la red a la que da acceso tu tarjeta y cuántas entradas gratis incluye tu banco.",
+      "name": "Otra tarjeta · {{network}}",
+      "add": "Añadir otra tarjeta",
+      "network": "Red",
+      "entries": "Entradas gratis",
+      "period": "Por",
+      "year": "Año",
+      "quarter": "Trimestre",
+      "zeroHint": "0 = cada entrada se paga",
+      "save": "Añadir a la cartera",
+      "remove": "Quitar tarjeta",
+      "limit": "Puedes añadir hasta {{count}} tarjetas.",
+      "cancel": "Cancelar"
+    },
+    "circuit": {
+      "title": "Mi red",
+      "hint": "Si tienes varias tarjetas equivalentes, elige cuál contar primero: las salas que abren varias siguen tu elección.",
+      "left": "Quedan {{left}} de {{total}} entradas gratis",
+      "none": "Añade una tarjeta para elegir tu red."
+    },
+    "network": {
+      "priority_pass": "Priority Pass",
+      "loungekey": "LoungeKey",
+      "dragonpass": "DragonPass"
+    }
   },
   "language": {
     "title": "Idioma"
