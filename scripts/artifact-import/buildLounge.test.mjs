@@ -462,3 +462,191 @@ test('Synthetic: srcA, srcP e srcS tutti vuoti/non risolvibili → buildLoungeRe
     /nessuna fonte risolvibile/,
   );
 });
+
+// --- Fixtures 7-9 (reali — fix round 2, 2026-11-19): mapProgramAccess (Task 3, approvata,
+// NON modificata) lancia 'valore acc non riconosciuto' per questi 3 valori acc reali, unici
+// tra le 123 entry di db.json (verificato dal controller scansionando l'intero dataset: nessun
+//'acc' con combinazioni diverse fallisce). buildLoungeRecord deve gestire questo per-chiave,
+// senza abortire l'intero record: la chiave non classificabile produce una regola con
+// cost_eur: null e il testo originale completo in conditions (oltre allo stay, non al suo
+// posto); le altre chiavi della stessa entry restano classificate normalmente.
+// scripts/artifact-import/source/db.json, id "fco-9".
+const FCO_9 = {
+  id: 'fco-9',
+  ap: 'FCO',
+  name: 'ITA Airways Lounge Piazza di Spagna',
+  ta: "T3 · area E · airside · extra-Schengen · dopo i passaporti",
+  area: 'extra',
+  side: 'airside',
+  pos: "Area d'imbarco E11-E24",
+  hours: '06:00-23:00',
+  acc: {
+    pp: 'No',
+    lk: 'No',
+    dp: 'No',
+    amex: 'Solo carte co-branded ITA Airways Amex (Platino; Oro 2 voucher/anno)',
+    diners: 'No',
+  },
+  price: "≈ €49 (rivenditore); acquistabile solo con volo operato da ITA Airways, tariffe stagionali sul sito ITA",
+  stay: 'n.d.',
+  food: 'Colazione e servizio giornaliero; cucina (fonti di settore/blog)',
+  bar: 'n.d.',
+  beer: 'n.d.',
+  shower: 'n.d.',
+  other: "Circa 1.000 mq, 200 posti all'apertura (2022)",
+  note: "Dal 1/4/2026 ITA è in Star Alliance: accesso Star Gold e business Star Alliance (blog). Lounge di compagnia: fuori dal perimetro carte di LoungeCompy.",
+  srcA: 'adr.it – letto 17/11/2026\nita-airways.com – letto 17/11/2026',
+  srcP: 'ita-airways.com – letto 17/11/2026',
+  srcS: '',
+  checked: '2026-11-17',
+  aliases: ['Piazza di Spagna'],
+  operator: 'ITA Airways',
+  status: 'aperta',
+  contacts: { email: null, phone: null },
+};
+
+test('FCO-9: acc.amex non riconosciuto ("Solo carte co-branded...") non lancia, produce cost_eur null con il testo originale in conditions', () => {
+  const { access_rules: rules } = buildLoungeRecord(FCO_9, KEYS);
+  const amex = rules.find((r) => r.program_id === 'amex-platinum');
+  assert.ok(amex, 'nessuna regola amex-platinum prodotta');
+  assert.equal(amex.cost_eur, null);
+  assert.ok(
+    amex.conditions.includes('Solo carte co-branded ITA Airways Amex (Platino; Oro 2 voucher/anno)'),
+    'testo originale assente da conditions',
+  );
+});
+
+test('FCO-9: pp/lk/dp/diners ("No") restano senza regola (comportamento invariato)', () => {
+  const { access_rules: rules } = buildLoungeRecord(FCO_9, KEYS);
+  const programs = rules.map((r) => r.program_id).sort();
+  assert.deepEqual(programs, ['amex-platinum', 'direct-FCO'].sort());
+});
+
+test('FCO-9: forma complessiva valida (enum, url, source_key)', () => {
+  assertShape(buildLoungeRecord(FCO_9, KEYS));
+});
+
+// scripts/artifact-import/source/db.json, id "fra-4".
+const FRA_4 = {
+  id: 'fra-4',
+  ap: 'FRA',
+  name: 'SkyTeam Lounge (T3)',
+  ta: 'T3 · airside · extra-Schengen · dopo i passaporti',
+  area: 'extra',
+  side: 'airside',
+  pos: 'T3, zona non Schengen, livello 4',
+  hours: '06:30-22:00 (PP)',
+  acc: {
+    pp: 'Solo voli SkyTeam o codeshare SkyTeam',
+    lk: 'Da verificare',
+    dp: 'Da verificare',
+    amex: 'Via Priority Pass',
+    diners: 'Da verificare',
+  },
+  price: 'No',
+  stay: 'Massimo 3 ore (PP)',
+  food: 'Menu à la carte e buffet freddo (PP)',
+  bar: 'Alcolici standard e premium (PP)',
+  beer: 'n.d.',
+  shower: 'n.d.',
+  other: '1 bambino gratis per titolare',
+  note: 'Prima lounge SkyTeam in Europa, aperta ad aprile 2026.',
+  srcA: 'prioritypass.com – letto 17/11/2026',
+  srcP: 'awardwallet.com (fonte secondaria) – letto 17/11/2026',
+  srcS: 'prioritypass.com – letto 17/11/2026',
+  checked: '2026-11-17',
+  aliases: ['FRA16'],
+  operator: 'SkyTeam',
+  status: 'aperta',
+  contacts: { email: null, phone: null },
+};
+
+test('FRA-4: acc.pp non riconosciuto ("Solo voli SkyTeam...") non lancia, produce cost_eur null con il testo originale in conditions (e lo stay in coda)', () => {
+  const { access_rules: rules } = buildLoungeRecord(FRA_4, KEYS);
+  const pp = rules.find((r) => r.program_id === 'priority-pass');
+  assert.ok(pp, 'nessuna regola priority-pass prodotta');
+  assert.equal(pp.cost_eur, null);
+  assert.deepEqual(pp.conditions, ['Solo voli SkyTeam o codeshare SkyTeam', 'Massimo 3 ore (PP)']);
+});
+
+test('FRA-4: lk/dp/diners ("Da verificare") restano regole incerte normali, non toccate dal fallback', () => {
+  const { access_rules: rules } = buildLoungeRecord(FRA_4, KEYS);
+  const byProgram = new Map(rules.map((r) => [r.program_id, r]));
+  for (const id of ['loungekey', 'dragonpass', 'diners-club']) {
+    const r = byProgram.get(id);
+    assert.ok(r, `nessuna regola ${id} prodotta`);
+    assert.equal(r.cost_eur, null);
+    assert.deepEqual(r.conditions, ['Massimo 3 ore (PP)']);
+  }
+  // amex "Via Priority Pass" resta senza regola propria
+  assert.ok(!byProgram.has('amex-platinum'));
+});
+
+test('FRA-4: forma complessiva valida (enum, url, source_key)', () => {
+  assertShape(buildLoungeRecord(FRA_4, KEYS));
+});
+
+// scripts/artifact-import/source/db.json, id "prg-1".
+const PRG_1 = {
+  id: 'prg-1',
+  ap: 'PRG',
+  name: 'Erste Premier Lounge T1 (ex Mastercard Lounge)',
+  ta: 'T1 · livello 1 · airside · extra-Schengen · dopo i passaporti',
+  area: 'extra',
+  side: 'airside',
+  pos: 'T1, dopo i passaporti, scala mobile a sinistra al livello 1',
+  hours: '05:30-22:00',
+  acc: {
+    pp: 'Sì',
+    lk: 'No (Mastercard ha chiuso la partnership dal 1/7/2026)',
+    dp: 'Sì (fonte secondaria)',
+    amex: 'Via Priority Pass',
+    diners: 'Da verificare',
+  },
+  price: '≈ €35 (rivenditori); listino ufficiale del T1 non letto. Prenotazione gratuita dal 1/10/2026',
+  stay: 'Ingresso fino a 3 ore prima',
+  food: 'n.d.',
+  bar: 'n.d.',
+  beer: 'n.d.',
+  shower: 'n.d.',
+  other: 'n.d.',
+  note: "Rinominata da Mastercard Lounge a Erste Premier Lounge il 1/7/2026; Priority Pass la chiama ancora 'Mastercard Lounge'. Unica lounge del T1.",
+  srcA: 'prioritypass.com – letto 17/11/2026\nkb.cz (fonte secondaria) – letto 17/11/2026\nloungepair.com (rivenditore) – letto 17/11/2026',
+  srcP: 'LayoverIndex – 27/06/2026',
+  srcS: '—',
+  checked: '2026-11-17',
+  aliases: ['Mastercard Lounge', 'PRG9', 'ex Mastercard Lounge'],
+  operator: 'Letiště Praha',
+  status: 'aperta',
+  contacts: { email: null, phone: null },
+};
+
+test('PRG-1: acc.lk non riconosciuto ("No (Mastercard ha chiuso...)") non lancia, produce cost_eur null con il testo originale in conditions (e lo stay in coda)', () => {
+  const { access_rules: rules } = buildLoungeRecord(PRG_1, KEYS);
+  const lk = rules.find((r) => r.program_id === 'loungekey');
+  assert.ok(lk, 'nessuna regola loungekey prodotta');
+  assert.equal(lk.cost_eur, null);
+  assert.deepEqual(lk.conditions, [
+    'No (Mastercard ha chiuso la partnership dal 1/7/2026)',
+    'Ingresso fino a 3 ore prima',
+  ]);
+});
+
+test('PRG-1: pp ("Sì") e dp ("Sì (fonte secondaria)") restano classificati normalmente, non toccati dal fallback', () => {
+  const { access_rules: rules } = buildLoungeRecord(PRG_1, KEYS);
+  const byProgram = new Map(rules.map((r) => [r.program_id, r]));
+  const pp = byProgram.get('priority-pass');
+  assert.ok(pp);
+  assert.equal(pp.cost_eur, 0);
+  assert.deepEqual(pp.conditions, ['Ingresso fino a 3 ore prima']);
+  const dp = byProgram.get('dragonpass');
+  assert.ok(dp);
+  assert.equal(dp.cost_eur, 0);
+  assert.deepEqual(dp.conditions, ['fonte secondaria', 'Ingresso fino a 3 ore prima']);
+  // amex "Via Priority Pass" resta senza regola propria
+  assert.ok(!byProgram.has('amex-platinum'));
+});
+
+test('PRG-1: forma complessiva valida (enum, url, source_key)', () => {
+  assertShape(buildLoungeRecord(PRG_1, KEYS));
+});

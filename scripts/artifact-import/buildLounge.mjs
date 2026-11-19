@@ -56,6 +56,34 @@ function firstNonNull(arr) {
   return arr.find((v) => v !== null) ?? null;
 }
 
+// mapProgramAccess (Task 3, approvata, mai modificata qui) lancia se il valore di UNA chiave
+// non rientra nella taxonomy Sì/No/Via/incerto (es. testo libero come "Solo carte co-branded
+// ITA Airways Amex..."). Un valore anomalo su una chiave non deve far abortire l'intero record:
+// lo isoliamo chiamando mapProgramAccess una chiave alla volta, e solo l'errore specifico
+// "valore acc non riconosciuto" per QUELLA chiave viene trasformato in una regola di fallback
+// (stesso trattamento del ramo "incerto": cost_eur null, mai 0), con il testo originale intero
+// in conditions così non si perde l'informazione. Una chiave di programma sconosciuta
+// (programIdByKey[key] assente) resta un errore fatale, non viene mai silenziata qui.
+function mapProgramAccessPerKey(acc, programIdByKey) {
+  const rules = [];
+  for (const [key, raw] of Object.entries(acc ?? {})) {
+    try {
+      rules.push(...mapProgramAccess({ [key]: raw }, programIdByKey));
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      if (!message.startsWith('valore acc non riconosciuto: ')) {
+        throw err;
+      }
+      rules.push({
+        programId: programIdByKey[key],
+        costEur: null,
+        conditions: [String(raw).trim()],
+      });
+    }
+  }
+  return rules;
+}
+
 /**
  * @param {object} entry             una entry di scripts/artifact-import/source/db.json
  * @param {Record<string,string>} programIdByKey  chiave breve acc -> program_id del repo
@@ -128,7 +156,7 @@ export function buildLoungeRecord(entry, programIdByKey) {
 
   const accessRules = [];
 
-  for (const rule of mapProgramAccess(entry.acc ?? {}, programIdByKey)) {
+  for (const rule of mapProgramAccessPerKey(entry.acc ?? {}, programIdByKey)) {
     accessRules.push({
       lounge_key: loungeKey,
       program_id: rule.programId,
