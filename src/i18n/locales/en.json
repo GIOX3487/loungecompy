@@ -128,12 +128,32 @@
   "language": {
     "title": "Language"
   },
-  "crowd": {
+  "checkin": {
+    "title": "I'm in the lounge",
     "question": "How is it right now?",
-    "empty": "Empty",
-    "normal": "Normal",
-    "full": "Full",
-    "thanks": "Thanks. For now it stays on this phone only: sharing between travellers starts with the beta."
+    "level": {
+      "empty": "Empty",
+      "normal": "Normal",
+      "full": "Full"
+    },
+    "privacy": "Your location is only used to verify you are at the airport and is not saved.",
+    "confirm": "Confirm check-in",
+    "checking": "Checking…",
+    "signIn": "Sign in to check in",
+    "cta": "I'm in the lounge",
+    "done": "You're in the lounge: you can now vote",
+    "unavailableLounge": "Not yet available for this lounge",
+    "ok": "Check-in recorded",
+    "okUnverified": "Check-in recorded, location not verified (admin)",
+    "far": "You are {{km}} km from the airport: check-in works within 6 km",
+    "farNoKm": "You are too far from the airport: check-in works within 6 km",
+    "duplicate": "You already checked in here in the last 2 hours",
+    "error": {
+      "permission": "Location permission is needed to verify you are at the airport.",
+      "position": "I can't read your location. Please try again shortly.",
+      "network": "No connection: please try again shortly.",
+      "generic": "Something went wrong. Please try again."
+    }
   },
   "account": {
     "title": "Account",

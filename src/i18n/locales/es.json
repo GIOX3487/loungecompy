@@ -128,12 +128,32 @@
   "language": {
     "title": "Idioma"
   },
-  "crowd": {
+  "checkin": {
+    "title": "Estoy en la sala VIP",
     "question": "¿Cómo está ahora?",
-    "empty": "Vacía",
-    "normal": "Normal",
-    "full": "Llena",
-    "thanks": "Gracias. Por ahora se queda solo en este teléfono: compartir entre viajeros empieza con la beta."
+    "level": {
+      "empty": "Vacía",
+      "normal": "Normal",
+      "full": "Llena"
+    },
+    "privacy": "La ubicación solo sirve para verificar que estás en el aeropuerto y no se guarda.",
+    "confirm": "Confirmar check-in",
+    "checking": "Verificando…",
+    "signIn": "Inicia sesión para hacer el check-in",
+    "cta": "Estoy en la sala VIP",
+    "done": "Estás en la sala: ya puedes votar",
+    "unavailableLounge": "Aún no disponible para esta sala",
+    "ok": "Check-in registrado",
+    "okUnverified": "Check-in registrado, ubicación no verificada (admin)",
+    "far": "Estás a {{km}} km del aeropuerto: el check-in funciona dentro de 6 km",
+    "farNoKm": "Estás demasiado lejos del aeropuerto: el check-in funciona dentro de 6 km",
+    "duplicate": "Ya hiciste el check-in aquí en las últimas 2 horas",
+    "error": {
+      "permission": "Se necesita el permiso de ubicación para verificar que estás en el aeropuerto.",
+      "position": "No puedo leer tu ubicación. Inténtalo de nuevo en un momento.",
+      "network": "Sin conexión: inténtalo de nuevo en un momento.",
+      "generic": "Algo ha fallado. Inténtalo de nuevo."
+    }
   },
   "account": {
     "title": "Cuenta",

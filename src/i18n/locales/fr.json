@@ -128,12 +128,32 @@
   "language": {
     "title": "Langue"
   },
-  "crowd": {
-    "question": "Comment est-ce maintenant ?",
-    "empty": "Vide",
-    "normal": "Normal",
-    "full": "Plein",
-    "thanks": "Merci. Pour l'instant ça reste sur ce téléphone : le partage entre voyageurs démarre avec la bêta."
+  "checkin": {
+    "title": "Je suis au salon",
+    "question": "Comment est-ce en ce moment ?",
+    "level": {
+      "empty": "Vide",
+      "normal": "Normal",
+      "full": "Plein"
+    },
+    "privacy": "La position sert uniquement à vérifier que vous êtes à l'aéroport et n'est pas enregistrée.",
+    "confirm": "Confirmer le check-in",
+    "checking": "Vérification…",
+    "signIn": "Connectez-vous pour faire le check-in",
+    "cta": "Je suis au salon",
+    "done": "Vous êtes au salon : vous pouvez maintenant voter",
+    "unavailableLounge": "Pas encore disponible pour ce salon",
+    "ok": "Check-in enregistré",
+    "okUnverified": "Check-in enregistré, position non vérifiée (admin)",
+    "far": "Vous êtes à {{km}} km de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
+    "farNoKm": "Vous êtes trop loin de l'aéroport : le check-in fonctionne dans un rayon de 6 km",
+    "duplicate": "Vous avez déjà fait le check-in ici ces 2 dernières heures",
+    "error": {
+      "permission": "L'autorisation de localisation est nécessaire pour vérifier que vous êtes à l'aéroport.",
+      "position": "Impossible de lire votre position. Réessayez dans un instant.",
+      "network": "Pas de connexion : réessayez dans un instant.",
+      "generic": "Une erreur s'est produite. Réessayez."
+    }
   },
   "account": {
     "title": "Compte",

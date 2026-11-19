@@ -128,12 +128,32 @@
   "language": {
     "title": "Lingua"
   },
-  "crowd": {
+  "checkin": {
+    "title": "Sono in lounge",
     "question": "Com'è adesso qui?",
-    "empty": "Vuota",
-    "normal": "Normale",
-    "full": "Piena",
-    "thanks": "Grazie. Per ora resta solo su questo telefono: la condivisione tra viaggiatori parte con la beta."
+    "level": {
+      "empty": "Vuota",
+      "normal": "Normale",
+      "full": "Piena"
+    },
+    "privacy": "La posizione serve solo a verificare che sei in aeroporto e non viene salvata.",
+    "confirm": "Conferma check-in",
+    "checking": "Verifico…",
+    "signIn": "Accedi per fare il check-in",
+    "cta": "Sono in lounge",
+    "done": "Sei in lounge: ora puoi votare",
+    "unavailableLounge": "Non ancora disponibile per questa lounge",
+    "ok": "Check-in registrato",
+    "okUnverified": "Check-in registrato, posizione non verificata (admin)",
+    "far": "Sei a {{km}} km dallo scalo: il check-in funziona entro 6 km",
+    "farNoKm": "Sei troppo lontano dallo scalo: il check-in funziona entro 6 km",
+    "duplicate": "Hai già fatto il check-in qui nelle ultime 2 ore",
+    "error": {
+      "permission": "Serve il permesso di posizione per verificare che sei in aeroporto.",
+      "position": "Non riesco a leggere la tua posizione. Riprova tra poco.",
+      "network": "Connessione assente: riprova tra poco.",
+      "generic": "Qualcosa non ha funzionato. Riprova."
+    }
   },
   "account": {
     "title": "Account",

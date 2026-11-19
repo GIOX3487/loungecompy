@@ -134,12 +134,32 @@
       "direct": "Zakup bezpośredni"
     }
   },
-  "crowd": {
+  "checkin": {
+    "title": "Jestem w salonie",
     "question": "Jak jest teraz?",
-    "empty": "Pusto",
-    "normal": "Normalnie",
-    "full": "Pełno",
-    "thanks": "Dziękuję. Na razie zostaje tylko w tym telefonie: dzielenie się między podróżnymi ruszy w becie."
+    "level": {
+      "empty": "Pusto",
+      "normal": "Normalnie",
+      "full": "Pełno"
+    },
+    "privacy": "Lokalizacja służy tylko do sprawdzenia, że jesteś na lotnisku, i nie jest zapisywana.",
+    "confirm": "Potwierdź check-in",
+    "checking": "Sprawdzam…",
+    "signIn": "Zaloguj się, aby się zameldować",
+    "cta": "Jestem w salonie",
+    "done": "Jesteś w salonie: możesz już ocenić",
+    "unavailableLounge": "Jeszcze niedostępne dla tego salonu",
+    "ok": "Check-in zapisany",
+    "okUnverified": "Check-in zapisany, lokalizacja niezweryfikowana (admin)",
+    "far": "Jesteś {{km}} km od lotniska: check-in działa w promieniu 6 km",
+    "farNoKm": "Jesteś za daleko od lotniska: check-in działa w promieniu 6 km",
+    "duplicate": "Już się tu zameldowałeś w ciągu ostatnich 2 godzin",
+    "error": {
+      "permission": "Do sprawdzenia, że jesteś na lotnisku, potrzebna jest zgoda na lokalizację.",
+      "position": "Nie mogę odczytać Twojej lokalizacji. Spróbuj ponownie za chwilę.",
+      "network": "Brak połączenia: spróbuj ponownie za chwilę.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
   },
   "account": {
     "title": "Konto",

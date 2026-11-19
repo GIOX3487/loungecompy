@@ -128,12 +128,32 @@
   "language": {
     "title": "Sprache"
   },
-  "crowd": {
+  "checkin": {
+    "title": "Ich bin in der Lounge",
     "question": "Wie ist es gerade?",
-    "empty": "Leer",
-    "normal": "Normal",
-    "full": "Voll",
-    "thanks": "Danke. Vorerst bleibt es nur auf diesem Handy: Das Teilen unter Reisenden startet mit der Beta."
+    "level": {
+      "empty": "Leer",
+      "normal": "Normal",
+      "full": "Voll"
+    },
+    "privacy": "Der Standort dient nur der Prüfung, dass du am Flughafen bist, und wird nicht gespeichert.",
+    "confirm": "Check-in bestätigen",
+    "checking": "Prüfe…",
+    "signIn": "Anmelden zum Einchecken",
+    "cta": "Ich bin in der Lounge",
+    "done": "Du bist in der Lounge: jetzt kannst du bewerten",
+    "unavailableLounge": "Für diese Lounge noch nicht verfügbar",
+    "ok": "Check-in erfasst",
+    "okUnverified": "Check-in erfasst, Standort nicht geprüft (Admin)",
+    "far": "Du bist {{km}} km vom Flughafen entfernt: Check-in funktioniert im Umkreis von 6 km",
+    "farNoKm": "Du bist zu weit vom Flughafen entfernt: Check-in funktioniert im Umkreis von 6 km",
+    "duplicate": "Du hast hier in den letzten 2 Stunden bereits eingecheckt",
+    "error": {
+      "permission": "Die Standortberechtigung ist nötig, um zu prüfen, dass du am Flughafen bist.",
+      "position": "Dein Standort kann nicht gelesen werden. Versuche es gleich noch einmal.",
+      "network": "Keine Verbindung: Versuche es gleich noch einmal.",
+      "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+    }
   },
   "account": {
     "title": "Konto",
