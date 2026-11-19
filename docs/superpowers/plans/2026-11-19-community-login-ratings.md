@@ -1,5 +1,7 @@
 # Community — account, voti con gli aerei e commenti: piano di implementazione
 
+> **SUPERATO in parte** dall'addendum `2026-11-19-community-existing-backend-addendum.md` e dal piano `2026-11-19-community-existing-backend.md`: le tabelle proprie (`member_profiles`, `lounge_ratings`, …) non si usano più.
+
 > **Per chi esegue:** usa `superpowers:subagent-driven-development` (consigliato) o `superpowers:executing-plans`. I passi usano checkbox (`- [ ]`).
 
 **Obiettivo:** registrazione/accesso (email + password + nickname) e, sulla scheda di ogni lounge, voto 1–5 con aerei e commento breve, con segnalazione e moderazione automatica.

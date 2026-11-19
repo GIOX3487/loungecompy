@@ -13,6 +13,7 @@ Il progetto Supabase LoungeCompy (identificativo `yavlmzltdosimuzfksak`) **ha gi
 - `ratings(user_id, lounge_id → lounges.id, stars 1–5, comment ≤ 280, hidden, created_at, updated_at)`, chiave primaria `(user_id, lounge_id)`: un voto e un commento per persona per lounge. `user_id` ha anche una chiave verso `profiles`, quindi si può incorporare `profiles(display_name)`.
 - `checkins(id, user_id, lounge_id, occupancy 'empty'|'normal'|'full', queue_minutes 0–180, geo_verified, created_at)`.
 - `reports(id, user_id, target_type 'rating'|'photo'|'lounge_data', target_ref, reason ≤ 500, status 'open'|'resolved'|'dismissed', …)`; per un voto `target_ref = '<user_id>|<lounge_id>'`.
+- Verificato: `ratings.user_id` e `reports.user_id` hanno il valore predefinito `auth.uid()` (letto dal database). Per questo `saveRating` e `reportRating` correttamente NON inviano `user_id`.
 - `photos`, `favorites`, `user_wallet`, `events`, `flights`, `push_subscriptions`, `admin_invites`, `admin_log`: **fuori da questo lavoro**. In particolare `user_wallet` esiste ma **non va usato**: il wallet resta solo sul dispositivo.
 
 **Regole di sicurezza (RLS)**

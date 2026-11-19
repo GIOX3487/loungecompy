@@ -1,5 +1,7 @@
 # Community — account, voti con gli aerei e commenti (design)
 
+> **SUPERATO in parte** dall'addendum `2026-11-19-community-existing-backend-addendum.md` e dal piano `2026-11-19-community-existing-backend.md`: le tabelle proprie (`member_profiles`, `lounge_ratings`, …) non si usano più.
+
 Data: 2026-11-19 · Stato: **bozza da approvare** · Prima di questo: Fase 2 (redesign) è su `main`.
 
 ## Intento e perché
