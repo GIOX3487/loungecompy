@@ -61,3 +61,9 @@ export function formatAverage(avg: number | null, lng: string): string {
     maximumFractionDigits: 1,
   }).format(avg);
 }
+
+/** Media da mostrare nell'elenco: solo con almeno un voto e una media valida, altrimenti nulla (mai «0»). */
+export function listRating(s: { average: number | null; count: number } | undefined): { average: number; count: number } | null {
+  if (!s || s.count <= 0 || s.average === null || !Number.isFinite(s.average)) return null;
+  return { average: s.average, count: s.count };
+}

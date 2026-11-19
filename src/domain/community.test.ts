@@ -69,3 +69,14 @@ test('validateNewPassword: lunghezza, conferma, ok', () => {
   assert.equal(validateNewPassword('password-lunga', ''), 'mismatch');
   assert.equal(validateNewPassword('password-lunga', 'password-lunga'), null);
 });
+
+test('listRating: solo con voti e media valida', async () => {
+  const { listRating } = await import('./community.ts');
+  const base = { loungeId: 'a', visits30d: 0 };
+  assert.equal(listRating(undefined), null);
+  assert.equal(listRating({ ...base, average: null, count: 0 }), null);
+  assert.equal(listRating({ ...base, average: 4, count: 0 }), null);
+  assert.equal(listRating({ ...base, average: null, count: 3 }), null);
+  assert.equal(listRating({ ...base, average: Number.NaN, count: 3 }), null);
+  assert.deepEqual(listRating({ ...base, average: 4.3, count: 12 }), { average: 4.3, count: 12 });
+});
