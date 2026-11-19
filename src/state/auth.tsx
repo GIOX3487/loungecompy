@@ -112,11 +112,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!supabase || !userId) return;
-    void loadProfile(userId);
+    let active = true;
+    const seq = ++profileSeq.current;
+    supabase
+      .from('profiles')
+      .select('display_name, role')
+      .eq('id', userId)
+      .maybeSingle()
+      .then(
+        ({ data }) => {
+          if (!active || seq !== profileSeq.current) return;
+          setNickname(typeof data?.display_name === 'string' ? data.display_name : null);
+          setIsAdmin(data?.role === 'admin');
+        },
+        () => {},
+      );
     return () => {
-      profileSeq.current++;
+      active = false;
     };
-  }, [userId, loadProfile]);
+  }, [userId]);
 
   const requestCode = useCallback(async (mail: string, mode: CodeMode, nick?: string) => {
     if (!supabase) return fail('unknown');
