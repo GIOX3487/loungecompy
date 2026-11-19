@@ -132,7 +132,8 @@ Tabella delle 89 citazioni testuali distinte trovate in `srcA`/`srcP`/`srcS` (da
 | plazapremiumlounge.com | operator_site | https://www.plazapremiumlounge.com |
 | Menzies Aviation, Menzies Aviation, gestore della lounge | operator_site | https://www.menziesaviation.com |
 | Emirates, comunicato stampa 19/12/2023 | operator_site | https://www.emirates.com |
-| tutte le citazioni con suffisso "(fonte secondaria)" o "(rivenditore)", più LayoverIndex/layoverindex.com/layoverindex.pages.dev, LoungePair/loungepair.com, LoungeReview/loungereview.com/www2.loungereview.com, sleepinginairports.net, reisetopia.de, paliparan.com, awardwallet.com, insideflyer.com, meilenoptimieren.com, travelingformiles.com, passageirodeprimeira.com, borderlyai.com, bestekredittkortet.com, kredittkortlisten.no, routesonline.com, pressreader.com, internationalairportreview.com, varesenews.it, avvenire.it, theflightclub.it / The Flight Club (tornelli), wandernundmehr.at, finnoytravel.com, amsterdamtips.com, amsterdamtourism.org, race.es, airplus.com, airtravelgenius.com, kb.cz, a.storyblok.com, Barcelona.com su dati Aena, Aeropuertos del Mundo / aeropuertosdelmundo.net, AirConnect, expedia.com, lotusmileslounges.vietnamairlines.com, viplounges.com | review | url = `https://` + il dominio quando presente nel nome, altrimenti l'homepage nota della testata citata (es. "The Flight Club (tornelli)" → https://www.theflightclub.it); mai usate per un prezzo (vincolo già in Global Constraints) |
+| tutte le citazioni con suffisso "(fonte secondaria)" o "(rivenditore)", più LayoverIndex/layoverindex.com/layoverindex.pages.dev, LoungePair/loungepair.com, LoungeReview/loungereview.com/www2.loungereview.com, sleepinginairports.net, reisetopia.de, paliparan.com, awardwallet.com, insideflyer.com, meilenoptimieren.com, travelingformiles.com, passageirodeprimeira.com, borderlyai.com, bestekredittkortet.com, kredittkortlisten.no, routesonline.com, pressreader.com, internationalairportreview.com, varesenews.it, avvenire.it, theflightclub.it / The Flight Club (tornelli), wandernundmehr.at, finnoytravel.com, amsterdamtips.com, amsterdamtourism.org, race.es, airplus.com, airtravelgenius.com, kb.cz, "Barcelona.com su dati Aena", "Aeropuertos del Mundo" / aeropuertosdelmundo.net, expedia.com, lotusmileslounges.vietnamairlines.com, viplounges.com | review | url = `https://` + il dominio quando presente nel nome, altrimenti l'homepage nota della testata citata (es. "The Flight Club (tornelli)" → https://www.theflightclub.it; "Barcelona.com su dati Aena" → https://www.barcelona.com; "Aeropuertos del Mundo" → stesso url di aeropuertosdelmundo.net); mai usate per un prezzo (vincolo già in Global Constraints) |
+| "AirConnect", "a.storyblok.com" | *(nessuna, vedi ruling sotto)* | **Ruling (preflight):** per queste 2 citazioni non c'è un sito ufficiale verificabile con sufficiente confidenza (la seconda è un indirizzo di CDN per asset, non una pagina leggibile) — inventare un URL violerebbe lo stesso principio "nessun dato inventato" applicato alle fonti. In `source-lookup.json` vanno marcate esplicitamente come **non risolte**: `{"type": null, "url": null}`. `resolveSource` (Task 4) tratta una voce con `url: null` esattamente come la citazione `"—"`: ritorna `null`, e chi la consuma (Task 5) non crea la regola/fatto che dipendeva solo da quella fonte, invece di far fallire l'intero import. Costo se la ruling è sbagliata: si perdono 1-2 fatti minori (accesso o permanenza di una singola lounge) che restano "dato non disponibile" invece che una regola con fonte — nessun rischio di dato inventato, solo un piccolo di dettaglio in meno. |
 
 - [ ] **Step 5: Scrivere il test delle fixture**
 
@@ -142,7 +143,7 @@ test('db.json ha 123 lounge su 31 aeroporti', () => { /* legge db.json, assert.e
 test('airports.json ha 31 aeroporti', () => { /* assert.equal(airports.length, 31) */ });
 test('programs.json ha 5 programmi con id pp,lk,dp,amex,diners', () => { /* ... */ });
 test('airport-metadata.json copre esattamente i 26 IATA non già in data/airports.json', () => { /* confronta le chiavi con data/airports.json + AIRPORTS */ });
-test('source-lookup.json copre ogni citazione distinta in db.json (tranne "—")', () => { /* estrae tutte le citazioni da srcA/srcP/srcS (split su righe e su " – "/" - "), assert che ognuna tranne "—" sia una chiave di source-lookup.json */ });
+test('source-lookup.json copre ogni citazione distinta in db.json (tranne "—")', () => { /* estrae tutte le citazioni da srcA/srcP/srcS (split su righe e su " – "/" - "), assert che ognuna tranne "—" sia una chiave di source-lookup.json (le 2 voci non risolte — "AirConnect", "a.storyblok.com" — devono esserci come chiave con url:null, non mancare) */ });
 ```
 
 - [ ] **Step 6: Eseguire e verificare**
@@ -334,6 +335,11 @@ test('"—" → null (nessuna fonte, nessuna regola da creare)', () => {
   assert.equal(resolveSource('—'), null);
 });
 
+test('citazione presente in tabella ma segnata non risolta (url: null) → null, come "—"', () => {
+  assert.equal(resolveSource('AirConnect'), null);
+  assert.equal(resolveSource('a.storyblok.com'), null);
+});
+
 test('citazione non in tabella → lancia un errore esplicito', () => {
   assert.throws(() => resolveSource('Fonte Mai Vista Prima'), /fonte non in source-lookup/);
 });
@@ -346,7 +352,7 @@ Expected: FAIL
 
 - [ ] **Step 3: Implementare `resolveSource`**
 
-Se `citation.trim() === '—'` → `null`. Altrimenti: prendere la parte prima di `" – "` o `" - "` come chiave di lookup (fallback: l'intera stringa se non c'è separatore); cercarla in `source-lookup.json` (caricato una volta a import del modulo). Se trovata, ritornare `{ type, url, note: citation }`. Se non trovata → `throw new Error('fonte non in source-lookup: ' + citation)`.
+Se `citation.trim() === '—'` → `null`. Altrimenti: prendere la parte prima di `" – "` o `" - "` come chiave di lookup (fallback: l'intera stringa se non c'è separatore); cercarla in `source-lookup.json` (caricato una volta a import del modulo). Se la chiave non esiste nella tabella → `throw new Error('fonte non in source-lookup: ' + citation)`. Se esiste ma ha `url: null` (voce non risolta, es. "AirConnect"/"a.storyblok.com") → `null`, stesso comportamento di `"—"`. Altrimenti ritornare `{ type, url, note: citation }`.
 
 - [ ] **Step 4: Run per verificare che passino**
 
