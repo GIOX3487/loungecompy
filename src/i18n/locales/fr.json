@@ -309,7 +309,13 @@
     "deleting": "Suppression…",
     "you": "Vous",
     "inReview": "Votre note est en cours de vérification",
-    "inReviewBody": "Elle n'est pas visible par les autres pour le moment et ne peut pas être modifiée. Vous pouvez la supprimer."
+    "inReviewBody": "Elle n'est pas visible par les autres pour le moment et ne peut pas être modifiée. Vous pouvez la supprimer.",
+    "publishFlow": {
+      "verifying": "Vérification de la position…",
+      "needsPosition": "En publiant, nous vérifions que vous êtes dans le salon : la position est nécessaire et n'est pas enregistrée.",
+      "afterCheckinNetwork": "Check-in effectué, mais la note n'a pas été envoyée : pas de connexion. Réessayez : le check-in ne sera pas répété.",
+      "afterCheckinGeneric": "Check-in effectué, mais la note n'a pas été enregistrée. Réessayez : le check-in ne sera pas répété."
+    }
   },
   "admin": {
     "title": "Panneau admin",

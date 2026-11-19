@@ -317,7 +317,13 @@
     "deleting": "Usuwanie…",
     "you": "Ty",
     "inReview": "Twoja ocena jest w trakcie weryfikacji",
-    "inReviewBody": "Na razie nie jest widoczna dla innych i nie można jej edytować. Możesz ją usunąć."
+    "inReviewBody": "Na razie nie jest widoczna dla innych i nie można jej edytować. Możesz ją usunąć.",
+    "publishFlow": {
+      "verifying": "Sprawdzam lokalizację…",
+      "needsPosition": "Przy publikacji sprawdzamy, czy jesteś w lounge: potrzebna jest lokalizacja, która nie jest zapisywana.",
+      "afterCheckinNetwork": "Check-in zrobiony, ale ocena nie została wysłana: brak połączenia. Spróbuj ponownie: check-in nie zostanie powtórzony.",
+      "afterCheckinGeneric": "Check-in zrobiony, ale ocena nie została zapisana. Spróbuj ponownie: check-in nie zostanie powtórzony."
+    }
   },
   "admin": {
     "title": "Panel admina",

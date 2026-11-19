@@ -309,7 +309,13 @@
     "deleting": "Wird gelöscht…",
     "you": "Du",
     "inReview": "Deine Bewertung wird geprüft",
-    "inReviewBody": "Sie ist derzeit für andere nicht sichtbar und kann nicht bearbeitet werden. Du kannst sie löschen."
+    "inReviewBody": "Sie ist derzeit für andere nicht sichtbar und kann nicht bearbeitet werden. Du kannst sie löschen.",
+    "publishFlow": {
+      "verifying": "Standort wird geprüft…",
+      "needsPosition": "Beim Veröffentlichen prüfen wir, ob du in der Lounge bist: Dafür brauchen wir deinen Standort, er wird nicht gespeichert.",
+      "afterCheckinNetwork": "Check-in erledigt, aber die Bewertung wurde nicht gesendet: keine Verbindung. Versuche es erneut: Der Check-in wird nicht wiederholt.",
+      "afterCheckinGeneric": "Check-in erledigt, aber die Bewertung wurde nicht gespeichert. Versuche es erneut: Der Check-in wird nicht wiederholt."
+    }
   },
   "admin": {
     "title": "Admin-Bereich",

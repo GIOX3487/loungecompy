@@ -309,7 +309,13 @@
     "deleting": "Eliminando…",
     "you": "Tú",
     "inReview": "Tu valoración está en revisión",
-    "inReviewBody": "Por ahora no es visible para los demás y no se puede editar. Puedes eliminarla."
+    "inReviewBody": "Por ahora no es visible para los demás y no se puede editar. Puedes eliminarla.",
+    "publishFlow": {
+      "verifying": "Verificando la ubicación…",
+      "needsPosition": "Al publicar comprobamos que estás en la sala: hace falta la ubicación, que no se guarda.",
+      "afterCheckinNetwork": "Check-in hecho, pero la valoración no se envió: sin conexión. Inténtalo de nuevo: el check-in no se repetirá.",
+      "afterCheckinGeneric": "Check-in hecho, pero la valoración no se guardó. Inténtalo de nuevo: el check-in no se repetirá."
+    }
   },
   "admin": {
     "title": "Panel de administración",

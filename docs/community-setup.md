@@ -49,10 +49,27 @@ Se si è già registrata prima dell'inserimento, la riga non ha effetto.
 
 ## 4. Come funzionano i voti
 
-1. Dalla scheda lounge si fa il **check-in** ("sono in lounge"): l'app chiede la posizione solo in quel momento e si sceglie l'affollamento (vuota / normale / piena).
-2. Il check-in vale solo entro **6 km** dall'aeroporto e **uno ogni 2 ore** per lounge. La posizione non viene salvata.
-3. Dopo il check-in si può votare da **1 a 5** con un commento facoltativo di **massimo 280 caratteri**. Un voto per persona per lounge, modificabile e cancellabile.
-4. Voti e commenti sono **pubblici con il nome visibile**.
+Chi è collegato vede **subito il modulo di voto** (aerei, commento facoltativo di **massimo 280 caratteri**, un voto per persona per lounge, modificabile e cancellabile). Voti e commenti sono **pubblici con il nome visibile**.
+
+**«Pubblica» in un solo tocco.** Se l'utente non ha ancora un check-in su quella lounge (`my_checkins(p_lounge)` = 0) il modulo chiede anche l'affollamento (vuota / normale / piena) e «Pubblica» fa, in ordine:
+
+1. «Verifico la posizione…»: permesso di posizione (chiesto solo qui, al tocco) e lettura della posizione;
+2. `do_checkin` con **le coordinate del dispositivo**: decide il **server** (entro **6 km** dall'aeroporto, **uno ogni 2 ore** per lounge; la posizione non viene salvata);
+3. «Invio…»: salvataggio del voto (`ratings`, la cui RLS richiede un check-in dello stesso utente).
+
+**Regola, senza scorciatoie lato app:** un voto si pubblica solo dopo un check-in riuscito sulla lounge. Le coordinate vanno **sempre** a `do_checkin` e l'app non ha eccezioni per nessuno (admin compresi: se il server li lascia entrare ovunque, lo decide lui). Con la posizione negata o non leggibile **si blocca la pubblicazione** con un messaggio chiaro. Se il check-in c'è già, «Pubblica» salta i passi 1–2.
+
+Esiti e messaggi (codici fissi, mai il testo del server):
+
+| Situazione | Messaggio | Cosa succede |
+|---|---|---|
+| Posizione negata / non leggibile | «Serve il permesso di posizione…» / «Non riesco a leggere la tua posizione…» | niente check-in né voto; il testo resta nel modulo |
+| Troppo lontano | «Sei a N km dallo scalo: il check-in funziona entro 6 km» | niente voto |
+| Check-in già fatto nelle ultime 2 ore (duplicato) | nessuno | vale come riuscito, si salva il voto |
+| Rete / errore nel check-in | «Connessione assente…» / «Qualcosa non ha funzionato…» | niente voto |
+| Check-in riuscito ma voto non salvato | «Check-in fatto, ma il voto non è stato salvato. Riprova: il check-in non sarà ripetuto.» | il tentativo successivo salta il check-in e rinvia solo il voto |
+
+Il «Sono in lounge» **senza voto** resta disponibile (pulsante sotto il modulo). Logica pura e testata in `src/domain/publishFlow.ts`; gli aerei restano a tocco (nessun cursore trascinabile). **Non verificato dal vivo** (serve un accesso e la posizione vera): l'intero flusso contro il backend reale.
 
 ## 5. Moderazione
 

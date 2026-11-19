@@ -157,11 +157,11 @@ export async function reportRating(localKey: string, ratedUserId: string, reason
   }
 }
 
-/** Check-in «sono in lounge». Le coordinate vanno solo alla funzione del database e non si registrano. */
+/** Check-in «sono in lounge». Le coordinate sono obbligatorie (decide il server, 6 km) e non si registrano. */
 export async function checkin(
   localKey: string,
   occupancy: Occupancy,
-  coords: { lat: number; lon: number } | null,
+  coords: { lat: number; lon: number },
 ): Promise<CheckinResult> {
   const sb = client();
   const id = dbId(localKey);
@@ -169,8 +169,8 @@ export async function checkin(
     const { data, error } = await sb.rpc('do_checkin', {
       p_lounge_id: id,
       p_occupancy: occupancy,
-      p_lat: coords?.lat ?? null,
-      p_lon: coords?.lon ?? null,
+      p_lat: coords.lat,
+      p_lon: coords.lon,
     });
     if (error) fail(error);
     return mapCheckin(data);

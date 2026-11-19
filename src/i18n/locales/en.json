@@ -309,7 +309,13 @@
     "deleting": "Deleting…",
     "you": "You",
     "inReview": "Your rating is under review",
-    "inReviewBody": "It is not visible to others for now and cannot be edited. You can delete it."
+    "inReviewBody": "It is not visible to others for now and cannot be edited. You can delete it.",
+    "publishFlow": {
+      "verifying": "Checking your location…",
+      "needsPosition": "When you publish we check that you are in the lounge: your location is needed and is not stored.",
+      "afterCheckinNetwork": "Checked in, but your rating was not sent: no connection. Try again: the check-in will not be repeated.",
+      "afterCheckinGeneric": "Checked in, but your rating was not saved. Try again: the check-in will not be repeated."
+    }
   },
   "admin": {
     "title": "Admin panel",

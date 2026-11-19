@@ -309,7 +309,13 @@
     "deleting": "Eliminazione…",
     "you": "Tu",
     "inReview": "Il tuo voto è in revisione",
-    "inReviewBody": "Al momento non è visibile agli altri e non si può modificare. Puoi eliminarlo."
+    "inReviewBody": "Al momento non è visibile agli altri e non si può modificare. Puoi eliminarlo.",
+    "publishFlow": {
+      "verifying": "Verifico la posizione…",
+      "needsPosition": "Pubblicando verifichiamo che sei in lounge: serve la posizione, che non viene salvata.",
+      "afterCheckinNetwork": "Check-in fatto, ma il voto non è stato inviato: connessione assente. Riprova: il check-in non sarà ripetuto.",
+      "afterCheckinGeneric": "Check-in fatto, ma il voto non è stato salvato. Riprova: il check-in non sarà ripetuto."
+    }
   },
   "admin": {
     "title": "Pannello admin",

@@ -1,8 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { MAX_COMMENT, type Rating } from '@/domain/community';
+import type { Occupancy } from '@/domain/communityTypes';
+import type { PublishPhase } from '@/domain/publishFlow';
 import { needsCheckinAction } from '@/domain/communityMessages';
 import { colors, radius, space } from '@/theme/tokens';
+import { OccupancyPicker } from './OccupancyPicker';
 import { PlaneRating } from './PlaneRating';
 import { Button, Field, Text } from './ui';
 
@@ -13,7 +16,12 @@ export function RatingForm({
   onStars,
   onText,
   busy,
+  phase,
   errorKey,
+  errorKm,
+  needsCheckin,
+  level,
+  onLevel,
   isUpdate,
   justCheckedIn,
   thanks,
@@ -26,7 +34,15 @@ export function RatingForm({
   onStars: (r: Rating) => void;
   onText: (v: string) => void;
   busy: boolean;
+  /** fase di «Pubblica» in corso (verifica della posizione / invio) */
+  phase: PublishPhase | null;
   errorKey: string | null;
+  /** km arrotondati per il messaggio «troppo lontano» */
+  errorKm?: number;
+  /** manca il check-in: «Pubblica» lo fa prima di salvare il voto (serve la posizione) */
+  needsCheckin: boolean;
+  level: Occupancy;
+  onLevel: (l: Occupancy) => void;
   isUpdate: boolean;
   justCheckedIn: boolean;
   thanks: boolean;
@@ -61,15 +77,24 @@ export function RatingForm({
       <Text variant="caption" muted>
         {t('community.publicNotice')}
       </Text>
+      {needsCheckin && (
+        <View style={{ gap: space.xs }}>
+          <Text variant="label">{t('checkin.question')}</Text>
+          <OccupancyPicker level={level} onChange={onLevel} disabled={busy} />
+          <Text variant="caption" muted>
+            {t('community.publishFlow.needsPosition')}
+          </Text>
+        </View>
+      )}
       {errorKey && (
         <Text accessibilityRole="alert" style={{ color: colors.access.none.fg }}>
-          {t(errorKey, { max: MAX_COMMENT })}
+          {t(errorKey, { max: MAX_COMMENT, km: errorKm })}
         </Text>
       )}
       {needsCheckinAction(errorKey) && <Button kind="secondary" label={t('checkin.cta')} onPress={onCheckin} />}
       {thanks && <Text accessibilityRole="alert">{t('community.thanks')}</Text>}
       <Button
-        label={busy ? t('community.publishing') : isUpdate ? t('community.update') : t('community.publish')}
+        label={phase === 'verifying' ? t('community.publishFlow.verifying') : busy ? t('community.publishing') : isUpdate ? t('community.update') : t('community.publish')}
         onPress={onSubmit}
         disabled={disabled}
         accessibilityState={{ disabled, busy }}
