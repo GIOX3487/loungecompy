@@ -159,21 +159,12 @@
     "signIn": "Se connecter",
     "signUp": "S'inscrire",
     "email": "E-mail",
-    "password": "Mot de passe",
     "nickname": "Pseudo",
     "publicNotice": "Votre nom, vos notes et vos commentaires sont publics.",
-    "submitSignIn": "Se connecter",
-    "submitSignUp": "Créer le compte",
     "signOut": "Se déconnecter",
-    "checkMail": "Vérifiez votre boîte mail et confirmez l'adresse",
-    "resend": "Renvoyer l'e-mail",
-    "resent": "E-mail renvoyé. Vérifiez aussi vos spams.",
     "unavailable": "La communauté n'est pas encore active sur cette installation",
-    "linkError": "Le lien n'est pas valide ou a expiré. Demandez un nouvel e-mail et réessayez.",
     "error": {
-      "invalidCredentials": "E-mail ou mot de passe incorrect.",
-      "emailNotConfirmed": "Vous devez encore confirmer l'adresse : vérifiez votre boîte mail.",
-      "weakPassword": "Mot de passe trop faible : utilisez au moins 8 caractères.",
+      "invalidCode": "Code non valide ou expiré. Vérifiez-le et réessayez, ou demandez-en un nouveau.",
       "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
       "network": "Connexion absente ou instable. Réessayez.",
       "unknown": "Une erreur s'est produite. Réessayez."
@@ -183,24 +174,20 @@
       "chars": "Utilisez uniquement des lettres, chiffres, point, tiret et tiret bas.",
       "reserved": "Ce pseudo n'est pas disponible."
     },
-    "passwordError": {
-      "tooShort": "Le mot de passe doit comporter au moins 8 caractères."
-    },
     "emailError": {
       "invalid": "Saisissez une adresse e-mail valide."
     },
-    "forgot": "Mot de passe oublié",
-    "resetTitle": "Réinitialiser le mot de passe",
-    "resetBody": "Saisissez l'e-mail de votre compte : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
-    "resetSend": "Envoyer le lien",
-    "resetSent": "Si l'adresse est enregistrée, vous recevrez un e-mail avec le lien pour choisir un nouveau mot de passe.",
-    "backToSignIn": "Retour à la connexion",
-    "newPassword": "Nouveau mot de passe",
-    "confirmPassword": "Confirmez le mot de passe",
-    "passwordMismatch": "Les mots de passe ne correspondent pas.",
-    "savePassword": "Enregistrer le mot de passe",
-    "passwordUpdated": "Mot de passe mis à jour",
-    "recoveryTitle": "Choisissez un nouveau mot de passe"
+    "sendCode": "Envoyer le code",
+    "codeTitle": "Saisissez le code",
+    "codeSentSignIn": "Si l'adresse est enregistrée, nous vous avons envoyé un code. Saisissez-le ici dans l'heure.",
+    "codeSentSignUp": "Nous vous avons envoyé un code par e-mail. Saisissez-le ici dans l'heure.",
+    "codeLabel": "Code",
+    "codeConfirm": "Confirmer",
+    "codeResend": "Renvoyer le code",
+    "codeResendIn": "Renvoyer le code dans {{seconds}} s",
+    "codeResent": "Code renvoyé. Vérifiez aussi vos spams.",
+    "codeChangeEmail": "Changer d'adresse",
+    "noAccount": "Pas encore de compte ? Inscrivez-vous"
   },
   "community": {
     "title": "Notes et commentaires",

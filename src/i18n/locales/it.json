@@ -159,21 +159,12 @@
     "signIn": "Accedi",
     "signUp": "Registrati",
     "email": "E-mail",
-    "password": "Password",
     "nickname": "Nickname",
     "publicNotice": "Nome, voti e commenti sono pubblici.",
-    "submitSignIn": "Accedi",
-    "submitSignUp": "Crea l'account",
     "signOut": "Esci",
-    "checkMail": "Controlla la posta e conferma l'indirizzo",
-    "resend": "Invia di nuovo l'email",
-    "resent": "Email inviata di nuovo. Controlla anche lo spam.",
     "unavailable": "La community non è ancora attiva su questa installazione",
-    "linkError": "Il link non è valido o è scaduto. Richiedi una nuova email e riprova.",
     "error": {
-      "invalidCredentials": "E-mail o password non corrette.",
-      "emailNotConfirmed": "Devi ancora confermare l'indirizzo: controlla la posta.",
-      "weakPassword": "Password troppo debole: usa almeno 8 caratteri.",
+      "invalidCode": "Codice non valido o scaduto. Controlla e riprova, oppure chiedine uno nuovo.",
       "rateLimited": "Troppi tentativi. Riprova tra qualche minuto.",
       "network": "Connessione assente o instabile. Riprova.",
       "unknown": "Qualcosa è andato storto. Riprova."
@@ -183,24 +174,20 @@
       "chars": "Usa solo lettere, numeri, punto, trattino e trattino basso.",
       "reserved": "Questo nickname non è disponibile."
     },
-    "passwordError": {
-      "tooShort": "La password deve avere almeno 8 caratteri."
-    },
     "emailError": {
       "invalid": "Inserisci un indirizzo e-mail valido."
     },
-    "forgot": "Ho dimenticato la password",
-    "resetTitle": "Recupera la password",
-    "resetBody": "Inserisci l'email del tuo account: ti invieremo un link per scegliere una nuova password.",
-    "resetSend": "Invia il link",
-    "resetSent": "Se l'indirizzo è registrato, riceverai un'email con il link per scegliere una nuova password.",
-    "backToSignIn": "Torna all'accesso",
-    "newPassword": "Nuova password",
-    "confirmPassword": "Conferma la password",
-    "passwordMismatch": "Le password non coincidono.",
-    "savePassword": "Salva la password",
-    "passwordUpdated": "Password aggiornata",
-    "recoveryTitle": "Scegli una nuova password"
+    "sendCode": "Invia il codice",
+    "codeTitle": "Inserisci il codice",
+    "codeSentSignIn": "Se l'indirizzo è registrato, ti abbiamo mandato un codice. Scrivilo qui entro un'ora.",
+    "codeSentSignUp": "Ti abbiamo mandato un codice per e-mail. Scrivilo qui entro un'ora.",
+    "codeLabel": "Codice",
+    "codeConfirm": "Conferma",
+    "codeResend": "Invia di nuovo il codice",
+    "codeResendIn": "Invia di nuovo il codice tra {{seconds}} s",
+    "codeResent": "Codice inviato di nuovo. Controlla anche lo spam.",
+    "codeChangeEmail": "Cambia indirizzo",
+    "noAccount": "Non hai un account? Registrati"
   },
   "community": {
     "title": "Voti e commenti",

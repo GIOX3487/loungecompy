@@ -165,21 +165,12 @@
     "signIn": "Zaloguj się",
     "signUp": "Zarejestruj się",
     "email": "E-mail",
-    "password": "Hasło",
     "nickname": "Pseudonim",
     "publicNotice": "Nazwa, oceny i komentarze są publiczne.",
-    "submitSignIn": "Zaloguj się",
-    "submitSignUp": "Utwórz konto",
     "signOut": "Wyloguj się",
-    "checkMail": "Sprawdź pocztę i potwierdź adres",
-    "resend": "Wyślij e-mail ponownie",
-    "resent": "E-mail wysłany ponownie. Sprawdź też folder ze spamem.",
     "unavailable": "Społeczność nie jest jeszcze aktywna w tej instalacji",
-    "linkError": "Link jest nieprawidłowy lub wygasł. Poproś o nowy e-mail i spróbuj ponownie.",
     "error": {
-      "invalidCredentials": "Nieprawidłowy e-mail lub hasło.",
-      "emailNotConfirmed": "Musisz jeszcze potwierdzić adres: sprawdź pocztę.",
-      "weakPassword": "Hasło jest zbyt słabe: użyj co najmniej 8 znaków.",
+      "invalidCode": "Nieprawidłowy lub wygasły kod. Sprawdź go i spróbuj ponownie albo poproś o nowy.",
       "rateLimited": "Zbyt wiele prób. Spróbuj ponownie za kilka minut.",
       "network": "Brak połączenia lub jest niestabilne. Spróbuj ponownie.",
       "unknown": "Coś poszło nie tak. Spróbuj ponownie."
@@ -189,24 +180,20 @@
       "chars": "Używaj tylko liter, cyfr, kropki, myślnika i podkreślenia.",
       "reserved": "Ten pseudonim jest niedostępny."
     },
-    "passwordError": {
-      "tooShort": "Hasło musi mieć co najmniej 8 znaków."
-    },
     "emailError": {
       "invalid": "Podaj prawidłowy adres e-mail."
     },
-    "forgot": "Nie pamiętam hasła",
-    "resetTitle": "Zresetuj hasło",
-    "resetBody": "Podaj adres e-mail konta, a wyślemy Ci link do ustawienia nowego hasła.",
-    "resetSend": "Wyślij link",
-    "resetSent": "Jeśli adres jest zarejestrowany, otrzymasz e-mail z linkiem do ustawienia nowego hasła.",
-    "backToSignIn": "Wróć do logowania",
-    "newPassword": "Nowe hasło",
-    "confirmPassword": "Potwierdź hasło",
-    "passwordMismatch": "Hasła nie są takie same.",
-    "savePassword": "Zapisz hasło",
-    "passwordUpdated": "Hasło zaktualizowane",
-    "recoveryTitle": "Ustaw nowe hasło"
+    "sendCode": "Wyślij kod",
+    "codeTitle": "Wpisz kod",
+    "codeSentSignIn": "Jeśli adres jest zarejestrowany, wysłaliśmy na niego kod. Wpisz go tutaj w ciągu godziny.",
+    "codeSentSignUp": "Wysłaliśmy Ci kod e-mailem. Wpisz go tutaj w ciągu godziny.",
+    "codeLabel": "Kod",
+    "codeConfirm": "Potwierdź",
+    "codeResend": "Wyślij kod ponownie",
+    "codeResendIn": "Wyślij kod ponownie za {{seconds}} s",
+    "codeResent": "Kod wysłany ponownie. Sprawdź też folder ze spamem.",
+    "codeChangeEmail": "Zmień adres",
+    "noAccount": "Nie masz konta? Zarejestruj się"
   },
   "community": {
     "title": "Oceny i komentarze",

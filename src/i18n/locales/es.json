@@ -159,21 +159,12 @@
     "signIn": "Iniciar sesión",
     "signUp": "Registrarse",
     "email": "Correo electrónico",
-    "password": "Contraseña",
     "nickname": "Apodo",
     "publicNotice": "Tu nombre, valoraciones y comentarios son públicos.",
-    "submitSignIn": "Iniciar sesión",
-    "submitSignUp": "Crear la cuenta",
     "signOut": "Cerrar sesión",
-    "checkMail": "Revisa tu correo y confirma la dirección",
-    "resend": "Reenviar el correo",
-    "resent": "Correo reenviado. Revisa también el spam.",
     "unavailable": "La comunidad aún no está activa en esta instalación",
-    "linkError": "El enlace no es válido o ha caducado. Solicita un correo nuevo e inténtalo de nuevo.",
     "error": {
-      "invalidCredentials": "Correo o contraseña incorrectos.",
-      "emailNotConfirmed": "Aún debes confirmar la dirección: revisa tu correo.",
-      "weakPassword": "Contraseña demasiado débil: usa al menos 8 caracteres.",
+      "invalidCode": "Código no válido o caducado. Compruébalo e inténtalo de nuevo, o solicita uno nuevo.",
       "rateLimited": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
       "network": "Sin conexión o conexión inestable. Inténtalo de nuevo.",
       "unknown": "Algo ha salido mal. Inténtalo de nuevo."
@@ -183,24 +174,20 @@
       "chars": "Usa solo letras, números, punto, guion y guion bajo.",
       "reserved": "Este apodo no está disponible."
     },
-    "passwordError": {
-      "tooShort": "La contraseña debe tener al menos 8 caracteres."
-    },
     "emailError": {
       "invalid": "Introduce un correo electrónico válido."
     },
-    "forgot": "He olvidado mi contraseña",
-    "resetTitle": "Recupera tu contraseña",
-    "resetBody": "Introduce el correo de tu cuenta y te enviaremos un enlace para elegir una contraseña nueva.",
-    "resetSend": "Enviar el enlace",
-    "resetSent": "Si la dirección está registrada, recibirás un correo con el enlace para elegir una contraseña nueva.",
-    "backToSignIn": "Volver a iniciar sesión",
-    "newPassword": "Contraseña nueva",
-    "confirmPassword": "Confirma la contraseña",
-    "passwordMismatch": "Las contraseñas no coinciden.",
-    "savePassword": "Guardar contraseña",
-    "passwordUpdated": "Contraseña actualizada",
-    "recoveryTitle": "Elige una contraseña nueva"
+    "sendCode": "Enviar el código",
+    "codeTitle": "Introduce el código",
+    "codeSentSignIn": "Si la dirección está registrada, te hemos enviado un código. Escríbelo aquí en menos de una hora.",
+    "codeSentSignUp": "Te hemos enviado un código por correo. Escríbelo aquí en menos de una hora.",
+    "codeLabel": "Código",
+    "codeConfirm": "Confirmar",
+    "codeResend": "Reenviar el código",
+    "codeResendIn": "Reenviar el código en {{seconds}} s",
+    "codeResent": "Código reenviado. Revisa también el spam.",
+    "codeChangeEmail": "Cambiar dirección",
+    "noAccount": "¿No tienes cuenta? Regístrate"
   },
   "community": {
     "title": "Valoraciones y comentarios",

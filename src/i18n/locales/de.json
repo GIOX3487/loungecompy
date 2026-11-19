@@ -159,21 +159,12 @@
     "signIn": "Anmelden",
     "signUp": "Registrieren",
     "email": "E-Mail",
-    "password": "Passwort",
     "nickname": "Nickname",
     "publicNotice": "Name, Bewertungen und Kommentare sind öffentlich.",
-    "submitSignIn": "Anmelden",
-    "submitSignUp": "Konto erstellen",
     "signOut": "Abmelden",
-    "checkMail": "Prüfe dein Postfach und bestätige die Adresse",
-    "resend": "E-Mail erneut senden",
-    "resent": "E-Mail erneut gesendet. Prüfe auch den Spam-Ordner.",
     "unavailable": "Die Community ist auf dieser Installation noch nicht aktiv",
-    "linkError": "Der Link ist ungültig oder abgelaufen. Fordere eine neue E-Mail an und versuche es erneut.",
     "error": {
-      "invalidCredentials": "E-Mail oder Passwort sind falsch.",
-      "emailNotConfirmed": "Du musst die Adresse noch bestätigen: Prüfe dein Postfach.",
-      "weakPassword": "Passwort zu schwach: Verwende mindestens 8 Zeichen.",
+      "invalidCode": "Ungültiger oder abgelaufener Code. Prüfe ihn und versuche es erneut oder fordere einen neuen an.",
       "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut.",
       "network": "Keine oder instabile Verbindung. Versuche es erneut.",
       "unknown": "Etwas ist schiefgelaufen. Versuche es erneut."
@@ -183,24 +174,20 @@
       "chars": "Verwende nur Buchstaben, Ziffern, Punkt, Bindestrich und Unterstrich.",
       "reserved": "Dieser Nickname ist nicht verfügbar."
     },
-    "passwordError": {
-      "tooShort": "Das Passwort muss mindestens 8 Zeichen lang sein."
-    },
     "emailError": {
       "invalid": "Gib eine gültige E-Mail-Adresse ein."
     },
-    "forgot": "Passwort vergessen",
-    "resetTitle": "Passwort zurücksetzen",
-    "resetBody": "Gib die E-Mail-Adresse deines Kontos ein. Wir senden dir einen Link, um ein neues Passwort zu wählen.",
-    "resetSend": "Link senden",
-    "resetSent": "Wenn die Adresse registriert ist, erhältst du eine E-Mail mit einem Link, um ein neues Passwort zu wählen.",
-    "backToSignIn": "Zurück zur Anmeldung",
-    "newPassword": "Neues Passwort",
-    "confirmPassword": "Passwort bestätigen",
-    "passwordMismatch": "Die Passwörter stimmen nicht überein.",
-    "savePassword": "Passwort speichern",
-    "passwordUpdated": "Passwort aktualisiert",
-    "recoveryTitle": "Neues Passwort wählen"
+    "sendCode": "Code senden",
+    "codeTitle": "Code eingeben",
+    "codeSentSignIn": "Wenn die Adresse registriert ist, haben wir dir einen Code geschickt. Gib ihn innerhalb einer Stunde hier ein.",
+    "codeSentSignUp": "Wir haben dir einen Code per E-Mail geschickt. Gib ihn innerhalb einer Stunde hier ein.",
+    "codeLabel": "Code",
+    "codeConfirm": "Bestätigen",
+    "codeResend": "Code erneut senden",
+    "codeResendIn": "Code erneut senden in {{seconds}} s",
+    "codeResent": "Code erneut gesendet. Prüfe auch den Spam-Ordner.",
+    "codeChangeEmail": "Adresse ändern",
+    "noAccount": "Noch kein Konto? Registrieren"
   },
   "community": {
     "title": "Bewertungen und Kommentare",

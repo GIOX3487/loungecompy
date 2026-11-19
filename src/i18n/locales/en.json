@@ -159,21 +159,12 @@
     "signIn": "Sign in",
     "signUp": "Sign up",
     "email": "Email",
-    "password": "Password",
     "nickname": "Nickname",
     "publicNotice": "Your name, ratings and comments are public.",
-    "submitSignIn": "Sign in",
-    "submitSignUp": "Create account",
     "signOut": "Sign out",
-    "checkMail": "Check your inbox and confirm your address",
-    "resend": "Resend the email",
-    "resent": "Email sent again. Check your spam folder too.",
     "unavailable": "Community features are not active on this installation yet",
-    "linkError": "The link is invalid or has expired. Request a new email and try again.",
     "error": {
-      "invalidCredentials": "Incorrect email or password.",
-      "emailNotConfirmed": "You still need to confirm your address: check your inbox.",
-      "weakPassword": "Password too weak: use at least 8 characters.",
+      "invalidCode": "Invalid or expired code. Check it and try again, or request a new one.",
       "rateLimited": "Too many attempts. Try again in a few minutes.",
       "network": "No or unstable connection. Try again.",
       "unknown": "Something went wrong. Try again."
@@ -183,24 +174,20 @@
       "chars": "Use only letters, numbers, dot, hyphen and underscore.",
       "reserved": "This nickname is not available."
     },
-    "passwordError": {
-      "tooShort": "The password must be at least 8 characters long."
-    },
     "emailError": {
       "invalid": "Enter a valid email address."
     },
-    "forgot": "I forgot my password",
-    "resetTitle": "Reset your password",
-    "resetBody": "Enter your account email and we'll send you a link to choose a new password.",
-    "resetSend": "Send the link",
-    "resetSent": "If the address is registered, you'll receive an email with a link to choose a new password.",
-    "backToSignIn": "Back to sign in",
-    "newPassword": "New password",
-    "confirmPassword": "Confirm password",
-    "passwordMismatch": "The passwords don't match.",
-    "savePassword": "Save password",
-    "passwordUpdated": "Password updated",
-    "recoveryTitle": "Choose a new password"
+    "sendCode": "Send the code",
+    "codeTitle": "Enter the code",
+    "codeSentSignIn": "If this address is registered, we've sent you a code. Enter it here within an hour.",
+    "codeSentSignUp": "We've emailed you a code. Enter it here within an hour.",
+    "codeLabel": "Code",
+    "codeConfirm": "Confirm",
+    "codeResend": "Resend the code",
+    "codeResendIn": "Resend the code in {{seconds}} s",
+    "codeResent": "Code sent again. Check your spam folder too.",
+    "codeChangeEmail": "Change address",
+    "noAccount": "Don't have an account? Sign up"
   },
   "community": {
     "title": "Ratings and comments",

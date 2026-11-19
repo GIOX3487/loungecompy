@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { Platform } from 'react-native';
 import { isAllowedSupabaseUrl } from './supabaseUrl';
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
@@ -20,7 +19,8 @@ export const supabase: SupabaseClient | null =
           storage: AsyncStorage,
           persistSession: true,
           autoRefreshToken: true,
-          detectSessionInUrl: Platform.OS === 'web',
+          // Mai token dall'URL: l'accesso avviene solo con il codice ricevuto per e-mail (verifyOtp).
+          detectSessionInUrl: false,
         },
       })
     : null;

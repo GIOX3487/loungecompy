@@ -2,44 +2,33 @@
 // Run: npm test  (node:test con type stripping nativo di Node ≥ 22.6)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mapAuthError, resetRequestOutcome, signUpErrorOutcome } from './authErrors.ts';
+import { codeRequestOutcome, mapAuthError } from './authErrors.ts';
 
-test('mapAuthError: credenziali non valide (case-insensitive)', () => {
-  assert.equal(mapAuthError({ message: 'Invalid login credentials' }), 'invalidCredentials');
-  assert.equal(mapAuthError({ message: 'INVALID LOGIN CREDENTIALS' }), 'invalidCredentials');
-  assert.equal(mapAuthError({ message: 'invalid login credentials' }), 'invalidCredentials');
-});
-
-test('mapAuthError: email non confermata, utente esistente, password debole', () => {
-  assert.equal(mapAuthError({ message: 'Email not confirmed' }), 'emailNotConfirmed');
-  assert.equal(mapAuthError({ message: 'User already registered' }), 'userExists');
-  assert.equal(mapAuthError({ message: 'Password should be at least 6 characters' }), 'weakPassword');
+test('mapAuthError: codice non valido o scaduto -> invalidCode', () => {
+  assert.equal(mapAuthError({ message: 'Token has expired or is invalid' }), 'invalidCode');
+  assert.equal(mapAuthError({ message: 'TOKEN HAS EXPIRED OR IS INVALID', status: 403 }), 'invalidCode');
+  assert.equal(mapAuthError({ code: 'otp_expired', status: 403 }), 'invalidCode');
+  assert.equal(mapAuthError({ message: 'Invalid token' }), 'invalidCode');
+  assert.equal(mapAuthError({ message: 'otp has expired' }), 'invalidCode');
 });
 
 test('mapAuthError: errore generico del trigger di registrazione -> unknown (non è un nickname occupato)', () => {
   assert.equal(mapAuthError({ message: 'Database error saving new user' }), 'unknown');
-  assert.equal(mapAuthError({ message: 'DATABASE ERROR SAVING NEW USER' }), 'unknown');
-  // nessun messaggio del trigger produce più un errore di nickname
   assert.equal(mapAuthError({ message: 'Database error saving new user: nickname_invalid' }), 'unknown');
 });
 
 test('mapAuthError: rate limit', () => {
   assert.equal(mapAuthError({ status: 429 }), 'rateLimited');
-  assert.equal(mapAuthError({ status: 429, message: 'Too many requests' }), 'rateLimited');
+  assert.equal(mapAuthError({ code: 'over_email_send_rate_limit' }), 'rateLimited');
+  assert.equal(mapAuthError({ code: 'over_request_rate_limit' }), 'rateLimited');
 });
 
 test('mapAuthError: rete', () => {
   assert.equal(mapAuthError({ message: 'Failed to fetch' }), 'network');
   assert.equal(mapAuthError({ message: 'Network request failed' }), 'network');
-});
-
-test('mapAuthError: messaggio con rete e altro -> vince la regola più specifica', () => {
-  assert.equal(
-    mapAuthError({ message: 'Network request failed: Invalid login credentials' }),
-    'invalidCredentials',
-  );
-  assert.equal(mapAuthError({ message: 'Failed to fetch (User already registered)' }), 'userExists');
+  // il limite vince sulla rete; il codice scaduto specifico vince su tutto
   assert.equal(mapAuthError({ message: 'network error', status: 429 }), 'rateLimited');
+  assert.equal(mapAuthError({ message: 'Network: Token has expired or is invalid' }), 'invalidCode');
 });
 
 test('mapAuthError: input assenti o senza messaggio -> unknown', () => {
@@ -50,24 +39,19 @@ test('mapAuthError: input assenti o senza messaggio -> unknown', () => {
   assert.equal(mapAuthError({ message: 'qualcosa di strano' }), 'unknown');
 });
 
-test('resetRequestOutcome: solo la rete è visibile, tutto il resto è neutro (anti-enumerazione)', () => {
-  assert.equal(resetRequestOutcome(null), 'sent');
-  assert.equal(resetRequestOutcome('rateLimited'), 'sent');
-  assert.equal(resetRequestOutcome('unknown'), 'sent');
-  assert.equal(resetRequestOutcome('userNotFound'), 'sent');
-  assert.equal(resetRequestOutcome('network'), 'network');
+test('codeRequestOutcome: solo la rete è visibile, tutto il resto è neutro (anti-enumerazione)', () => {
+  assert.equal(codeRequestOutcome(null), 'sent');
+  assert.equal(codeRequestOutcome('rateLimited'), 'sent');
+  assert.equal(codeRequestOutcome('unknown'), 'sent');
+  assert.equal(codeRequestOutcome('invalidCode'), 'sent');
+  assert.equal(codeRequestOutcome('network'), 'network');
 });
 
-test('resetRequestOutcome vale anche per il nuovo invio della conferma: il limite di richieste resta neutro', () => {
-  assert.equal(resetRequestOutcome(mapAuthError({ status: 429 })), 'sent');
-  assert.equal(resetRequestOutcome(mapAuthError({ code: 'over_request_rate_limit' })), 'sent');
-  assert.equal(resetRequestOutcome(mapAuthError({ message: 'Failed to fetch' })), 'network');
-});
-
-test('signUpErrorOutcome: «utente già registrato» diventa il neutro «controlla la posta» (anti-enumerazione)', () => {
-  assert.equal(signUpErrorOutcome('userExists'), 'checkMail');
-  assert.equal(signUpErrorOutcome('weakPassword'), 'weakPassword');
-  assert.equal(signUpErrorOutcome('network'), 'network');
-  assert.equal(signUpErrorOutcome('rateLimited'), 'rateLimited');
-  assert.equal(signUpErrorOutcome('unknown'), 'unknown');
+test('codeRequestOutcome: «Accedi» con un indirizzo inesistente o registrazioni chiuse resta neutro', () => {
+  assert.equal(codeRequestOutcome(mapAuthError({ message: 'Signups not allowed for otp', status: 422 })), 'sent');
+  assert.equal(codeRequestOutcome(mapAuthError({ code: 'otp_disabled', status: 422 })), 'sent');
+  assert.equal(codeRequestOutcome(mapAuthError({ code: 'user_not_found', status: 400 })), 'sent');
+  assert.equal(codeRequestOutcome(mapAuthError({ status: 429 })), 'sent');
+  assert.equal(codeRequestOutcome(mapAuthError({ code: 'over_email_send_rate_limit' })), 'sent');
+  assert.equal(codeRequestOutcome(mapAuthError({ message: 'Failed to fetch' })), 'network');
 });

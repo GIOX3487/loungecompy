@@ -1,16 +1,8 @@
-// Mappa gli errori di Supabase Auth in codici stabili (la UI li traduce via i18n).
-// `nicknameInvalid` viene solo dalla validazione locale di `signUp`: sul backend esistente i nomi pubblici
+// Mappa gli errori di Supabase Auth in codici stabili (la UI li traduce via i18n, mai testo del server).
+// `nicknameInvalid` viene solo dalla validazione locale della registrazione: sul backend esistente i nomi pubblici
 // non sono univoci e nessun trigger li controlla.
 
-export type AuthErrorCode =
-  | 'invalidCredentials'
-  | 'emailNotConfirmed'
-  | 'userExists'
-  | 'nicknameInvalid'
-  | 'weakPassword'
-  | 'rateLimited'
-  | 'network'
-  | 'unknown';
+export type AuthErrorCode = 'invalidCode' | 'nicknameInvalid' | 'rateLimited' | 'network' | 'unknown';
 
 export function mapAuthError(
   error: { message?: string; status?: number; code?: string } | null | undefined,
@@ -19,36 +11,25 @@ export function mapAuthError(
   const message = (typeof error.message === 'string' ? error.message : '').toLowerCase();
   const code = (typeof error.code === 'string' ? error.code : '').toLowerCase();
 
-  // Ordine = specificità decrescente: un messaggio che cita più cause (es. "Network
-  // request failed: Invalid login credentials") vince la regola più specifica; rete e
-  // "unknown" sono il ripiego e stanno in fondo.
+  // Ordine = specificità decrescente; rete e «invalid/expired» generici sono ripieghi e stanno in fondo.
   // Il trigger di registrazione del backend è fallito: non è un nickname occupato (i nomi non sono univoci).
-  // Riconosciuto esplicitamente perché non ricada su 'network'.
   if (message.includes('database error saving new user')) return 'unknown';
-  if (message.includes('invalid login credentials') || code === 'invalid_credentials') return 'invalidCredentials';
-  if (message.includes('email not confirmed') || code === 'email_not_confirmed') return 'emailNotConfirmed';
-  if (message.includes('user already registered') || code === 'user_already_exists') return 'userExists';
-  if (message.includes('password should be') || code === 'weak_password') return 'weakPassword';
-  if (error.status === 429 || code === 'over_request_rate_limit') return 'rateLimited';
+  // Codice sbagliato o scaduto (verifyOtp).
+  if (message.includes('token has expired or is invalid') || code === 'otp_expired') return 'invalidCode';
+  if (error.status === 429 || (code.startsWith('over_') && code.endsWith('_rate_limit'))) return 'rateLimited';
   if (message.includes('failed to fetch') || message.includes('network')) return 'network';
+  // Altre formulazioni della verifica fallita (variano fra versioni del server).
+  if (message.includes('invalid') || message.includes('expired')) return 'invalidCode';
   return 'unknown';
 }
 
 /**
- * Esito visibile di una richiesta di recupero password o di un nuovo invio della conferma.
- * ANTI-ENUMERAZIONE, non «correggere»: Supabase applica il limite per indirizzo solo agli utenti
- * esistenti, quindi mostrare «troppi tentativi» rivelerebbe che l'indirizzo è registrato.
- * Limite di richieste, utente inesistente e ogni altro errore sono quindi trattati come invio riuscito;
- * solo un vero errore di rete resta visibile.
+ * Esito visibile della richiesta del codice (Accedi, Registrati, «Invia di nuovo»).
+ * ANTI-ENUMERAZIONE, non «correggere»: «Accedi» con un indirizzo inesistente risponde con un errore
+ * («Signups not allowed for otp» / `otp_disabled` / utente non trovato) e il limite di invio per indirizzo vale solo
+ * per gli utenti esistenti; mostrarli rivelerebbe quali indirizzi sono registrati. Tutto quindi è «inviato»
+ * tranne un vero errore di rete.
  */
-export function resetRequestOutcome(code: string | null): 'sent' | 'network' {
+export function codeRequestOutcome(code: string | null): 'sent' | 'network' {
   return code === 'network' ? 'network' : 'sent';
-}
-
-/**
- * Esito visibile di una registrazione fallita. ANTI-ENUMERAZIONE: «utente già registrato» mostra lo stesso
- * «controlla la posta» di una registrazione riuscita, così il modulo non rivela quali indirizzi esistono.
- */
-export function signUpErrorOutcome(code: AuthErrorCode): 'checkMail' | AuthErrorCode {
-  return code === 'userExists' ? 'checkMail' : code;
 }
