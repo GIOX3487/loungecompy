@@ -76,7 +76,7 @@ export function Chip({ label, on, onPress }: { label: string; on: boolean; onPre
     <Pressable
       onPress={onPress}
       accessibilityRole="radio"
-      accessibilityState={{ selected: on }}
+      accessibilityState={{ checked: on }}
       style={({ pressed }) => [styles.chip, on && styles.chipOn, pressed && { opacity: 0.7 }]}
     >
       <Text variant="label" style={{ color: on ? colors.textOnNavy : colors.navy }}>
