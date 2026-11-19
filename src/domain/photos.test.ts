@@ -5,6 +5,7 @@ import {
   acceptEncoding,
   detectImageType,
   isOwnPhotoPath,
+  mapPhotoError,
   mapPhoto,
   orderPhotos,
   photoErrorKey,
@@ -85,6 +86,17 @@ test('photoErrorKey: codici fissi', () => {
   assert.equal(photoErrorKey('type'), 'photos.error.type');
   assert.equal(photoErrorKey('tooLarge'), 'photos.error.tooLarge');
   assert.equal(photoErrorKey('denied'), 'photos.error.denied');
-  assert.equal(photoErrorKey('network'), 'photos.error.network');
-  assert.equal(photoErrorKey('boh'), 'photos.error.generic');
+  assert.equal(photoErrorKey('network'), 'checkin.error.network');
+  assert.equal(photoErrorKey('boh'), 'checkin.error.generic');
+});
+
+test('mapPhotoError: RLS e permessi → denied, 413 → tooLarge, rete, altro', () => {
+  assert.equal(mapPhotoError({ code: '42501', message: 'new row violates row-level security policy' }), 'denied');
+  assert.equal(mapPhotoError({ statusCode: '403', message: 'x' }), 'denied');
+  assert.equal(mapPhotoError({ message: 'new row violates row-level security policy for table "objects"' }), 'denied');
+  assert.equal(mapPhotoError({ status: 413 }), 'tooLarge');
+  assert.equal(mapPhotoError({ message: 'Failed to fetch' }), 'network');
+  assert.equal(mapPhotoError(new Error('type')), 'type');
+  assert.equal(mapPhotoError(new Error('<html>server detail</html>')), 'generic');
+  assert.equal(mapPhotoError(null), 'generic');
 });

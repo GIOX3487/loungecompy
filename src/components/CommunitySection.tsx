@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { checkin, getAirportStats, getMyRating, getRatings, myCheckinCount, saveRating } from '@/data/community';
+import { checkin, getAirportStats, getMyRating, getPresence, getRatings, myCheckinCount, saveRating } from '@/data/community';
 import { formatAverage, validateComment, type Rating } from '@/domain/community';
 import { communityLoungeId } from '@/domain/communityIds';
 import { canEditRating, communityErrorKey, needsCheckinAction } from '@/domain/communityMessages';
@@ -16,18 +16,19 @@ import { CheckinSheet } from './CheckinSheet';
 import { CommentsList } from './CommentsList';
 import { Loading, RetryLine } from './LoadStates';
 import { OwnRating } from './OwnRating';
+import { PhotosSection } from './PhotosSection';
 import { PlaneRating } from './PlaneRating';
 import { RatingForm } from './RatingForm';
 import { useLoader } from './useLoader';
 import { Button, SectionTitle, Text } from './ui';
 
 /** Sezione community della scheda lounge: voti con gli aerei, commenti e check-in (unico punto d'ingresso). */
-export function CommunitySection({ localKey, airportIata }: { localKey: string; airportIata: string }) {
+export function CommunitySection({ localKey, airportIata, loungeName }: { localKey: string; airportIata: string; loungeName: string }) {
   const { t } = useTranslation();
   let body;
   if (!communityAvailable) body = <Text muted>{t('account.unavailable')}</Text>;
   else if (communityLoungeId(localKey) === null) body = <Text muted>{t('checkin.unavailableLounge')}</Text>;
-  else body = <CommunityBody key={localKey} localKey={localKey} airportIata={airportIata} />;
+  else body = <CommunityBody key={localKey} localKey={localKey} airportIata={airportIata} loungeName={loungeName} />;
 
   return (
     <>
@@ -37,7 +38,7 @@ export function CommunitySection({ localKey, airportIata }: { localKey: string; 
   );
 }
 
-function CommunityBody({ localKey, airportIata }: { localKey: string; airportIata: string }) {
+function CommunityBody({ localKey, airportIata, loungeName }: { localKey: string; airportIata: string; loungeName: string }) {
   const { t, i18n } = useTranslation();
   const { status: auth, userId } = useAuth();
   const signedIn = auth === 'in';
@@ -61,6 +62,8 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
   const [errorKm, setErrorKm] = useState<number | undefined>(undefined);
   const mine = useLoader<CommunityRating | null>(() => getMyRating(localKey), `${localKey}|${userId ?? ''}`, signedIn && canVote);
   const mineRating = mine.data;
+  // «N viaggiatori presenti nelle ultime 3 ore»: dato aggregato del server, visibile solo a chi ha fatto un check-in di recente.
+  const presence = useLoader<number | null>(() => getPresence(localKey), `${localKey}|${userId ?? ''}`, signedIn);
 
   // Bozza del voto: tenuta qui, non si perde se il modulo si smonta (per esempio dopo «needCheckin»).
   const [stars, setStars] = useState<0 | Rating>(0);
@@ -156,6 +159,7 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
       if (result.checkedIn) {
         setSessionCheckin(true);
         count.reload();
+        presence.reload();
       }
       if (result.ok) {
         setDirty(false);
@@ -206,6 +210,8 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
     account = (
       <OwnRating
         localKey={localKey}
+        loungeName={loungeName}
+        airport={airportIata}
         rating={mineRating}
         thanks={thanks}
         onEdit={() => {
@@ -252,9 +258,20 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
   // Nascosto quando il riquadro «senza check-in» o il modulo con «needCheckin» offrono già lo stesso pulsante.
   const repeatCheckin = signedIn && !needsCheckinAction(errorKey);
 
+  let presenceLine = null;
+  if (signedIn && presence.loaded) {
+    const n = presence.data;
+    presenceLine = (
+      <Text variant="caption" muted accessibilityLiveRegion="polite">
+        {n === null ? t('presence.locked') : n > 0 ? t('presence.line', { count: n }) : t('presence.none')}
+      </Text>
+    );
+  }
+
   return (
     <>
       {header}
+      {presenceLine}
       {account}
       {repeatCheckin && <Button kind="secondary" label={t('checkin.cta')} onPress={() => setSheet(true)} />}
       {signedIn && (
@@ -266,9 +283,11 @@ function CommunityBody({ localKey, airportIata }: { localKey: string; airportIat
             setJustCheckedIn(true);
             setErrorKey(null);
             count.reload();
+            presence.reload();
           }}
         />
       )}
+      <PhotosSection localKey={localKey} signedIn={signedIn} hasCheckin={hasCheckin} userId={userId} />
       {list}
     </>
   );

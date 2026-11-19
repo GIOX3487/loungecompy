@@ -86,13 +86,28 @@ export function photoErrorKey(code: string): string {
     case 'type':
     case 'tooLarge':
     case 'denied':
-    case 'network':
       return `photos.error.${code}`;
+    case 'network':
+      return 'checkin.error.network';
     case 'lounge-unavailable':
       return 'checkin.unavailableLounge';
     case 'community-unavailable':
       return 'account.unavailable';
     default:
-      return 'photos.error.generic';
+      return 'checkin.error.generic';
   }
+}
+
+const PHOTO_CODES = ['type', 'tooLarge', 'denied', 'network', 'generic', 'lounge-unavailable', 'community-unavailable'];
+
+/** Errore di storage/database/rete → codice fisso (mai il testo del server). RLS 42501 o 401/403 = `denied` (check-in mancante o limite giornaliero). */
+export function mapPhotoError(e: unknown): string {
+  if (e instanceof Error && PHOTO_CODES.includes(e.message)) return e.message;
+  if (typeof e !== 'object' || e === null) return 'generic';
+  const { message, status, statusCode, code } = e as { message?: unknown; status?: unknown; statusCode?: unknown; code?: unknown };
+  const st = Number(status ?? statusCode);
+  const msg = typeof message === 'string' ? message : '';
+  if (code === '42501' || st === 401 || st === 403 || /row-level security|unauthorized/i.test(msg)) return 'denied';
+  if (st === 413 || /too large|exceeded the maximum/i.test(msg)) return 'tooLarge';
+  return /network request failed|failed to fetch|fetch failed|load failed/i.test(msg) ? 'network' : 'generic';
 }
