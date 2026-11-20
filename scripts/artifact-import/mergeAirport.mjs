@@ -37,21 +37,28 @@ function isWordBoundaryPrefix(shorter, longer) {
 //    falsi positivi, zero ambiguità) solo sul confronto nome↔nome contro l'intero dataset reale.
 // -1 se nessuna delle due trova un match.
 function findMatchIndex(lounges, newLounge) {
+  return findMatches(lounges, newLounge).indexes[0] ?? -1;
+}
+
+/**
+ * Come findMatchIndex, ma restituisce TUTTI i candidati dello stadio che ha trovato qualcosa
+ * (stage 'exact' | 'prefix' | null). Più di un candidato = corrispondenza ambigua: chi chiama
+ * (scripts/import-socio-data.mjs) la segnala invece di fondere alla cieca.
+ */
+export function findMatches(lounges, newLounge) {
   const newNameNorm = normalizeName(newLounge.name);
   const aliasNorms = (newLounge.aliases ?? []).map(normalizeName);
 
-  const exactIdx = lounges.findIndex((existingLounge) => {
-    const existingNorm = normalizeName(existingLounge.name);
-    return existingNorm === newNameNorm || aliasNorms.includes(existingNorm);
-  });
-  if (exactIdx !== -1) return exactIdx;
+  const collect = (pred) => lounges.flatMap((l, i) => (pred(normalizeName(l.name)) ? [i] : []));
 
-  return lounges.findIndex((existingLounge) => {
-    const existingNorm = normalizeName(existingLounge.name);
-    return (
-      isWordBoundaryPrefix(existingNorm, newNameNorm) || isWordBoundaryPrefix(newNameNorm, existingNorm)
-    );
-  });
+  const exact = collect((existingNorm) => existingNorm === newNameNorm || aliasNorms.includes(existingNorm));
+  if (exact.length > 0) return { stage: 'exact', indexes: exact };
+
+  const prefix = collect(
+    (existingNorm) => isWordBoundaryPrefix(existingNorm, newNameNorm) || isWordBoundaryPrefix(newNameNorm, existingNorm),
+  );
+  if (prefix.length > 0) return { stage: 'prefix', indexes: prefix };
+  return { stage: null, indexes: [] };
 }
 
 // Registro delle fonti condiviso per l'intero merge di un aeroporto: dedup per url; se l'url è
@@ -90,9 +97,16 @@ const NON_ACTIVE_STATUSES = new Set(['closed', 'temp_closed']);
  * @param {ReturnType<typeof import('./buildLounge.mjs').buildLoungeRecord>[]} newRecords
  * @param {string} iata
  * @param {string} fetchedOn
+ * @param {{ refresh?: boolean, changes?: object[] }} [options]
+ *   refresh: per una lounge GIÀ presente, se il record nuovo porta `lounge.verified_at` più recente
+ *   dell'ultima verifica nota (lounge.verified_at, altrimenti fetched_on del file), i campi che il
+ *   record afferma (operatore, area, lato, posizione, orari, stato, prezzo diretto) sostituiscono
+ *   quelli vecchi. Senza refresh (default) il comportamento resta quello storico: nulla si sovrascrive.
+ *   onResolved(record, key, 'new' | 'matched'): chiamata per ogni record, con la chiave della lounge dell'app.
+ *   changes: se passato, riceve una riga { key, field, from, to } per ogni campo cambiato dal refresh.
  * @returns {import('../../src/data/pilot.ts').RawPilot}
  */
-export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
+export function mergeAirportFile(existing, newRecords, iata, fetchedOn, options = {}) {
   const base = existing ?? {
     airport: iata,
     fetched_on: fetchedOn,
@@ -121,13 +135,19 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
 
   for (const record of newRecords) {
     const { lounge: newLounge, sources: recSources, access_rules: recRules, notes: recNotes } = record;
-    const matchIdx = findMatchIndex(originalLounges, newLounge);
+    // record.matchKey (facoltativo, messo da scripts/import-socio-data.mjs): la lounge dell'app già
+    // associata a questo record tramite l'id del database → corrispondenza esplicita, senza euristiche sul nome.
+    const forcedIdx = record.matchKey ? originalLounges.findIndex((l) => l.key === record.matchKey) : -1;
+    const matchIdx = forcedIdx !== -1 ? forcedIdx : findMatchIndex(originalLounges, newLounge);
 
     if (matchIdx === -1) {
       // Non trovata → aggiungere lounge/access_rules/sources/notes del nuovo record così come
       // sono. `aliases` è un campo ausiliario usato solo per il matching di questo modulo (Task
       // 6): non fa parte dello schema RawPilot e non viene persistito.
       const { aliases: _aliases, ...loungeRest } = newLounge;
+      if (lounges.some((l) => l.key === newLounge.key)) {
+        throw new Error(`mergeAirportFile: chiave lounge duplicata ${newLounge.key} (${iata})`);
+      }
       const loungeSourceKey = resolveSourceKey(newLounge.source_key, recSources);
       // status null = l'artefatto non dice nulla sullo stato: per una lounge NUOVA non c'è uno
       // stato curato da preservare, e l'artefatto la elenca come lounge esistente → 'active'.
@@ -143,12 +163,31 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
       }
 
       if (recNotes.length > 0) notes[newLounge.key] = [...recNotes];
+      options.onResolved?.(record, newLounge.key, 'new');
       continue;
     }
 
     // Trovata → non toccare le access_rules esistenti di questa lounge salvo le eccezioni (a)-(e)
     // del brief.
     const existingLounge = lounges[matchIdx];
+    options.onResolved?.(record, existingLounge.key, 'matched');
+
+    // Refresh (opt-in): la verifica del socio è più recente di quella che abbiamo → i campi che
+    // afferma sostituiscono i nostri. Un campo null/vuoto nel record nuovo non cancella mai nulla
+    // (il silenzio non è un'affermazione). Tutto ciò che il refresh cambia finisce in options.changes.
+    const incomingVerified = newLounge.verified_at ?? null;
+    const lastKnown = existingLounge.verified_at ?? base.fetched_on ?? null;
+    const refreshing = options.refresh === true && incomingVerified !== null && (lastKnown === null || incomingVerified > lastKnown);
+    const log = (field, from, to) => options.changes?.push({ key: existingLounge.key, field, from, to });
+    if (refreshing) {
+      for (const field of ['operator', 'area', 'side', 'location_note', 'opening_hours_note', 'status']) {
+        const next = newLounge[field];
+        if (next === null || next === undefined || next === '' || next === existingLounge[field]) continue;
+        log(field, existingLounge[field] ?? null, next);
+        existingLounge[field] = next;
+      }
+      existingLounge.verified_at = incomingVerified;
+    }
 
     // (a) se il nuovo record AFFERMA uno stato non attivo (closed/temp_closed) e l'esistente è
     // attivo, aggiorna lo status. Uno status null (campo assente nell'artefatto) non è
@@ -204,12 +243,34 @@ export function mergeAirportFile(existing, newRecords, iata, fetchedOn) {
       for (let i = accessRules.length - 1; i >= 0; i--) {
         if (isCurated(accessRules[i])) accessRules.splice(i, 1);
       }
+      if (refreshing && JSON.stringify(curated.map((r) => r.cost_eur)) !== JSON.stringify(incoming.map((r) => r.cost_eur))) {
+        log(`accesso ${programId}`, curated.map((r) => r.cost_eur), incoming.map((r) => r.cost_eur));
+      }
       const replacements = incoming.map((rule) => ({
         ...rule,
         lounge_key: existingLounge.key,
         source_key: resolveSourceKey(rule.source_key, recSources),
       }));
       accessRules.splice(at, 0, ...replacements);
+    }
+
+    // Refresh del prezzo diretto: la regola direct-<IATA> del record nuovo sostituisce SUL POSTO quella
+    // vecchia se è diversa (stessa posizione → rerun a zero diff). Se il record non ha prezzo non si tocca nulla.
+    if (refreshing) {
+      for (const rule of recRules) {
+        if (!rule.program_id.startsWith('direct-')) continue;
+        const at = accessRules.findIndex((r) => r.lounge_key === existingLounge.key && r.program_id === rule.program_id);
+        if (at === -1) continue;
+        const old = accessRules[at];
+        const next = { ...rule, lounge_key: existingLounge.key, source_key: resolveSourceKey(rule.source_key, recSources) };
+        const same =
+          old.cost_eur === next.cost_eur &&
+          old.cost_note === next.cost_note &&
+          JSON.stringify(old.conditions) === JSON.stringify(next.conditions);
+        if (same) continue;
+        log(`prezzo ${rule.program_id}`, old.cost_note ?? old.cost_eur ?? null, next.cost_note ?? next.cost_eur ?? null);
+        accessRules[at] = next;
+      }
     }
 
     // (b)+(c) aggiungi solo le access_rules il cui program_id non esiste già per questa

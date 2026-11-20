@@ -24,5 +24,11 @@
   "PRG": {"icao":"LKPR","lat":50.1008,"lon":14.2600,"timezone":"Europe/Prague"},
   "VIE": {"icao":"LOWW","lat":48.1103,"lon":16.5697,"timezone":"Europe/Vienna"},
   "WAW": {"icao":"EPWA","lat":52.1657,"lon":20.9671,"timezone":"Europe/Warsaw"},
-  "ZRH": {"icao":"LSZH","lat":47.4647,"lon":8.5492,"timezone":"Europe/Zurich"}
+  "ZRH": {"icao":"LSZH","lat":47.4647,"lon":8.5492,"timezone":"Europe/Zurich"},
+  "VCE": {"icao":"LIPZ","lat":45.5053,"lon":12.3519,"timezone":"Europe/Rome"},
+  "CTA": {"icao":"LICC","lat":37.4667,"lon":15.0639,"timezone":"Europe/Rome"},
+  "PMO": {"icao":"LICJ","lat":38.1819,"lon":13.0994,"timezone":"Europe/Rome"},
+  "BLQ": {"icao":"LIPE","lat":44.5354,"lon":11.2887,"timezone":"Europe/Rome"},
+  "LHR": {"icao":"EGLL","lat":51.4775,"lon":-0.4614,"timezone":"Europe/London"},
+  "DUB": {"icao":"EIDW","lat":53.4214,"lon":-6.27,"timezone":"Europe/Dublin"}
 }
