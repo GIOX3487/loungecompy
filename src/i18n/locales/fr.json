@@ -779,6 +779,8 @@
   },
   "demo": {
     "banner": "Démo · données d'exemple, non réelles",
-    "exit": "Quitter la démo"
+    "exit": "Quitter la démo",
+    "enter": "Essayer la démo",
+    "enterHint": "L'app remplie de données d'exemple : fil, photos, tableau de bord, portefeuille"
   }
 }

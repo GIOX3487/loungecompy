@@ -728,6 +728,8 @@
   },
   "demo": {
     "banner": "Demo · dane przykładowe, nieprawdziwe",
-    "exit": "Wyjdź z demo"
+    "exit": "Wyjdź z demo",
+    "enter": "Wypróbuj demo",
+    "enterHint": "Aplikacja z przykładowymi danymi: feed, zdjęcia, panel, portfel"
   }
 }
