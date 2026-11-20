@@ -3,8 +3,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { pilotLounges } from '../data/pilot.ts';
+import { pilotLounges, pilotPrograms } from '../data/pilot.ts';
 import type { RawPilot } from '../data/pilot.ts';
+import { loungeAccess } from './loungeStatus.ts';
 
 const dir = new URL('../../data/pilot/raw/', import.meta.url);
 const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
@@ -49,6 +50,13 @@ for (const f of files) {
         const t = sources.get(a.source_key)!.type;
         assert.ok(!['review', 'blog'].includes(t), `${a.lounge_key}: prezzo da fonte non ufficiale (${t})`);
       }
+    }
+    // ogni lounge e ogni regola ha una data di verifica valida: la sua, oppure fetched_on del file
+    for (const l of raw.lounges) {
+      if (l.verified_at != null) assert.match(l.verified_at, /^\d{4}-\d{2}-\d{2}$/, `${l.key}: verified_at`);
+    }
+    for (const a of raw.access_rules) {
+      if (a.verified_at != null) assert.match(a.verified_at, /^\d{4}-\d{2}-\d{2}$/, `${a.lounge_key}/${a.program_id}: verified_at`);
     }
     for (const k of raw.links ?? []) {
       assert.ok(keys.has(k.lounge_key), `link su lounge inesistente ${k.lounge_key}`);
@@ -142,4 +150,102 @@ test('pilotLounges() porta il prezzo non-EUR dalla nota, nella valuta di origine
     [null, null],
     [44, null],
   ]);
+});
+
+// ---------------------------------------------------------------------------------------------
+// Dataset completo (import del socio, 19/11/2026): conteggi e integrità trasversale ai file
+// ---------------------------------------------------------------------------------------------
+
+const allRaw: RawPilot[] = files.map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
+const airportsList = JSON.parse(readFileSync(new URL('../../data/airports.json', import.meta.url), 'utf8')) as {
+  iata: string; icao: string; lat: number; lon: number; timezone: string; flight_status_url: string | null;
+}[];
+const communityIds = JSON.parse(readFileSync(new URL('../../data/community-lounge-ids.json', import.meta.url), 'utf8')) as Record<string, string>;
+const programsList = pilotPrograms(allRaw, basePrograms as never);
+const appLounges = pilotLounges(allRaw, programsList);
+
+test('37 aeroporti: un file raw ciascuno, tutti in data/airports.json e viceversa', () => {
+  assert.equal(allRaw.length, 37);
+  assert.equal(airportsList.length, 37);
+  assert.deepEqual(allRaw.map((r) => r.airport).sort(), airportsList.map((a) => a.iata).sort());
+});
+
+test('aeroporti: IATA/ICAO ben formati e unici, coordinate valide, fuso orario presente', () => {
+  assert.equal(new Set(airportsList.map((a) => a.iata)).size, airportsList.length);
+  for (const a of airportsList) {
+    assert.match(a.iata, /^[A-Z]{3}$/);
+    assert.match(a.icao, /^[A-Z]{4}$/, `${a.iata}: ICAO`);
+    assert.ok(Number.isFinite(a.lat) && Math.abs(a.lat) <= 90, `${a.iata}: lat`);
+    assert.ok(Number.isFinite(a.lon) && Math.abs(a.lon) <= 180, `${a.iata}: lon`);
+    assert.ok(a.timezone.includes('/'), `${a.iata}: fuso`);
+    assert.ok(a.flight_status_url === null || /^https?:\/\//.test(a.flight_status_url), `${a.iata}: url partenze`);
+  }
+});
+
+test('i 6 aeroporti nuovi del socio ci sono, con lounge', () => {
+  for (const iata of ['VCE', 'CTA', 'PMO', 'BLQ', 'LHR', 'DUB']) {
+    assert.ok(airportsList.some((a) => a.iata === iata), iata);
+    assert.ok(appLounges.some((l) => l.airportIata === iata), `${iata}: nessuna lounge`);
+  }
+});
+
+test('160 lounge = 144 del dataset del socio + 16 solo nostre (FRA Lufthansa/Air France-KLM/Primeclass, mxp-lufthansa); chiavi uniche', () => {
+  assert.equal(appLounges.length, 160);
+  assert.equal(new Set(appLounges.map((l) => l.id)).size, appLounges.length);
+  const ofSocio = Object.keys(communityIds).length;
+  assert.equal(ofSocio, 144);
+  assert.equal(appLounges.length - ofSocio, 16);
+});
+
+test('community-lounge-ids: ogni chiave è una lounge dell\'app e ogni id database è unico e ben formato', () => {
+  const keys = new Set(appLounges.map((l) => l.id));
+  for (const [key, db] of Object.entries(communityIds)) {
+    assert.ok(keys.has(key), `${key}: lounge inesistente`);
+    assert.match(db, /^[a-z]{3}-\d{1,2}$/);
+    assert.equal(db.slice(0, 3).toUpperCase(), appLounges.find((l) => l.id === key)!.airportIata, `${key} → ${db}: aeroporto diverso`);
+  }
+  assert.equal(new Set(Object.values(communityIds)).size, Object.keys(communityIds).length);
+});
+
+test('ogni lounge ha una fonte risolta e una data di verifica; ogni regola ha fonte (id) e data', () => {
+  for (const l of appLounges) {
+    assert.match(l.lastVerifiedAt ?? '', /^\d{4}-\d{2}-\d{2}T/, `${l.id}: lastVerifiedAt`);
+    for (const r of l.rules) {
+      assert.match(r.verifiedAt, /^\d{4}-\d{2}-\d{2}T/, `${l.id}/${r.programId}: verifiedAt`);
+      assert.ok(r.sourceId, `${l.id}/${r.programId}: sourceId`);
+      assert.match(r.sourceUrl ?? '', /^https?:\/\//, `${l.id}/${r.programId}: sourceUrl`);
+    }
+  }
+});
+
+test('un prezzo non in euro resta nella sua valuta (cost_eur null, importo letto dalla nota); mai convertito', () => {
+  const rule = (id: string, program: string) => appLounges.find((l) => l.id === id)!.rules.find((r) => r.programId === program)!;
+  assert.deepEqual(rule('cph-pearl-lounge-ex-eventyr', 'direct-CPH').price, { amount: 350, currency: 'DKK' });
+  assert.equal(rule('cph-pearl-lounge-ex-eventyr', 'direct-CPH').costEur, null);
+  assert.deepEqual(rule('gva-marhaba-lounge', 'direct-GVA').price, { amount: 45, currency: 'CHF' });
+  const lhr = appLounges.filter((l) => l.airportIata === 'LHR').flatMap((l) => l.rules).filter((r) => r.price);
+  assert.ok(lhr.length > 0 && lhr.every((r) => r.price!.currency === 'GBP' && r.costEur === null));
+});
+
+test('conferme recenti: NAP Pearl €44 (gestore, 15/11) e CPH Pearl DKK 350 (gestore, 19/11)', () => {
+  const nap = appLounges.find((l) => l.id === 'nap-pearl-lounge')!;
+  const napDirect = nap.rules.find((r) => r.programId === 'direct-NAP')!;
+  assert.equal(napDirect.costEur, 44);
+  assert.equal(napDirect.verifiedAt.slice(0, 10), '2026-11-15');
+  const cph = appLounges.find((l) => l.id === 'cph-pearl-lounge-ex-eventyr')!;
+  assert.equal(cph.rules.find((r) => r.programId === 'direct-CPH')!.verifiedAt.slice(0, 10), '2026-11-19');
+  assert.equal(cph.area, 'non_schengen');
+});
+
+test('lounge chiuse: stato conservato (closed / temp_closed) e accesso sempre «non entri»', () => {
+  const byStatus = (s: string) => appLounges.filter((l) => l.status === s);
+  assert.ok(byStatus('closed').length >= 1);
+  assert.ok(byStatus('temp_closed').length >= 1);
+  assert.equal(appLounges.find((l) => l.id === 'pmo-sala-vip-gesap')!.status, 'closed');
+  assert.equal(appLounges.find((l) => l.id === 'agp-sala-vip-relax-go')!.status, 'temp_closed');
+  for (const l of appLounges.filter((x) => x.status !== 'active')) {
+    for (const programIds of [[], ['priority-pass', 'loungekey', 'dragonpass']]) {
+      assert.equal(loungeAccess(l, { programIds }, '2026-11-20').status, 'none', l.id);
+    }
+  }
 });

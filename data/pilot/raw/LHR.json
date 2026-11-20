@@ -1,0 +1,948 @@
+{
+  "airport": "LHR",
+  "fetched_on": "2026-11-18",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 18/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "operator_site",
+      "url": "https://www.no1lounges.com",
+      "note": "no1lounges.com – letto 18/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "lhr-plaza-premium-lounge-partenze-terminal-2",
+      "name": "Plaza Premium Lounge (Partenze, Terminal 2)",
+      "terminal_code": null,
+      "operator": "Plaza Premium Group",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 2 · partenze · airside · dopo controlli di sicurezza e passaporti — Livello 4 delle partenze T2, accanto all'area trasferimento tra terminal (Terminal Transfer)",
+      "opening_hours_note": "05:00-21:30 tutti i giorni (Plaza Premium e PP); DragonPass indica 05:00-21:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Selezione di piatti freschi, anche vegetariani; tè, caffè e analcolici (sito Plaza Premium)",
+        "bar": "Bar presente; alcolici standard inclusi con PP, marche premium a pagamento",
+        "beer": "alla spina (sito Plaza Premium: 'Draught beer')",
+        "shower": "Sì, docce e shower room – possono essere a pagamento (importo n.d.)",
+        "other": "Suite riposo private (a pagamento con PP), postazioni di ricarica, Wi-Fi, TV, schermi voli, aria condizionata"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-no1-lounge-heathrow-terminal-2",
+      "name": "No1 Lounge Heathrow Terminal 2",
+      "terminal_code": null,
+      "operator": "No1 Lounges (Airport Dimensions / Swissport)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 2 · partenze · airside · dopo controlli di sicurezza e passaporti — Dopo il Duty Free, ascensori accanto al gate A18 verso il livello inferiore (ground level)",
+      "opening_hours_note": "05:00-21:00 tutti i giorni",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet/piatti stagionali e snack inclusi",
+        "bar": "Bar servito: birre, vini, spumanti inglesi, spritz, spirits inclusi; champagne a pagamento",
+        "beer": "Sì, birre premium incluse (spina n.d.)",
+        "shower": "n.d. (non menzionate)",
+        "other": "Wi-Fi illimitato, schermi voli, sale TV, sala riunioni, postazioni di lavoro, capienza controllata; dress code smart casual"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-no1-lounge-heathrow-terminal-3",
+      "name": "No1 Lounge Heathrow Terminal 3",
+      "terminal_code": null,
+      "operator": "No1 Lounges (Airport Dimensions / Swissport)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 3 · partenze · airside · dopo controlli di sicurezza e passaporti — Seguire indicazioni Gates 1-42 e 'All Airline Lounges', tenere la sinistra, poi 'Lounge F' / No1 Lounge",
+      "opening_hours_note": "05:00-22:00 tutti i giorni",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Piatti caldi e freddi preparati al momento con servizio al tavolo, menu giornaliero, opzioni veg/vegane",
+        "bar": "Bar servito: vini, birre e spirits premium inclusi",
+        "beer": "Sì, birre premium incluse (spina n.d.)",
+        "shower": "No (il sito No1 dichiara che nessuna lounge No1 ha docce al momento)",
+        "other": "Wi-Fi, schermi voli, sala TV, sala riunioni, scrivanie con prese, vista pista, accesso disabili; dress code smart casual"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-my-lounge-heathrow-terminal-3-ex-club-aspire-t3",
+      "name": "My Lounge Heathrow Terminal 3 (ex Club Aspire T3)",
+      "terminal_code": null,
+      "operator": "No1 Lounges (Airport Dimensions / Swissport)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 3 · partenze · airside · dopo controlli di sicurezza e passaporti — Indicazioni Gates 1-42 'All Airlines lounges', a sinistra verso Gates 1-22 'Airline Lounges B-J', poi verso gate 9: 'Lounge D' sulla destra",
+      "opening_hours_note": "05:00-22:00 tutti i giorni (25/12/2026 chiusura 20:00)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Snack 'grazing' e piatti caldi inclusi",
+        "bar": "Bar servito incluso; vino, birra e cocktail self-service; spumante/champagne a pagamento",
+        "beer": "Sì, inclusa (self-service; spina n.d.)",
+        "shower": "No",
+        "other": "Wi-Fi illimitato, vista pista, prese di ricarica, schermi voli, accesso disabili, spazio famiglie; dress code rilassato"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-clubrooms-heathrow-terminal-3",
+      "name": "Clubrooms Heathrow Terminal 3",
+      "terminal_code": null,
+      "operator": "No1 Lounges (Airport Dimensions / Swissport)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 3 · partenze · airside · dopo controlli di sicurezza e passaporti — Passerella a sinistra del World Duty Free, indicazioni 'Lounge F' e Gates 13-22, un piano sopra (ascensore o scale)",
+      "opening_hours_note": "05:00-21:00 tutti i giorni",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Menu all-day di piatti preparati al momento con servizio al tavolo e cameriere dedicato",
+        "bar": "Vini, spirits, spumante, cocktail e analcolici premium inclusi; champagne a pagamento",
+        "beer": "Sì, birre premium e guest beer incluse (spina n.d.)",
+        "shower": "n.d. (non menzionate)",
+        "other": "Wi-Fi, schermi voli, TV, vista pista, capienza controllata, accesso disabili; solo over 12; dress code smart casual"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-plaza-premium-lounge-arrivi-terminal-3",
+      "name": "Plaza Premium Lounge (Arrivi, Terminal 3)",
+      "terminal_code": null,
+      "operator": "Plaza Premium Group",
+      "area": null,
+      "side": "landside",
+      "location_note": "Terminal 3 · arrivi · landside · dopo il controllo passaporti in arrivo — Piano terra degli arrivi T3, vicino alle fermate taxi, accanto all'Aerotel",
+      "opening_hours_note": "06:00-14:00 tutti i giorni",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Rinfreschi leggeri, colazione e pranzo; buffet freddo e bevande calde (PP)",
+        "bar": "n.d. (nessun bar indicato)",
+        "beer": "n.d.",
+        "shower": "Sì",
+        "other": "Bagno accessibile, postazione di ricarica, workstation, TV, Wi-Fi"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-plaza-premium-lounge-partenze-terminal-4",
+      "name": "Plaza Premium Lounge (Partenze, Terminal 4)",
+      "terminal_code": null,
+      "operator": "Plaza Premium Group",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 4 · partenze · airside · dopo controlli di sicurezza e passaporti — Livello 2 delle partenze T4, di fronte ai gate 10a/10b (PP: di fronte ai gate A10 e B10)",
+      "opening_hours_note": "05:00-22:00 tutti i giorni (Plaza Premium e PP); DragonPass indica 05:30-22:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet con piatti caldi e freddi preparati al momento, opzioni vegetariane",
+        "bar": "Bar presente; alcolici standard inclusi con PP, marche premium a pagamento",
+        "beer": "n.d.",
+        "shower": "Sì, possono essere a pagamento (importo n.d.)",
+        "other": "Sale meditazione, zona quiet, postazioni di ricarica, Wi-Fi, TV, accesso disabili"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-blush-lounge-by-plaza-premium-group-terminal-4",
+      "name": "Blush Lounge by Plaza Premium Group (Terminal 4)",
+      "terminal_code": null,
+      "operator": "Plaza Premium Group",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 4 · partenze · airside · dopo controlli di sicurezza e passaporti — Livello 2, vicino al gate 2",
+      "opening_hours_note": "PP: lun-gio 07:00-10:30; ven 07:00-22:00; sab 07:00-17:30; dom 07:00-10:30 e 15:30-17:30. DragonPass indica 07:00-22:30",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Menu à la carte a pagamento (PP); pasto kosher à la carte a pagamento",
+        "bar": "Alcolici standard inclusi con PP",
+        "beer": "n.d.",
+        "shower": "n.d. (non menzionate)",
+        "other": "Aria condizionata, accesso disabili, pagamento con carta"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-plaza-premium-lounge-partenze-terminal-5",
+      "name": "Plaza Premium Lounge (Partenze, Terminal 5)",
+      "terminal_code": null,
+      "operator": "Plaza Premium Group",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 5 · partenze · airside · dopo controlli di sicurezza e passaporti — Accanto al gate A7 (T5A)",
+      "opening_hours_note": "05:30-21:30 tutti i giorni (PP); DragonPass indica 04:45-21:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "n.d. (non dettagliato nella pagina PP letta)",
+        "bar": "Alcolici standard inclusi con PP, marche premium a pagamento",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Aria condizionata, accesso disabili, pagamento con carta"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "lhr-club-aspire-lounge-terminal-5-in-ristrutturazione-no1-lounge-t5",
+      "name": "Club Aspire Lounge Terminal 5 (in ristrutturazione → No1 Lounge T5)",
+      "terminal_code": null,
+      "operator": "No1 Lounges / Aspire (Airport Dimensions / Swissport)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "Terminal 5A · partenze · airside · dopo controlli di sicurezza e passaporti — T5A, indicazioni Gate A1-23 poi 'Club Aspire Lounge', accanto al gate 18 sulla sinistra",
+      "opening_hours_note": "n.d. (prima della chiusura: 05:00-21:00 tutti i giorni)",
+      "status": "temp_closed",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Prima della chiusura: menu stagionale incluso, buffet colazione fino alle 11, poi piatti caldi e freddi",
+        "bar": "Prima della chiusura: bar servito incluso con birra, vino e spirits; champagne/prosecco a pagamento",
+        "beer": "Sì (inclusa; spina n.d.)",
+        "shower": "Prima della chiusura: sì, £20 a persona (executivelounges.com / no1lounges.com)",
+        "other": "Wi-Fi, scrivanie con prese UK/US/USB, PressReader, vista pista, schermi voli"
+      },
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-2",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-2",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-2",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-2",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-2",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-2",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-2",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-2",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-2",
+      "program_id": "direct-LHR",
+      "cost_eur": null,
+      "cost_note": "£42 (sito No1 Lounges, prezzo 'da')",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-3",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-3",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-3",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-3",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-no1-lounge-heathrow-terminal-3",
+      "program_id": "direct-LHR",
+      "cost_eur": null,
+      "cost_note": "£40 (sito No1 Lounges, prezzo 'da')",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili in anticipo"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-my-lounge-heathrow-terminal-3-ex-club-aspire-t3",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-my-lounge-heathrow-terminal-3-ex-club-aspire-t3",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-my-lounge-heathrow-terminal-3-ex-club-aspire-t3",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-my-lounge-heathrow-terminal-3-ex-club-aspire-t3",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-my-lounge-heathrow-terminal-3-ex-club-aspire-t3",
+      "program_id": "direct-LHR",
+      "cost_eur": null,
+      "cost_note": "£38 (sito No1 Lounges, prezzo 'da')",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo; ore extra acquistabili; 3 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-clubrooms-heathrow-terminal-3",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-clubrooms-heathrow-terminal-3",
+      "program_id": "loungekey",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-clubrooms-heathrow-terminal-3",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-clubrooms-heathrow-terminal-3",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-clubrooms-heathrow-terminal-3",
+      "program_id": "direct-LHR",
+      "cost_eur": null,
+      "cost_note": "£48 (sito No1 Lounges, prezzo 'da')",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso da 3 ore prima del volo (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-arrivi-terminal-3",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-arrivi-terminal-3",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-arrivi-terminal-3",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-arrivi-terminal-3",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-4",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-4",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-4",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-4",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-blush-lounge-by-plaza-premium-group-terminal-4",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-blush-lounge-by-plaza-premium-group-terminal-4",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-blush-lounge-by-plaza-premium-group-terminal-4",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-blush-lounge-by-plaza-premium-group-terminal-4",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-5",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-5",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-5",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-plaza-premium-lounge-partenze-terminal-5",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "2 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-club-aspire-lounge-terminal-5-in-ristrutturazione-no1-lounge-t5",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (prima della chiusura: 3 ore prima del volo)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-club-aspire-lounge-terminal-5-in-ristrutturazione-no1-lounge-t5",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (prima della chiusura: 3 ore prima del volo)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-club-aspire-lounge-terminal-5-in-ristrutturazione-no1-lounge-t5",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (prima della chiusura: 3 ore prima del volo)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-club-aspire-lounge-terminal-5-in-ristrutturazione-no1-lounge-t5",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (prima della chiusura: 3 ore prima del volo)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "lhr-club-aspire-lounge-terminal-5-in-ristrutturazione-no1-lounge-t5",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (prima della chiusura: 3 ore prima del volo)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "notes": {
+    "lhr-plaza-premium-lounge-partenze-terminal-2": [
+      "Solo voli internazionali e in transito (PP). Nei periodi di punta l'accesso PP può essere limitato per mancanza di spazio. Sito Plaza Premium non mostra prezzo in pagina."
+    ],
+    "lhr-no1-lounge-heathrow-terminal-2": [
+      "Con PP accesso limitato quando lo spazio è esaurito; prenotazione con PP/LK/DP possibile da £6 a persona (sito No1 Lounges). Non compare nell'elenco DragonPass UK letto, ma il sito No1 dichiara DragonPass accettato. Presente anche nell'elenco Amex Platinum (USA).",
+      "Email: Enquiries@No1Lounges.com"
+    ],
+    "lhr-no1-lounge-heathrow-terminal-3": [
+      "Lounge DreamFolks accettata (sito No1). Compagnie partner: Virgin Atlantic, Air Peace, IndiGo ecc. Nessun annuncio voli in lounge. Pagina PP della lounge non leggibile (permesso negato), presente nell'elenco PP Heathrow.",
+      "Email: Enquiries@No1Lounges.com"
+    ],
+    "lhr-my-lounge-heathrow-terminal-3-ex-club-aspire-t3": [
+      "DragonPass accettato solo con prenotazione anticipata (sito No1). Bambini 2-11 con biglietto bambino. Ex Club Aspire T3 (Swissport), rinominata My Lounge nel 2026.",
+      "Tel: +44 203 283 8449",
+      "Email: Enquiries@No1Lounges.com"
+    ],
+    "lhr-clubrooms-heathrow-terminal-3": [
+      "Con PP/LK/DP si entra pagando un supplemento 'da £15 a persona' direttamente in lounge (sito No1; PP: 'Additional Fee Applies', importo non indicato da PP). Bambini sotto i 12 anni non ammessi.",
+      "Email: Enquiries@No1Lounges.com"
+    ],
+    "lhr-plaza-premium-lounge-arrivi-terminal-3": [
+      "Lounge arrivi: con PP serve carta d'imbarco di viaggio nello stesso giorno. Offerta Plaza Premium 'prenota 2 ore, 3 ore incluse' fino al 31/01/2026; 20% sconto Smart Traveller. Prezzo non in pagina.",
+      "Tel: +44 208 745 0667",
+      "Email: uk@plaza-network.com"
+    ],
+    "lhr-plaza-premium-lounge-partenze-terminal-4": [
+      "Solo voli internazionali e in transito (PP); accesso PP limitabile nei picchi stagionali. Offerta 'prenota 2 ore, 3 ore incluse' fino al 28/02/2026. Prezzo non in pagina.",
+      "Tel: +44 208 745 0765",
+      "Email: uk@plaza-network.com"
+    ],
+    "lhr-blush-lounge-by-plaza-premium-group-terminal-4": [
+      "Orari PP molto ridotti nei giorni feriali; accesso PP limitabile nei picchi. Pagina Plaza Premium della lounge non letta."
+    ],
+    "lhr-plaza-premium-lounge-partenze-terminal-5": [
+      "Pagina plazapremiumlounge.com del T5 non leggibile (errore sito / permesso negato): prezzo e servizi da completare."
+    ],
+    "lhr-club-aspire-lounge-terminal-5-in-ristrutturazione-no1-lounge-t5": [
+      "Chiusa dal 16/11/2026 per ristrutturazione; riaprirà come No1 Lounge Heathrow T5, prenotabile dalla primavera 2027 (sito No1 Lounges, 'coming soon'; InsideFlyer 28/08/2026). Prima della chiusura: prezzo 'da' 40 GBP, PP e LoungeKey accettati, DragonPass solo con prenotazione. Non compare più nell'elenco PP Heathrow letto il 18/11/2026.",
+      "Email: Enquiries@No1Lounges.com"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-LHR",
+      "type": "direct",
+      "name": "Acquisto diretto LHR",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

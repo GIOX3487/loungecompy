@@ -1,0 +1,555 @@
+{
+  "airport": "DUB",
+  "fetched_on": "2026-11-18",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://www.dublinairport.com",
+      "note": "dublinairport.com – letto 18/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 18/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "network",
+      "url": "https://www.dragonpass.com",
+      "note": "dragonpass.com – letto 18/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "dub-the-phoenix-lounge",
+      "name": "The Phoenix Lounge",
+      "terminal_code": null,
+      "operator": "daa (aeroporto)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "T1 · livello 2 · airside · extra (Irlanda fuori Schengen) · non raggiungibile dopo US Preclearance — T1, livello 2, tra le corsie dei controlli di sicurezza (ascensore o scale mobili); secondo ingresso subito dopo il Fast Track T1 al mezzanino. 1 min da T1, 3 min da T2",
+      "opening_hours_note": "04:00-21:00 tutti i giorni (dublinairport.com)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet caldo (colazione irlandese, curry, carni, vegetariano) e freddo (panini, wrap, pancake, salumi, insalate); opzioni gluten-free e vegane",
+        "bar": "Bar presidiato: birre, vini, distillati, analcolici; 2 bevande alcoliche incluse a persona; cocktail premium a pagamento",
+        "beer": "n.d.",
+        "shower": "Sì, inclusa opzione accessibile PRM",
+        "other": "Area business dedicata; Wi-Fi; prese di ricarica; stampa digitale gratuita; vista sul terminal; accesso gratuito per passeggeri idonei di Aegean, Air Baltic, Air Canada, Air France, Finnair, KLM, Lufthansa, Swiss, TAP, Turkish, WestJet ecc. (pagina partner)"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "dub-the-liffey-lounge",
+      "name": "The Liffey Lounge",
+      "terminal_code": null,
+      "operator": "daa (aeroporto)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "T2 (corridoio T1-T2) · livello 1 · airside · extra (Irlanda fuori Schengen) · non raggiungibile dopo US Preclearance — Livello 1 del corridoio che collega T1 e T2, accanto ai gate 400. Da T1: dopo la sicurezza a sinistra lungo il corridoio (~5 min). Da T2: attraversare l'area shopping The Loop, ascensore/scale al livello 1, a sinistra (~3 min)",
+      "opening_hours_note": "04:00-21:00 tutti i giorni (dublinairport.com e PP); chiusa il 25/12 (PP); DragonPass riporta 05:00-19:00",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet freddo: panini, wrap, insalate, pancake, snack; opzioni gluten-free e vegane",
+        "bar": "Bar self-service: birra, sidro, vino; max 2 bevande alcoliche a persona; nessun cocktail premium",
+        "beer": "n.d.",
+        "shower": "Sì, inclusa opzione accessibile PRM",
+        "other": "Wi-Fi gratuito; postazioni di lavoro tranquille con prese; stampa digitale; TV; vista pista; accesso gratuito per passeggeri idonei British Airways/Cityflyer e TUI (pagina partner)"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "dub-the-martello-lounge",
+      "name": "The Martello Lounge",
+      "terminal_code": null,
+      "operator": "daa (aeroporto)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "T2 (corridoio T1-T2) · livello 1 · airside · extra (Irlanda fuori Schengen) · non raggiungibile dopo US Preclearance — Dopo i controlli di sicurezza, nel corridoio che collega T1 e T2. Da T1: a sinistra lungo il corridoio (~5 min). Da T2: attraversare l'area shopping, ascensore/scale al livello 1, a sinistra (~3 min)",
+      "opening_hours_note": "04:00-20:30 tutti i giorni, soggetti a variazioni stagionali (dublinairport.com)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Colazione calda e pranzo caldo; buffet freddo e snack leggeri; opzioni gluten-free e vegane",
+        "bar": "Bar presidiato: birre, vini, distillati, analcolici; 2 bevande alcoliche a persona; cocktail premium a pagamento; caffè da barista",
+        "beer": "n.d.",
+        "shower": "Sì, inclusa opzione accessibile PRM",
+        "other": "Cabine business silenziose; sala multireligiosa; prese di ricarica; stampa digitale; vista pista; lounge premium usata da Emirates, Etihad, Qatar, EgyptAir, El Al per First/Business (pagina partner)"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "dub-the-51st-green-lounge",
+      "name": "The 51st & Green Lounge",
+      "terminal_code": null,
+      "operator": "daa (aeroporto)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "T2 · area US Preclearance · airside · extra (solo voli verso gli USA, dopo i controlli CBP) — T2, dopo il controllo US Preclearance, in fondo al corridoio dei gate per gli Stati Uniti",
+      "opening_hours_note": "07:15-17:00 tutti i giorni (dublinairport.com)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Colazione calda (full Irish) e pranzo caldo a buffet (curry, carni, vegetariano); buffet freddo (frutta, yogurt, formaggi, salumi, panini, insalate); gluten-free e vegano",
+        "bar": "2 bevande alcoliche incluse a persona più analcolici; cocktail a pagamento al bar",
+        "beer": "n.d.",
+        "shower": "Sì, inclusa opzione accessibile PRM",
+        "other": "Wi-Fi gratuito; postazioni di lavoro; prese di ricarica; vista pista; usata da Aer Lingus, American, Delta, United per First/Business (pagina partner)"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "dub-garden-terrace-ristorante-voucher-priority-pass",
+      "name": "Garden Terrace (ristorante, voucher Priority Pass)",
+      "terminal_code": null,
+      "operator": "n.d.",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "T1 · mezzanino · airside · extra (dopo sicurezza e controllo passaporti) — T1, area partenze, livello mezzanino, dopo i controlli di sicurezza e passaporti; terrazza esterna",
+      "opening_hours_note": "n.d.",
+      "status": "active",
+      "source_key": "s2",
+      "amenities": {
+        "food": "Bar, caffetteria e griglia con servizio al tavolo; colazione; con PP sconto di €23 a visita sul conto",
+        "bar": "Bar completo; alcolici standard inclusi nel voucher, premium a pagamento",
+        "beer": "n.d.",
+        "shower": "No",
+        "other": "Non è una lounge ma un ristorante: con Priority Pass ogni visita vale €23 di sconto, differenza a carico del cliente; bambini non ammessi; carta digitale accettata; accessibile PRM"
+      },
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "dub-the-phoenix-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-phoenix-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-phoenix-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-phoenix-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-phoenix-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-phoenix-lounge",
+      "program_id": "direct-DUB",
+      "cost_eur": 35,
+      "cost_note": "€35 online / €45 alla reception (prezzi 'da') · 2 h",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-liffey-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore (sito aeroporto); 3 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-liffey-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore (sito aeroporto); 3 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-liffey-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore (sito aeroporto); 3 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-liffey-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore (sito aeroporto); 3 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-liffey-lounge",
+      "program_id": "direct-DUB",
+      "cost_eur": 37,
+      "cost_note": "€37 online / €40 alla reception (prezzi 'da') · 2 h",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore (sito aeroporto); 3 ore con Priority Pass"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-martello-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-martello-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-martello-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-martello-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-martello-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-martello-lounge",
+      "program_id": "direct-DUB",
+      "cost_eur": 39,
+      "cost_note": "€39 online / €55 alla reception (prezzi 'da') · 2 h",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-51st-green-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-51st-green-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-51st-green-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-51st-green-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-51st-green-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-the-51st-green-lounge",
+      "program_id": "direct-DUB",
+      "cost_eur": 45,
+      "cost_note": "€45 online / €55 alla reception (prezzi 'da') · 2 h",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 2 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-garden-terrace-ristorante-voucher-priority-pass",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-garden-terrace-ristorante-voucher-priority-pass",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-garden-terrace-ristorante-voucher-priority-pass",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "dub-garden-terrace-ristorante-voucher-priority-pass",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "notes": {
+    "dub-the-phoenix-lounge": [
+      "Nuovo nome della ex T1 Lounge / DAA Lounge T1 (la URL ufficiale /lounges/t1 porta ora alla Phoenix Lounge; la pagina dice 'stessa posizione di prima, ora con due ingressi'). L'elenco Priority Pass di Dublino letto il 18/11/2026 mostra solo Liffey Lounge e Garden Terrace: non risulta nel network PP. Una FAQ ufficiale (versione datata) dice che l'accesso con PP/DragonPass/LoungeKey è 'soggetto a disponibilità' senza specificare la lounge. Prenotazione online fino a 2 h prima; modifiche solo 4 h prima. Accesso illimitato con abbonamento The Airport Club.",
+      "Tel: +353 1 944 0440"
+    ],
+    "dub-the-liffey-lounge": [
+      "Aperta l'8/02/2025 in sostituzione della T2 Lounge (comunicato daa). Sul sito ufficiale accesso con Priority Pass/DragonPass 'soggetto a disponibilità'; PP: nelle ore di punta 11:00-15:00 l'ingresso può essere limitato; serve carta d'imbarco same-day. La pagina Amex Platinum (India) la elenca ma con condizioni Priority Pass, quindi via PP. Bambini sotto 2 anni gratis (DragonPass).",
+      "Tel: +353 1 944 0440"
+    ],
+    "dub-the-martello-lounge": [
+      "Ex East Lounge, rinominata Martello Lounge (comunicato daa 02/2025; la URL ufficiale /lounges/the-east-lounge porta ora alla Martello). Non risulta nell'elenco Priority Pass di Dublino letto il 18/11/2026. Prenotazione online; modifiche solo 4 h prima; accesso illimitato con The Airport Club.",
+      "Tel: +353 1 944 0440"
+    ],
+    "dub-the-51st-green-lounge": [
+      "Accessibile solo ai passeggeri diretti negli USA già passati dal preclearance. Non risulta nell'elenco Priority Pass di Dublino letto il 18/11/2026. Prenotazione online; modifiche solo 4 h prima.",
+      "Tel: +353 1 944 0440"
+    ],
+    "dub-garden-terrace-ristorante-voucher-priority-pass": [
+      "Serve carta d'imbarco same-day; accesso a discrezione del locale e può essere pieno in certe fasce orarie."
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-DUB",
+      "type": "direct",
+      "name": "Acquisto diretto DUB",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

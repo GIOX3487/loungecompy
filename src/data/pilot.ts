@@ -23,6 +23,8 @@ export interface RawPilot {
     opening_hours_note: string | null;
     status: 'active' | 'closed' | 'temp_closed';
     source_key: string;
+    /** ultima verifica della lounge (YYYY-MM-DD, data «checked» del dataset del socio); assente = fetched_on del file */
+    verified_at?: string | null;
     amenities?: { shower: string | null; bar: string | null; beer: string | null; food: string | null; other: string | null } | null;
   }[];
   access_rules: {
@@ -36,6 +38,8 @@ export interface RawPilot {
     /** validità indicata dalla fonte (YYYY-MM-DD); scaduta = il motore la ignora */
     valid_from?: string | null;
     valid_to?: string | null;
+    /** verifica di questa regola (YYYY-MM-DD); assente = fetched_on del file */
+    verified_at?: string | null;
     source_key: string;
   }[];
   new_programs?: { id: string; type: ProgramType; name: string; issuer: string | null; network: Program['network'] }[];
@@ -56,7 +60,7 @@ export function pilotLounges(raws: RawPilot[], programs: Program[]): Lounge[] {
   const progById = new Map(programs.map((p) => [p.id, p]));
   return raws.flatMap((r) => {
     const src = new Map(r.sources.map((s) => [s.key, s.url]));
-    const verifiedAt = `${r.fetched_on}T00:00:00Z`;
+    const day = (d: string | null | undefined) => `${d ?? r.fetched_on}T00:00:00Z`;
     return r.lounges.map<Lounge>((l) => ({
       id: l.key,
       airportIata: r.airport,
@@ -68,7 +72,7 @@ export function pilotLounges(raws: RawPilot[], programs: Program[]): Lounge[] {
       locationNote: clean(l.location_note),
       openingHours: l.opening_hours_note ? { note: clean(l.opening_hours_note) } : null,
       status: l.status,
-      lastVerifiedAt: verifiedAt,
+      lastVerifiedAt: day(l.verified_at),
       rules: r.access_rules
         .filter((a) => a.lounge_key === l.key)
         .map((a) => {
@@ -87,7 +91,7 @@ export function pilotLounges(raws: RawPilot[], programs: Program[]): Lounge[] {
             validTo: a.valid_to ?? null,
             sourceId: a.source_key,
             sourceUrl: src.get(a.source_key) ?? null,
-            verifiedAt,
+            verifiedAt: day(a.verified_at),
           };
         }),
       links: (r.links ?? [])

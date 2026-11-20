@@ -139,7 +139,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-pau-casals",
@@ -153,7 +154,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-pau-casals",
@@ -182,7 +184,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-pau-casals",
@@ -224,7 +227,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-joan-miro",
@@ -238,7 +242,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-joan-miro",
@@ -267,7 +272,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-joan-miro",
@@ -309,7 +315,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-colomer",
@@ -323,7 +330,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-colomer",
@@ -337,7 +345,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-colomer",
@@ -379,7 +388,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-canudas",
@@ -393,7 +403,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-canudas",
@@ -407,7 +418,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-sala-vip-canudas",
@@ -449,7 +461,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s2",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-premium-vip-lounge-sleep-fly",
@@ -478,7 +491,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s2",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "bcn-premium-vip-lounge-sleep-fly",

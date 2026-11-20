@@ -151,7 +151,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-aspire-lounge-schengen",
@@ -165,7 +166,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-aspire-lounge-schengen",
@@ -179,7 +181,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-aspire-lounge-non-schengen",
@@ -203,7 +206,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-aspire-lounge-non-schengen",
@@ -215,7 +219,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-aspire-lounge-non-schengen",
@@ -227,7 +232,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-pearl-lounge-molo-c-t4",
@@ -251,7 +257,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-pearl-lounge-molo-c-t4",
@@ -277,7 +284,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-pearl-lounge-molo-c-t4",
@@ -289,7 +297,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-pearl-lounge-molo-c-t4",
@@ -367,7 +376,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-pearl-lounge-t2",
@@ -391,7 +401,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s4",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-sas-lounge-by-mastercard-t5",
@@ -403,7 +414,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s4",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-sas-lounge-by-mastercard-t5",
@@ -415,7 +427,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s4",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-sas-lounge-by-mastercard-t5",
@@ -427,7 +440,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s4",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "arn-sas-lounge-by-mastercard-t5",

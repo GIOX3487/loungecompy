@@ -145,6 +145,18 @@
       "type": "review",
       "url": "https://layoverindex.pages.dev",
       "note": "layoverindex.pages.dev (fonte secondaria) – letto 17/11/2026"
+    },
+    {
+      "key": "s25",
+      "type": "operator_site",
+      "url": "https://www.plazapremiumlounge.com",
+      "note": "plazapremiumlounge.com – letto 17/11/2026"
+    },
+    {
+      "key": "s26",
+      "type": "review",
+      "url": "https://layoverindex.com",
+      "note": "LayoverIndex – 30/05/2026"
     }
   ],
   "terminals": [
@@ -165,8 +177,8 @@
       "operator": "Aviapartner",
       "area": "non_schengen",
       "side": "airside",
-      "location_note": "Area d'imbarco E51-61, piano terra, dopo controlli di sicurezza e passaporti (terminal e lato da Priority Pass)",
-      "opening_hours_note": "05:45 - 22:45",
+      "location_note": "T3 · area E · airside · extra-Schengen · dopo i passaporti — Piano terra, vicino ai gate E51-61 (PP); ADR: area d'imbarco E31-61",
+      "opening_hours_note": "05:45-22:45 tutti i giorni",
       "status": "active",
       "source_key": "s3",
       "amenities": {
@@ -175,7 +187,8 @@
         "beer": "n.d.",
         "shower": "Sì (ADR: toilette e docce); se a pagamento n.d.",
         "other": "Wi-Fi, stampante, TV, prese di ricarica, info voli; strutture per conferenze. 550 mq, 146 posti (blog)"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-prima-vista-domus",
@@ -184,8 +197,8 @@
       "operator": "Aviapartner",
       "area": "schengen",
       "side": "airside",
-      "location_note": "Area d'imbarco A, piano superiore (mezzanino) zona gate A, dopo i controlli (terminal e lato da Priority Pass)",
-      "opening_hours_note": "05:15 - 21:45",
+      "location_note": "T1 · molo A · airside · Schengen · nessun controllo passaporti — Mezzanino vicino alla food court e ai gate A11-A86 (rivenditore)",
+      "opening_hours_note": "n.d.",
       "status": "temp_closed",
       "source_key": "s3",
       "amenities": {
@@ -194,17 +207,18 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "n.d."
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-plaza-premium-t3",
       "name": "Plaza Premium Lounge (T3)",
       "terminal_code": "T3",
-      "operator": "Plaza Premium",
+      "operator": "Plaza Premium Group",
       "area": "non_schengen",
       "side": "airside",
-      "location_note": "Area d'imbarco E, piano superiore (Tax Free Mall); dopo controlli di sicurezza e passaporti secondo Priority Pass",
-      "opening_hours_note": "05:00 - 22:30",
+      "location_note": "T3 · area E (Tax Free Mall) · airside · extra-Schengen · dopo i passaporti — Partenze extra-Schengen, zona E, livello superiore (secondo piano)",
+      "opening_hours_note": "05:00-22:30 tutti i giorni (sito Plaza Premium 17/11/2026)",
       "status": "active",
       "source_key": "s5",
       "amenities": {
@@ -213,17 +227,18 @@
         "beer": "alla spina",
         "shower": "Sì, a pagamento (importo n.d.)",
         "other": "Circa 1.000 mq, 300 posti (blog); accesso disabili"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-plaza-premium-t1",
       "name": "Plaza Premium Lounge (T1)",
       "terminal_code": "T1",
-      "operator": "Plaza Premium",
+      "operator": "Plaza Premium Group",
       "area": "schengen",
       "side": "airside",
-      "location_note": "Area imbarco A partenze Schengen, piano superiore (mezzanino)",
-      "opening_hours_note": "04:30 - 21:30 (la pagina di prenotazione ADR indica 04:30-22:00)",
+      "location_note": "T1 · molo A · airside · Schengen · nessun controllo passaporti — Partenze Schengen T1, dopo i controlli di sicurezza, livello mezzanino",
+      "opening_hours_note": "04:30-21:30 tutti i giorni",
       "status": "active",
       "source_key": "s6",
       "amenities": {
@@ -232,17 +247,18 @@
         "beer": "alla spina",
         "shower": "Sì, a pagamento (importo n.d.) – soggetta a disponibilità",
         "other": "Accesso disabili; aria condizionata; carta digitale PP accettata"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-plaza-premium-first-t1",
       "name": "Plaza Premium First",
       "terminal_code": "T1",
-      "operator": "Plaza Premium",
+      "operator": "Plaza Premium Group",
       "area": "schengen",
-      "side": null,
-      "location_note": "Area Schengen A 31-59, partenze Terminal 1",
-      "opening_hours_note": "Tutti i giorni dalle 06:00 alle 21:30",
+      "side": "airside",
+      "location_note": "T1 · molo A · airside · Schengen · nessun controllo passaporti — Livello mezzanino, vicino ai gate A31-52 (fonte rivenditore); radice molo B (fonte blog)",
+      "opening_hours_note": "06:00-21:30 tutti i giorni (sito Plaza Premium al 17/11/2026)",
       "status": "active",
       "source_key": "s7",
       "amenities": {
@@ -251,17 +267,18 @@
         "beer": "n.d.",
         "shower": "Sì (inclusa secondo rivenditori; da confermare)",
         "other": "Patio all'aperto, suite e sale riunioni private, nursery/sala allattamento, playroom bambini, area riposo (ANSA/Avvenire, Headout)"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-primeclass",
       "name": "Primeclass Lounge (T1)",
       "terminal_code": "T1",
-      "operator": "TAV (Primeclass)",
+      "operator": "Primeclass (TAV Operation Services)",
       "area": "schengen",
       "side": "airside",
-      "location_note": "Airside, mezzanino T1, area imbarchi A; Priority Pass indica 'Boarding Area A, Gates 61-83', ascensore dal livello partenze al mezzanino",
-      "opening_hours_note": "05:30 - 22:00",
+      "location_note": "T1 · molo A · airside · Schengen · nessun controllo passaporti — Area partenze A, gate 61-83; ascensore dal livello partenze 1 al mezzanino 2",
+      "opening_hours_note": "05:30-22:00 tutti i giorni",
       "status": "active",
       "source_key": "s8",
       "amenities": {
@@ -270,7 +287,8 @@
         "beer": "n.d.",
         "shower": "Sì, a pagamento (importo n.d.) secondo rivenditore; ADR cita docce",
         "other": "Area silenzio, postazioni di lavoro, aree riposo, accesso disabili, monitor voli"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-ita-piazza-di-spagna",
@@ -278,9 +296,9 @@
       "terminal_code": null,
       "operator": "ITA Airways",
       "area": "non_schengen",
-      "side": null,
-      "location_note": "Area d'imbarco E11-E24",
-      "opening_hours_note": "06:00 - 23:00",
+      "side": "airside",
+      "location_note": "T3 · area E · airside · extra-Schengen · dopo i passaporti — Area d'imbarco E11-E24",
+      "opening_hours_note": "06:00-23:00",
       "status": "active",
       "source_key": "s9",
       "amenities": {
@@ -289,7 +307,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "Circa 1.000 mq, 200 posti all'apertura (2022)"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-ita-hangar",
@@ -297,9 +316,9 @@
       "terminal_code": null,
       "operator": "ITA Airways",
       "area": "schengen",
-      "side": null,
-      "location_note": "Area domestica/Schengen, piano superiore",
-      "opening_hours_note": "06:00 - 23:00",
+      "side": "airside",
+      "location_note": "T1 · molo A · airside · Schengen — Mezzanino T1 (blog); gate A61-A83 (fonte secondaria)",
+      "opening_hours_note": "05:30-23:00 (fonte secondaria)",
       "status": "active",
       "source_key": "s9",
       "amenities": {
@@ -308,7 +327,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "n.d."
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-british-airways",
@@ -316,9 +336,9 @@
       "terminal_code": null,
       "operator": "British Airways",
       "area": "non_schengen",
-      "side": null,
-      "location_note": "Area d'imbarco E, Tax Free Mall, piano superiore",
-      "opening_hours_note": "05:30 - 20:30",
+      "side": "airside",
+      "location_note": "T3 · area E · airside · extra-Schengen · dopo i passaporti — n.d.",
+      "opening_hours_note": "n.d.",
       "status": "active",
       "source_key": "s10",
       "amenities": {
@@ -327,7 +347,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "460 mq, aperta nel 2018 (blog)"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-emirates",
@@ -335,9 +356,9 @@
       "terminal_code": null,
       "operator": "Emirates",
       "area": "non_schengen",
-      "side": null,
-      "location_note": "Area d'imbarco E11-24, piano superiore, con gate d'imbarco interno",
-      "opening_hours_note": "Estate 11:40-15:20 e 18:10-21:50; inverno 11:00-14:30 e 17:00-20:30",
+      "side": "airside",
+      "location_note": "T3 · area E · airside · extra-Schengen · dopo i passaporti — n.d.",
+      "opening_hours_note": "n.d.",
       "status": "active",
       "source_key": "s11",
       "amenities": {
@@ -346,7 +367,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "n.d."
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-prima-vista-lounge-t1",
@@ -365,7 +387,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "610 mq, vista diretta sulla pista, vip room, postazioni lavoro, phone booth, sale riunioni (blog). Strutture per conferenze (PP)."
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fco-hellosky-arrival-lounge-air-rooms",
@@ -384,7 +407,8 @@
         "beer": "n.d.",
         "shower": "Sì, a pagamento (25 EUR secondo blog; da confermare)",
         "other": "29 Air Rooms (camere a ore/notti), sale riunioni a pagamento, reception 24h, parcheggio executive. Unica lounge arrivi di FCO."
-      }
+      },
+      "verified_at": "2026-11-17"
     }
   ],
   "access_rules": [
@@ -392,13 +416,16 @@
       "lounge_key": "fco-prima-vista-portus",
       "program_id": "direct-FCO",
       "cost_eur": 40,
-      "cost_note": "Adulti 40 €; bambini 2-14 anni 20 €; gratis sotto i 2 anni",
+      "cost_note": "€40 adulti, bambini 2–12 anni €15, sotto i 2 anni gratis (ADR)",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "max 3 ore"
+        "Massimo 3 ore; ingresso fino a 3 ore prima; solo voli non Schengen"
       ],
-      "source_key": "s3"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s21",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-prima-vista-portus",
@@ -448,7 +475,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-prima-vista-portus",
@@ -463,12 +491,15 @@
     {
       "lounge_key": "fco-prima-vista-domus",
       "program_id": "direct-FCO",
-      "cost_eur": 40,
-      "cost_note": "Adulti 40 €; bambini 2-14 anni 20 € (EN, s4); gratis sotto i 2 anni",
+      "cost_eur": null,
+      "cost_note": "Da verificare",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [],
-      "source_key": "s3"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s26",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-prima-vista-domus",
@@ -480,7 +511,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-prima-vista-domus",
@@ -492,7 +524,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-prima-vista-domus",
@@ -507,12 +540,17 @@
     {
       "lounge_key": "fco-plaza-premium-t3",
       "program_id": "direct-FCO",
-      "cost_eur": 30,
-      "cost_note": "A partire da 30 € per tutti gli ospiti",
+      "cost_eur": 53,
+      "cost_note": "€53 (pagina offerte Plaza Premium, promo €42,40); rivenditori ≈ €45 per 3 h, €83 per 6 h. Sotto i 2 anni gratis",
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": [],
-      "source_key": "s5"
+      "conditions": [
+        "Massimo 2 ore con PP"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s25",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-plaza-premium-t3",
@@ -541,7 +579,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-plaza-premium-t3",
@@ -556,12 +595,17 @@
     {
       "lounge_key": "fco-plaza-premium-t1",
       "program_id": "direct-FCO",
-      "cost_eur": 29,
-      "cost_note": "Accesso promozionale per tutti gli ospiti a partire da 29 €",
+      "cost_eur": 44,
+      "cost_note": "€44 online (sito Plaza Premium, prezzo 'da'); rivenditori €37–40 per 3 h. Sotto i 2 anni gratis",
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": [],
-      "source_key": "s6"
+      "conditions": [
+        "Massimo 2 ore con Priority Pass; con biglietto acquistato pacchetti 3/6/12 ore (fonte rivenditore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s25",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-plaza-premium-t1",
@@ -589,7 +633,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-plaza-premium-t1",
@@ -604,14 +649,17 @@
     {
       "lounge_key": "fco-plaza-premium-first-t1",
       "program_id": "direct-FCO",
-      "cost_eur": 70,
-      "cost_note": "Adulti (oltre 11 anni) 70 € per 2 ore; bambini 2-11 anni 49 €; 0-2 anni gratis",
+      "cost_eur": null,
+      "cost_note": "€70 online (sito Plaza Premium, prezzo 'da'; promo apertura €63). Sotto i 2 anni gratis",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "prezzo per 2 ore"
+        "3 ore (rivenditori); estensione a pagamento"
       ],
-      "source_key": "s7"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s25",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-plaza-premium-first-t1",
@@ -626,12 +674,17 @@
     {
       "lounge_key": "fco-primeclass",
       "program_id": "direct-FCO",
-      "cost_eur": 25,
-      "cost_note": "A partire da 25 € per tutti i passeggeri; doccia a pagamento",
+      "cost_eur": null,
+      "cost_note": "€49 online (venduta sul sito Plaza Premium); rivenditori €40–41 per 3 h. Sotto i 2 anni gratis",
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": [],
-      "source_key": "s8"
+      "conditions": [
+        "Massimo 3 ore"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s25",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-primeclass",
@@ -825,7 +878,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-prima-vista-lounge-t1",
@@ -882,7 +936,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-prima-vista-lounge-t1",
@@ -910,7 +965,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-plaza-premium-t3",
@@ -952,7 +1008,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-hellosky-arrival-lounge-air-rooms",
@@ -978,7 +1035,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s21"
+      "source_key": "s21",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-hellosky-arrival-lounge-air-rooms",
@@ -1004,7 +1062,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s21"
+      "source_key": "s21",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-ita-piazza-di-spagna",
@@ -1028,7 +1087,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s23"
+      "source_key": "s23",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fco-emirates",

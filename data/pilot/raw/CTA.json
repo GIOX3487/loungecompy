@@ -1,0 +1,133 @@
+{
+  "airport": "CTA",
+  "fetched_on": "2026-11-18",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 18/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "airport_site",
+      "url": "https://eshop.aeroporto.catania.it",
+      "note": "eshop.aeroporto.catania.it – letto 18/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "cta-vip-lounge-angelo-d-arrigo",
+      "name": "VIP Lounge \"Angelo D'Arrigo\"",
+      "terminal_code": null,
+      "operator": "SAC (aeroporto)",
+      "area": "schengen",
+      "side": "airside",
+      "location_note": "Terminal A · 3° piano · airside · Schengen (fonte secondaria) — Terminal A, zona partenze dopo i controlli di sicurezza, 3° piano, vicino ai gate 5 e 6",
+      "opening_hours_note": "05:00-23:00 tutti i giorni (Priority Pass)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet con snack e bevande (SAC, Carta dei Servizi 2026); recensioni: panini freddi e patatine, caldo n.d.",
+        "bar": "Caffè espresso; vino rosso/bianco/spumante dell'Etna e birra (recensione 2025); analcolici",
+        "beer": "Sì (in frigo, spina n.d.)",
+        "shower": "n.d.",
+        "other": "Oltre 400 mq e circa 200 posti dopo il rinnovo (SAC); Wi-Fi ad alta velocità, postazioni di lavoro, sale conferenze, informazioni voli, aria condizionata, accesso disabili, area giochi bambini (LoungePair), vista pista; pagamento con carta direttamente in lounge; prenotazione anticipata su app Priority Pass"
+      },
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "cta-vip-lounge-angelo-d-arrigo",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (pass LoungePair: 4 ore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "cta-vip-lounge-angelo-d-arrigo",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (pass LoungePair: 4 ore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "cta-vip-lounge-angelo-d-arrigo",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (pass LoungePair: 4 ore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "cta-vip-lounge-angelo-d-arrigo",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (pass LoungePair: 4 ore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "cta-vip-lounge-angelo-d-arrigo",
+      "program_id": "direct-CTA",
+      "cost_eur": 45,
+      "cost_note": "€45 adulto · €35 bambini 3-12 anni (eshop SAC, solo voli in partenza dal Terminal A)",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "n.d. (pass LoungePair: 4 ore)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "notes": {
+    "cta-vip-lounge-angelo-d-arrigo": [
+      "Rinnovata e ampliata (inaugurazione aprile/maggio 2025), ex Bellini VIP Lounge / VIP Lounge SAC. Premiata ai Priority Pass Excellence Awards 2026 (One to Watch, Regional Winner EMEA). Priority Pass elenca anche un Fast Track (Main Terminal) come esperienza separata. Il pass acquistato sull'eshop SAC vale solo per voli in partenza dal Terminal A. Sito aeroporto.catania.it renderizzato in JS: le pagine lounge non erano leggibili, prezzi presi dall'eshop ufficiale. LoungeKey/DragonPass/Diners: nessuna pagina letta.",
+      "Tel: +39 095 7239111",
+      "Email: customercare@aeroporto.catania.it"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-CTA",
+      "type": "direct",
+      "name": "Acquisto diretto CTA",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

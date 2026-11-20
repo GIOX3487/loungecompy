@@ -1,0 +1,212 @@
+{
+  "airport": "VCE",
+  "fetched_on": "2026-11-18",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://www.veneziaairport.it",
+      "note": "veneziaairport.it – letto 18/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 18/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "network",
+      "url": "https://www.americanexpress.com",
+      "note": "americanexpress.com – letto 18/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "vce-marco-polo-lounge-marco-polo-club",
+      "name": "Marco Polo Lounge (Marco Polo Club)",
+      "terminal_code": null,
+      "operator": "SAVE S.p.A. (aeroporto)",
+      "area": "mixed",
+      "side": "airside",
+      "location_note": "Terminal unico · secondo piano · airside · Schengen · prima del controllo passaporti extra-Schengen — Secondo piano, dopo i controlli di sicurezza e prima del controllo passaporti per l'area extra-Schengen; si sale con ascensore o scala mobile seguendo le indicazioni (PP: livello 2, area partenze)",
+      "opening_hours_note": "05:00-22:30 tutti i giorni (sito aeroporto e PP); PP: orari variabili secondo i voli",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet dolce e salato (sito aeroporto); snack salati, piccole porzioni calde e mini dolci (blog PP 2023)",
+        "bar": "Alcolici e vino/prosecco gratuiti con scelta limitata, serviti dal personale al bar (blog PP 2023); PP elenca 'bevande alcoliche'",
+        "beer": "n.d.",
+        "shower": "Sì, con shampoo e bagnoschiuma; asciugamani e accessori gratuiti su richiesta (sito aeroporto)",
+        "other": "Wi-Fi gratuito ad alta velocità; postazioni di lavoro; aree relax; informazioni voli in tempo reale; sale riunioni (PP, a pagamento); aria condizionata; accesso disabili; carta digitale accettata; terrazza esterna con vista pista e laguna"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "vce-aspire-executive-lounge",
+      "name": "Aspire Executive Lounge",
+      "terminal_code": null,
+      "operator": "Aspire Executive Lounges",
+      "area": null,
+      "side": "landside",
+      "location_note": "Terminal unico · secondo piano · landside · prima della sicurezza — Secondo piano, prima dei controlli di sicurezza, sopra i banchi check-in 1-56, raggiungibile con ascensore (executivelounges.com); PP: Main Terminal, 2° piano, seguire le indicazioni",
+      "opening_hours_note": "08:00-20:00 tutti i giorni (PP ed executivelounges.com, estate e inverno)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Cibo e bevande inclusi (sito aeroporto); buffet freddo (PP); salumi, formaggi regionali e pasticceria fresca (executivelounges.com)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Fast Track ai controlli di sicurezza incluso nel biglietto d'ingresso (non per voli diretti USA); Wi-Fi veloce; spazi business e sale riunioni prenotabili; prese di ricarica; zona quiet; aria condizionata; accesso disabili; carta digitale accettata; sconto 30% soci Il Milione Club alla reception"
+      },
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "vce-marco-polo-lounge-marco-polo-club",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso consentito fino a 3 ore prima dell'orario di partenza del volo (sito aeroporto e PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "vce-marco-polo-lounge-marco-polo-club",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso consentito fino a 3 ore prima dell'orario di partenza del volo (sito aeroporto e PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "vce-marco-polo-lounge-marco-polo-club",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso consentito fino a 3 ore prima dell'orario di partenza del volo (sito aeroporto e PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "vce-marco-polo-lounge-marco-polo-club",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso consentito fino a 3 ore prima dell'orario di partenza del volo (sito aeroporto e PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "vce-marco-polo-lounge-marco-polo-club",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Ingresso consentito fino a 3 ore prima dell'orario di partenza del volo (sito aeroporto e PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "vce-aspire-executive-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP ed executivelounges.com); ingresso fino a 3 ore prima della partenza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "vce-aspire-executive-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP ed executivelounges.com); ingresso fino a 3 ore prima della partenza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "vce-aspire-executive-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP ed executivelounges.com); ingresso fino a 3 ore prima della partenza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "vce-aspire-executive-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore (PP ed executivelounges.com); ingresso fino a 3 ore prima della partenza"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "notes": {
+    "vce-marco-polo-lounge-marco-polo-club": [
+      "Il sito dell'aeroporto vende l'ingresso online (voucher QR) ma non pubblica il prezzo nella pagina letta; l'e-shop risultava in manutenzione il 18/11/2026. Gratis bambini <2 anni (<12 per soci Il Milione Club). Il personale può rifiutare temporaneamente l'ingresso a capienza massima. Amex: lounge elencata direttamente nel lounge finder Amex Platinum (pagina US), che rimanda a Priority Pass per gli aggiornamenti. LoungeKey e DragonPass risultano solo da fonte terza non ufficiale (loungereview.com), quindi da verificare.",
+      "Email: shop@grupposave.com"
+    ],
+    "vce-aspire-executive-lounge": [
+      "Lounge di circa 330 m² al piano landside. Il sito dell'aeroporto indica accesso gratuito, salvo disponibilità, anche con Mile On Air, High Pass e DreamFolks. Prezzo d'ingresso non pubblicato nelle pagine lette (airport, PP, executivelounges.com: il widget di prenotazione non mostra importi); aspirelounges.com non leggibile. Dress code smart-casual e niente annunci voli (executivelounges.com). Amex: elencata nel lounge finder Amex Platinum US come 'enrollment required', cioè via Priority Pass."
+    ]
+  }
+}

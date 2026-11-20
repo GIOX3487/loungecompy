@@ -20,10 +20,13 @@ export async function getPrograms(): Promise<Program[]> {
   return localPrograms;
 }
 
-/** Lounge di uno scalo con le regole di accesso (fonte + verified_at sempre inclusi). */
+/**
+ * Lounge di uno scalo con le regole di accesso (fonte + verified_at sempre inclusi).
+ * Le lounge chiuse ci sono, con status 'closed' / 'temp_closed': le schermate le mostrano come chiuse (🔴) invece di nasconderle.
+ */
 export async function getLounges(iata: string): Promise<Lounge[]> {
   return localLounges
-    .filter((l) => l.airportIata === iata && l.status !== 'closed')
+    .filter((l) => l.airportIata === iata)
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 

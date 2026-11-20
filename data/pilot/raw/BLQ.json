@@ -1,0 +1,154 @@
+{
+  "airport": "BLQ",
+  "fetched_on": "2026-11-18",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "airport_site",
+      "url": "https://www.bologna-airport.it",
+      "note": "bologna-airport.it – letto 18/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 18/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "network",
+      "url": "https://www.americanexpress.com",
+      "note": "americanexpress.com – letto 18/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "blq-prima-vista-lounge-ex-marconi-business-lounge",
+      "name": "Prima Vista Lounge (ex Marconi Business Lounge)",
+      "terminal_code": null,
+      "operator": "Aviapartner (Prima Vista Lounges)",
+      "area": null,
+      "side": "landside",
+      "location_note": "Terminal unico · 1° piano partenze · landside · prima dei controlli di sicurezza — Primo piano dell'aerostazione, prima dei controlli di sicurezza, vicino all'uscita del Marconi Express; dall'ingresso della lounge si accede al fast track dedicato verso l'area imbarchi",
+      "opening_hours_note": "05:00-21:00 tutti i giorni (sito aeroporto e PP)",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Buffet e caffetteria inclusi (sito aeroporto); cibo caldo e freddo, opzioni veg (rivenditore)",
+        "bar": "Bevande da bar incluse; alcolici di marca standard e premium a pagamento per i soci PP (prioritypass.com)",
+        "beer": "n.d.",
+        "shower": "Sì, zona doccia (sito aeroporto); a pagamento e soggetta a disponibilità secondo Amex/rivenditore",
+        "other": "Fast track dedicato con accesso diretto all'area imbarchi; Wi-Fi gratuito; giornali e riviste; postazioni di lavoro; meeting room (a pagamento per PP); monitor voli; zona quiet. Bagaglio da stiva non ammesso in sala (consegnarlo prima). Bambini fino a 2 anni gratis. Acquisto online dal sito aeroporto con registrazione MyBLQ. Il gestore collega alla lounge anche la BLQ Fitness Lounge (palestra al 2° piano, €15 a ingresso, su prenotazione via email, chiusa sab/dom/festivi), che non è una lounge."
+      },
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "blq-prima-vista-lounge-ex-marconi-business-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore al giorno; ingresso consentito fino a 3 ore prima della partenza prevista"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "blq-prima-vista-lounge-ex-marconi-business-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore al giorno; ingresso consentito fino a 3 ore prima della partenza prevista"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "blq-prima-vista-lounge-ex-marconi-business-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore al giorno; ingresso consentito fino a 3 ore prima della partenza prevista"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "blq-prima-vista-lounge-ex-marconi-business-lounge",
+      "program_id": "amex-platinum",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore al giorno; ingresso consentito fino a 3 ore prima della partenza prevista"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "blq-prima-vista-lounge-ex-marconi-business-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore al giorno; ingresso consentito fino a 3 ore prima della partenza prevista"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "blq-prima-vista-lounge-ex-marconi-business-lounge",
+      "program_id": "direct-BLQ",
+      "cost_eur": 40,
+      "cost_note": "€40 · 3 h",
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore al giorno; ingresso consentito fino a 3 ore prima della partenza prevista"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "notes": {
+    "blq-prima-vista-lounge-ex-marconi-business-lounge": [
+      "Lounge chiusa per lavori a metà 2025 e riaperta a settembre 2025, inaugurata ufficialmente il 05/11/2025 come Prima Vista Lounges by Aviapartner (italiavola.com). La vecchia pagina PP 'BLQ1 Marconi Business Lounge' è vuota; la pagina attuale è 'BLQ2 Prima Vista Lounge'. Il sito dell'aeroporto cita esplicitamente Priority Pass e Dragon Pass tra i circuiti ammessi; LoungeKey non citato e loungekey.com non letto. Pagina Amex Platinum UK la elenca direttamente ma non specifica se l'accesso passa dalla PP inclusa. Prezzo rivenditore loungepair.com: da 32 EUR per 3 h (18/11/2026), non è il prezzo ufficiale.",
+      "Tel: 051-6479241",
+      "Email: blq.lounge@aviapartner.aero"
+    ]
+  },
+  "new_programs": [
+    {
+      "id": "direct-BLQ",
+      "type": "direct",
+      "name": "Acquisto diretto BLQ",
+      "issuer": null,
+      "network": null
+    }
+  ]
+}

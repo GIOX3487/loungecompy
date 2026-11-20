@@ -1,0 +1,201 @@
+{
+  "airport": "PMO",
+  "fetched_on": "2026-11-18",
+  "sources": [
+    {
+      "key": "s1",
+      "type": "network",
+      "url": "https://www.prioritypass.com",
+      "note": "prioritypass.com – letto 18/11/2026"
+    },
+    {
+      "key": "s2",
+      "type": "network",
+      "url": "https://www.dragonpass.com",
+      "note": "dragonpass.com – letto 18/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "airport_site",
+      "url": "https://www.aeroportodipalermo.it",
+      "note": "aeroportodipalermo.it – letto 18/11/2026"
+    }
+  ],
+  "lounges": [
+    {
+      "key": "pmo-prima-vista-lounge",
+      "name": "Prima Vista Lounge",
+      "terminal_code": null,
+      "operator": "Prima Vista Lounges (Aviapartner Handling)",
+      "area": null,
+      "side": "airside",
+      "location_note": "Terminal unico · 3° piano · airside · dopo i controlli di sicurezza — Terminal passeggeri, terzo piano, area airside dopo i controlli di sicurezza; PP: 'la lounge si trova sulla destra' (DragonPass: 'sulla sinistra'). Vista mare/pista. Zona Schengen/extra-Schengen non indicata dalle fonti (PP cita 'dopo il controllo passaporti').",
+      "opening_hours_note": "05:00-22:00 tutti i giorni (PP); DragonPass 05:30-19:00; rivenditore LoungePair: lun-gio 05:30-20:30, ven-dom 05:30-21:30 – orari discordanti, da verificare",
+      "status": "active",
+      "source_key": "s1",
+      "amenities": {
+        "food": "Bar e area self-service con cucina per preparazione cibi caldi e freddi, ispirazione siciliana (Italiavola); snack, frutta, opzioni vegetariane, cibo caldo e freddo (DragonPass)",
+        "bar": "Bevande alcoliche standard incluse; brand premium a pagamento (PP)",
+        "beer": "n.d.",
+        "shower": "Sì, una doccia per i passeggeri (Italiavola 09/2026); importo n.d.",
+        "other": "400 m²; 10 postazioni di lavoro, 32 sedute relax, 4 postazioni panoramiche vista mare, 24 posti bar/self-service; cabina telefonica; prese di ricarica alle sedute; bagni accessibili; Wi-Fi e monitor voli (DragonPass); accesso disabili; carta digitale accettata (PP); bambini sotto i 3 anni gratis (DragonPass)"
+      },
+      "verified_at": "2026-11-18"
+    },
+    {
+      "key": "pmo-sala-vip-gesap",
+      "name": "Sala VIP GESAP",
+      "terminal_code": null,
+      "operator": "GESAP (aeroporto)",
+      "area": null,
+      "side": "landside",
+      "location_note": "Terminal unico · 1° piano · landside · vicino al check-in area A — 1° piano del terminal, vicino all'area check-in A (sito aeroporto)",
+      "opening_hours_note": "05:30-21:30 tutto l'anno (sito aeroporto, pagina non aggiornata)",
+      "status": "closed",
+      "source_key": "s3",
+      "amenities": {
+        "food": "Self-service gratuito (sito aeroporto)",
+        "bar": "n.d.",
+        "beer": "n.d.",
+        "shower": "n.d.",
+        "other": "Accoglienza preferenziale e check-in prioritario, TV satellitare, quotidiani italiani, info voli; Wi-Fi gratuito (Carta dei Servizi 2025)"
+      },
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "access_rules": [
+    {
+      "lounge_key": "pmo-prima-vista-lounge",
+      "program_id": "priority-pass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore; ingresso consentito nelle 3 ore precedenti la partenza (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "pmo-prima-vista-lounge",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore; ingresso consentito nelle 3 ore precedenti la partenza (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "pmo-prima-vista-lounge",
+      "program_id": "dragonpass",
+      "cost_eur": 0,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore; ingresso consentito nelle 3 ore precedenti la partenza (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s2",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "pmo-prima-vista-lounge",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [
+        "Massimo 3 ore; ingresso consentito nelle 3 ore precedenti la partenza (PP)"
+      ],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "pmo-sala-vip-gesap",
+      "program_id": "priority-pass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s1",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "pmo-sala-vip-gesap",
+      "program_id": "loungekey",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "pmo-sala-vip-gesap",
+      "program_id": "dragonpass",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "pmo-sala-vip-gesap",
+      "program_id": "amex-platinum",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3",
+      "verified_at": "2026-11-18"
+    },
+    {
+      "lounge_key": "pmo-sala-vip-gesap",
+      "program_id": "diners-club",
+      "cost_eur": null,
+      "cost_note": null,
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "conditions": [],
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3",
+      "verified_at": "2026-11-18"
+    }
+  ],
+  "notes": {
+    "pmo-prima-vista-lounge": [
+      "Aperta il 23/09/2026 (inaugurazione istituzionale 27/10/2026, regione.sicilia.it), realizzata da Aviapartner Handling. Sostituisce la lounge temporanea Prima Vista landside al 2° piano (06/2025, theflightclub.it) e la storica Sala VIP GESAP. Prezzo ingresso non pubblicato da gestore/aeroporto; il rivenditore LoungePair vende un pass 3 h a 28 CHF (≈ 31 EUR) con pass richiesto dai 2 anni (letto 18/11/2026, non confermato dal gestore). Pagina ospiti PP non leggibile ('Unlimited' placeholder)."
+    ],
+    "pmo-sala-vip-gesap": [
+      "La pagina aeroportodipalermo.it/en/services-at-the-airport/vip-lounge descrive ancora questa sala (accesso per passeggeri di compagnie convenzionate e voucher, es. Priority Pass), ma theflightclub.it (06/2025) riporta che lo scalo è rimasto ~6 anni senza lounge e prioritypass.com elenca oggi solo la Prima Vista Lounge. Considerata chiusa/sostituita dalla Prima Vista Lounge; status da confermare con GESAP."
+    ]
+  }
+}

@@ -162,11 +162,11 @@
       "key": "fra-luxxlounge",
       "name": "LuxxLounge",
       "terminal_code": "T1",
-      "operator": null,
+      "operator": "LuxxLounge (indipendente)",
       "area": null,
       "side": "landside",
-      "location_note": "Tra le aree B e C, gallery level, accanto al Travel Market; 'outside the transit area' (s4). Location: Area C, Level 3 (s5). DragonPass: landside, prima di passaporti e security (s20)",
-      "opening_hours_note": "Daily 6:30 a.m. - 9:30 p.m.",
+      "location_note": "T1 · tra hall B e C · landside · prima della sicurezza e dei passaporti — T1, area C, livello 3 (Fraport); tra le hall B e C, livello Gallery, vicino al Travel Market (PP)",
+      "opening_hours_note": "06:30-21:30 tutti i giorni",
       "status": "active",
       "source_key": "s4",
       "amenities": {
@@ -175,17 +175,18 @@
         "beer": "n.d.",
         "shower": "Sì (fonte secondaria)",
         "other": "Postazioni di lavoro; strutture per conferenze; riviste"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fra-priority-lounge",
       "name": "Priority Lounge (T3)",
       "terminal_code": "T3",
-      "operator": null,
-      "area": null,
+      "operator": "Priority Lounge FRA",
+      "area": "non_schengen",
       "side": "airside",
-      "location_note": "New Terminal 3, building 602, level 5 (s3). PP: departures, after security checks, after passport control, Level 5 (s17)",
-      "opening_hours_note": "Daily 6:15 a.m. - 9:15 p.m.",
+      "location_note": "T3 · area J · airside · extra-Schengen · dopo i passaporti — Terminal 3, edificio 602, area J, livello 5",
+      "opening_hours_note": "06:00-21:00 tutti i giorni (Fraport)",
       "status": "active",
       "source_key": "s3",
       "amenities": {
@@ -194,7 +195,8 @@
         "beer": "n.d.",
         "shower": "Sì (Fraport)",
         "other": "Lettini e area silenzio soggetti a disponibilità; solo chiamate locali gratuite"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fra-air-france-klm-lounge",
@@ -212,11 +214,11 @@
       "key": "fra-skyteam-lounge",
       "name": "SkyTeam Lounge (T3)",
       "terminal_code": "T3",
-      "operator": null,
+      "operator": "SkyTeam",
       "area": "non_schengen",
       "side": "airside",
-      "location_note": "Departures, after security checks, after passport control, Level 4 (solo fonte Priority Pass; non trovata nelle pagine Fraport lette)",
-      "opening_hours_note": "06:30 - 22:00 ogni giorno",
+      "location_note": "T3 · airside · extra-Schengen · dopo i passaporti — T3, zona non Schengen, livello 4",
+      "opening_hours_note": "06:30-22:00 (PP)",
       "status": "active",
       "source_key": "s16",
       "amenities": {
@@ -225,17 +227,18 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "Dress code smart casual; 1 bambino gratis per titolare"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fra-emirates-lounge",
       "name": "Emirates Lounge (T3)",
       "terminal_code": "T3",
       "operator": "Emirates",
-      "area": null,
-      "side": null,
-      "location_note": "Terminal 3, Area J, Level 5",
-      "opening_hours_note": "Mon.-Sun., 06:30-09:00, 10:30-13:45, 17:10-20:30",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "T3 · airside · extra-Schengen — n.d.",
+      "opening_hours_note": "n.d.",
       "status": "active",
       "source_key": "s12",
       "amenities": {
@@ -244,7 +247,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "n.d."
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "fra-primeclass-lounge",
@@ -431,7 +435,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "500 mq, vista pista, area Flying Blue Ultimate"
-      }
+      },
+      "verified_at": "2026-11-17"
     }
   ],
   "access_rules": [
@@ -485,7 +490,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s21"
+      "source_key": "s21",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fra-luxxlounge",
@@ -571,7 +577,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s23"
+      "source_key": "s23",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fra-emirates-lounge",
@@ -637,7 +644,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s21"
+      "source_key": "s21",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fra-priority-lounge",
@@ -679,7 +687,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s23"
+      "source_key": "s23",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fra-air-france-lounge-t3",
@@ -693,7 +702,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s23"
+      "source_key": "s23",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fra-skyteam-lounge",
@@ -707,7 +717,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s23"
+      "source_key": "s23",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fra-skyteam-lounge",
@@ -721,7 +732,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s23"
+      "source_key": "s23",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fra-skyteam-lounge",
@@ -735,7 +747,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s23"
+      "source_key": "s23",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "fra-emirates-lounge",

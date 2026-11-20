@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import ids from '../../data/community-lounge-ids.json' with { type: 'json' };
 import { communityLoungeId, isUuid, localLoungeKey } from './communityIds.ts';
 
-test('la mappa ha esattamente 123 voci', () => {
-  assert.equal(Object.keys(ids).length, 123);
+test('la mappa ha esattamente 144 voci (le lounge del dataset del socio, 19/11/2026)', () => {
+  assert.equal(Object.keys(ids).length, 144);
 });
 
 test('i valori sono unici e hanno il formato del database', () => {
@@ -17,11 +17,15 @@ test('i valori sono unici e hanno il formato del database', () => {
 
 test('communityLoungeId: lounge con corrispondenza', () => {
   assert.equal(communityLoungeId('fco-primeclass'), 'fco-5');
+  assert.equal(communityLoungeId('lhr-no1-lounge-heathrow-terminal-2'), 'lhr-2');
+  assert.equal(communityLoungeId('vce-aspire-executive-lounge'), 'vce-2');
 });
 
 test('communityLoungeId: lounge senza corrispondenza o sconosciute', () => {
-  assert.equal(communityLoungeId('mxp-lufthansa'), null);
-  assert.equal(communityLoungeId('fra-lh-welcome'), null);
+  // le 16 lounge solo nostre (il dataset del socio non le ha): nessun id database, nessun abbinamento a caso
+  for (const key of ['mxp-lufthansa', 'fra-lh-welcome', 'fra-primeclass-lounge', 'fra-air-france-klm-lounge']) {
+    assert.equal(communityLoungeId(key), null, key);
+  }
   assert.equal(communityLoungeId('xxx-nope'), null);
 });
 
