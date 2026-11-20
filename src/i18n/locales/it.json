@@ -776,5 +776,9 @@
       "new": "Nuova",
       "more": "Vedi tutta la classifica nella scheda Classifica."
     }
+  },
+  "demo": {
+    "banner": "Demo · dati di esempio, non reali",
+    "exit": "Esci dalla demo"
   }
 }

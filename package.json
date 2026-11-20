@@ -44,7 +44,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "node --test src/domain/*.test.ts src/lib/*.test.ts",
+    "test": "node --test src/domain/*.test.ts src/lib/*.test.ts src/demo/*.test.ts",
     "test:import": "node --test scripts/artifact-import/*.test.mjs scripts/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",

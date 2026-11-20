@@ -776,5 +776,9 @@
       "new": "Nueva",
       "more": "El ranking completo está en la pestaña Ranking."
     }
+  },
+  "demo": {
+    "banner": "Demo · datos de ejemplo, no reales",
+    "exit": "Salir de la demo"
   }
 }

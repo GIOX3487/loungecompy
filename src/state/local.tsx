@@ -2,6 +2,8 @@
  * Stato locale del dispositivo: wallet ospite + ultimi aeroporti cercati.
  * Il wallet ospite NON viene mai inviato al server (CLAUDE.md §9): carte, contatori e «Altra carta» restano qui.
  */
+import { DEMO_RECENT_AIRPORTS, DEMO_WALLET } from '@/demo/fixtures';
+import { DEMO } from '@/demo/mode';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { clampCounter, counterKey, localDay, type QuotaPeriod } from '@/domain/quota';
 import { normalizeCustomCard, type CustomCard } from '@/domain/walletPrograms';
@@ -42,6 +44,7 @@ interface LocalState {
 const Ctx = createContext<LocalState | null>(null);
 
 async function read(key: string): Promise<string[]> {
+  if (DEMO) return key === WALLET_KEY ? [...DEMO_WALLET] : key === RECENT_KEY ? [...DEMO_RECENT_AIRPORTS] : [];
   try {
     const raw = await AsyncStorage.getItem(key);
     const parsed = raw ? JSON.parse(raw) : [];
@@ -52,6 +55,7 @@ async function read(key: string): Promise<string[]> {
 }
 
 async function readJson(key: string): Promise<unknown> {
+  if (DEMO) return null;
   try {
     const raw = await AsyncStorage.getItem(key);
     return raw ? JSON.parse(raw) : null;
@@ -72,6 +76,7 @@ function readCustom(v: unknown): CustomCard[] {
 }
 
 function write(key: string, value: unknown) {
+  if (DEMO) return; // la demo non tocca il wallet vero salvato sul dispositivo
   AsyncStorage.setItem(key, JSON.stringify(value)).catch(() => {});
 }
 

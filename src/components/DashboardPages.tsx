@@ -10,6 +10,7 @@ import { localLoungeKey } from '@/domain/communityIds';
 import { statsFromRecent, visitsThisYear, type MyStats, type RankingRow, type RecentVisit } from '@/domain/dashboard';
 import type { NetworkId } from '@/domain/access';
 import { formatDate } from '@/i18n';
+import { DEMO } from '@/demo/mode';
 import { communityAvailable } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
 import { useFavorites } from '@/state/favorites';
@@ -49,6 +50,7 @@ function GuestNotice() {
 /** Pagina riservata ai collegati: ospite → invito ad accedere; senza backend → «non disponibile». */
 function useGate(): 'unavailable' | 'loading' | 'guest' | { userId: string } {
   const { status, userId } = useAuth();
+  if (DEMO) return { userId: 'demo' }; // la demo mostra la dashboard piena senza account
   if (!communityAvailable) return 'unavailable';
   if (status === 'loading') return 'loading';
   if (status !== 'in' || !userId) return 'guest';

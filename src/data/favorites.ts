@@ -1,3 +1,4 @@
+import { demoBlocksWrite } from '@/demo/mode';
 import { supabase, communityAvailable } from '@/lib/supabase';
 import { communityLoungeId, localLoungeKey } from '@/domain/communityIds';
 import { mapDataError } from '@/domain/communityErrors';
@@ -29,6 +30,7 @@ export async function listMyFavorites(): Promise<string[]> {
 
 /** Aggiunge (`on = true`) o toglie un preferito. Un doppione (23505) vale come riuscito. `user_id` ha già il valore predefinito auth.uid(). */
 export async function setMyFavorite(localKey: string, on: boolean): Promise<void> {
+  demoBlocksWrite();
   const sb = client();
   const id = communityLoungeId(localKey);
   if (!id) throw new Error('lounge-unavailable');

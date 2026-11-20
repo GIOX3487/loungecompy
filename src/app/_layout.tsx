@@ -1,6 +1,7 @@
 import '@/i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
+import { DemoBanner } from '@/components/DemoBanner';
 import { Stack } from 'expo-router';
 import Head from 'expo-router/head';
 import { StatusBar } from 'expo-status-bar';
@@ -63,6 +64,7 @@ export default function RootLayout() {
       </Head>
       <StatusBar style="dark" />
         <View style={{ flex: 1, backgroundColor: colors.bg }}>
+          <DemoBanner />
           {/* Ogni schermata disegna la propria barra superiore (TopBar), quindi niente header nativo. */}
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
             <Stack.Screen name="index" />

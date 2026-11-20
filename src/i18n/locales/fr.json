@@ -776,5 +776,9 @@
       "new": "Nouveau",
       "more": "Le classement complet est dans l'onglet Classement."
     }
+  },
+  "demo": {
+    "banner": "Démo · données d'exemple, non réelles",
+    "exit": "Quitter la démo"
   }
 }

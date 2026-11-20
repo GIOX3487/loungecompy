@@ -3,6 +3,8 @@
  * Collegato: tabella `favorites` dell'account (solo lounge con corrispondenza nel database). I due elenchi sono separati:
  * uscendo dall'account si torna a quello locale; i preferiti locali non vengono caricati sull'account.
  */
+import { DEMO_FAVORITES } from '@/demo/fixtures';
+import { DEMO } from '@/demo/mode';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { listMyFavorites, setMyFavorite } from '@/data/favorites';
@@ -34,7 +36,7 @@ const NONE: string[] = [];
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const { status, userId } = useAuth();
-  const signedIn = status === 'in' && communityAvailable;
+  const signedIn = !DEMO && status === 'in' && communityAvailable; // in demo i preferiti sono di esempio e restano in memoria
   const [tick, setTick] = useState(0);
   // Identità dell'elenco corrente: cambia con utente, modalità e «ricarica»; null finché l'accesso non è deciso.
   const key = status === 'loading' ? null : `${signedIn ? 'acct' : 'local'}|${userId ?? ''}|${tick}`;
@@ -47,7 +49,8 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     if (key === null) return;
     let alive = true; // scarta le risposte arrivate dopo un cambio di utente
     const done = (list: string[]) => alive && setLoaded({ key, ids: list });
-    if (signedIn) listMyFavorites().then(done, () => done([]));
+    if (DEMO) done([...DEMO_FAVORITES]);
+    else if (signedIn) listMyFavorites().then(done, () => done([]));
     else AsyncStorage.getItem(KEY).then((raw) => done(parseLocalFavorites(raw)), () => done([]));
     return () => {
       alive = false;
@@ -68,7 +71,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
         if (!signedIn) {
           // Scrittura dentro l'aggiornamento funzionale: due tocchi ravvicinati non perdono una modifica su disco.
           setLoaded((p) => {
-            if (p && p.key === key) AsyncStorage.setItem(KEY, JSON.stringify(p.ids)).catch(() => {});
+            if (p && p.key === key && !DEMO) AsyncStorage.setItem(KEY, JSON.stringify(p.ids)).catch(() => {});
             return p;
           });
           return;

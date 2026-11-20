@@ -7,13 +7,15 @@ import offersJson from '../../data/feed/offers.json';
 import { mapDataError } from '@/domain/communityErrors';
 import { communityLoungeId, localLoungeKey } from '@/domain/communityIds';
 import { airportOfLoungeKey, parseEvents, parseOffers, type FeedEvent, type FeedOffer, type FeedPost, type WeeklyVote } from '@/domain/feed';
+import { DEMO_OFFERS, demoPosts, demoVotes } from '@/demo/fixtures';
+import { DEMO } from '@/demo/mode';
 import { communityAvailable, supabase } from '@/lib/supabase';
 
 const events = parseEvents(eventsJson);
 const offers = parseOffers(offersJson);
 
 export const getFeedEvents = (): FeedEvent[] => events;
-export const getFeedOffers = (): FeedOffer[] => offers;
+export const getFeedOffers = (): FeedOffer[] => (DEMO ? [...DEMO_OFFERS, ...offers] : offers);
 
 function client() {
   if (!communityAvailable || !supabase) throw new Error('community-unavailable');
@@ -76,6 +78,7 @@ function toPosts(rows: PostRow[], photos: Map<string, PhotoRow>): FeedPost[] {
 
 /** Ultimi voti, commenti e foto pubblici, da tutti gli scali. */
 export async function getRecentPosts(): Promise<FeedPost[]> {
+  if (DEMO) return demoPosts(Date.now());
   try {
     const sb = client();
     const [{ data, error }, photos] = await Promise.all([
@@ -91,6 +94,7 @@ export async function getRecentPosts(): Promise<FeedPost[]> {
 
 /** Voti delle ultime `hours` ore nelle lounge indicate (id dell'app): è «Qui ora» per lo scalo in cui ci si trova. */
 export async function getAirportPosts(loungeKeys: string[], hours: number, now = Date.now()): Promise<FeedPost[]> {
+  if (DEMO) return demoPosts(now, loungeKeys[0] ? (airportOfLoungeKey(loungeKeys[0]) ?? undefined) : undefined).filter((p) => Date.parse(p.createdAt) >= now - hours * 3600 * 1000);
   const ids = loungeKeys.map(communityLoungeId).filter((x): x is string => x !== null);
   if (ids.length === 0) return [];
   try {
@@ -109,6 +113,7 @@ export async function getAirportPosts(loungeKeys: string[], hours: number, now =
 
 /** Voti pubblici degli ultimi 14 giorni (questa settimana e la precedente) per la classifica; id dell'app. */
 export async function getWeeklyVotes(now = Date.now()): Promise<WeeklyVote[]> {
+  if (DEMO) return demoVotes(now);
   try {
     const since = new Date(now - 14 * 24 * 3600 * 1000).toISOString();
     const { data, error } = await client().from('ratings').select('lounge_id,stars,created_at').eq('hidden', false).gte('created_at', since).order('created_at', { ascending: false }).limit(1000);
