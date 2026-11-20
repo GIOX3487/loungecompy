@@ -115,6 +115,10 @@
       "review": "Review",
       "maps": "Map and reviews",
       "booking": "Buy entry"
+    },
+    "buy": {
+      "cta": "Buy entry",
+      "note": "Opens the operator's official site: you buy there, not in LoungeCompy."
     }
   },
   "wallet": {
@@ -342,7 +346,8 @@
       "users": "Users",
       "admins": "Admins",
       "log": "Log",
-      "lounges": "Lounges"
+      "lounges": "Lounges",
+      "b2b": "Report"
     },
     "overview": {
       "users": "Users",
@@ -471,6 +476,27 @@
       "notAvailable": "Function not yet active on the server.",
       "community-unavailable": "Community is not active on this installation yet",
       "generic": "Something went wrong. Try again."
+    },
+    "b2b": {
+      "privacy": "Aggregated, anonymous numbers per lounge only: no users, emails or comments. The average rating is shown from {{min}} ratings up.",
+      "truncated": "Partial data: too many rows to read, counts may be underestimated.",
+      "allAirports": "All",
+      "export": "Export CSV",
+      "exported": "Export ready.",
+      "exportFailed": "Export failed.",
+      "ratingsAvg": "{{count}} ratings, average {{avg}}/5",
+      "ratingsHidden": "{{count}} ratings, average hidden (too few)",
+      "counts": "Check-ins 30 days: {{checkins}} · Shares: {{shares}} · Views: {{views}}",
+      "col": {
+        "id": "Lounge ID",
+        "name": "Name",
+        "airport": "Airport",
+        "ratings": "Ratings",
+        "avg": "Average rating",
+        "checkins": "Check-ins 30 days",
+        "shares": "Shares 30 days",
+        "views": "Views 30 days"
+      }
     }
   },
   "legal": {

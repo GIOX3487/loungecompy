@@ -7,8 +7,9 @@ import { AccessBadge } from '@/components/AccessBadge';
 import { TopBar } from '@/components/TopBar';
 import { CommunitySection } from '@/components/CommunitySection';
 import { FavoriteButton } from '@/components/FavoriteButton';
-import { Screen, SectionTitle, Text } from '@/components/ui';
+import { Button, Screen, SectionTitle, Text } from '@/components/ui';
 import { computeAccess } from '@/domain/access';
+import { buyLink } from '@/domain/b2bReport';
 import { getLounge } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
 import { formatDate, formatMoney, formatPrice } from '@/i18n';
@@ -42,6 +43,7 @@ export default function LoungeScreen() {
   const access = computeAccess(lounge.rules, wallet, today);
   const missing = t('lounge.missing');
   const tone = colors.access[access.status];
+  const buyUrl = buyLink(lounge.links);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -135,6 +137,20 @@ export default function LoungeScreen() {
           })}
         </View>
 
+        {buyUrl && (
+          <View style={{ gap: space.xs, marginTop: space.lg }}>
+            <Button
+              label={t('lounge.buy.cta')}
+              icon={<Ionicons name="ticket-outline" size={20} color={colors.textOnNavy} />}
+              onPress={() => Linking.openURL(buyUrl).catch(() => {})}
+              accessibilityHint={t('lounge.buy.note')}
+            />
+            <Text variant="caption" muted>
+              {t('lounge.buy.note')}
+            </Text>
+          </View>
+        )}
+
         {hasAmenities(lounge.amenities) && (
           <>
             <SectionTitle>{t('lounge.amenitiesTitle')}</SectionTitle>
@@ -156,11 +172,11 @@ export default function LoungeScreen() {
 
         <CommunitySection localKey={lounge.id} airportIata={lounge.airportIata} loungeName={lounge.name} />
 
-        {lounge.links.length > 0 && (
+        {lounge.links.filter((l) => !(buyUrl && l.type === 'booking')).length > 0 && (
           <>
             <SectionTitle>{t('lounge.links')}</SectionTitle>
             <View style={{ marginTop: -space.sm }}>
-              {lounge.links.map((l) => (
+              {lounge.links.filter((l) => !(buyUrl && l.type === 'booking')).map((l) => (
                 <Pressable
                   key={l.url}
                   accessibilityRole="link"

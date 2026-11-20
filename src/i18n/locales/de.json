@@ -130,7 +130,11 @@
       "maps": "Karte und Bewertungen",
       "booking": "Eintritt kaufen"
     },
-    "accessTitle_formal": "So kommen Sie rein"
+    "accessTitle_formal": "So kommen Sie rein",
+    "buy": {
+      "cta": "Eintritt kaufen",
+      "note": "Öffnet die offizielle Seite des Betreibers: Der Kauf erfolgt dort, nicht in LoungeCompy."
+    }
   },
   "wallet": {
     "title": "Dein Wallet",
@@ -412,7 +416,8 @@
       "users": "Nutzer",
       "admins": "Admins",
       "log": "Protokoll",
-      "lounges": "Lounges"
+      "lounges": "Lounges",
+      "b2b": "Report"
     },
     "overview": {
       "users": "Nutzer",
@@ -541,6 +546,27 @@
       "notAvailable": "Funktion auf dem Server noch nicht aktiv.",
       "community-unavailable": "Die Community ist in dieser Installation noch nicht aktiv",
       "generic": "Etwas ist schiefgelaufen. Versuche es erneut."
+    },
+    "b2b": {
+      "privacy": "Nur aggregierte, anonyme Zahlen pro Lounge: keine Nutzer, E-Mails oder Kommentare. Der Durchschnitt erscheint ab {{min}} Bewertungen.",
+      "truncated": "Teildaten: zu viele Zeilen zum Lesen, die Zahlen können zu niedrig sein.",
+      "allAirports": "Alle",
+      "export": "CSV exportieren",
+      "exported": "Export bereit.",
+      "exportFailed": "Export fehlgeschlagen.",
+      "ratingsAvg": "{{count}} Bewertungen, Durchschnitt {{avg}}/5",
+      "ratingsHidden": "{{count}} Bewertungen, Durchschnitt ausgeblendet (zu wenige)",
+      "counts": "Check-ins 30 Tage: {{checkins}} · Teilen: {{shares}} · Aufrufe: {{views}}",
+      "col": {
+        "id": "Lounge-ID",
+        "name": "Name",
+        "airport": "Flughafen",
+        "ratings": "Bewertungen",
+        "avg": "Durchschnitt",
+        "checkins": "Check-ins 30 Tage",
+        "shares": "Teilen 30 Tage",
+        "views": "Aufrufe 30 Tage"
+      }
     }
   },
   "legal": {
