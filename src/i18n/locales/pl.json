@@ -631,5 +631,99 @@
       "partial": "Liczby częściowe: obliczone z ostatnich 20 poczekalni.",
       "yearPartial": "Liczba jest minimum: czytane jest tylko ostatnie 20 poczekalni."
     }
+  },
+  "feed": {
+    "title": "Feed",
+    "entry": "Zdjęcia, komentarze i oceny podróżnych",
+    "tab": {
+      "forYou": "Dla Ciebie",
+      "here": "Tu i teraz",
+      "ranking": "Ranking"
+    },
+    "section": {
+      "alert": "Alert dostępu",
+      "news": "Otwarcia i zamknięcia",
+      "here": "Jestem tutaj",
+      "ranking": "Ranking tygodnia",
+      "offer": "Porada podróżna"
+    },
+    "sponsored": "Sponsorowane",
+    "relevance": {
+      "wallet": "W portfelu",
+      "airport": "Obserwowane lotnisko"
+    },
+    "event": {
+      "accessSuspended": "{{lounge}}: dostęp z {{networks}} zawieszony",
+      "accessEnded": "{{lounge}} nie przyjmuje już {{networks}}",
+      "accessConfirmed": "{{lounge}} przyjmuje {{networks}}: potwierdzone",
+      "price": "{{lounge}}: wejście {{price}}",
+      "priceStay": "{{lounge}}: wejście {{price}} na {{hours}} godz.",
+      "opened": "{{lounge}}: otwarcie",
+      "reopened": "{{lounge}}: ponowne otwarcie",
+      "closed": "{{lounge}}: zamknięcie",
+      "tempClosed": "{{lounge}}: tymczasowo zamknięte",
+      "hours": "{{lounge}}: nowe godziny, {{hours}}",
+      "renamed": "{{oldName}} nazywa się teraz {{newName}}",
+      "newAirport_one": "{{city}} ({{iata}}) jest w aplikacji: {{count}} salonik",
+      "newAirport_few": "{{city}} ({{iata}}) jest w aplikacji: {{count}} saloniki",
+      "newAirport_many": "{{city}} ({{iata}}) jest w aplikacji: {{count}} saloników",
+      "newAirport_other": "{{city}} ({{iata}}) jest w aplikacji: {{count}} salonika",
+      "from": "Od {{date}}",
+      "until": "Do {{date}}",
+      "source": "Źródło: {{source}} · sprawdzono {{date}}"
+    },
+    "post": {
+      "anonymous": "Podróżny",
+      "comment": "{{name}} o {{lounge}}",
+      "rating_one": "{{name}} daje {{count}} samolot: {{lounge}}",
+      "rating_few": "{{name}} daje {{count}} samoloty: {{lounge}}",
+      "rating_many": "{{name}} daje {{count}} samolotów: {{lounge}}",
+      "rating_other": "{{name}} daje {{count}} samolotu: {{lounge}}",
+      "photo": "{{name}} dodaje zdjęcie z {{lounge}}",
+      "quote": "„{{text}}”",
+      "verified": "Zweryfikowano na lotnisku · {{when}}",
+      "photoAlt": "Zdjęcie saloniku dodane przez podróżnego"
+    },
+    "time": {
+      "now": "teraz",
+      "min_one": "{{count}} min temu",
+      "min_few": "{{count}} min temu",
+      "min_many": "{{count}} min temu",
+      "min_other": "{{count}} min temu",
+      "hour_one": "{{count}} godz. temu",
+      "hour_few": "{{count}} godz. temu",
+      "hour_many": "{{count}} godz. temu",
+      "hour_other": "{{count}} godz. temu",
+      "day_one": "{{count}} dzień temu",
+      "day_few": "{{count}} dni temu",
+      "day_many": "{{count}} dni temu",
+      "day_other": "{{count}} dnia temu"
+    },
+    "forYou": {
+      "empty": "Na razie brak nowości.",
+      "hint": "Z kartami w portfelu i wyszukanymi lotniskami pasujące nowości trafiają na górę.",
+      "liveOff": "Oceny na żywo nie są dostępne na tym serwerze."
+    },
+    "here": {
+      "intro": "Oceny i zdjęcia osób, które są teraz na lotnisku. Lokalizacja jest odczytywana po dotknięciu i nie jest zapisywana.",
+      "denied": "Brak zgody na lokalizację.",
+      "far": "Tu i teraz działa tylko na lotnisku. Najbliższe to {{city}}, {{km}} km stąd.",
+      "at": "Na lotnisku: {{city}} ({{iata}})",
+      "empty": "W ciągu ostatnich {{hours}} godzin nikt stąd nie publikował.",
+      "open": "Otwórz saloniki na {{iata}}"
+    },
+    "ranking": {
+      "note": "Zweryfikowane oceny z ostatnich 7 dni. Strzałka porównuje pozycję z poprzednim tygodniem.",
+      "empty": "W tym tygodniu nie ma jeszcze zweryfikowanych ocen.",
+      "votes_one": "{{count}} ocena",
+      "votes_few": "{{count}} oceny",
+      "votes_many": "{{count}} ocen",
+      "votes_other": "{{count}} oceny",
+      "up": "W górę",
+      "down": "W dół",
+      "same": "Bez zmian",
+      "new": "Nowy",
+      "more": "Cały ranking jest w zakładce Ranking."
+    }
   }
 }

@@ -693,5 +693,88 @@
       "partial": "Recuentos parciales: calculados sobre las últimas 20 salas.",
       "yearPartial": "La cifra es un mínimo: solo se leen las últimas 20 salas."
     }
+  },
+  "feed": {
+    "title": "Feed",
+    "entry": "Fotos, comentarios y valoraciones de los viajeros",
+    "tab": {
+      "forYou": "Para ti",
+      "forYou_formal": "Para usted",
+      "here": "Aquí ahora",
+      "ranking": "Ranking"
+    },
+    "section": {
+      "alert": "Alerta de accesos",
+      "news": "Aperturas y cierres",
+      "here": "Estoy aquí",
+      "ranking": "Ranking de la semana",
+      "offer": "Consejo de viaje"
+    },
+    "sponsored": "Patrocinado",
+    "relevance": {
+      "wallet": "En la cartera",
+      "airport": "Aeropuerto seguido"
+    },
+    "event": {
+      "accessSuspended": "{{lounge}}: acceso {{networks}} suspendido",
+      "accessEnded": "{{lounge}} ya no acepta {{networks}}",
+      "accessConfirmed": "{{lounge}} acepta {{networks}}: confirmado",
+      "price": "{{lounge}}: entrada a {{price}}",
+      "priceStay": "{{lounge}}: entrada a {{price}} por {{hours}} h",
+      "opened": "{{lounge}} ha abierto",
+      "reopened": "{{lounge}} ha reabierto",
+      "closed": "{{lounge}} ha cerrado",
+      "tempClosed": "{{lounge}} está cerrada temporalmente",
+      "hours": "{{lounge}}: nuevo horario, {{hours}}",
+      "renamed": "{{oldName}} ahora se llama {{newName}}",
+      "newAirport_one": "{{city}} ({{iata}}) ya está en la app: {{count}} sala",
+      "newAirport_other": "{{city}} ({{iata}}) ya está en la app: {{count}} salas",
+      "from": "Desde el {{date}}",
+      "until": "Hasta el {{date}}",
+      "source": "Fuente: {{source}} · verificado el {{date}}"
+    },
+    "post": {
+      "anonymous": "Viajero",
+      "comment": "{{name}} sobre {{lounge}}",
+      "rating_one": "{{name}} ha dado {{count}} avión a {{lounge}}",
+      "rating_other": "{{name}} ha dado {{count}} aviones a {{lounge}}",
+      "photo": "{{name}} ha publicado una foto desde {{lounge}}",
+      "quote": "«{{text}}»",
+      "verified": "Verificado en el aeropuerto · {{when}}",
+      "photoAlt": "Foto de la sala publicada por un viajero"
+    },
+    "time": {
+      "now": "ahora",
+      "min_one": "hace {{count}} min",
+      "min_other": "hace {{count}} min",
+      "hour_one": "hace {{count}} h",
+      "hour_other": "hace {{count}} h",
+      "day_one": "hace {{count}} día",
+      "day_other": "hace {{count}} días"
+    },
+    "forYou": {
+      "empty": "Todavía no hay novedades.",
+      "hint": "Con las tarjetas en la cartera y los aeropuertos buscados, las novedades pertinentes suben arriba.",
+      "liveOff": "Las valoraciones en vivo no están disponibles en este servidor."
+    },
+    "here": {
+      "intro": "Valoraciones y fotos de quien está en el aeropuerto ahora. La ubicación se lee al tocar y no se guarda.",
+      "denied": "Ubicación no permitida.",
+      "far": "Aquí ahora solo funciona en un aeropuerto. El más cercano es {{city}}, a {{km}} km.",
+      "at": "En el aeropuerto: {{city}} ({{iata}})",
+      "empty": "En las últimas {{hours}} horas nadie ha publicado desde aquí.",
+      "open": "Abrir las salas de {{iata}}"
+    },
+    "ranking": {
+      "note": "Valoraciones verificadas de los últimos 7 días. La flecha compara la posición con la semana anterior.",
+      "empty": "Esta semana todavía no hay valoraciones verificadas.",
+      "votes_one": "{{count}} valoración",
+      "votes_other": "{{count}} valoraciones",
+      "up": "Sube",
+      "down": "Baja",
+      "same": "Estable",
+      "new": "Nueva",
+      "more": "El ranking completo está en la pestaña Ranking."
+    }
   }
 }

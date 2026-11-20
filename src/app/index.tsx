@@ -193,6 +193,23 @@ export default function Home() {
               <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
             </Pressable>
 
+            {/* Feed, subito sotto la dashboard: foto, commenti e voti dei viaggiatori, novità sulle lounge. */}
+            <Pressable
+              onPress={() => router.push('/feed')}
+              accessibilityRole="button"
+              accessibilityLabel={t('feed.title')}
+              style={({ pressed }) => [styles.statsRow, pressed && { backgroundColor: colors.goldSoft }]}
+            >
+              <Ionicons name="newspaper-outline" size={22} color={colors.gold} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: font.regular, fontSize: 16 }}>{t('feed.title')}</Text>
+                <Text muted variant="label">
+                  {t('feed.entry')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+            </Pressable>
+
             {recentAirports.length > 0 && (
               <>
                 <SectionTitle>{t('home.recent')}</SectionTitle>
