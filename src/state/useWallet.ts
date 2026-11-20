@@ -3,6 +3,7 @@
  * Ospite: solo contatore manuale locale. Utente collegato: parte dagli ingressi verificati (`my_year_visits`),
  * fusi col manuale al massimo. Se la lettura fallisce si resta sul manuale e `visitsError` dice perché.
  */
+import { DEMO } from '@/demo/mode';
 import { useEffect, useMemo, useState } from 'react';
 import { getMyYearVisits } from '@/data/quota';
 import { programCatalog } from '@/data/repository';
@@ -25,7 +26,7 @@ export function useWallet(): {
 } {
   const { walletIds, counters, customCards, primaryId: chosen } = useLocalState();
   const { status, userId } = useAuth();
-  const uid = status === 'in' ? userId : null;
+  const uid = DEMO ? 'demo' : status === 'in' ? userId : null; // in demo i contatori verificati sono di esempio
   const [loaded, setLoaded] = useState<{ uid: string; visits: YearVisits | null; error: VisitsErrorCode | null } | null>(null);
 
   useEffect(() => {

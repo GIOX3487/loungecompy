@@ -776,5 +776,9 @@
       "new": "Neu",
       "more": "Die ganze Rangliste steht im Tab Rangliste."
     }
+  },
+  "demo": {
+    "banner": "Demo · Beispieldaten, nicht echt",
+    "exit": "Demo verlassen"
   }
 }

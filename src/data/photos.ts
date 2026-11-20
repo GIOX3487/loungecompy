@@ -1,3 +1,5 @@
+import { demoPhotos } from '@/demo/fixtures';
+import { DEMO, demoBlocksWrite } from '@/demo/mode';
 import { supabase, communityAvailable } from '@/lib/supabase';
 import { communityLoungeId } from '@/domain/communityIds';
 import { isOwnPhotoPath, mapPhoto, mapPhotoError, orderPhotos, PHOTO_BUCKET, photoPath, type LoungePhoto, type PhotoRow } from '@/domain/photos';
@@ -24,6 +26,7 @@ async function myUserId(): Promise<string | null> {
 
 /** Foto approvate più le proprie in attesa (lo decide la RLS di `photos`): ultime 24, più recenti prima. */
 export async function listPhotos(localKey: string): Promise<LoungePhoto[]> {
+  if (DEMO) return demoPhotos(localKey, Date.now()).map((p) => ({ ...p, approved: true, mine: false }));
   const sb = client();
   const id = dbId(localKey);
   try {
@@ -43,6 +46,7 @@ export async function listPhotos(localKey: string): Promise<LoungePhoto[]> {
 
 /** Indirizzo pubblico di un file del bucket (la lettura del bucket è pubblica). */
 export function photoUrl(path: string): string | null {
+  if (path.startsWith('demo/')) return `/${path}`; // immagini di esempio servite dal sito, non dal bucket
   if (!supabase) return null;
   return supabase.storage.from(PHOTO_BUCKET).getPublicUrl(path).data.publicUrl;
 }
@@ -53,6 +57,7 @@ export function photoUrl(path: string): string | null {
  * Se l'inserimento fallisce (check-in mancante, limite di 10 al giorno) il file appena caricato viene tolto.
  */
 export async function uploadPhoto(localKey: string, bytes: ArrayBuffer): Promise<void> {
+  demoBlocksWrite();
   const sb = client();
   const id = dbId(localKey);
   try {
@@ -74,6 +79,7 @@ export async function uploadPhoto(localKey: string, bytes: ArrayBuffer): Promise
 
 /** Elimina una propria foto: riga (la RLS ammette solo le proprie), poi il file nel bucket (se fallisce non è un errore). */
 export async function deleteMyPhoto(photo: LoungePhoto): Promise<void> {
+  demoBlocksWrite();
   const sb = client();
   try {
     const me = await myUserId();

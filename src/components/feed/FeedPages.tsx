@@ -4,12 +4,14 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { getAirportPosts, getFeedEvents, getFeedOffers, getRecentPosts, getWeeklyVotes } from '@/data/feed';
-import { airportCatalog, getLounges } from '@/data/repository';
+import { airportCatalog, findAirport, getLounges } from '@/data/repository';
 import { buildFeed, followedAirports, HERE_RADIUS_KM, HERE_WINDOW_HOURS, offerText, walletNetworks, weeklyRanking, type FeedPost, type WeeklyVote } from '@/domain/feed';
 import type { Airport } from '@/domain/types';
 import { nearestAirport } from '@/lib/geo';
 import { readPosition } from '@/lib/position';
-import { communityAvailable } from '@/lib/supabase';
+import { DEMO_RECENT_AIRPORTS } from '@/demo/fixtures';
+import { DEMO } from '@/demo/mode';
+import { communityAvailable as backendAvailable } from '@/lib/supabase';
 import { useFavorites } from '@/state/favorites';
 import { useLocalState } from '@/state/local';
 import { useWallet } from '@/state/useWallet';
@@ -19,6 +21,9 @@ import { Loading, RetryLine } from '../LoadStates';
 import { useLoader } from '../useLoader';
 import { Button, SectionTitle, Text } from '../ui';
 import { EventCard, OfferCard, PostCard, RankingCard, WeeklyRowView } from './FeedCards';
+
+/** In demo i dati dal vivo sono di esempio: ci sono anche senza server. */
+const communityAvailable = DEMO || backendAvailable;
 
 const NO_POSTS: FeedPost[] = [];
 const NO_VOTES: WeeklyVote[] = [];
@@ -84,7 +89,11 @@ type Here =
 /** «Qui ora»: solo in aeroporto (stesso raggio del check-in). La posizione si chiede al tocco e non si salva. */
 export function HereNowPage() {
   const { t } = useTranslation();
-  const [here, setHere] = useState<Here>({ kind: 'idle' });
+  // in demo ci si trova già in aeroporto (il primo degli scali di esempio), senza chiedere la posizione
+  const [here, setHere] = useState<Here>(() => {
+    const demoAirport = DEMO ? findAirport(DEMO_RECENT_AIRPORTS[0]) : null;
+    return demoAirport ? { kind: 'at', airport: demoAirport } : { kind: 'idle' };
+  });
 
   const locate = async () => {
     setHere({ kind: 'locating' });

@@ -725,5 +725,9 @@
       "new": "Nowy",
       "more": "Cały ranking jest w zakładce Ranking."
     }
+  },
+  "demo": {
+    "banner": "Demo · dane przykładowe, nieprawdziwe",
+    "exit": "Wyjdź z demo"
   }
 }

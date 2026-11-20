@@ -1,3 +1,5 @@
+import { demoPresence, demoRatings, demoStats } from '@/demo/fixtures';
+import { DEMO, demoBlocksWrite } from '@/demo/mode';
 import { supabase, communityAvailable } from '@/lib/supabase';
 import { isRating, validateComment, type Rating } from '@/domain/community';
 import { mapDataError } from '@/domain/communityErrors';
@@ -35,6 +37,7 @@ export async function getAirportStats(
   airportIata: string,
   localKeys: string[],
 ): Promise<Map<string, RatingStats>> {
+  if (DEMO) return new Map(localKeys.map((k) => [k, { loungeId: k, ...demoStats(k) }]));
   const sb = client();
   const wanted = new Map<string, string>(); // id database → id app
   for (const key of localKeys) {
@@ -57,6 +60,12 @@ export async function getAirportStats(
 
 /** Voti con commento non vuoto e non nascosti, più recenti prima, 20 per pagina (page parte da 0). */
 export async function getRatings(localKey: string, page: number): Promise<CommunityRating[]> {
+  if (DEMO)
+    return page > 0
+      ? []
+      : demoRatings(localKey, Date.now())
+          .filter((r) => r.comment)
+          .map((r) => ({ loungeId: localKey, userId: r.userId, nickname: r.nickname, stars: r.stars as Rating, comment: r.comment, createdAt: r.createdAt, mine: false, hidden: false }));
   const sb = client();
   const id = dbId(localKey);
   try {
@@ -81,6 +90,7 @@ export async function getRatings(localKey: string, page: number): Promise<Commun
 
 /** Il voto dell'utente corrente (anche se nascosto: l'autore lo vede). */
 export async function getMyRating(localKey: string): Promise<CommunityRating | null> {
+  if (DEMO) return null;
   const sb = client();
   const id = dbId(localKey);
   try {
@@ -101,6 +111,7 @@ export async function getMyRating(localKey: string): Promise<CommunityRating | n
 
 /** Salva (upsert) il proprio voto. Lancia 'empty' | 'tooLong' (senza rete) o 'needCheckin' (RLS 42501). */
 export async function saveRating(localKey: string, stars: Rating, comment: string | null): Promise<void> {
+  demoBlocksWrite();
   const sb = client();
   const id = dbId(localKey);
   if (!isRating(stars)) throw new Error('generic');
@@ -126,6 +137,7 @@ export async function saveRating(localKey: string, stars: Rating, comment: strin
 }
 
 export async function deleteMyRating(localKey: string): Promise<void> {
+  demoBlocksWrite();
   const sb = client();
   const id = dbId(localKey);
   try {
@@ -140,6 +152,7 @@ export async function deleteMyRating(localKey: string): Promise<void> {
 
 /** Segnala un voto altrui (senza chiedere la riga indietro: la lettura di `reports` non è permessa). */
 export async function reportRating(localKey: string, ratedUserId: string, reason?: string): Promise<void> {
+  demoBlocksWrite();
   // `target_ref` è '<uuid>|<lounge>': un id non valido non deve mai arrivare al database.
   if (!isUuid(ratedUserId)) throw new Error('generic');
   const sb = client();
@@ -164,6 +177,7 @@ export async function checkin(
   occupancy: Occupancy,
   coords: { lat: number; lon: number },
 ): Promise<CheckinResult> {
+  demoBlocksWrite();
   const sb = client();
   const id = dbId(localKey);
   try {
@@ -182,6 +196,7 @@ export async function checkin(
 
 /** Quanti check-in ho fatto in questa lounge (serve per sapere se posso votare). */
 export async function myCheckinCount(localKey: string): Promise<number> {
+  if (DEMO) return 0;
   const sb = client();
   const id = dbId(localKey);
   try {
@@ -198,6 +213,7 @@ export async function myCheckinCount(localKey: string): Promise<number> {
  * una riga solo a chi ha fatto un check-in nelle ultime 24 ore: per gli altri `null`. Senza la funzione → 'notAvailable'.
  */
 export async function getPresence(localKey: string): Promise<number | null> {
+  if (DEMO) return demoPresence(localKey);
   const sb = client();
   const id = dbId(localKey);
   try {

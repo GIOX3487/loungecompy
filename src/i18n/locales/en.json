@@ -699,5 +699,9 @@
       "new": "New",
       "more": "See the full ranking in the Ranking tab."
     }
+  },
+  "demo": {
+    "banner": "Demo · sample data, not real",
+    "exit": "Leave the demo"
   }
 }
