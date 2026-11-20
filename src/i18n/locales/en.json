@@ -620,7 +620,7 @@
   },
   "feed": {
     "title": "Feed",
-    "entry": "Lounge news, live ratings, ranking",
+    "entry": "Travellers' photos, comments and ratings",
     "tab": {
       "forYou": "For you",
       "here": "Here now",
@@ -658,8 +658,13 @@
     },
     "post": {
       "anonymous": "Traveller",
-      "verified": "Rating verified at the airport · {{when}}",
-      "photoAlt": "Lounge photo posted by the person who rated"
+      "comment": "{{name}} on {{lounge}}",
+      "rating_one": "{{name}} gave {{lounge}} {{count}} plane",
+      "rating_other": "{{name}} gave {{lounge}} {{count}} planes",
+      "photo": "{{name}} posted a photo from {{lounge}}",
+      "quote": "“{{text}}”",
+      "verified": "Verified at the airport · {{when}}",
+      "photoAlt": "Lounge photo posted by a traveller"
     },
     "time": {
       "now": "just now",

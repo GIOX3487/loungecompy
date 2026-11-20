@@ -1,6 +1,6 @@
 # Feed
 
-Schermata `/feed` (voce in home sotto la ricerca). Tre sezioni, si scorre o si tocca:
+Schermata `/feed` (voce in home subito sotto «La mia dashboard»). Tre sezioni, si scorre o si tocca:
 
 - **Per te** — notizie, voti dal vivo e classifica della settimana. In cima ciò che riguarda chi legge: una carta del wallet (etichetta «Nel wallet») o uno scalo seguito («Scalo seguito»). Gli scali seguiti sono gli ultimi cercati più quelli delle lounge preferite: non c'è un elenco a parte.
 - **Qui ora** — voti e foto delle ultime 12 ore nello scalo in cui ci si trova. Funziona solo entro 6 km dall'aeroporto (lo stesso raggio del check-in). La posizione si chiede al tocco e non si salva.
@@ -11,7 +11,7 @@ Schermata `/feed` (voce in home sotto la ricerca). Tre sezioni, si scorre o si t
 | Card | Fonte |
 |---|---|
 | Allerta accessi, Aperture e chiusure | `data/feed/events.json`, nel repository. Ogni riga ha fonte e data di verifica. |
-| Sono qui | tabella `ratings` (voti non nascosti, con commento o foto) e `photos` approvate, in sola lettura |
+| Sono qui | tabella `ratings` (voti non nascosti) e `photos` approvate, in sola lettura. Tre forme: «Nome su Lounge» con il commento tra virgolette, «Nome ha messo N aerei a Lounge», «Nome ha pubblicato una foto da Lounge». La foto di chi ha anche votato sta nella card del voto. |
 | Classifica della settimana | tabella `ratings`, ultimi 14 giorni, calcolo nell'app (`weeklyRanking`) |
 | Consiglio di viaggio | `data/feed/offers.json`. Oggi è vuoto: nessun partner, nessuna card. |
 

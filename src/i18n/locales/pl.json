@@ -634,7 +634,7 @@
   },
   "feed": {
     "title": "Feed",
-    "entry": "Nowości z saloników, oceny na żywo, ranking",
+    "entry": "Zdjęcia, komentarze i oceny podróżnych",
     "tab": {
       "forYou": "Dla Ciebie",
       "here": "Tu i teraz",
@@ -674,8 +674,15 @@
     },
     "post": {
       "anonymous": "Podróżny",
-      "verified": "Ocena zweryfikowana na lotnisku · {{when}}",
-      "photoAlt": "Zdjęcie saloniku dodane przez osobę oceniającą"
+      "comment": "{{name}} o {{lounge}}",
+      "rating_one": "{{name}} daje {{count}} samolot: {{lounge}}",
+      "rating_few": "{{name}} daje {{count}} samoloty: {{lounge}}",
+      "rating_many": "{{name}} daje {{count}} samolotów: {{lounge}}",
+      "rating_other": "{{name}} daje {{count}} samolotu: {{lounge}}",
+      "photo": "{{name}} dodaje zdjęcie z {{lounge}}",
+      "quote": "„{{text}}”",
+      "verified": "Zweryfikowano na lotnisku · {{when}}",
+      "photoAlt": "Zdjęcie saloniku dodane przez podróżnego"
     },
     "time": {
       "now": "teraz",

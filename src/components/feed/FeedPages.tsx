@@ -131,7 +131,7 @@ function HereAirport({ airport }: { airport: Airport }) {
   else if (posts.status === 'error' && posts.data === null) body = <RetryLine onRetry={posts.reload} />;
   else if (posts.data === null) body = <Loading />;
   else if (posts.data.length === 0) body = <Text muted>{t('feed.here.empty', { hours: HERE_WINDOW_HOURS })}</Text>;
-  else body = posts.data.map((p) => <PostCard key={`${p.userId}|${p.loungeId}`} post={p} now={now} />);
+  else body = posts.data.map((p) => <PostCard key={`${p.kind}|${p.userId}|${p.loungeId}`} post={p} now={now} />);
   return (
     <View style={{ gap: space.md }}>
       <SectionTitle>{t('feed.here.at', { city: airport.city, iata: airport.iata })}</SectionTitle>

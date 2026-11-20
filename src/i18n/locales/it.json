@@ -696,7 +696,7 @@
   },
   "feed": {
     "title": "Feed",
-    "entry": "Novità sulle lounge, voti dal vivo, classifica",
+    "entry": "Foto, commenti e voti dei viaggiatori",
     "tab": {
       "forYou": "Per te",
       "forYou_formal": "Per Lei",
@@ -735,8 +735,13 @@
     },
     "post": {
       "anonymous": "Viaggiatore",
-      "verified": "Voto verificato in aeroporto · {{when}}",
-      "photoAlt": "Foto della lounge pubblicata da chi ha votato"
+      "comment": "{{name}} su {{lounge}}",
+      "rating_one": "{{name}} ha messo {{count}} aereo a {{lounge}}",
+      "rating_other": "{{name}} ha messo {{count}} aerei a {{lounge}}",
+      "photo": "{{name}} ha pubblicato una foto da {{lounge}}",
+      "quote": "«{{text}}»",
+      "verified": "Verificato in aeroporto · {{when}}",
+      "photoAlt": "Foto della lounge pubblicata da un viaggiatore"
     },
     "time": {
       "now": "adesso",

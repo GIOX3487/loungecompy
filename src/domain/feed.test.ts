@@ -117,7 +117,7 @@ test('pertinenza: la carta vince sullo scalo; senza interessi niente etichetta',
   assert.equal(eventRelevance(access, { airports: [], networks: [] }), null);
 });
 
-const post = (over: Partial<FeedPost>): FeedPost => ({ userId: 'u', loungeId: 'fco-a', airport: 'FCO', nickname: 'Giulia', stars: 4, comment: 'ok', createdAt: '2026-11-18T10:00:00Z', photoPath: null, ...over });
+const post = (over: Partial<FeedPost>): FeedPost => ({ kind: 'comment', userId: 'u', loungeId: 'fco-a', airport: 'FCO', nickname: 'Giulia', stars: 4, comment: 'ok', createdAt: '2026-11-18T10:00:00Z', photoPath: null, ...over });
 const offer = (id: string): FeedOffer => ({ id, sponsor: 'Partner', url: 'https://example.com', airports: [], text: { it: { title: 't', body: 'b', cta: 'c' } } });
 
 test('buildFeed: prima ciò che riguarda chi legge, poi per data; la classifica entra una volta', () => {
@@ -126,9 +126,14 @@ test('buildFeed: prima ciò che riguarda chi legge, poi per data; la classifica 
     { ...base, id: 'new-other', airport: 'CPH', loungeId: 'cph-a', type: 'hours', hours: 'x', date: '2026-11-19' },
   ]);
   const feed = buildFeed({ events, posts: [post({})], offers: [], me: { airports: ['MXP'], networks: [] }, hasRanking: true });
-  assert.deepEqual(feed.map((i) => i.key), ['e:old-mine', 'e:new-other', 'ranking', 'p:u|fco-a']);
+  assert.deepEqual(feed.map((i) => i.key), ['e:old-mine', 'e:new-other', 'ranking', 'p:v:u|fco-a']);
   const none = buildFeed({ events: [], posts: [], offers: [offer('o1')], me: { airports: [], networks: [] }, hasRanking: false });
   assert.deepEqual(none, [], 'senza contenuti veri nessuna sponsorizzata');
+});
+
+test('buildFeed: la foto e il voto della stessa persona nella stessa lounge sono due card distinte', () => {
+  const feed = buildFeed({ events: [], posts: [post({}), post({ kind: 'photo', stars: 0, comment: null, photoPath: 'a/b.jpg' })], offers: [], me: { airports: [], networks: [] }, hasRanking: false });
+  assert.deepEqual(feed.map((i) => i.key).sort(), ['p:f:u|fco-a', 'p:v:u|fco-a']);
 });
 
 test('buildFeed: mai più di una sponsorizzata ogni cinque card', () => {

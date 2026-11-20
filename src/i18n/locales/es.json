@@ -696,7 +696,7 @@
   },
   "feed": {
     "title": "Feed",
-    "entry": "Novedades de las salas, valoraciones en vivo, ranking",
+    "entry": "Fotos, comentarios y valoraciones de los viajeros",
     "tab": {
       "forYou": "Para ti",
       "forYou_formal": "Para usted",
@@ -735,8 +735,13 @@
     },
     "post": {
       "anonymous": "Viajero",
-      "verified": "Valoración verificada en el aeropuerto · {{when}}",
-      "photoAlt": "Foto de la sala publicada por quien ha valorado"
+      "comment": "{{name}} sobre {{lounge}}",
+      "rating_one": "{{name}} ha dado {{count}} avión a {{lounge}}",
+      "rating_other": "{{name}} ha dado {{count}} aviones a {{lounge}}",
+      "photo": "{{name}} ha publicado una foto desde {{lounge}}",
+      "quote": "«{{text}}»",
+      "verified": "Verificado en el aeropuerto · {{when}}",
+      "photoAlt": "Foto de la sala publicada por un viajero"
     },
     "time": {
       "now": "ahora",

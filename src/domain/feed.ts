@@ -125,12 +125,15 @@ export function eventRelevance(e: FeedEvent, me: Interests): Relevance {
   return me.airports.includes(e.airport) ? 'airport' : null;
 }
 
-/** Voto pubblicato da chi è in aeroporto (il server lo accetta solo dopo un check-in con posizione). */
+/** Ciò che pubblica chi è in aeroporto: voto, commento, foto (il server li accetta solo dopo un check-in con posizione). */
 export type FeedPost = {
+  /** commento (con voto), solo voto, oppure solo foto */
+  kind: 'comment' | 'rating' | 'photo';
   userId: string;
   loungeId: string;
   airport: string;
   nickname: string;
+  /** 1–5; 0 per una foto senza voto */
   stars: number;
   comment: string | null;
   createdAt: string;
@@ -197,7 +200,7 @@ export function buildFeed(input: {
       .map(
         (post): Organic => ({
           kind: 'post',
-          key: `p:${post.userId}|${post.loungeId}`,
+          key: `p:${post.kind === 'photo' ? 'f' : 'v'}:${post.userId}|${post.loungeId}`,
           at: Date.parse(post.createdAt),
           relevance: input.me.airports.includes(post.airport) ? 'airport' : null,
           post,

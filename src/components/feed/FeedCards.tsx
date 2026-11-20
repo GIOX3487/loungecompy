@@ -91,12 +91,19 @@ function when(iso: string, now: number, t: T, lng: string): string {
   return t(`feed.time.${a.unit}`, { count: a.n });
 }
 
-/** «Sono qui»: voto in aerei, commento e foto di chi ha fatto check-in in aeroporto. */
+/** «Sono qui»: una frase dice chi ha fatto cosa e dove («Nicola su …», «Nicola ha messo 5 aerei a …»), poi commento e foto. */
 export function PostCard({ post, now }: { post: FeedPost; now: number }) {
   const { t, i18n } = useTranslation();
   const lounge = findLounge(post.loungeId);
   const name = post.nickname.trim() || t('feed.post.anonymous');
+  const place = lounge ? `${lounge.name} (${post.airport})` : post.airport;
   const uri = post.photoPath ? photoUrl(post.photoPath) : null;
+  const line =
+    post.kind === 'comment'
+      ? t('feed.post.comment', { name, lounge: place })
+      : post.kind === 'rating'
+        ? t('feed.post.rating', { name, lounge: place, count: post.stars })
+        : t('feed.post.photo', { name, lounge: place });
   return (
     <Pressable
       onPress={() => openLounge(post.loungeId)}
@@ -108,13 +115,12 @@ export function PostCard({ post, now }: { post: FeedPost; now: number }) {
         <View style={styles.avatar} accessibilityElementsHidden importantForAccessibility="no">
           <Text style={{ fontFamily: font.regular, fontSize: 13, color: colors.navy }}>{Array.from(name)[0]?.toUpperCase() ?? ''}</Text>
         </View>
-        <Text variant="label" numberOfLines={1} style={{ flex: 1 }}>
-          {name}
+        <Text variant="heading" style={{ flex: 1 }}>
+          {line}
         </Text>
-        <PlaneRating value={post.stars} size={14} />
       </View>
-      <Text variant="heading">{lounge ? `${lounge.name} · ${post.airport}` : post.airport}</Text>
-      {post.comment ? <Text>{post.comment}</Text> : null}
+      {post.kind !== 'photo' ? <PlaneRating value={post.stars} size={16} /> : null}
+      {post.comment ? <Text>{t('feed.post.quote', { text: post.comment })}</Text> : null}
       {uri ? <Image source={{ uri }} style={styles.photo} resizeMode="cover" accessibilityLabel={t('feed.post.photoAlt')} accessibilityIgnoresInvertColors /> : null}
       <Text variant="caption" style={{ color: colors.textFaint }}>
         {t('feed.post.verified', { when: when(post.createdAt, now, t, i18n.language) })}
@@ -194,7 +200,7 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.lg, padding: space.lg, gap: space.sm, backgroundColor: colors.surface },
   alert: { borderLeftWidth: 3, borderLeftColor: colors.access.none.fg },
   offer: { backgroundColor: colors.goldSoft, borderColor: colors.goldSoft },
-  postHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  postHead: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm },
   avatar: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   photo: { width: '100%', aspectRatio: 16 / 9, borderRadius: radius.md, backgroundColor: colors.border },
   rankRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, minHeight: 56, paddingVertical: space.sm },

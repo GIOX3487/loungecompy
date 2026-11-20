@@ -21,22 +21,24 @@ function client() {
 }
 
 type PostRow = { user_id: string; lounge_id: string; stars: number; comment: string | null; created_at: string; profiles: { display_name: string | null } | null };
-type PhotoRow = { user_id: string; lounge_id: string; path: string };
+type PhotoRow = { user_id: string; lounge_id: string; path: string; created_at: string; profiles: { display_name: string | null } | null };
 
 const POST_COLUMNS = 'user_id,lounge_id,stars,comment,created_at,profiles(display_name)';
+const PHOTO_COLUMNS = 'user_id,lounge_id,path,created_at,profiles(display_name)';
 const POSTS_LIMIT = 40;
 
-/** Foto approvate più recenti, per «utente|lounge»: la prima trovata è la più nuova. Se la lettura fallisce, niente foto. */
-async function latestPhotos(loungeDbIds?: string[]): Promise<Map<string, string>> {
-  const out = new Map<string, string>();
+/** Foto approvate, più recenti prima: una per «utente|lounge» (la più nuova). Se la lettura fallisce, niente foto. */
+async function latestPhotos(loungeDbIds?: string[], since?: string): Promise<Map<string, PhotoRow>> {
+  const out = new Map<string, PhotoRow>();
   try {
-    let q = client().from('photos').select('user_id,lounge_id,path').eq('approved', true);
+    let q = client().from('photos').select(PHOTO_COLUMNS).eq('approved', true);
     if (loungeDbIds) q = q.in('lounge_id', loungeDbIds);
+    if (since) q = q.gte('created_at', since);
     const { data, error } = await q.order('created_at', { ascending: false }).limit(80);
     if (error) return out;
-    for (const p of (data ?? []) as PhotoRow[]) {
+    for (const p of (data ?? []) as unknown as PhotoRow[]) {
       const key = `${p.user_id}|${p.lounge_id}`;
-      if (!out.has(key)) out.set(key, p.path);
+      if (!out.has(key)) out.set(key, p);
     }
   } catch {
     // le foto sono un di più: il feed resta leggibile senza
@@ -44,21 +46,35 @@ async function latestPhotos(loungeDbIds?: string[]): Promise<Map<string, string>
   return out;
 }
 
-function toPosts(rows: PostRow[], photos: Map<string, string>): FeedPost[] {
+/**
+ * Voti e foto diventano card: un voto con commento, un voto senza parole, una foto di chi non ha (ancora) votato.
+ * La foto di chi ha votato sta dentro la card del voto, non in una card a parte.
+ */
+function toPosts(rows: PostRow[], photos: Map<string, PhotoRow>): FeedPost[] {
   const out: FeedPost[] = [];
-  for (const r of rows) {
-    const loungeId = localLoungeKey(r.lounge_id);
+  const used = new Set<string>();
+  const place = (dbId: string) => {
+    const loungeId = localLoungeKey(dbId);
     const airport = loungeId ? airportOfLoungeKey(loungeId) : null;
-    if (!loungeId || !airport) continue; // lounge che l'app non conosce: non si può aprire, non si mostra
+    return loungeId && airport ? { loungeId, airport } : null; // lounge che l'app non conosce: non si può aprire, non si mostra
+  };
+  for (const r of rows) {
+    const where = place(r.lounge_id);
+    if (!where) continue;
+    const key = `${r.user_id}|${r.lounge_id}`;
+    used.add(key);
     const comment = r.comment?.trim() ? r.comment.trim() : null;
-    const photoPath = photos.get(`${r.user_id}|${r.lounge_id}`) ?? null;
-    if (!comment && !photoPath) continue; // un voto senza parole né foto non racconta niente
-    out.push({ userId: r.user_id, loungeId, airport, nickname: r.profiles?.display_name ?? '', stars: r.stars, comment, createdAt: r.created_at, photoPath });
+    out.push({ kind: comment ? 'comment' : 'rating', userId: r.user_id, ...where, nickname: r.profiles?.display_name ?? '', stars: r.stars, comment, createdAt: r.created_at, photoPath: photos.get(key)?.path ?? null });
+  }
+  for (const [key, p] of photos) {
+    const where = place(p.lounge_id);
+    if (used.has(key) || !where) continue;
+    out.push({ kind: 'photo', userId: p.user_id, ...where, nickname: p.profiles?.display_name ?? '', stars: 0, comment: null, createdAt: p.created_at, photoPath: p.path });
   }
   return out;
 }
 
-/** Ultimi voti pubblici con commento o foto, da tutti gli scali. */
+/** Ultimi voti, commenti e foto pubblici, da tutti gli scali. */
 export async function getRecentPosts(): Promise<FeedPost[]> {
   try {
     const sb = client();
@@ -82,7 +98,7 @@ export async function getAirportPosts(loungeKeys: string[], hours: number, now =
     const since = new Date(now - hours * 3600 * 1000).toISOString();
     const [{ data, error }, photos] = await Promise.all([
       sb.from('ratings').select(POST_COLUMNS).eq('hidden', false).in('lounge_id', ids).gte('created_at', since).order('created_at', { ascending: false }).limit(POSTS_LIMIT),
-      latestPhotos(ids),
+      latestPhotos(ids, since),
     ]);
     if (error) throw error;
     return toPosts((data ?? []) as unknown as PostRow[], photos);

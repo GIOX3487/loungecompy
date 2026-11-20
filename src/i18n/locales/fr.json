@@ -696,7 +696,7 @@
   },
   "feed": {
     "title": "Fil",
-    "entry": "Nouveautés des salons, notes en direct, classement",
+    "entry": "Photos, commentaires et notes des voyageurs",
     "tab": {
       "forYou": "Pour toi",
       "forYou_formal": "Pour vous",
@@ -735,8 +735,13 @@
     },
     "post": {
       "anonymous": "Voyageur",
-      "verified": "Note vérifiée à l'aéroport · {{when}}",
-      "photoAlt": "Photo du salon publiée par la personne qui a noté"
+      "comment": "{{name}} sur {{lounge}}",
+      "rating_one": "{{name}} a donné {{count}} avion à {{lounge}}",
+      "rating_other": "{{name}} a donné {{count}} avions à {{lounge}}",
+      "photo": "{{name}} a publié une photo depuis {{lounge}}",
+      "quote": "« {{text}} »",
+      "verified": "Vérifié à l'aéroport · {{when}}",
+      "photoAlt": "Photo du salon publiée par un voyageur"
     },
     "time": {
       "now": "à l'instant",

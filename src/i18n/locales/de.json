@@ -696,7 +696,7 @@
   },
   "feed": {
     "title": "Feed",
-    "entry": "Lounge-Neuigkeiten, Live-Bewertungen, Rangliste",
+    "entry": "Fotos, Kommentare und Bewertungen von Reisenden",
     "tab": {
       "forYou": "Für dich",
       "forYou_formal": "Für Sie",
@@ -735,8 +735,13 @@
     },
     "post": {
       "anonymous": "Reisende Person",
-      "verified": "Am Flughafen verifizierte Bewertung · {{when}}",
-      "photoAlt": "Lounge-Foto der Person, die bewertet hat"
+      "comment": "{{name}} über {{lounge}}",
+      "rating_one": "{{name}} hat {{lounge}} {{count}} Flugzeug gegeben",
+      "rating_other": "{{name}} hat {{lounge}} {{count}} Flugzeuge gegeben",
+      "photo": "{{name}} hat ein Foto aus {{lounge}} gepostet",
+      "quote": "„{{text}}“",
+      "verified": "Am Flughafen verifiziert · {{when}}",
+      "photoAlt": "Lounge-Foto von einer reisenden Person"
     },
     "time": {
       "now": "gerade eben",
