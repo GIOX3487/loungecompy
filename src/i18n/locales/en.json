@@ -105,6 +105,10 @@
       "food": "Hot food",
       "other": "Other"
     },
+    "status": {
+      "closed": "Closed",
+      "temp_closed": "Temporarily closed"
+    },
     "notFound": "Lounge not found.",
     "missing": "Not available yet",
     "links": "Useful links",

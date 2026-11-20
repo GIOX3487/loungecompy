@@ -129,7 +129,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "zrh-aspire-lounge-airside-center",
@@ -183,7 +184,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "zrh-marhaba-lounge",
@@ -197,7 +199,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "zrh-marhaba-lounge",
@@ -261,7 +264,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s3",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "zrh-aspire-lounge-e-midfield",

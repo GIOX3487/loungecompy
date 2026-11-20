@@ -101,7 +101,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "cdg-yotelair-paris-cdg-lounge",
@@ -115,7 +116,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "cdg-yotelair-paris-cdg-lounge",
@@ -129,7 +131,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "cdg-extime-lounge-2b-2d",

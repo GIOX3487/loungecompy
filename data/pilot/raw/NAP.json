@@ -75,10 +75,10 @@
       "name": "Pearl Lounge",
       "terminal_code": "MAIN",
       "operator": null,
-      "area": null,
+      "area": "schengen",
       "side": "airside",
-      "location_note": "Dopo i controlli di sicurezza (s1). Amex: 1st Floor, opposite Gate C17 (s4). LoungePair dice Schengen Departures area, opposite Gate C16 (s7, fonte terza, non confermata)",
-      "opening_hours_note": "dalle 05.00 alle 21.00",
+      "location_note": "Terminal 1 · Schengen · partenze — 1° piano, di fronte ai gate C16–C17, dopo i controlli",
+      "opening_hours_note": "05:00–21:00",
       "status": "active",
       "source_key": "s1",
       "amenities": {
@@ -87,7 +87,8 @@
         "beer": "n.d.",
         "shower": "Sì (prezzo €10 da fonti precedenti, non confermato dall'operatore)",
         "other": "Family area, area relax con chaise-longue, business corner, Wi-Fi"
-      }
+      },
+      "verified_at": "2026-11-15"
     }
   ],
   "access_rules": [
@@ -95,15 +96,16 @@
       "lounge_key": "nap-pearl-lounge",
       "program_id": "direct-NAP",
       "cost_eur": 44,
-      "cost_note": "Prezzo scritto in pagina con validità 'Fino al 31/10/2026 e previa disponibilità': validità SCADUTA alla data di raccolta (2026-11-13), pagina non aggiornata. Acquisto esclusivamente al desk della sala",
+      "cost_note": "€44 (confermato dall'operatore, 15/11/2026)",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "acquisto esclusivamente al desk di accoglienza della sala",
-        "previa disponibilità"
+        "3 h (oltre si paga, tornelli in uscita)"
       ],
-      "source_key": "s1",
-      "valid_to": "2026-10-31"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s10",
+      "verified_at": "2026-11-15"
     },
     {
       "lounge_key": "nap-pearl-lounge",
@@ -159,7 +161,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s10"
+      "source_key": "s10",
+      "verified_at": "2026-11-15"
     }
   ],
   "new_programs": [

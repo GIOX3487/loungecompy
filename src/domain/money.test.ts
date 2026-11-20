@@ -63,3 +63,12 @@ test('sameMoney', () => {
 test('prezzo indicativo: «≈» davanti alla cifra', () => {
   assert.match(formatMoney({ amount: 445, currency: 'NOK', approx: true }, 'en'), /^≈ /);
 });
+
+test('sterlina: «£42 (sito No1 Lounges…)» si legge come GBP 42, senza conversione', () => {
+  assert.deepEqual(moneyFromNote("£42 (sito No1 Lounges, prezzo 'da')")?.price, { amount: 42, currency: 'GBP' });
+  assert.deepEqual(moneyFromNote('≈ £38')?.price, { amount: 38, currency: 'GBP', approx: true });
+});
+
+test('sterlina con un secondo importo diverso nella stessa nota → null (ambigua)', () => {
+  assert.equal(moneyFromNote('£42; alla porta £50'), null);
+});

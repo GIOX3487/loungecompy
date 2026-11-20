@@ -119,6 +119,10 @@
       "food": "Cibo caldo",
       "other": "Altro"
     },
+    "status": {
+      "closed": "Chiusa",
+      "temp_closed": "Chiusa temporaneamente"
+    },
     "notFound": "Lounge non trovata.",
     "missing": "Non ancora disponibile",
     "links": "Link utili",

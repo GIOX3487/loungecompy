@@ -41,11 +41,13 @@ const NUM = (s: string) => Number(s.replace(',', '.'));
 
 /**
  * Estrae il prezzo da una nota di fonte (`cost_note`) SOLO se la nota comincia con «<VALUTA> <importo>»
- * (con «≈» facoltativo) e non contiene un secondo importo diverso nella stessa valuta (nota ambigua → null).
+ * (con «≈» facoltativo; «£» vale GBP) e non contiene un secondo importo diverso nella stessa valuta (nota ambigua → null).
  * È una lettura di ciò che la fonte già scrive, non una stima; la nota completa resta visibile in app.
  */
-export function moneyFromNote(note: string | null | undefined): { price: Money; approx: boolean } | null {
-  if (!note) return null;
+export function moneyFromNote(raw: string | null | undefined): { price: Money; approx: boolean } | null {
+  if (!raw) return null;
+  // «£42» è la scrittura della sterlina nelle fonti (es. No1 Lounges): stessa lettura di «GBP 42».
+  const note = raw.replace(/£\s?/g, 'GBP ');
   const lead = LEAD_RE.exec(note);
   if (!lead) return null;
   const currency = lead[2];

@@ -119,6 +119,10 @@
       "food": "Plats chauds",
       "other": "Autre"
     },
+    "status": {
+      "closed": "Fermé",
+      "temp_closed": "Temporairement fermé"
+    },
     "notFound": "Salon introuvable.",
     "missing": "Pas encore disponible",
     "links": "Liens utiles",

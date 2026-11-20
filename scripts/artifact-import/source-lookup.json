@@ -350,5 +350,73 @@
   "a.storyblok.com": {
     "type": null,
     "url": null
+  },
+  "Pearl Lounge CPH (Dave)": {
+    "type": "operator_site",
+    "url": "https://www.plazapremiumlounge.com"
+  },
+  "veneziaairport.it": {
+    "type": "airport_site",
+    "url": "https://www.veneziaairport.it"
+  },
+  "loungereview.com": {
+    "type": "review",
+    "url": "https://loungereview.com"
+  },
+  "executivelounges.com": {
+    "type": "operator_site",
+    "url": "https://www.executivelounges.com"
+  },
+  "eshop.aeroporto.catania.it": {
+    "type": "airport_site",
+    "url": "https://eshop.aeroporto.catania.it"
+  },
+  "cms.aeroporto.catania.it": {
+    "type": "airport_site",
+    "url": "https://cms.aeroporto.catania.it"
+  },
+  "loungepair.com": {
+    "type": "review",
+    "url": "https://loungepair.com"
+  },
+  "theairportloungebro.com": {
+    "type": "review",
+    "url": "https://theairportloungebro.com"
+  },
+  "italiavola.com": {
+    "type": "review",
+    "url": "https://italiavola.com"
+  },
+  "theflightclub.it": {
+    "type": "review",
+    "url": "https://www.theflightclub.it"
+  },
+  "aeroportodipalermo.it": {
+    "type": "airport_site",
+    "url": "https://www.aeroportodipalermo.it"
+  },
+  "assaeroporti.com": {
+    "type": "review",
+    "url": "https://www.assaeroporti.com"
+  },
+  "bologna-airport.it": {
+    "type": "airport_site",
+    "url": "https://www.bologna-airport.it"
+  },
+  "lounges.dragonpassuk.com": {
+    "type": "network",
+    "url": "https://lounges.dragonpassuk.com"
+  },
+  "no1lounges.com": {
+    "type": "operator_site",
+    "url": "https://www.no1lounges.com"
+  },
+  "dublinairport.com": {
+    "type": "airport_site",
+    "url": "https://www.dublinairport.com"
+  },
+  "n.d.": {
+    "type": null,
+    "url": null
   }
 }

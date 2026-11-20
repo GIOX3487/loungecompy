@@ -115,6 +115,10 @@
       "food": "Ciepłe jedzenie",
       "other": "Inne"
     },
+    "status": {
+      "closed": "Zamknięty",
+      "temp_closed": "Tymczasowo zamknięty"
+    },
     "notFound": "Nie znaleziono salonu.",
     "missing": "Jeszcze niedostępne",
     "links": "Przydatne linki",

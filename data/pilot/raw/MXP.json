@@ -152,9 +152,9 @@
       "terminal_code": "T1",
       "operator": "SEA (Club SEA)",
       "area": "non_schengen",
-      "side": null,
-      "location_note": "Boarding Area B (Gates B50-B59)",
-      "opening_hours_note": "05.30 - 22.00",
+      "side": "airside",
+      "location_note": "T1 · imbarchi B · airside · extra-Schengen · dopo i passaporti — Imbarchi B, gate B50-59",
+      "opening_hours_note": "05:30-22:00",
       "status": "active",
       "source_key": "s2",
       "amenities": {
@@ -163,7 +163,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "n.d."
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "mxp-montale",
@@ -172,8 +173,8 @@
       "operator": "SEA (Club SEA)",
       "area": "non_schengen",
       "side": "airside",
-      "location_note": "Airside - Non-Schengen Area, North Satellite, near Gates B50 - B59",
-      "opening_hours_note": "6.00 - 22.00 (shop SEA); 06:00 - 22:00 tutti i giorni (Priority Pass, DragonPass)",
+      "location_note": "T1 · satellite nord, imbarchi B · airside · extra-Schengen · dopo i passaporti — Satellite nord vicino ai gate B50-59; inizio molo B",
+      "opening_hours_note": "06:00-22:00 tutti i giorni",
       "status": "active",
       "source_key": "s2",
       "amenities": {
@@ -182,7 +183,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "Sala fumatori interna; vista sulla pista; strutture per conferenze; accesso disabili"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "mxp-pergolesi",
@@ -191,8 +193,8 @@
       "operator": "SEA (Club SEA)",
       "area": "non_schengen",
       "side": "airside",
-      "location_note": "Boarding Area B (Gates B71-B83); mezzanino del T1 (news SEA); 'Central Satellite' secondo Priority Pass",
-      "opening_hours_note": "5.30 - 22.00 (shop SEA e DragonPass); 06:00 - 22:00 secondo Priority Pass",
+      "location_note": "T1 · satellite centrale, imbarchi B · airside · extra-Schengen · dopo i passaporti — Gate B71-B83 (SEA); satellite centrale accanto al gate B (PP)",
+      "opening_hours_note": "05:30-22:00 (SEA)",
       "status": "active",
       "source_key": "s2",
       "amenities": {
@@ -201,7 +203,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "Accesso disabili; monitor voli. Riaperta e rinnovata nell'estate 2024 (blog)."
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "mxp-monteverdi",
@@ -210,8 +213,8 @@
       "operator": "SEA (Club SEA)",
       "area": "schengen",
       "side": "airside",
-      "location_note": "Boarding Area A (Gates A1-A10)",
-      "opening_hours_note": "06.00 - 21.30",
+      "location_note": "T1 · imbarchi A · airside · Schengen · nessun controllo passaporti — Imbarchi A, gate A1-A10",
+      "opening_hours_note": "06:00-21:30 (SEA)",
       "status": "active",
       "source_key": "s2",
       "amenities": {
@@ -220,7 +223,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "n.d."
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "mxp-alda-merini",
@@ -229,8 +233,8 @@
       "operator": "SEA (Club SEA)",
       "area": "mixed",
       "side": "airside",
-      "location_note": "Gates D20-D22; vicino ai filtri passaporti (fonti discordi: PP 'before Passport Control', DragonPass 'after passport control')",
-      "opening_hours_note": "05.00 - 22.00",
+      "location_note": "T2 · airside · Schengen ed extra-Schengen · prima del controllo passaporti — Vicino ai gate D20-D22",
+      "opening_hours_note": "05:00-22:00",
       "status": "active",
       "source_key": "s2",
       "amenities": {
@@ -239,17 +243,18 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "Accesso disabili; monitor voli"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "mxp-emirates",
       "name": "Emirates Lounge",
       "terminal_code": "T1",
       "operator": "Emirates",
-      "area": null,
-      "side": null,
-      "location_note": "Satellite B 3-3 (fonte: news locale, non ufficiale)",
-      "opening_hours_note": "10:00-16:10 e 18:20-22:20, legati ai voli A380 (fonte news 2025-09)",
+      "area": "non_schengen",
+      "side": "airside",
+      "location_note": "T1 · imbarchi B · airside · extra-Schengen · dopo i passaporti — Vicino ai gate B50-B59, livello superiore",
+      "opening_hours_note": "n.d.",
       "status": "active",
       "source_key": "s15",
       "amenities": {
@@ -258,7 +263,8 @@
         "beer": "n.d.",
         "shower": "Sì (rivenditore)",
         "other": "Rinnovata a settembre 2025, 203 posti"
-      }
+      },
+      "verified_at": "2026-11-17"
     },
     {
       "key": "mxp-lufthansa",
@@ -289,7 +295,8 @@
         "beer": "n.d.",
         "shower": "n.d.",
         "other": "550 mq, circa 117 posti (2018)"
-      }
+      },
+      "verified_at": "2026-11-17"
     }
   ],
   "access_rules": [
@@ -297,76 +304,76 @@
       "lounge_key": "mxp-gae-aulenti",
       "program_id": "direct-MXP",
       "cost_eur": null,
-      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "cost_note": "Da verificare: sullo shop SEA vendita online esaurita alle date provate; ultimo prezzo noto 79 EUR alla porta (blog, 07/2024)",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "ingresso solo con carta d'imbarco",
-        "permanenza illimitata",
-        "bambini 0-2 anni non compiuti gratis",
-        "e-ticket ricevuto via e-mail da mostrare all'ingresso"
+        "Illimitata (SEA)"
       ],
-      "source_key": "s2"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-montale",
       "program_id": "direct-MXP",
       "cost_eur": null,
-      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "cost_note": "≈ €38–39 (rivenditore LoungePair); sullo shop SEA vendita online esaurita alle date provate. Permanenza illimitata col biglietto SEA",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "ingresso solo con carta d'imbarco",
-        "permanenza illimitata",
-        "bambini 0-2 anni non compiuti gratis",
-        "e-ticket ricevuto via e-mail da mostrare all'ingresso"
+        "Illimitata con biglietto SEA; massimo 2 ore con Priority Pass"
       ],
-      "source_key": "s2"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-pergolesi",
       "program_id": "direct-MXP",
-      "cost_eur": null,
-      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "cost_eur": 40,
+      "cost_note": "€40 online sullo shop SEA (prezzo pieno €49), permanenza illimitata; IVA e prezzo bambini non indicati",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "ingresso solo con carta d'imbarco",
-        "permanenza illimitata",
-        "bambini 0-2 anni non compiuti gratis",
-        "e-ticket ricevuto via e-mail da mostrare all'ingresso"
+        "Illimitata con biglietto SEA; 2 ore con PP"
       ],
-      "source_key": "s2"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-monteverdi",
       "program_id": "direct-MXP",
       "cost_eur": null,
-      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "cost_note": "Da verificare: sullo shop SEA vendita online esaurita alle date provate; ultimo listino noto 25 EUR online / 39 EUR alla porta (blog)",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "ingresso solo con carta d'imbarco",
-        "permanenza illimitata",
-        "bambini 0-2 anni non compiuti gratis",
-        "e-ticket ricevuto via e-mail da mostrare all'ingresso"
+        "Illimitata (SEA)"
       ],
-      "source_key": "s2"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-alda-merini",
       "program_id": "direct-MXP",
-      "cost_eur": null,
-      "cost_note": "Venduto sullo shop ufficiale SEA; prezzo non visibile senza ricerca per data/ora",
+      "cost_eur": 40,
+      "cost_note": "€40 online sullo shop SEA (prezzo pieno €49), permanenza illimitata; IVA e prezzo bambini non indicati",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "ingresso solo con carta d'imbarco",
-        "permanenza illimitata",
-        "bambini 0-2 anni non compiuti gratis",
-        "e-ticket ricevuto via e-mail da mostrare all'ingresso"
+        "Illimitata con biglietto SEA; 2 ore con PP"
       ],
-      "source_key": "s2"
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-alda-merini",
@@ -486,7 +493,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-pergolesi",
@@ -514,7 +522,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s20"
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-gae-aulenti",
@@ -528,7 +537,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s20"
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-gae-aulenti",
@@ -542,7 +552,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s20"
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-monteverdi",
@@ -556,7 +567,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-monteverdi",
@@ -570,7 +582,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s20"
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-monteverdi",
@@ -584,7 +597,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s20"
+      "source_key": "s20",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-alda-merini",
@@ -612,7 +626,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s19"
+      "source_key": "s19",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mxp-emirates",

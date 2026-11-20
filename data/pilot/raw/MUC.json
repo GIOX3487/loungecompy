@@ -282,7 +282,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s6"
+      "source_key": "s6",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",
@@ -294,7 +295,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s6"
+      "source_key": "s6",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",
@@ -306,7 +308,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s6"
+      "source_key": "s6",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",
@@ -318,7 +321,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s6"
+      "source_key": "s6",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "muc-air-france-lounge-t1",

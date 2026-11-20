@@ -45,7 +45,7 @@ function readJsonIfExists(p) {
 
 // Serializza un oggetto come singola riga compatta `{"a":1,"b":2}` (nessuno spazio), lo stile
 // già usato per le entry di data/airports.json.
-function compactObject(obj) {
+export function compactObject(obj) {
   return JSON.stringify(obj);
 }
 
@@ -62,7 +62,7 @@ function spacedObject(obj) {
 // toccare un solo byte delle entry già presenti: le 5/6 originali devono restare
 // byte-identiche. `format` sceglie lo stile della entry (compactObject o spacedObject) in
 // modo da restare coerenti con lo stile già in uso in quel file.
-function appendArrayEntries(filePath, newEntries, format) {
+export function appendArrayEntries(filePath, newEntries, format) {
   if (newEntries.length === 0) return;
   const text = fs.readFileSync(filePath, 'utf8');
   const closeIdx = text.lastIndexOf(']');
@@ -78,7 +78,7 @@ function appendArrayEntries(filePath, newEntries, format) {
 // ogni aeroporto, solo gli id effettivamente usati da una access_rule e non ancora noti — mai
 // un id inventato, sempre lo stesso schema già usato a mano per direct-FCO/direct-MXP/
 // direct-NAP ("Acquisto diretto <IATA>"), idempotente (un id già presente non viene duplicato).
-function registerDirectPrograms(merged) {
+export function registerDirectPrograms(merged) {
   const known = new Set((merged.new_programs ?? []).map((p) => p.id));
   const used = new Set(
     merged.access_rules.filter((r) => r.program_id.startsWith('direct-')).map((r) => r.program_id),

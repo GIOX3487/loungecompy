@@ -1,0 +1,6 @@
+{
+  "source": "nleone-p4b/loungecompy-web (data/lounges.json, airports.json, meta.json)",
+  "updated": "2026-11-19",
+  "airports": 37,
+  "lounges": 144
+}
