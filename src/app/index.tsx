@@ -14,7 +14,7 @@ import { useAsync } from '@/data/useAsync';
 import { nearestAirport, searchAirports } from '@/lib/geo';
 import { useLocalState } from '@/state/local';
 import type { Airport } from '@/domain/types';
-import { colors, contentMaxWidth, font, space } from '@/theme/tokens';
+import { colors, contentMaxWidth, font, radius, space } from '@/theme/tokens';
 
 type GeoState =
   | { kind: 'idle' }
@@ -69,6 +69,15 @@ export default function Home() {
           <Wordmark />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.xs }}>
             <LanguageButton />
+            <Pressable
+              onPress={() => router.push('/dashboard')}
+              accessibilityRole="button"
+              accessibilityLabel={t('dashboard.title')}
+              hitSlop={6}
+              style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: colors.goldSoft }]}
+            >
+              <Ionicons name="stats-chart-outline" size={22} color={colors.navy} />
+            </Pressable>
             <Pressable
               onPress={() => router.push('/account')}
               accessibilityRole="button"
@@ -167,6 +176,23 @@ export default function Home() {
               </Text>
             )}
 
+            {/* Voce ben visibile verso la dashboard (visite, preferiti, classifica, statistiche). */}
+            <Pressable
+              onPress={() => router.push('/dashboard')}
+              accessibilityRole="button"
+              accessibilityLabel={t('dashboard.title')}
+              style={({ pressed }) => [styles.statsRow, pressed && { backgroundColor: colors.goldSoft }]}
+            >
+              <Ionicons name="stats-chart-outline" size={22} color={colors.gold} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: font.regular, fontSize: 16 }}>{t('dashboard.title')}</Text>
+                <Text muted variant="label">
+                  {t('dashboard.entry')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+            </Pressable>
+
             {recentAirports.length > 0 && (
               <>
                 <SectionTitle>{t('home.recent')}</SectionTitle>
@@ -218,4 +244,15 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, borderBottomWidth: 0, minHeight: 48 },
   geo: { flexDirection: 'row', alignItems: 'center', gap: space.sm, alignSelf: 'flex-start' },
+  statsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.md,
+    paddingVertical: space.md,
+    paddingHorizontal: space.md,
+    marginTop: space.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+  },
 });
