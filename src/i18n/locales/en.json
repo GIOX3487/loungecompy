@@ -702,6 +702,8 @@
   },
   "demo": {
     "banner": "Demo · sample data, not real",
-    "exit": "Leave the demo"
+    "exit": "Leave the demo",
+    "enter": "Try the demo",
+    "enterHint": "The app filled with sample data: feed, photos, dashboard, wallet"
   }
 }

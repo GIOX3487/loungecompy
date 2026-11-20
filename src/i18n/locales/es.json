@@ -779,6 +779,8 @@
   },
   "demo": {
     "banner": "Demo · datos de ejemplo, no reales",
-    "exit": "Salir de la demo"
+    "exit": "Salir de la demo",
+    "enter": "Prueba la demo",
+    "enterHint": "La app llena de datos de ejemplo: feed, fotos, panel, cartera"
   }
 }

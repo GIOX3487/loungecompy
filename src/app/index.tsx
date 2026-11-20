@@ -1,3 +1,4 @@
+import { DEMO, demoAvailable, enterDemo } from '@/demo/mode';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
@@ -209,6 +210,24 @@ export default function Home() {
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
             </Pressable>
+
+            {/* Demo: la stessa app piena di dati di esempio, per vederla a pieno uso. Sparisce quando la demo è attiva. */}
+            {!DEMO && demoAvailable() && (
+              <Pressable
+                onPress={enterDemo}
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.statsRow, pressed && { backgroundColor: colors.goldSoft }]}
+              >
+                <Ionicons name="play-circle-outline" size={22} color={colors.gold} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontFamily: font.regular, fontSize: 16 }}>{t('demo.enter')}</Text>
+                  <Text muted variant="label">
+                    {t('demo.enterHint')}
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+              </Pressable>
+            )}
 
             {recentAirports.length > 0 && (
               <>

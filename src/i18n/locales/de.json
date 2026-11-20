@@ -779,6 +779,8 @@
   },
   "demo": {
     "banner": "Demo · Beispieldaten, nicht echt",
-    "exit": "Demo verlassen"
+    "exit": "Demo verlassen",
+    "enter": "Demo ausprobieren",
+    "enterHint": "Die App mit Beispieldaten: Feed, Fotos, Dashboard, Wallet"
   }
 }
