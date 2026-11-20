@@ -5,9 +5,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { AccessBadge } from '@/components/AccessBadge';
 import { FavoriteButton } from '@/components/FavoriteButton';
+import { StatusTag } from '@/components/StatusTag';
 import { TopBar } from '@/components/TopBar';
 import { Button, Card, Screen, Sheet, SectionTitle, Text } from '@/components/ui';
-import { computeAccess, type AccessResult } from '@/domain/access';
+import type { AccessResult } from '@/domain/access';
+import { isLoungeOpen, loungeAccess } from '@/domain/loungeStatus';
 import { parseAsk, type FilterKey } from '@/domain/askParser';
 import type { Lounge } from '@/domain/types';
 import { getAirports, getLounges } from '@/data/repository';
@@ -77,10 +79,12 @@ export default function AirportScreen() {
   const airport = airports.data?.find((a) => a.iata === code);
 
   const rows = useMemo(() => {
-    const list = (lounges.data ?? []).map((l) => ({ lounge: l, access: computeAccess(l.rules, wallet) }));
+    const list = (lounges.data ?? []).map((l) => ({ lounge: l, access: loungeAccess(l, wallet) }));
+    // Le lounge chiuse restano nell'elenco (con l'etichetta) ma in fondo, dopo quelle in cui si può entrare.
+    const rank = (r: (typeof list)[number]) => (isLoungeOpen(r.lounge) ? ORDER[r.access.status] : 4);
     return list
       .filter(({ lounge, access }) => active.every((f) => matches(f, lounge, access)))
-      .sort((x, y) => ORDER[x.access.status] - ORDER[y.access.status] || (x.access.costEur ?? 0) - (y.access.costEur ?? 0));
+      .sort((x, y) => rank(x) - rank(y) || (x.access.costEur ?? 0) - (y.access.costEur ?? 0));
   }, [lounges.data, wallet, active]);
 
   const toggle = (f: FilterKey) => setActive((a) => (a.includes(f) ? a.filter((x) => x !== f) : [...a, f]));
@@ -285,6 +289,7 @@ export default function AirportScreen() {
               >
                 <View style={{ flex: 1, gap: 4 }}>
                   <Text style={{ fontFamily: font.regular, fontSize: 18, lineHeight: 23 }}>{lounge.name}</Text>
+                  <StatusTag status={lounge.status} />
                   <Text variant="caption" muted>
                     {[
                       lounge.terminalCode,

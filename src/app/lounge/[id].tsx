@@ -7,8 +7,9 @@ import { AccessBadge } from '@/components/AccessBadge';
 import { TopBar } from '@/components/TopBar';
 import { CommunitySection } from '@/components/CommunitySection';
 import { FavoriteButton } from '@/components/FavoriteButton';
+import { StatusTag } from '@/components/StatusTag';
 import { Screen, SectionTitle, Text } from '@/components/ui';
-import { computeAccess } from '@/domain/access';
+import { loungeAccess } from '@/domain/loungeStatus';
 import { getLounge } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
 import { formatDate, formatMoney, formatPrice } from '@/i18n';
@@ -39,7 +40,7 @@ export default function LoungeScreen() {
     );
 
   const today = new Date().toISOString().slice(0, 10);
-  const access = computeAccess(lounge.rules, wallet, today);
+  const access = loungeAccess(lounge, wallet, today);
   const missing = t('lounge.missing');
   const tone = colors.access[access.status];
 
@@ -56,6 +57,7 @@ export default function LoungeScreen() {
           <Text variant="title" accessibilityRole="header" style={{ marginTop: 8 }}>
             {lounge.name}
           </Text>
+          <StatusTag status={lounge.status} />
           <FavoriteButton localKey={lounge.id} withLabel />
           <View style={styles.bigv}>
             <View style={[styles.ring, { borderColor: tone.dot }]}>

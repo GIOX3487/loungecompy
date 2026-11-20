@@ -119,6 +119,10 @@
       "food": "Warmes Essen",
       "other": "Sonstiges"
     },
+    "status": {
+      "closed": "Geschlossen",
+      "temp_closed": "Vorübergehend geschlossen"
+    },
     "notFound": "Lounge nicht gefunden.",
     "missing": "Noch nicht verfügbar",
     "links": "Nützliche Links",
