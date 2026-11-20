@@ -37,3 +37,15 @@ test('più programmi insieme', () => {
   const r = mapProgramAccess({ pp: 'Sì', lk: 'No', dp: 'Sospeso' }, KEYS);
   assert.equal(r.length, 2); // pp (gratis) + dp (incerto); lk non produce regola
 });
+
+test('"Sì (conferma operatore)" → gratis, senza condizioni (è provenienza, non un limite)', () => {
+  assert.deepEqual(mapProgramAccess({ pp: 'Sì (conferma operatore)' }, KEYS), [
+    { programId: 'priority-pass', costEur: 0, conditions: [] },
+  ]);
+});
+
+test('"Sì (<limite>)" → gratis con il limite come condizione', () => {
+  assert.deepEqual(mapProgramAccess({ pp: 'Sì (con limitazioni periodiche per capienza)' }, KEYS), [
+    { programId: 'priority-pass', costEur: 0, conditions: ['con limitazioni periodiche per capienza'] },
+  ]);
+});

@@ -3,7 +3,7 @@
 // Un valore non riconosciuto lancia un errore, non viene ignorato né inventato.
 
 const UNCERTAIN = new Set(['Sospeso', 'Da verificare', 'n.d.']);
-const SECONDARY_SOURCE = '(fonte secondaria)';
+const OPERATOR_CONFIRMED = 'conferma operatore';
 
 /**
  * @param {Record<string,string>} acc                 flag per chiave breve (es. { pp: 'Sì' })
@@ -24,9 +24,13 @@ export function mapProgramAccess(acc, programIdByKey) {
     }
 
     if (valore.startsWith('Sì')) {
+      // "Sì (<nota>)": la nota diventa una condizione, così limiti come «con limitazioni
+      // periodiche per capienza» non si perdono. «conferma operatore» è provenienza, non una
+      // condizione (la fonte della regola la cita già).
       const conditions = [];
-      if (valore.includes(SECONDARY_SOURCE)) {
-        conditions.push('fonte secondaria');
+      const note = /^Sì\s*\((.*)\)\s*$/.exec(valore)?.[1].trim();
+      if (note && note !== OPERATOR_CONFIRMED) {
+        conditions.push(note);
       }
       rules.push({ programId, costEur: 0, conditions });
       continue;

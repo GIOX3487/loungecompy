@@ -19,6 +19,12 @@
       "type": "review",
       "url": "https://layoverindex.com",
       "note": "LayoverIndex – 08/05/2026"
+    },
+    {
+      "key": "s4",
+      "type": "operator_site",
+      "url": "https://www.plazapremiumlounge.com",
+      "note": "Pearl Lounge CPH (Dave) – email del 19/11/2026 (conferma operatore)"
     }
   ],
   "lounges": [
@@ -86,17 +92,18 @@
       "operator": "Plaza Premium Group (Pearl)",
       "area": "non_schengen",
       "side": "airside",
-      "location_note": "T3 · molo C · airside · extra-Schengen · dopo i passaporti — Molo C vicino al gate C26",
-      "opening_hours_note": "07:30-20:00 (PP)",
+      "location_note": "T3 · molo C · airside · solo extra-Schengen · dopo i passaporti — Molo C vicino al gate C26",
+      "opening_hours_note": "05:30-20:00 (o oltre), conferma operatore 19/11/2026",
       "status": "active",
       "source_key": "s1",
       "amenities": {
-        "food": "n.d.",
+        "food": "Cibo e bevande inclusi nell'ingresso; menu di esempio inviato dall'operatore (da trascrivere)",
         "bar": "n.d.",
         "beer": "n.d.",
-        "shower": "n.d.",
-        "other": "Oltre 180 posti; area silenzio; postazioni lavoro; fasciatoio"
-      }
+        "shower": "Sì, inclusa nell'ingresso (conferma operatore)",
+        "other": "Oltre 180 posti; area silenzio; postazioni lavoro; fasciatoio; Wi-Fi incluso; accettati anche PPG, TAV Passport, DreamFolks"
+      },
+      "verified_at": "2026-11-19"
     },
     {
       "key": "cph-sas-lounge",
@@ -167,7 +174,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "cph-aspire-lounge",
@@ -221,7 +229,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s2",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "cph-carlsberg-aviator-lounge",
@@ -235,7 +244,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s2",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "cph-carlsberg-aviator-lounge",
@@ -278,14 +288,17 @@
     {
       "lounge_key": "cph-pearl-lounge-ex-eventyr",
       "program_id": "loungekey",
-      "cost_eur": null,
+      "cost_eur": 0,
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": [],
+      "conditions": [
+        "3 h"
+      ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s4",
+      "verified_at": "2026-11-19"
     },
     {
       "lounge_key": "cph-pearl-lounge-ex-eventyr",
@@ -319,13 +332,16 @@
       "lounge_key": "cph-pearl-lounge-ex-eventyr",
       "program_id": "direct-CPH",
       "cost_eur": null,
-      "cost_note": "≈ €39 per 3 h (rivenditori)",
+      "cost_note": "DKK 350 per 3 h dal 1/12/2026 (conferma operatore, 19/11/2026); fino al 30/11 il prezzo precedente non è confermato (≈ €39 da rivenditori)",
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": [],
+      "conditions": [
+        "3 h"
+      ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s4",
+      "verified_at": "2026-11-19"
     },
     {
       "lounge_key": "cph-sas-lounge",
@@ -348,7 +364,8 @@
       "Clienti Danske Bank World Elite e premium di alcune compagnie (blog). Riaperta a gennaio 2025."
     ],
     "cph-pearl-lounge-ex-eventyr": [
-      "Rinominata Pearl Lounge (ex Eventyr) nel 2026."
+      "Rinominata Pearl Lounge (ex Eventyr) nel 2026.",
+      "Rinominata Pearl Lounge (ex Eventyr) nel 2026. Accessibile solo ai passeggeri non-Schengen."
     ]
   },
   "new_programs": [

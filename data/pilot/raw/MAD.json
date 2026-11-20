@@ -320,7 +320,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-cibeles",
@@ -390,7 +391,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-puerta-de-alcala",
@@ -460,7 +462,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-puerta-del-sol",
@@ -545,7 +548,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s2",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-plaza-mayor",
@@ -630,7 +634,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-neptuno",
@@ -672,7 +677,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-retiro",
@@ -700,7 +706,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s5"
+      "source_key": "s5",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-altitude",
@@ -714,7 +721,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s5"
+      "source_key": "s5",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-altitude",
@@ -728,7 +736,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s5"
+      "source_key": "s5",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-altitude",
@@ -756,7 +765,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-gran-via",
@@ -770,7 +780,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-gran-via",
@@ -784,7 +795,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "mad-sala-vip-gran-via",

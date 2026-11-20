@@ -1,7 +1,7 @@
 [
   {"iata":"FCO","icao":"LIRF","name":"Roma Fiumicino \"Leonardo da Vinci\"","city":"Roma","country":"IT","lat":41.8003,"lon":12.2389,"timezone":"Europe/Rome","flight_status_url":"https://www.adr.it/pax-fco-voli-in-tempo-reale"},
   {"iata":"MXP","icao":"LIMC","name":"Milano Malpensa","city":"Milano","country":"IT","lat":45.6306,"lon":8.7281,"timezone":"Europe/Rome","flight_status_url":"https://www.milanomalpensa-airport.com/it/voli/partenze"},
-  {"iata":"BGY","icao":"LIME","name":"Milano Bergamo \"Il Caravaggio\"","city":"Bergamo","country":"IT","lat":45.6739,"lon":9.7042,"timezone":"Europe/Rome","flight_status_url":null},
+  {"iata":"BGY","icao":"LIME","name":"Milano Bergamo \"Il Caravaggio\"","city":"Bergamo","country":"IT","lat":45.6739,"lon":9.7042,"timezone":"Europe/Rome","flight_status_url":"https://www.milanbergamoairport.it/it/voli-tempo-reale/"},
   {"iata":"NAP","icao":"LIRN","name":"Napoli Capodichino","city":"Napoli","country":"IT","lat":40.886,"lon":14.2908,"timezone":"Europe/Rome","flight_status_url":"https://www.aeroportodinapoli.it/it/partenze"},
   {"iata":"FRA","icao":"EDDF","name":"Frankfurt am Main","city":"Frankfurt","country":"DE","lat":50.0333,"lon":8.5706,"timezone":"Europe/Berlin","flight_status_url":"https://www.frankfurt-airport.com/en/flights-and-transfer/departures.html"},
   {"iata":"MUC","icao":"EDDM","name":"Franz Josef Strauß","city":"Monaco di Baviera","country":"DE","lat":48.3538,"lon":11.7861,"timezone":"Europe/Berlin","flight_status_url":"https://www.munich-airport.com/departures-260464"},
@@ -29,5 +29,11 @@
   {"iata":"BUD","icao":"LHBP","name":"Ferenc Liszt","city":"Budapest","country":"HU","lat":47.4298,"lon":19.2611,"timezone":"Europe/Budapest","flight_status_url":"https://www.bud.hu/en/flight-and-travel-information/flights/departures"},
   {"iata":"PRG","icao":"LKPR","name":"Václav Havel","city":"Praga","country":"CZ","lat":50.1008,"lon":14.26,"timezone":"Europe/Prague","flight_status_url":"https://newfids.prg.aero"},
   {"iata":"WAW","icao":"EPWA","name":"Chopin","city":"Varsavia","country":"PL","lat":52.1657,"lon":20.9671,"timezone":"Europe/Warsaw","flight_status_url":"https://lotnisko-chopina.pl/en/departures.html"},
-  {"iata":"OTP","icao":"LROP","name":"Henri Coandă","city":"Bucarest","country":"RO","lat":44.5711,"lon":26.085,"timezone":"Europe/Bucharest","flight_status_url":"https://www.bucharestairports.ro/en/flight-schedule/departures"}
+  {"iata":"OTP","icao":"LROP","name":"Henri Coandă","city":"Bucarest","country":"RO","lat":44.5711,"lon":26.085,"timezone":"Europe/Bucharest","flight_status_url":"https://www.bucharestairports.ro/en/flight-schedule/departures"},
+  {"iata":"VCE","icao":"LIPZ","name":"Marco Polo","city":"Venezia","country":"IT","lat":45.5053,"lon":12.3519,"timezone":"Europe/Rome","flight_status_url":"https://www.veneziaairport.it/en_gb/flights/departures"},
+  {"iata":"CTA","icao":"LICC","name":"Fontanarossa “Vincenzo Bellini”","city":"Catania","country":"IT","lat":37.4667,"lon":15.0639,"timezone":"Europe/Rome","flight_status_url":"https://www.aeroporto.catania.it/tracking-voli/partenze"},
+  {"iata":"PMO","icao":"LICJ","name":"Falcone-Borsellino (Punta Raisi)","city":"Palermo","country":"IT","lat":38.1819,"lon":13.0994,"timezone":"Europe/Rome","flight_status_url":null},
+  {"iata":"BLQ","icao":"LIPE","name":"Guglielmo Marconi","city":"Bologna","country":"IT","lat":44.5354,"lon":11.2887,"timezone":"Europe/Rome","flight_status_url":"https://www.bologna-airport.it/en/flights/departing-from-bologna/live-flight-information/?idC=62178"},
+  {"iata":"LHR","icao":"EGLL","name":"Heathrow","city":"Londra","country":"GB","lat":51.4775,"lon":-0.4614,"timezone":"Europe/London","flight_status_url":"https://www.heathrow.com/departures"},
+  {"iata":"DUB","icao":"EIDW","name":"Dublin Airport","city":"Dublino","country":"IE","lat":53.4214,"lon":-6.27,"timezone":"Europe/Dublin","flight_status_url":"https://www.dublinairport.com/flight-information/live-departures"}
 ]

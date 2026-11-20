@@ -119,6 +119,10 @@
       "food": "Comida caliente",
       "other": "Otros"
     },
+    "status": {
+      "closed": "Cerrada",
+      "temp_closed": "Cerrada temporalmente"
+    },
     "notFound": "Sala no encontrada.",
     "missing": "Aún no disponible",
     "links": "Enlaces útiles",
@@ -130,7 +134,11 @@
       "maps": "Mapa y reseñas",
       "booking": "Comprar la entrada"
     },
-    "accessTitle_formal": "Cómo entra"
+    "accessTitle_formal": "Cómo entra",
+    "buy": {
+      "cta": "Comprar la entrada",
+      "note": "Se abre el sitio oficial del operador: la compra se hace allí, no en LoungeCompy."
+    }
   },
   "wallet": {
     "title": "Tu cartera",
@@ -412,7 +420,8 @@
       "users": "Usuarios",
       "admins": "Admins",
       "log": "Registro",
-      "lounges": "Salas VIP"
+      "lounges": "Salas VIP",
+      "b2b": "Informe"
     },
     "overview": {
       "users": "Usuarios",
@@ -541,6 +550,27 @@
       "notAvailable": "Función aún no activa en el servidor.",
       "community-unavailable": "La comunidad aún no está activa en esta instalación",
       "generic": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "b2b": {
+      "privacy": "Solo cifras agregadas y anónimas por sala: sin usuarios, correos ni comentarios. La media aparece a partir de {{min}} valoraciones.",
+      "truncated": "Datos parciales: demasiadas filas por leer, los recuentos podrían ser inferiores.",
+      "allAirports": "Todos",
+      "export": "Exportar CSV",
+      "exported": "Exportación lista.",
+      "exportFailed": "Error al exportar.",
+      "ratingsAvg": "{{count}} valoraciones, media {{avg}}/5",
+      "ratingsHidden": "{{count}} valoraciones, media oculta (pocas)",
+      "counts": "Check-ins 30 días: {{checkins}} · Compartidos: {{shares}} · Vistas: {{views}}",
+      "col": {
+        "id": "ID de sala",
+        "name": "Nombre",
+        "airport": "Aeropuerto",
+        "ratings": "Valoraciones",
+        "avg": "Media",
+        "checkins": "Check-ins 30 días",
+        "shares": "Compartidos 30 días",
+        "views": "Vistas 30 días"
+      }
     }
   },
   "legal": {

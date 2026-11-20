@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { B2bSection } from '@/components/admin/B2bSection';
 import { AdminsSection } from '@/components/admin/AdminsSection';
 import { LoungesSection } from '@/components/admin/LoungesSection';
 import { LogSection } from '@/components/admin/LogSection';
@@ -16,7 +17,7 @@ import { communityAvailable } from '@/lib/supabase';
 import { useAuth } from '@/state/auth';
 import { colors, space } from '@/theme/tokens';
 
-const TABS = ['overview', 'reports', 'photos', 'users', 'admins', 'log', 'lounges'] as const;
+const TABS = ['overview', 'reports', 'photos', 'users', 'admins', 'log', 'lounges', 'b2b'] as const;
 type Tab = (typeof TABS)[number];
 
 /**
@@ -105,6 +106,7 @@ function Panel() {
         {tab === 'admins' && <AdminsSection />}
         {tab === 'log' && <LogSection />}
         {tab === 'lounges' && <LoungesSection />}
+        {tab === 'b2b' && <B2bSection />}
       </View>
     </View>
   );

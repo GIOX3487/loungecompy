@@ -115,6 +115,10 @@
       "food": "Ciepłe jedzenie",
       "other": "Inne"
     },
+    "status": {
+      "closed": "Zamknięty",
+      "temp_closed": "Tymczasowo zamknięty"
+    },
     "notFound": "Nie znaleziono salonu.",
     "missing": "Jeszcze niedostępne",
     "links": "Przydatne linki",
@@ -125,6 +129,10 @@
       "review": "Recenzja",
       "maps": "Mapa i opinie",
       "booking": "Kup wejście"
+    },
+    "buy": {
+      "cta": "Kup wejście",
+      "note": "Otwiera oficjalną stronę operatora: zakup odbywa się tam, nie w LoungeCompy."
     }
   },
   "wallet": {
@@ -350,7 +358,8 @@
       "users": "Użytkownicy",
       "admins": "Admini",
       "log": "Dziennik",
-      "lounges": "Lounge"
+      "lounges": "Lounge",
+      "b2b": "Raport"
     },
     "overview": {
       "users": "Użytkownicy",
@@ -479,6 +488,27 @@
       "notAvailable": "Funkcja nie jest jeszcze aktywna na serwerze.",
       "community-unavailable": "Społeczność nie jest jeszcze aktywna w tej instalacji",
       "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    },
+    "b2b": {
+      "privacy": "Tylko zagregowane, anonimowe liczby dla każdego salonu: bez użytkowników, e-maili i komentarzy. Średnia pojawia się od {{min}} ocen.",
+      "truncated": "Dane częściowe: zbyt wiele wierszy do odczytu, liczby mogą być zaniżone.",
+      "allAirports": "Wszystkie",
+      "export": "Eksportuj CSV",
+      "exported": "Eksport gotowy.",
+      "exportFailed": "Eksport nie powiódł się.",
+      "ratingsAvg": "{{count}} ocen, średnia {{avg}}/5",
+      "ratingsHidden": "{{count}} ocen, średnia ukryta (za mało)",
+      "counts": "Check-iny 30 dni: {{checkins}} · Udostępnienia: {{shares}} · Wyświetlenia: {{views}}",
+      "col": {
+        "id": "ID salonu",
+        "name": "Nazwa",
+        "airport": "Lotnisko",
+        "ratings": "Oceny",
+        "avg": "Średnia",
+        "checkins": "Check-iny 30 dni",
+        "shares": "Udostępnienia 30 dni",
+        "views": "Wyświetlenia 30 dni"
+      }
     }
   },
   "legal": {

@@ -168,7 +168,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "lis-ana-lounge",
@@ -194,7 +195,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "lis-blue-lounge",
@@ -206,7 +208,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s5"
+      "source_key": "s5",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "lis-blue-lounge",
@@ -232,7 +235,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s5"
+      "source_key": "s5",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "lis-blue-lounge",
@@ -244,7 +248,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s5"
+      "source_key": "s5",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "lis-blue-lounge",

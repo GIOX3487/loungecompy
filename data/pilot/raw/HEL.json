@@ -132,7 +132,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-plaza-premium-lounge",
@@ -161,7 +162,8 @@
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-plaza-premium-lounge",
@@ -199,7 +201,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-aspire-lounge-gate-13",
@@ -225,7 +228,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-aspire-lounge-gate-13",
@@ -261,7 +265,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-aspire-lounge-gate-27",
@@ -287,7 +292,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s1",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-aspire-lounge-gate-27",
@@ -311,7 +317,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s4",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-op-lounge-by-aspire",
@@ -323,7 +330,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s4",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-op-lounge-by-aspire",
@@ -335,7 +343,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s4",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-op-lounge-by-aspire",
@@ -347,7 +356,8 @@
       "conditions": [],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s4",
+      "verified_at": "2026-11-17"
     },
     {
       "lounge_key": "hel-op-lounge-by-aspire",

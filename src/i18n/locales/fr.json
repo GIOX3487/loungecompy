@@ -119,6 +119,10 @@
       "food": "Plats chauds",
       "other": "Autre"
     },
+    "status": {
+      "closed": "Fermé",
+      "temp_closed": "Temporairement fermé"
+    },
     "notFound": "Salon introuvable.",
     "missing": "Pas encore disponible",
     "links": "Liens utiles",
@@ -130,7 +134,11 @@
       "maps": "Carte et avis",
       "booking": "Acheter l'entrée"
     },
-    "accessTitle_formal": "Comment entrer"
+    "accessTitle_formal": "Comment entrer",
+    "buy": {
+      "cta": "Acheter l'entrée",
+      "note": "Ouvre le site officiel de l'exploitant : l'achat se fait là-bas, pas dans LoungeCompy."
+    }
   },
   "wallet": {
     "title": "Ton portefeuille",
@@ -412,7 +420,8 @@
       "users": "Utilisateurs",
       "admins": "Admins",
       "log": "Journal",
-      "lounges": "Salons"
+      "lounges": "Salons",
+      "b2b": "Rapport"
     },
     "overview": {
       "users": "Utilisateurs",
@@ -541,6 +550,27 @@
       "notAvailable": "Fonction pas encore active sur le serveur.",
       "community-unavailable": "La communauté n'est pas encore active sur cette installation",
       "generic": "Une erreur s'est produite. Réessaie."
+    },
+    "b2b": {
+      "privacy": "Uniquement des chiffres agrégés et anonymes par salon : aucun utilisateur, e-mail ni commentaire. La moyenne s'affiche à partir de {{min}} avis.",
+      "truncated": "Données partielles : trop de lignes à lire, les totaux peuvent être sous-estimés.",
+      "allAirports": "Tous",
+      "export": "Exporter en CSV",
+      "exported": "Export prêt.",
+      "exportFailed": "Échec de l'export.",
+      "ratingsAvg": "{{count}} avis, moyenne {{avg}}/5",
+      "ratingsHidden": "{{count}} avis, moyenne masquée (trop peu)",
+      "counts": "Check-ins 30 jours : {{checkins}} · Partages : {{shares}} · Vues : {{views}}",
+      "col": {
+        "id": "ID du salon",
+        "name": "Nom",
+        "airport": "Aéroport",
+        "ratings": "Avis",
+        "avg": "Moyenne",
+        "checkins": "Check-ins 30 jours",
+        "shares": "Partages 30 jours",
+        "views": "Vues 30 jours"
+      }
     }
   },
   "legal": {
