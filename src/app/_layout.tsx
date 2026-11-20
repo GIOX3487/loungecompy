@@ -2,6 +2,7 @@ import '@/i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { Stack } from 'expo-router';
+import Head from 'expo-router/head';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import {
@@ -50,6 +51,16 @@ export default function RootLayout() {
       <AuthProvider>
       <WalletSyncProvider>
       <FavoritesProvider>
+      {/* Solo web: icona, manifest e meta per «Aggiungi a Home» (file in /public). */}
+      <Head>
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="LoungeCompy" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+      </Head>
       <StatusBar style="dark" />
         <View style={{ flex: 1, backgroundColor: colors.bg }}>
           {/* Ogni schermata disegna la propria barra superiore (TopBar), quindi niente header nativo. */}
