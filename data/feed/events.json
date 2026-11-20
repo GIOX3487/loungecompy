@@ -1,0 +1,165 @@
+[
+  {
+    "id": "2026-11-19-cph-pearl-access",
+    "type": "access",
+    "change": "confirmed",
+    "airport": "CPH",
+    "loungeId": "cph-pearl-lounge-ex-eventyr",
+    "networks": [
+      "priority_pass",
+      "loungekey",
+      "dragonpass"
+    ],
+    "date": "2026-11-19",
+    "source": "Pearl Lounge CPH"
+  },
+  {
+    "id": "2026-11-19-cph-pearl-price",
+    "type": "price",
+    "airport": "CPH",
+    "loungeId": "cph-pearl-lounge-ex-eventyr",
+    "price": {
+      "amount": 350,
+      "currency": "DKK"
+    },
+    "stayHours": 3,
+    "effectiveFrom": "2026-12-01",
+    "date": "2026-11-19",
+    "source": "Pearl Lounge CPH"
+  },
+  {
+    "id": "2026-11-18-new-lhr",
+    "type": "new_airport",
+    "airport": "LHR",
+    "count": 10,
+    "date": "2026-11-18",
+    "source": "LoungeCompy"
+  },
+  {
+    "id": "2026-11-18-new-dub",
+    "type": "new_airport",
+    "airport": "DUB",
+    "count": 5,
+    "date": "2026-11-18",
+    "source": "LoungeCompy"
+  },
+  {
+    "id": "2026-11-18-new-vce",
+    "type": "new_airport",
+    "airport": "VCE",
+    "count": 2,
+    "date": "2026-11-18",
+    "source": "LoungeCompy"
+  },
+  {
+    "id": "2026-11-18-new-pmo",
+    "type": "new_airport",
+    "airport": "PMO",
+    "count": 2,
+    "date": "2026-11-18",
+    "source": "LoungeCompy"
+  },
+  {
+    "id": "2026-11-18-new-cta",
+    "type": "new_airport",
+    "airport": "CTA",
+    "count": 1,
+    "date": "2026-11-18",
+    "source": "LoungeCompy"
+  },
+  {
+    "id": "2026-11-18-new-blq",
+    "type": "new_airport",
+    "airport": "BLQ",
+    "count": 1,
+    "date": "2026-11-18",
+    "source": "LoungeCompy"
+  },
+  {
+    "id": "2026-11-17-mxp-monteverdi-access",
+    "type": "access",
+    "change": "suspended",
+    "airport": "MXP",
+    "loungeId": "mxp-monteverdi",
+    "networks": [
+      "priority_pass",
+      "loungekey"
+    ],
+    "date": "2026-11-17",
+    "source": "prioritypass.com"
+  },
+  {
+    "id": "2026-11-17-prg-erste-t1-access",
+    "type": "access",
+    "change": "ended",
+    "airport": "PRG",
+    "loungeId": "prg-erste-premier-lounge-t1-ex-mastercard-lounge",
+    "networks": [
+      "loungekey"
+    ],
+    "effectiveFrom": "2026-07-01",
+    "date": "2026-11-17",
+    "source": "prioritypass.com"
+  },
+  {
+    "id": "2026-11-17-ory-primeclass-status",
+    "type": "status",
+    "status": "temp_closed",
+    "airport": "ORY",
+    "loungeId": "ory-primeclass-lounge-orly-4",
+    "until": "2026-12-31",
+    "date": "2026-11-17",
+    "source": "flycorsair.com"
+  },
+  {
+    "id": "2026-11-17-agp-relax-go-status",
+    "type": "status",
+    "status": "temp_closed",
+    "airport": "AGP",
+    "loungeId": "agp-sala-vip-relax-go",
+    "date": "2026-11-17",
+    "source": "serviciosvip.aena.es"
+  },
+  {
+    "id": "2026-11-17-pmi-llevant-status",
+    "type": "status",
+    "status": "temp_closed",
+    "airport": "PMI",
+    "loungeId": "pmi-sala-vip-llevant",
+    "date": "2026-11-17",
+    "source": "prioritypass.com"
+  },
+  {
+    "id": "2026-11-17-bgy-checkin-renamed",
+    "type": "renamed",
+    "airport": "BGY",
+    "loungeId": "bgy-landside-vip",
+    "oldName": "Landside VIP Lounge",
+    "newName": "Check-in Lounge",
+    "date": "2026-11-17",
+    "source": "milanbergamoairport.it"
+  },
+  {
+    "id": "2026-11-16-cph-carlsberg-hours",
+    "type": "hours",
+    "airport": "CPH",
+    "loungeId": "cph-carlsberg-aviator-lounge",
+    "hours": "05:00–20:30",
+    "date": "2026-11-16",
+    "source": "cph.dk"
+  },
+  {
+    "id": "2026-11-15-nap-pearl-access",
+    "type": "access",
+    "change": "confirmed",
+    "airport": "NAP",
+    "loungeId": "nap-pearl-lounge",
+    "networks": [
+      "priority_pass",
+      "loungekey",
+      "dragonpass"
+    ],
+    "date": "2026-11-15",
+    "source": "Menzies Aviation"
+  }
+]

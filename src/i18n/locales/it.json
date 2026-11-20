@@ -693,5 +693,83 @@
       "partial": "Conteggi parziali: calcolati sulle ultime 20 lounge.",
       "yearPartial": "Il numero è un minimo: sono lette solo le ultime 20 lounge."
     }
+  },
+  "feed": {
+    "title": "Feed",
+    "entry": "Novità sulle lounge, voti dal vivo, classifica",
+    "tab": {
+      "forYou": "Per te",
+      "forYou_formal": "Per Lei",
+      "here": "Qui ora",
+      "ranking": "Classifica"
+    },
+    "section": {
+      "alert": "Allerta accessi",
+      "news": "Aperture e chiusure",
+      "here": "Sono qui",
+      "ranking": "Classifica della settimana",
+      "offer": "Consiglio di viaggio"
+    },
+    "sponsored": "Sponsorizzato",
+    "relevance": {
+      "wallet": "Nel wallet",
+      "airport": "Scalo seguito"
+    },
+    "event": {
+      "accessSuspended": "{{lounge}}: accesso {{networks}} sospeso",
+      "accessEnded": "{{lounge}} non accetta più {{networks}}",
+      "accessConfirmed": "{{lounge}} accetta {{networks}}: confermato",
+      "price": "{{lounge}}: ingresso a {{price}}",
+      "priceStay": "{{lounge}}: ingresso a {{price}} per {{hours}} h",
+      "opened": "{{lounge}} ha aperto",
+      "reopened": "{{lounge}} ha riaperto",
+      "closed": "{{lounge}} ha chiuso",
+      "tempClosed": "{{lounge}} è chiusa temporaneamente",
+      "hours": "{{lounge}}: nuovi orari, {{hours}}",
+      "renamed": "{{oldName}} ora si chiama {{newName}}",
+      "newAirport_one": "{{city}} ({{iata}}) è nell'app: {{count}} lounge",
+      "newAirport_other": "{{city}} ({{iata}}) è nell'app: {{count}} lounge",
+      "from": "Dal {{date}}",
+      "until": "Fino al {{date}}",
+      "source": "Fonte: {{source}} · verificato il {{date}}"
+    },
+    "post": {
+      "anonymous": "Viaggiatore",
+      "verified": "Voto verificato in aeroporto · {{when}}",
+      "photoAlt": "Foto della lounge pubblicata da chi ha votato"
+    },
+    "time": {
+      "now": "adesso",
+      "min_one": "{{count}} min fa",
+      "min_other": "{{count}} min fa",
+      "hour_one": "{{count}} h fa",
+      "hour_other": "{{count}} h fa",
+      "day_one": "{{count}} giorno fa",
+      "day_other": "{{count}} giorni fa"
+    },
+    "forYou": {
+      "empty": "Ancora nessuna novità.",
+      "hint": "Con le carte nel wallet e gli aeroporti cercati, le novità pertinenti salgono in cima.",
+      "liveOff": "Voti dal vivo non disponibili su questo server."
+    },
+    "here": {
+      "intro": "Voti e foto di chi è in aeroporto adesso. La posizione si legge al tocco e non viene salvata.",
+      "denied": "Posizione non consentita.",
+      "far": "Qui ora funziona solo in aeroporto. Lo scalo più vicino è {{city}}, a {{km}} km.",
+      "at": "In aeroporto: {{city}} ({{iata}})",
+      "empty": "Nelle ultime {{hours}} ore nessuno ha pubblicato da qui.",
+      "open": "Apri le lounge di {{iata}}"
+    },
+    "ranking": {
+      "note": "Voti verificati degli ultimi 7 giorni. La freccia confronta la posizione con la settimana prima.",
+      "empty": "Questa settimana ancora nessun voto verificato.",
+      "votes_one": "{{count}} voto",
+      "votes_other": "{{count}} voti",
+      "up": "In salita",
+      "down": "In discesa",
+      "same": "Stabile",
+      "new": "Nuova",
+      "more": "Vedi tutta la classifica nella scheda Classifica."
+    }
   }
 }

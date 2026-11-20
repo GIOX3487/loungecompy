@@ -617,5 +617,82 @@
       "partial": "Partial counts: based on the last 20 lounges.",
       "yearPartial": "The number is a minimum: only the last 20 lounges are read."
     }
+  },
+  "feed": {
+    "title": "Feed",
+    "entry": "Lounge news, live ratings, ranking",
+    "tab": {
+      "forYou": "For you",
+      "here": "Here now",
+      "ranking": "Ranking"
+    },
+    "section": {
+      "alert": "Access alert",
+      "news": "Openings and closures",
+      "here": "I'm here",
+      "ranking": "Ranking of the week",
+      "offer": "Travel tip"
+    },
+    "sponsored": "Sponsored",
+    "relevance": {
+      "wallet": "In wallet",
+      "airport": "Followed airport"
+    },
+    "event": {
+      "accessSuspended": "{{lounge}}: {{networks}} access suspended",
+      "accessEnded": "{{lounge}} no longer accepts {{networks}}",
+      "accessConfirmed": "{{lounge}} accepts {{networks}}: confirmed",
+      "price": "{{lounge}}: entry {{price}}",
+      "priceStay": "{{lounge}}: entry {{price}} for {{hours}} h",
+      "opened": "{{lounge}} has opened",
+      "reopened": "{{lounge}} has reopened",
+      "closed": "{{lounge}} has closed",
+      "tempClosed": "{{lounge}} is temporarily closed",
+      "hours": "{{lounge}}: new hours, {{hours}}",
+      "renamed": "{{oldName}} is now called {{newName}}",
+      "newAirport_one": "{{city}} ({{iata}}) is in the app: {{count}} lounge",
+      "newAirport_other": "{{city}} ({{iata}}) is in the app: {{count}} lounges",
+      "from": "From {{date}}",
+      "until": "Until {{date}}",
+      "source": "Source: {{source}} · verified on {{date}}"
+    },
+    "post": {
+      "anonymous": "Traveller",
+      "verified": "Rating verified at the airport · {{when}}",
+      "photoAlt": "Lounge photo posted by the person who rated"
+    },
+    "time": {
+      "now": "just now",
+      "min_one": "{{count}} min ago",
+      "min_other": "{{count}} min ago",
+      "hour_one": "{{count}} h ago",
+      "hour_other": "{{count}} h ago",
+      "day_one": "{{count}} day ago",
+      "day_other": "{{count}} days ago"
+    },
+    "forYou": {
+      "empty": "No news yet.",
+      "hint": "With cards in the wallet and searched airports, relevant news moves to the top.",
+      "liveOff": "Live ratings are not available on this server."
+    },
+    "here": {
+      "intro": "Ratings and photos from people at the airport right now. Location is read on tap and never saved.",
+      "denied": "Location not allowed.",
+      "far": "Here now only works at an airport. The nearest one is {{city}}, {{km}} km away.",
+      "at": "At the airport: {{city}} ({{iata}})",
+      "empty": "Nobody has posted from here in the last {{hours}} hours.",
+      "open": "Open the lounges at {{iata}}"
+    },
+    "ranking": {
+      "note": "Verified ratings from the last 7 days. The arrow compares the position with the week before.",
+      "empty": "No verified ratings this week yet.",
+      "votes_one": "{{count}} rating",
+      "votes_other": "{{count}} ratings",
+      "up": "Rising",
+      "down": "Falling",
+      "same": "Steady",
+      "new": "New",
+      "more": "See the full ranking in the Ranking tab."
+    }
   }
 }

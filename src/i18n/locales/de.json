@@ -693,5 +693,83 @@
       "partial": "Teilweise Zahlen: berechnet aus den letzten 20 Lounges.",
       "yearPartial": "Die Zahl ist ein Mindestwert: Es werden nur die letzten 20 Lounges gelesen."
     }
+  },
+  "feed": {
+    "title": "Feed",
+    "entry": "Lounge-Neuigkeiten, Live-Bewertungen, Rangliste",
+    "tab": {
+      "forYou": "Für dich",
+      "forYou_formal": "Für Sie",
+      "here": "Jetzt hier",
+      "ranking": "Rangliste"
+    },
+    "section": {
+      "alert": "Zugangswarnung",
+      "news": "Eröffnungen und Schließungen",
+      "here": "Ich bin hier",
+      "ranking": "Rangliste der Woche",
+      "offer": "Reisetipp"
+    },
+    "sponsored": "Gesponsert",
+    "relevance": {
+      "wallet": "Im Wallet",
+      "airport": "Gefolgter Flughafen"
+    },
+    "event": {
+      "accessSuspended": "{{lounge}}: Zugang mit {{networks}} ausgesetzt",
+      "accessEnded": "{{lounge}} akzeptiert {{networks}} nicht mehr",
+      "accessConfirmed": "{{lounge}} akzeptiert {{networks}}: bestätigt",
+      "price": "{{lounge}}: Eintritt {{price}}",
+      "priceStay": "{{lounge}}: Eintritt {{price}} für {{hours}} Std.",
+      "opened": "{{lounge}} hat eröffnet",
+      "reopened": "{{lounge}} hat wieder geöffnet",
+      "closed": "{{lounge}} hat geschlossen",
+      "tempClosed": "{{lounge}} ist vorübergehend geschlossen",
+      "hours": "{{lounge}}: neue Öffnungszeiten, {{hours}}",
+      "renamed": "{{oldName}} heißt jetzt {{newName}}",
+      "newAirport_one": "{{city}} ({{iata}}) ist in der App: {{count}} Lounge",
+      "newAirport_other": "{{city}} ({{iata}}) ist in der App: {{count}} Lounges",
+      "from": "Ab {{date}}",
+      "until": "Bis {{date}}",
+      "source": "Quelle: {{source}} · geprüft am {{date}}"
+    },
+    "post": {
+      "anonymous": "Reisende Person",
+      "verified": "Am Flughafen verifizierte Bewertung · {{when}}",
+      "photoAlt": "Lounge-Foto der Person, die bewertet hat"
+    },
+    "time": {
+      "now": "gerade eben",
+      "min_one": "vor {{count}} Min.",
+      "min_other": "vor {{count}} Min.",
+      "hour_one": "vor {{count}} Std.",
+      "hour_other": "vor {{count}} Std.",
+      "day_one": "vor {{count}} Tag",
+      "day_other": "vor {{count}} Tagen"
+    },
+    "forYou": {
+      "empty": "Noch keine Neuigkeiten.",
+      "hint": "Mit Karten im Wallet und gesuchten Flughäfen rücken passende Neuigkeiten nach oben.",
+      "liveOff": "Live-Bewertungen sind auf diesem Server nicht verfügbar."
+    },
+    "here": {
+      "intro": "Bewertungen und Fotos von Personen, die gerade am Flughafen sind. Der Standort wird beim Tippen gelesen und nicht gespeichert.",
+      "denied": "Standort nicht erlaubt.",
+      "far": "Jetzt hier funktioniert nur am Flughafen. Der nächste ist {{city}}, {{km}} km entfernt.",
+      "at": "Am Flughafen: {{city}} ({{iata}})",
+      "empty": "In den letzten {{hours}} Stunden hat niemand von hier aus gepostet.",
+      "open": "Lounges in {{iata}} öffnen"
+    },
+    "ranking": {
+      "note": "Verifizierte Bewertungen der letzten 7 Tage. Der Pfeil vergleicht die Position mit der Vorwoche.",
+      "empty": "Diese Woche gibt es noch keine verifizierte Bewertung.",
+      "votes_one": "{{count}} Bewertung",
+      "votes_other": "{{count}} Bewertungen",
+      "up": "Steigt",
+      "down": "Fällt",
+      "same": "Stabil",
+      "new": "Neu",
+      "more": "Die ganze Rangliste steht im Tab Rangliste."
+    }
   }
 }

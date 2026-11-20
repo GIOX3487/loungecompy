@@ -30,6 +30,11 @@ export async function getLounges(iata: string): Promise<Lounge[]> {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** Versioni sincrone (i dati sono locali): servono dove si compongono molte righe insieme, come nel feed. */
+export const findLounge = (id: string): Lounge | null => localLounges.find((l) => l.id === id) ?? null;
+export const findAirport = (iata: string): Airport | null => localAirports.find((a) => a.iata === iata) ?? null;
+export const airportCatalog = (): Airport[] => localAirports;
+
 export async function getLounge(id: string): Promise<Lounge | null> {
   return localLounges.find((l) => l.id === id) ?? null;
 }
