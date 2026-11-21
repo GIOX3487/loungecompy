@@ -38,3 +38,6 @@ export const airportCatalog = (): Airport[] => localAirports;
 export async function getLounge(id: string): Promise<Lounge | null> {
   return localLounges.find((l) => l.id === id) ?? null;
 }
+
+/** Tutte le lounge in app (sincrono): serve a contare quante ne apre un programma in «Pass e circuiti». */
+export const loungeCatalog = (): Lounge[] => localLounges;

@@ -133,6 +133,14 @@
     "buy": {
       "cta": "Kup wejście",
       "note": "Otwiera oficjalną stronę operatora: zakup odbywa się tam, nie w LoungeCompy."
+    },
+    "missingCard": {
+      "title": "Brakuje ci właściwej karty",
+      "body": "Z jedną z tych wszedłbyś za darmo, według zasad poniżej:",
+      "more": "Porównaj karnety i sieci"
+    },
+    "buyPass": {
+      "title": "Kup karnet"
     }
   },
   "wallet": {
@@ -517,8 +525,8 @@
     "signUpLead": "Rejestrując się, akceptujesz Prywatność i Regulamin."
   },
   "walletSync": {
-    "title": "Synchronizuj portfel z kontem",
-    "note": "Wyłączone: portfel zostaje tylko na tym urządzeniu. Włączone: lista wybranych programów (bez liczników i własnych kart) jest zapisywana na koncie.",
+    "title": "Portfel zapisany na koncie",
+    "note": "Włącza się sam po zalogowaniu: wybrane karty zostają na koncie i są na każdym urządzeniu. Liczniki i „Inna karta” zostają na tym urządzeniu. Można to wyłączyć w każdej chwili.",
     "on": "Portfel zsynchronizowany",
     "syncing": "Synchronizacja…",
     "syncedNotice": "Wybrane karty są zsynchronizowane z kontem. Liczniki i własne karty zostają tylko na tym telefonie.",
@@ -731,5 +739,63 @@
     "exit": "Wyjdź z demo",
     "enter": "Wypróbuj demo",
     "enterHint": "Aplikacja z przykładowymi danymi: feed, zdjęcia, panel, portfel"
+  },
+  "pass": {
+    "title": "Karnety i sieci",
+    "entry": "Porównaj karty, konta i sieci: ile saloników otwierają za darmo",
+    "intro": "Dla każdej karty, konta lub sieci: ile saloników w aplikacji otwiera za darmo, obliczone na podstawie zweryfikowanych zasad. Opłat rocznych nie pokazujemy, dopóki ich nie zweryfikujemy.",
+    "group": {
+      "network": "Sieci",
+      "card": "Karty",
+      "bank_account": "Konta"
+    },
+    "reach": "Za darmo w {{free}} z {{total}} saloników w aplikacji",
+    "reachPaid": "Płatnie w {{count}}",
+    "reachNone": "Brak darmowego salonika wśród tych w aplikacji",
+    "via": "Przez {{network}}",
+    "have": "Mam",
+    "source": "Źródło: {{source}}",
+    "reconfirm": "Dane do potwierdzenia"
+  },
+  "partner": {
+    "label": "Miejsce dla partnera",
+    "example": "Przykład",
+    "cta": "Tu będziecie: napiszcie do nas",
+    "slot": {
+      "featured": {
+        "title": "Wyróżnienie: wasza karta na górze porównania",
+        "body": "Karta lub sieć partnera pojawia się pierwsza, z przyciskiem do złożenia wniosku. Zawsze oznaczona jako sponsorowana, nigdy nie mieszana z danymi o dostępie.",
+        "example": "Karta Partnera · 4 wejścia rocznie · wniosek w aplikacji"
+      },
+      "deal": {
+        "title": "Oferta specjalna dla użytkowników LoungeCompy",
+        "body": "Powitanie dla osób składających wniosek z aplikacji: pierwszy rok bez opłaty, dodatkowe wejścia, karnet w prezencie.",
+        "example": "Pierwszy rok bez opłaty + 2 dodatkowe wejścia"
+      },
+      "pass": {
+        "title": "Godzina więcej, tylko z LoungeCompy",
+        "body": "Karnet waszej sieci lub salonika kupiony w aplikacji w tej samej cenie co na waszej stronie, z dodatkową godziną dla kupujących tutaj.",
+        "example": "Karnet 3 h · cena ze strony + 1 godzina ekskluzywna"
+      },
+      "offpeak": {
+        "title": "Karnety poza szczytem",
+        "body": "Dla osób już na lotnisku: wolne miejsca w najbliższych godzinach w niższej cenie. Widoczne tylko w pobliżu lotniska.",
+        "example": "Dziś 14:00–17:00 · −30% · 12 miejsc"
+      },
+      "tips": {
+        "title": "Travel Tips",
+        "body": "Właściwa oferta w chwili podróży: eSIM, fast track, parking, transfery. Dla osób, które są teraz na tym lotnisku.",
+        "example": "eSIM Europa 10 GB · zniżka w saloniku"
+      },
+      "card": {
+        "title": "Wasza karta tutaj",
+        "body": "Gdy podróżnemu brakuje właściwej karty, by wejść za darmo, tu pojawia się wasza, z przyciskiem do złożenia wniosku.",
+        "example": "Karta Partnera · tu wszedłbyś za darmo"
+      }
+    }
+  },
+  "here": {
+    "title": "Teraz w {{city}}",
+    "note": "Tylko dla osób na lotnisku"
   }
 }

@@ -138,6 +138,16 @@
     "buy": {
       "cta": "Acheter l'entrée",
       "note": "Ouvre le site officiel de l'exploitant : l'achat se fait là-bas, pas dans LoungeCompy."
+    },
+    "missingCard": {
+      "title": "Il te manque la bonne carte",
+      "title_formal": "Il vous manque la bonne carte",
+      "body": "Avec l'une de celles-ci tu entrerais gratuitement, selon les règles ci-dessous :",
+      "body_formal": "Avec l'une de celles-ci vous entreriez gratuitement, selon les règles ci-dessous :",
+      "more": "Comparer pass et réseaux"
+    },
+    "buyPass": {
+      "title": "Acheter un pass"
     }
   },
   "wallet": {
@@ -580,8 +590,8 @@
     "signUpLead_formal": "En vous inscrivant, vous acceptez la Confidentialité et les Conditions."
   },
   "walletSync": {
-    "title": "Synchroniser le portefeuille avec le compte",
-    "note": "Désactivée : le portefeuille reste uniquement sur cet appareil. Activée, la liste des programmes choisis (ni compteurs ni «Autre carte») est enregistrée sur le compte.",
+    "title": "Portefeuille enregistré sur le compte",
+    "note": "Activé automatiquement à la connexion : les cartes choisies restent sur votre compte et vous suivent sur chaque appareil. Les compteurs et « Autre carte » restent sur cet appareil. Vous pouvez le désactiver à tout moment.",
     "on": "Portefeuille synchronisé",
     "syncing": "Synchronisation…",
     "syncedNotice": "Les cartes choisies sont synchronisées avec le compte. Compteurs et autres cartes restent uniquement sur ce téléphone.",
@@ -782,5 +792,63 @@
     "exit": "Quitter la démo",
     "enter": "Essayer la démo",
     "enterHint": "L'app remplie de données d'exemple : fil, photos, tableau de bord, portefeuille"
+  },
+  "pass": {
+    "title": "Pass et réseaux",
+    "entry": "Comparez cartes, comptes et réseaux : combien de salons ils ouvrent gratuitement",
+    "intro": "Pour chaque carte, compte ou réseau : combien de salons de l'app il ouvre gratuitement, calculé sur les règles vérifiées. Nous n'affichons pas les cotisations annuelles avant de les avoir vérifiées.",
+    "group": {
+      "network": "Réseaux",
+      "card": "Cartes",
+      "bank_account": "Comptes"
+    },
+    "reach": "Gratuit dans {{free}} salons sur {{total}} dans l'app",
+    "reachPaid": "Payant dans {{count}}",
+    "reachNone": "Aucun salon gratuit parmi ceux de l'app",
+    "via": "Via {{network}}",
+    "have": "Je l'ai",
+    "source": "Source : {{source}}",
+    "reconfirm": "Données à reconfirmer"
+  },
+  "partner": {
+    "label": "Espace partenaire",
+    "example": "Exemple",
+    "cta": "Vous serez ici : écrivez-nous",
+    "slot": {
+      "featured": {
+        "title": "En avant : votre carte en tête du comparatif",
+        "body": "Une carte ou un réseau partenaire apparaît en premier, avec le bouton pour la demander. Toujours signalé comme sponsorisé, jamais mêlé aux données d'accès.",
+        "example": "Carte Partenaire · 4 accès par an · à demander dans l'app"
+      },
+      "deal": {
+        "title": "Offre spéciale pour les utilisateurs de LoungeCompy",
+        "body": "Un accueil réservé à ceux qui demandent la carte depuis l'app : première année sans cotisation, accès en plus, un pass offert.",
+        "example": "Première année sans cotisation + 2 accès en plus"
+      },
+      "pass": {
+        "title": "Une heure de plus, seulement avec LoungeCompy",
+        "body": "Le pass de votre réseau ou de votre salon, acheté dans l'app au même prix que sur votre site, avec une heure de plus pour qui achète ici.",
+        "example": "Pass 3 heures · prix du site + 1 heure exclusive"
+      },
+      "offpeak": {
+        "title": "Pass aux heures creuses",
+        "body": "Pour ceux qui sont déjà à l'aéroport : les places libres des prochaines heures à prix réduit. Visible seulement près de l'aéroport.",
+        "example": "Aujourd'hui 14:00–17:00 · −30 % · 12 places"
+      },
+      "tips": {
+        "title": "Travel Tips",
+        "body": "La bonne offre au moment du voyage : eSIM, fast track, parking, transferts. Pour ceux qui sont dans cet aéroport maintenant.",
+        "example": "eSIM Europe 10 Go · remise en salon"
+      },
+      "card": {
+        "title": "Votre carte ici",
+        "body": "Quand il manque à un voyageur la bonne carte pour entrer gratuitement, la vôtre apparaît ici, avec le bouton pour la demander.",
+        "example": "Carte Partenaire · tu entrerais gratuitement ici"
+      }
+    }
+  },
+  "here": {
+    "title": "En ce moment à {{city}}",
+    "note": "Seulement pour ceux qui sont à l'aéroport"
   }
 }

@@ -1,5 +1,7 @@
 /**
- * Sincronizzazione facoltativa del wallet con l'account (tabella `user_wallet`): spenta di default, solo per chi è collegato.
+ * Sincronizzazione del wallet con l'account (tabella `user_wallet`), solo per chi è collegato: ACCESA DA SOLA al login,
+ * così le carte dichiarate restano legate all'account e non vanno rimesse a ogni accesso. Spenta solo se l'utente la spegne
+ * (la scelta si ricorda per account e dispositivo in `lc.walletSync.off.v1`).
  * Ospite: il wallet resta SOLO sul dispositivo e non viene mai inviato (nessuna chiamata, nemmeno di lettura).
  * Si sincronizzano solo gli id dei programmi (`items`); contatori, «Altra carta» e circuito scelto restano locali.
  * La scelta è per account e per dispositivo (`lc.walletSync.v1` = { userId, lastSyncAt }): chi esce, o un altro account
@@ -14,6 +16,7 @@ import { useAuth } from './auth';
 import { useLocalState } from './local';
 
 const SYNC_KEY = 'lc.walletSync.v1';
+const OFF_KEY = 'lc.walletSync.off.v1';
 const DEBOUNCE_MS = 800;
 
 type Stored = { userId: string; lastSyncAt: string | null };
@@ -53,6 +56,8 @@ export function WalletSyncProvider({ children }: { children: ReactNode }) {
   const { ready, walletIds, walletChangedAt, applyRemoteWallet } = useLocalState();
   const [stored, setStoredState] = useState<Stored | null>(null);
   const [loaded, setLoaded] = useState(false);
+  /** account per cui l'utente ha spento la sincronizzazione su questo dispositivo */
+  const [optedOut, setOptedOut] = useState<string[]>([]);
   const [status, setStatus] = useState<SyncStatus>('off');
   const [errorKey, setErrorKey] = useState<string | null>(null);
 
@@ -82,10 +87,26 @@ export function WalletSyncProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    AsyncStorage.getItem(SYNC_KEY)
-      .then((raw) => setStoredState(parseStored(raw)))
+    Promise.all([AsyncStorage.getItem(SYNC_KEY), AsyncStorage.getItem(OFF_KEY)])
+      .then(([raw, off]) => {
+        setStoredState(parseStored(raw));
+        try {
+          const v: unknown = off ? JSON.parse(off) : [];
+          setOptedOut(Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+        } catch {
+          setOptedOut([]);
+        }
+      })
       .catch(() => {})
       .finally(() => setLoaded(true));
+  }, []);
+
+  const rememberOptOut = useCallback((uid: string, off: boolean) => {
+    setOptedOut((prev) => {
+      const next = off ? [...prev.filter((x) => x !== uid), uid] : prev.filter((x) => x !== uid);
+      AsyncStorage.setItem(OFF_KEY, JSON.stringify(next)).catch(() => {});
+      return next;
+    });
   }, []);
 
   /** Un giro: legge il server, unisce, applica in locale e scrive se serve. true se riuscito. */
@@ -152,17 +173,28 @@ export function WalletSyncProvider({ children }: { children: ReactNode }) {
       setErrorKey('walletSync.error.unavailable');
       return false;
     }
+    rememberOptOut(userId, false);
     setStored({ userId, lastSyncAt: null }); // primo collegamento: unione
     const ok = await syncNow();
     if (!ok) setStored(null); // non riuscita: resta spenta, il wallet locale è intatto
     return ok;
-  }, [auth, userId, setStored, syncNow]);
+  }, [auth, userId, setStored, syncNow, rememberOptOut]);
 
   const disable = useCallback(() => {
+    if (latest.current.userId) rememberOptOut(latest.current.userId, true);
     setStored(null);
     setStatus('off');
     setErrorKey(null);
-  }, [setStored]);
+  }, [setStored, rememberOptOut]);
+
+  // Accensione automatica al login: chi è collegato e non l'ha spenta ritrova le sue carte su ogni dispositivo.
+  const autoTried = useRef<string | null>(null);
+  useEffect(() => {
+    if (!loaded || !ready || auth !== 'in' || !userId || !communityAvailable) return;
+    if (stored?.userId === userId || optedOut.includes(userId) || autoTried.current === userId) return;
+    autoTried.current = userId; // un tentativo per login: se la rete manca, resta il wallet locale
+    void enable();
+  }, [loaded, ready, auth, userId, stored, optedOut, enable]);
 
   const deleteRemoteCopy = useCallback(async () => {
     if (!userId) throw new Error('walletSync.error.unavailable');

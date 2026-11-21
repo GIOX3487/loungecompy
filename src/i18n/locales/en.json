@@ -123,6 +123,14 @@
     "buy": {
       "cta": "Buy entry",
       "note": "Opens the operator's official site: you buy there, not in LoungeCompy."
+    },
+    "missingCard": {
+      "title": "Missing the right card",
+      "body": "With one of these you'd get in free, according to the rules below:",
+      "more": "Compare passes & networks"
+    },
+    "buyPass": {
+      "title": "Buy a pass"
     }
   },
   "wallet": {
@@ -509,8 +517,8 @@
     "signUpLead": "By signing up you accept the Privacy policy and the Terms."
   },
   "walletSync": {
-    "title": "Sync the wallet with your account",
-    "note": "Off: the wallet stays only on this device. On, the list of chosen programs (not counters or custom cards) is saved to the account.",
+    "title": "Wallet saved to your account",
+    "note": "On automatically when you sign in: the cards you pick stay on your account and follow you to every device. Counters and “Other card” stay on this device. You can turn it off at any time.",
     "on": "Wallet synchronized",
     "syncing": "Syncing…",
     "syncedNotice": "The chosen cards are synced with the account. Counters and custom cards stay only on this phone.",
@@ -705,5 +713,63 @@
     "exit": "Leave the demo",
     "enter": "Try the demo",
     "enterHint": "The app filled with sample data: feed, photos, dashboard, wallet"
+  },
+  "pass": {
+    "title": "Passes & networks",
+    "entry": "Compare cards, accounts and networks: how many lounges each opens for free",
+    "intro": "For every card, account or network: how many lounges in the app it opens for free, computed on verified access rules. We don't show annual fees until we've verified them.",
+    "group": {
+      "network": "Networks",
+      "card": "Cards",
+      "bank_account": "Accounts"
+    },
+    "reach": "Free in {{free}} of {{total}} lounges in the app",
+    "reachPaid": "Paid entry in {{count}}",
+    "reachNone": "No free lounge among those in the app",
+    "via": "Via {{network}}",
+    "have": "I have it",
+    "source": "Source: {{source}}",
+    "reconfirm": "Data to reconfirm"
+  },
+  "partner": {
+    "label": "Partner space",
+    "example": "Example",
+    "cta": "You'll be here: get in touch",
+    "slot": {
+      "featured": {
+        "title": "Featured: your card at the top of the comparison",
+        "body": "A partner card or network shows first, with a button to apply. Always labelled as sponsored, never mixed with access data.",
+        "example": "Partner Card · 4 visits a year · apply in the app"
+      },
+      "deal": {
+        "title": "Special deal for LoungeCompy users",
+        "body": "A welcome offer reserved for people who apply from the app: first year fee-free, extra visits, a free pass.",
+        "example": "First year fee-free + 2 extra visits"
+      },
+      "pass": {
+        "title": "One extra hour, only with LoungeCompy",
+        "body": "Your network's or lounge's pass, bought in the app at the same price as on your site, with one extra hour for people who buy here.",
+        "example": "3-hour pass · site price + 1 exclusive hour"
+      },
+      "offpeak": {
+        "title": "Off-peak passes",
+        "body": "For people already at the airport: free seats in the next hours at a lower price. Visible only near the airport.",
+        "example": "Today 14:00–17:00 · −30% · 12 seats"
+      },
+      "tips": {
+        "title": "Travel Tips",
+        "body": "The right offer at the moment of travel: eSIM, fast track, parking, transfers. For people at this airport right now.",
+        "example": "Europe eSIM 10 GB · discount for lounge guests"
+      },
+      "card": {
+        "title": "Your card here",
+        "body": "When a traveller lacks the right card to get in free, yours appears here, with a button to apply.",
+        "example": "Partner Card · you'd get in free here"
+      }
+    }
+  },
+  "here": {
+    "title": "Right now at {{city}}",
+    "note": "Only for people at the airport"
   }
 }

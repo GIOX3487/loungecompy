@@ -5,7 +5,7 @@ import { useWalletSync } from '@/state/walletSync';
 import { colors, space } from '@/theme/tokens';
 import { Button, Sheet, Text, Toggle } from './ui';
 
-/** Interruttore «Sincronizza il wallet con l'account» (spento di default) con nota sulla privacy e conferma allo spegnimento. */
+/** Interruttore «Wallet salvato sull'account» (acceso da solo al login) con nota sulla privacy e conferma allo spegnimento. */
 export function WalletSyncSection() {
   const { t } = useTranslation();
   const sync = useWalletSync();

@@ -74,6 +74,7 @@ export default function RootLayout() {
             <Stack.Screen name="account" />
             <Stack.Screen name="dashboard" />
             <Stack.Screen name="feed" />
+            <Stack.Screen name="pass" />
             <Stack.Screen name="admin" />
           </Stack>
           {showSplash && <Splash onDone={endSplash} />}
