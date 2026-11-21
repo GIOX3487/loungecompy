@@ -17,6 +17,7 @@ import { useLocalState } from '@/state/local';
 import { useWallet } from '@/state/useWallet';
 import { colors, font, space } from '@/theme/tokens';
 import { RankingPage } from '../DashboardPages';
+import { HereNowOffers } from '../HereNowOffers';
 import { Loading, RetryLine } from '../LoadStates';
 import { useLoader } from '../useLoader';
 import { Button, SectionTitle, Text } from '../ui';
@@ -146,6 +147,9 @@ function HereAirport({ airport }: { airport: Airport }) {
       <SectionTitle>{t('feed.here.at', { city: airport.city, iata: airport.iata })}</SectionTitle>
       <View style={{ gap: space.md, marginTop: space.md }}>{body}</View>
       <Button kind="secondary" label={t('feed.here.open', { iata: airport.iata })} onPress={() => router.push({ pathname: '/airport/[iata]', params: { iata: airport.iata } })} />
+      <View style={{ marginTop: space.lg }}>
+        <HereNowOffers airport={airport} title={false} />
+      </View>
     </View>
   );
 }

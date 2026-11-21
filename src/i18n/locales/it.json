@@ -138,6 +138,16 @@
     "buy": {
       "cta": "Compra l'ingresso",
       "note": "Si apre il sito ufficiale dell'operatore: l'acquisto avviene lì, non in LoungeCompy."
+    },
+    "missingCard": {
+      "title": "Ti manca la carta giusta",
+      "body": "Con uno di questi entreresti gratis, secondo le regole qui sotto:",
+      "body_formal": "Con uno di questi entrerebbe gratis, secondo le regole qui sotto:",
+      "more": "Confronta pass e circuiti",
+      "title_formal": "Le manca la carta giusta"
+    },
+    "buyPass": {
+      "title": "Compra un pass"
     }
   },
   "wallet": {
@@ -580,8 +590,8 @@
     "signUpLead_formal": "Registrandosi accetta la Privacy e i Termini."
   },
   "walletSync": {
-    "title": "Sincronizza il wallet con l'account",
-    "note": "Spenta: il wallet resta solo su questo dispositivo. Accesa, l'elenco dei programmi scelti (non contatori né «Altra carta») viene salvato sull'account.",
+    "title": "Wallet salvato sull'account",
+    "note": "Accesa da sola quando entri: le carte che scegli restano sull'account e le ritrovi su ogni dispositivo. Contatori e «Altra carta» restano su questo dispositivo. Puoi spegnerla quando vuoi.",
     "on": "Wallet sincronizzato",
     "syncing": "Sincronizzazione…",
     "syncedNotice": "Le carte scelte sono sincronizzate con l'account. Contatori e altre carte restano solo su questo telefono.",
@@ -782,5 +792,63 @@
     "exit": "Esci dalla demo",
     "enter": "Prova la demo",
     "enterHint": "L'app piena di dati di esempio: feed, foto, dashboard, wallet"
+  },
+  "pass": {
+    "title": "Pass e circuiti",
+    "entry": "Confronta carte, conti e circuiti: quante lounge aprono gratis",
+    "intro": "Per ogni carta, conto o circuito: quante lounge dell'app apre gratis, calcolato sulle regole verificate. I canoni annuali non li mostriamo finché non li verifichiamo.",
+    "group": {
+      "network": "Circuiti",
+      "card": "Carte",
+      "bank_account": "Conti"
+    },
+    "reach": "Gratis in {{free}} lounge su {{total}} in app",
+    "reachPaid": "A pagamento in {{count}}",
+    "reachNone": "Nessuna lounge gratis tra quelle in app",
+    "via": "Tramite {{network}}",
+    "have": "Ce l'ho",
+    "source": "Fonte: {{source}}",
+    "reconfirm": "Dati da riconfermare"
+  },
+  "partner": {
+    "label": "Spazio partner",
+    "example": "Esempio",
+    "cta": "Sarete qui: scriveteci",
+    "slot": {
+      "featured": {
+        "title": "In evidenza: la vostra carta in cima al confronto",
+        "body": "Una carta o un circuito partner compare per primo, con il pulsante per richiederla. Sempre etichettato come sponsorizzato, mai mescolato ai dati di accesso.",
+        "example": "Carta Partner · 4 ingressi l'anno · richiedila dall'app"
+      },
+      "deal": {
+        "title": "Offerta speciale per chi usa LoungeCompy",
+        "body": "Un benvenuto riservato a chi richiede la carta dall'app: primo anno senza canone, ingressi extra, un pass in regalo.",
+        "example": "Primo anno senza canone + 2 ingressi extra"
+      },
+      "pass": {
+        "title": "Un'ora in più, solo con LoungeCompy",
+        "body": "Il pass del vostro circuito o della vostra lounge, comprato in app allo stesso prezzo del vostro sito, con un'ora in più riservata a chi compra da qui.",
+        "example": "Pass 3 ore · prezzo del sito + 1 ora esclusiva"
+      },
+      "offpeak": {
+        "title": "Pass nelle fasce vuote",
+        "body": "Per chi è già in aeroporto: i posti liberi delle prossime ore a prezzo ridotto. Visibile solo a chi è vicino allo scalo.",
+        "example": "Oggi 14:00–17:00 · −30% · 12 posti"
+      },
+      "tips": {
+        "title": "Travel Tips",
+        "body": "L'offerta giusta nel momento del viaggio: eSIM, fast track, parcheggio, transfer. Per chi è in questo aeroporto adesso.",
+        "example": "eSIM Europa 10 GB · sconto per chi è in lounge"
+      },
+      "card": {
+        "title": "La vostra carta qui",
+        "body": "Quando a un viaggiatore manca la carta giusta per entrare gratis, qui compare la vostra, con il pulsante per richiederla.",
+        "example": "Carta Partner · qui entreresti gratis"
+      }
+    }
+  },
+  "here": {
+    "title": "Qui ora a {{city}}",
+    "note": "Solo per chi è in aeroporto"
   }
 }

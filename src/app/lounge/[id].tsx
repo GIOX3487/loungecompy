@@ -1,5 +1,5 @@
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import type { Lounge, LoungeLinkType } from '@/domain/types';
 import { useTranslation } from 'react-i18next';
@@ -7,13 +7,16 @@ import { AccessBadge } from '@/components/AccessBadge';
 import { TopBar } from '@/components/TopBar';
 import { CommunitySection } from '@/components/CommunitySection';
 import { FavoriteButton } from '@/components/FavoriteButton';
+import { PartnerSlot } from '@/components/PartnerSlot';
 import { StatusTag } from '@/components/StatusTag';
 import { Button, Screen, SectionTitle, Text } from '@/components/ui';
 import { buyLink } from '@/domain/b2bReport';
+import { missingPrograms } from '@/domain/commercial';
 import { loungeAccess } from '@/domain/loungeStatus';
-import { getLounge } from '@/data/repository';
+import { getLounge, programCatalog } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
 import { formatDate, formatMoney, formatPrice } from '@/i18n';
+import { programName } from '@/lib/programName';
 import { useWallet } from '@/state/useWallet';
 import { colors, font, space } from '@/theme/tokens';
 
@@ -45,6 +48,7 @@ export default function LoungeScreen() {
   const missing = t('lounge.missing');
   const tone = colors.access[access.status];
   const buyUrl = buyLink(lounge.links);
+  const missingCards = missingPrograms(lounge, wallet, programCatalog(), today);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
@@ -70,6 +74,33 @@ export default function LoungeScreen() {
             </View>
           </View>
         </View>
+
+        {/* «Ti manca la carta giusta»: solo programmi che, secondo le regole verificate qui sotto, farebbero entrare gratis. */}
+        {missingCards.length > 0 && (
+          <View style={styles.missing}>
+            <Text variant="overline" style={{ color: colors.gold }}>
+              {t('lounge.missingCard.title')}
+            </Text>
+            <Text variant="label" muted>
+              {t('lounge.missingCard.body')}
+            </Text>
+            {missingCards.map((p) => (
+              <View key={p.id} style={styles.missingRow}>
+                <View style={[styles.ringDot, { backgroundColor: colors.access.free.dot }]} />
+                <Text style={{ flex: 1, fontSize: 15 }}>
+                  {programName(p, t)}
+                  {p.issuer && p.type !== 'network' ? <Text variant="caption" muted>{`  ${p.issuer}`}</Text> : null}
+                </Text>
+              </View>
+            ))}
+            <Pressable accessibilityRole="link" onPress={() => router.push('/pass')} style={({ pressed }) => [styles.missingMore, pressed && { opacity: 0.6 }]}>
+              <Text variant="label" style={{ textDecorationLine: 'underline' }}>
+                {t('lounge.missingCard.more')}
+              </Text>
+              <Ionicons name="chevron-forward" size={16} color={colors.navy} />
+            </Pressable>
+          </View>
+        )}
 
         <View style={styles.kv}>
           <Info label={t('lounge.terminal')} value={lounge.terminalCode ?? missing} />
@@ -139,8 +170,9 @@ export default function LoungeScreen() {
           })}
         </View>
 
+        {(buyUrl || isLoungeOpenNow(lounge.status)) && <SectionTitle>{t('lounge.buyPass.title')}</SectionTitle>}
         {buyUrl && (
-          <View style={{ gap: space.xs, marginTop: space.lg }}>
+          <View style={{ gap: space.xs, marginTop: -space.sm, marginBottom: space.lg }}>
             <Button
               label={t('lounge.buy.cta')}
               icon={<Ionicons name="ticket-outline" size={20} color={colors.textOnNavy} />}
@@ -152,6 +184,8 @@ export default function LoungeScreen() {
             </Text>
           </View>
         )}
+
+        {isLoungeOpenNow(lounge.status) && <PartnerSlot slot="pass" where={`${lounge.airportIata} · ${lounge.name}`} />}
 
         {hasAmenities(lounge.amenities) && (
           <>
@@ -216,6 +250,8 @@ const AMENITY_ICON: Record<(typeof AMENITY_KEYS)[number], keyof typeof Ionicons.
   other: 'ellipsis-horizontal-circle-outline',
 };
 
+const isLoungeOpenNow = (status: Lounge['status']) => status === 'active';
+
 function isRealAmenityValue(value: string | null): value is string {
   return value !== null && value.trim() !== '' && value.trim().toLowerCase() !== 'n.d.';
 }
@@ -249,6 +285,9 @@ const styles = StyleSheet.create({
   ring: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   ringDot: { width: 10, height: 10, borderRadius: 5 },
   kv: { gap: space.md },
+  missing: { marginTop: space.lg, marginBottom: space.lg, padding: space.lg, gap: space.sm, borderRadius: 16, backgroundColor: colors.goldSoft },
+  missingRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, minHeight: 28 },
+  missingMore: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', minHeight: 40 },
   infoRow: { flexDirection: 'row', gap: 10 },
   rule: { paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: colors.border, gap: 3 },
   ruleHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: space.lg },

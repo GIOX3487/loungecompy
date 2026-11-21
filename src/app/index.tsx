@@ -9,6 +9,9 @@ import { useTranslation } from 'react-i18next';
 import { Field, SectionTitle, Screen, Text } from '@/components/ui';
 import { Wordmark } from '@/components/Logo';
 import { AirportRow } from '@/components/AirportRow';
+import { HereNowOffers } from '@/components/HereNowOffers';
+import { HERE_RADIUS_KM } from '@/domain/feed';
+import { DEMO_RECENT_AIRPORTS } from '@/demo/fixtures';
 import { LanguageButton } from '@/components/LanguageButton';
 import { getAirports } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
@@ -35,6 +38,10 @@ export default function Home() {
   const results = useMemo(() => searchAirports(query, airports ?? []), [query, airports]);
   const byIata = useMemo(() => new Map((airports ?? []).map((a) => [a.iata, a])), [airports]);
   const recentAirports = recent.map((i) => byIata.get(i)).filter((a): a is Airport => !!a);
+
+  // «Qui ora» in home solo a chi è davvero in aeroporto; in demo si è a Fiumicino.
+  const hereAirport =
+    geo.kind === 'found' && geo.km <= HERE_RADIUS_KM ? geo.airport : DEMO ? (byIata.get(DEMO_RECENT_AIRPORTS[0]) ?? null) : null;
 
   const open = (a: Airport) => {
     pushRecent(a.iata);
@@ -210,6 +217,30 @@ export default function Home() {
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
             </Pressable>
+
+            {/* Pass e circuiti: confronto carte/conti/circuiti per lounge aperte gratis, con gli spazi partner. */}
+            <Pressable
+              onPress={() => router.push('/pass')}
+              accessibilityRole="button"
+              accessibilityLabel={t('pass.title')}
+              style={({ pressed }) => [styles.statsRow, pressed && { backgroundColor: colors.goldSoft }]}
+            >
+              <Ionicons name="card-outline" size={22} color={colors.gold} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontFamily: font.regular, fontSize: 16 }}>{t('pass.title')}</Text>
+                <Text muted variant="label">
+                  {t('pass.entry')}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+            </Pressable>
+
+            {/* Qui ora: solo per chi è in aeroporto (posizione entro il raggio dello scalo); in demo a Fiumicino. */}
+            {hereAirport && (
+              <View style={{ marginTop: space.lg }}>
+                <HereNowOffers airport={hereAirport} />
+              </View>
+            )}
 
             {/* Demo: la stessa app piena di dati di esempio, per vederla a pieno uso. Sparisce quando la demo è attiva. */}
             {!DEMO && demoAvailable() && (
