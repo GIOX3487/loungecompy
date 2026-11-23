@@ -7,6 +7,7 @@ import { AccessBadge } from '@/components/AccessBadge';
 import { TopBar } from '@/components/TopBar';
 import { CommunitySection } from '@/components/CommunitySection';
 import { FavoriteButton } from '@/components/FavoriteButton';
+import { OperatorMedia } from '@/components/OperatorMedia';
 import { PartnerSlot } from '@/components/PartnerSlot';
 import { StatusTag } from '@/components/StatusTag';
 import { Button, Screen, SectionTitle, Text } from '@/components/ui';
@@ -74,6 +75,8 @@ export default function LoungeScreen() {
             </View>
           </View>
         </View>
+
+        {lounge.media && <OperatorMedia media={lounge.media} name={lounge.name} />}
 
         {/* «Ti manca la carta giusta»: solo programmi che, secondo le regole verificate qui sotto, farebbero entrare gratis. */}
         {missingCards.length > 0 && (

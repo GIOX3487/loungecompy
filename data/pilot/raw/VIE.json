@@ -13,14 +13,20 @@
       "type": "airport_site",
       "url": "https://www.viennaairport.com",
       "note": "Flughafen Wien AG, Business Lounges & Services – email del 16/11/2026 (conferma operatore)"
+    },
+    {
+      "key": "s4",
+      "type": "airport_site",
+      "url": "https://www.viennaairport.com",
+      "note": "Flughafen Wien AG, Business Lounges & Services – email del 23/11/2026: foto e descrizioni ufficiali concesse per l'uso in LoungeCompy"
     }
   ],
   "lounges": [
     {
       "key": "vie-vienna-lounge",
       "name": "VIENNA Lounge",
-      "terminal_code": null,
-      "operator": null,
+      "terminal_code": "T1",
+      "operator": "Flughafen Wien AG",
       "area": "mixed",
       "side": "airside",
       "location_note": "T1 · dopo la sicurezza, prima del controllo passaporti (area Schengen, accessibile a tutti i voli) — Livello 2, prima dei passaporti; vicina ai gate C e D",
@@ -33,13 +39,27 @@
         "beer": "n.d.",
         "shower": "Sì, docce incluse con asciugamani",
         "other": "Tutto incluso, nessun extra. Opere di Klimt e Schiele (Leopold Museum), terrazza con area fumatori, vista pista, area famiglie, zona relax con lettini, deposito bagagli e guardaroba, sala di preghiera, Wi-Fi, postazioni di lavoro, giornali, accessibile"
+      },
+      "media": {
+        "photos": [
+          "lounges/vie/vienna-1.jpg",
+          "lounges/vie/vienna-2.jpg",
+          "lounges/vie/vienna-3.jpg",
+          "lounges/vie/vienna-4.jpg"
+        ],
+        "description": {
+          "de": "Die mehrfach prämierte VIENNA Lounge bietet Ihnen einen luxuriösen Rückzugsort der Extraklasse. Genießen Sie erstklassigen Sitzkomfort, ein Buffet mit hochwertigem Speisenangebot sowie eine vielfältige Auswahl an Getränken. Ein besonderes Highlight ist der spektakuläre Ausblick auf das Flughafengeschehen am Rollfeld. WLAN, Zeitungen/Magazine, ein Ruhebereich und Duschen sind zusätzliche Annehmlichkeiten.",
+          "en": "The award-winning VIENNA Lounge offers a luxurious retreat of the highest standard. Enjoy premium seating comfort, a buffet featuring a high-quality selection of Austrian specialities, and a wide variety of beverages. A particular highlight is the spectacular view of the airfield and runway activities. Complimentary Wi-Fi, newspapers and magazines, a relaxation area, and shower facilities provide added convenience."
+        },
+        "credit": "Flughafen Wien AG",
+        "source_key": "s4"
       }
     },
     {
       "key": "vie-sky-lounge",
       "name": "SKY Lounge",
-      "terminal_code": null,
-      "operator": null,
+      "terminal_code": "T3",
+      "operator": "Flughafen Wien AG",
       "area": "mixed",
       "side": "airside",
       "location_note": "T3 · dopo la sicurezza, prima del controllo passaporti (area Schengen, accessibile a tutti i voli) — Livello 2, prima dei passaporti, vicino ai gate F",
@@ -52,6 +72,20 @@
         "beer": "n.d.",
         "shower": "Sì, docce incluse con asciugamani",
         "other": "Tutto incluso, nessun extra. Controllo passaporti automatico dentro la lounge per chi vola extra-Schengen con passaporto UE. Opere di Klimt e Schiele (Leopold Museum), Wi-Fi, postazioni di lavoro, fasciatoio, giornali, accessibile"
+      },
+      "media": {
+        "photos": [
+          "lounges/vie/sky-1.jpg",
+          "lounges/vie/sky-2.jpg",
+          "lounges/vie/sky-3.jpg",
+          "lounges/vie/sky-4.jpg"
+        ],
+        "description": {
+          "de": "Verbringen Sie die Zeit bis zu Ihrem Abflug in der angenehmen Atmosphäre der SKY Lounge. Genießen Sie erstklassigen Sitzkomfort, ein umfangreiches Buffet und eine vielfältige Auswahl an Getränken. WLAN, Zeitungen/Magazine, ein Ruhebereich und Duschen sind zusätzliche Annehmlichkeiten.",
+          "en": "Relax before your departure in the pleasant atmosphere of the SKY Lounge. Enjoy premium seating comfort, a buffet featuring a high-quality selection of Austrian specialities, and a wide variety of beverages. Complimentary Wi-Fi, newspapers and magazines, a relaxation area, and shower facilities provide added convenience."
+        },
+        "credit": "Flughafen Wien AG",
+        "source_key": "s4"
       }
     }
   ],

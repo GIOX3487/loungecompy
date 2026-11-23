@@ -67,4 +67,14 @@ export interface Lounge {
   rules: (AccessRule & { programName: string; sourceUrl: string | null })[];
   links: LoungeLink[];
   amenities?: { shower: string | null; bar: string | null; beer: string | null; food: string | null; other: string | null };
+  /** Foto e testo forniti dal gestore con permesso d'uso (mai inventati): percorsi in public/, testo per lingua. */
+  media?: LoungeMedia;
+}
+
+export interface LoungeMedia {
+  photos: string[];
+  /** descrizione ufficiale per codice lingua (es. de, en); in app: lingua dell'utente, poi en, poi la prima disponibile */
+  description: Record<string, string>;
+  credit: string;
+  sourceUrl: string | null;
 }

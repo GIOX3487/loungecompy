@@ -2,7 +2,7 @@
 // Valida i dati raccolti nel pilota: nessuna lounge, regola o link senza fonte; valori ammessi.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { pilotLounges, pilotPrograms } from '../data/pilot.ts';
 import type { RawPilot } from '../data/pilot.ts';
 import { loungeAccess } from './loungeStatus.ts';
@@ -248,4 +248,22 @@ test('lounge chiuse: stato conservato (closed / temp_closed) e accesso sempre «
       assert.equal(loungeAccess(l, { programIds }, '2026-11-20').status, 'none', l.id);
     }
   }
+});
+
+test('foto e testi del gestore: file presenti in public/, fonte esistente, credito e descrizione non vuoti', () => {
+  for (const f of files) {
+    const raw = JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as RawPilot;
+    const keys = new Set(raw.sources.map((s) => s.key));
+    for (const l of raw.lounges) {
+      if (!l.media) continue;
+      assert.ok(keys.has(l.media.source_key), `${l.key}: fonte media ${l.media.source_key} assente`);
+      assert.ok(l.media.credit.trim(), `${l.key}: credito mancante`);
+      assert.ok(l.media.photos.length > 0 || Object.keys(l.media.description).length > 0, `${l.key}: media vuoto`);
+      for (const p of l.media.photos) assert.ok(existsSync(new URL(`../../public/${p}`, import.meta.url)), `${l.key}: ${p} non trovato`);
+      for (const [lang, text] of Object.entries(l.media.description)) assert.ok(/^[a-z]{2}$/.test(lang) && text.trim(), `${l.key}: descrizione ${lang}`);
+    }
+  }
+  const vie = pilotLounges(files.map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as RawPilot), pilotPrograms([], basePrograms as never)).find((l) => l.id === 'vie-vienna-lounge');
+  assert.equal(vie?.media?.photos.length, 4);
+  assert.equal(vie?.media?.sourceUrl, 'https://www.viennaairport.com');
 });

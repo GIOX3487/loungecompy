@@ -131,6 +131,12 @@
     },
     "buyPass": {
       "title": "Buy a pass"
+    },
+    "media": {
+      "title": "From the operator",
+      "credit": "Photos: {{credit}}",
+      "alt": "Photo {{n}} of {{name}}",
+      "original": "Operator's original text ({{lang}})"
     }
   },
   "wallet": {

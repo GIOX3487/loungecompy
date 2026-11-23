@@ -26,6 +26,8 @@ export interface RawPilot {
     /** ultima verifica della lounge (YYYY-MM-DD, data «checked» del dataset del socio); assente = fetched_on del file */
     verified_at?: string | null;
     amenities?: { shower: string | null; bar: string | null; beer: string | null; food: string | null; other: string | null } | null;
+    /** foto e descrizione concesse dal gestore (percorsi relativi a public/) */
+    media?: { photos: string[]; description: Record<string, string>; credit: string; source_key: string } | null;
   }[];
   access_rules: {
     lounge_key: string;
@@ -98,6 +100,7 @@ export function pilotLounges(raws: RawPilot[], programs: Program[]): Lounge[] {
         .filter((k) => k.lounge_key === l.key)
         .map((k) => ({ type: k.type, url: k.url, publisher: k.publisher, title: null, rating: null, ratingCount: null })),
       amenities: l.amenities ?? undefined,
+      media: l.media ? { photos: l.media.photos, description: l.media.description, credit: l.media.credit, sourceUrl: src.get(l.media.source_key) ?? null } : undefined,
     }));
   });
 }

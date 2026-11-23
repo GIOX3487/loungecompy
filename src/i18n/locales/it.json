@@ -148,6 +148,12 @@
     },
     "buyPass": {
       "title": "Compra un pass"
+    },
+    "media": {
+      "title": "Dal gestore",
+      "credit": "Foto: {{credit}}",
+      "alt": "Foto {{n}} di {{name}}",
+      "original": "Testo originale del gestore ({{lang}})"
     }
   },
   "wallet": {
