@@ -141,6 +141,12 @@
     },
     "buyPass": {
       "title": "Kup karnet"
+    },
+    "media": {
+      "title": "Od operatora",
+      "credit": "Zdjęcia: {{credit}}",
+      "alt": "Zdjęcie {{n}}: {{name}}",
+      "original": "Oryginalny tekst operatora ({{lang}})"
     }
   },
   "wallet": {
