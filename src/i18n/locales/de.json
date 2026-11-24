@@ -850,5 +850,12 @@
   "here": {
     "title": "Gerade in {{city}}",
     "note": "Nur für alle, die am Flughafen sind"
+  },
+  "currency": {
+    "title": "Währung",
+    "origShort": "Orig.",
+    "orig": "Originalwährung",
+    "note": "Umgerechnet zu EZB-Referenzkursen vom {{date}}: nur zur Orientierung. Bezahlt wird in der Originalwährung.",
+    "noteNoRates": "Preise bleiben in der Originalwährung, bis die EZB-Kurse geladen sind."
   }
 }

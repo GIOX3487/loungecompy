@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { Field, SectionTitle, Screen, Text } from '@/components/ui';
 import { Wordmark } from '@/components/Logo';
 import { AirportRow } from '@/components/AirportRow';
+import { CurrencyButton } from '@/components/CurrencyButton';
 import { HereNowOffers } from '@/components/HereNowOffers';
 import { HERE_RADIUS_KM } from '@/domain/feed';
 import { DEMO_RECENT_AIRPORTS } from '@/demo/fixtures';
@@ -76,6 +77,7 @@ export default function Home() {
         <View style={styles.topInner}>
           <Wordmark />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.xs }}>
+            <CurrencyButton />
             <LanguageButton />
             <Pressable
               onPress={() => router.push('/dashboard')}

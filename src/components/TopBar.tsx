@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, contentMaxWidth, space } from '@/theme/tokens';
+import { CurrencyButton } from './CurrencyButton';
 import { LanguageButton } from './LanguageButton';
 import { Text } from './ui';
 
@@ -25,6 +26,7 @@ export function TopBar({ backLabel, right }: { backLabel: string; right?: ReactN
         </Pressable>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
           {right}
+          <CurrencyButton />
           <LanguageButton />
         </View>
       </View>

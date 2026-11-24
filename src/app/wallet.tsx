@@ -10,7 +10,8 @@ import { Stepper } from '@/components/wallet/Stepper';
 import type { NetworkId, ProgramType } from '@/domain/access';
 import { remainingEntries, usedInPeriod } from '@/domain/quota';
 import type { Program } from '@/domain/types';
-import { formatDate, formatMoney } from '@/i18n';
+import { formatDate } from '@/i18n';
+import { useMoney } from '@/state/currency';
 import { programName } from '@/lib/programName';
 import { MAX_CUSTOM, useLocalState } from '@/state/local';
 import { useWallet } from '@/state/useWallet';
@@ -182,6 +183,7 @@ function ProgramDetails({
   onRemove?: () => void;
 }) {
   const { t, i18n } = useTranslation();
+  const money = useMoney();
   const q = program.quota ?? null;
   const isCustom = onRemove !== undefined;
   const quotaUnknown = q === null && !isCustom && (program.dataStatus === 'to_reconfirm' || program.dataStatus === 'unverified') && program.unlimited !== true;
@@ -201,7 +203,7 @@ function ProgramDetails({
       {!isCustom && q !== null &&
         (program.afterQuota ? (
           <Text variant="caption" muted>
-            {t('wallet.after.price', { price: formatMoney(program.afterQuota, i18n.language) })}
+            {t('wallet.after.price', { price: money(program.afterQuota) })}
           </Text>
         ) : (
           <Text variant="caption" muted>

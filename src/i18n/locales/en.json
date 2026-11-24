@@ -771,5 +771,12 @@
   "here": {
     "title": "Right now at {{city}}",
     "note": "Only for people at the airport"
+  },
+  "currency": {
+    "title": "Currency",
+    "origShort": "Orig.",
+    "orig": "Original currency",
+    "note": "Converted at ECB reference rates of {{date}}: indicative only. You pay in the original currency.",
+    "noteNoRates": "Prices stay in the original currency until ECB rates are loaded."
   }
 }

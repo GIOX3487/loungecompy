@@ -797,5 +797,12 @@
   "here": {
     "title": "Teraz w {{city}}",
     "note": "Tylko dla osób na lotnisku"
+  },
+  "currency": {
+    "title": "Waluta",
+    "origShort": "Oryg.",
+    "orig": "Waluta oryginalna",
+    "note": "Przeliczono po kursach referencyjnych EBC z {{date}}: orientacyjnie. Płaci się w walucie oryginalnej.",
+    "noteNoRates": "Ceny pozostają w walucie oryginalnej do czasu pobrania kursów EBC."
   }
 }
