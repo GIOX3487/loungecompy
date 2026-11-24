@@ -856,5 +856,12 @@
   "here": {
     "title": "Qui ora a {{city}}",
     "note": "Solo per chi è in aeroporto"
+  },
+  "currency": {
+    "title": "Valuta",
+    "origShort": "Orig.",
+    "orig": "Valuta originale",
+    "note": "Convertito con i tassi di riferimento BCE del {{date}}: indicativo. Si paga nella valuta originale.",
+    "noteNoRates": "I prezzi restano nella valuta originale finché non scarichiamo i tassi BCE."
   }
 }

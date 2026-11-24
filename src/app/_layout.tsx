@@ -17,6 +17,7 @@ import {
 import { Splash } from '@/components/Splash';
 import { restoreLanguage } from '@/i18n';
 import { AuthProvider } from '@/state/auth';
+import { CurrencyProvider } from '@/state/currency';
 import { FavoritesProvider } from '@/state/favorites';
 import { LocalStateProvider } from '@/state/local';
 import { WalletSyncProvider } from '@/state/walletSync';
@@ -49,6 +50,7 @@ export default function RootLayout() {
 
   return (
     <LocalStateProvider>
+      <CurrencyProvider>
       <AuthProvider>
       <WalletSyncProvider>
       <FavoritesProvider>
@@ -82,6 +84,7 @@ export default function RootLayout() {
       </FavoritesProvider>
       </WalletSyncProvider>
       </AuthProvider>
+      </CurrencyProvider>
     </LocalStateProvider>
   );
 }

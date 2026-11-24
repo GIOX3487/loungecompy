@@ -2,7 +2,8 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { AccessResult } from '@/domain/access';
 import type { Program } from '@/domain/types';
-import { formatDate, formatMoney } from '@/i18n';
+import { formatDate } from '@/i18n';
+import { useMoney } from '@/state/currency';
 import { programName } from '@/lib/programName';
 import { colors, font } from '@/theme/tokens';
 import { Text } from './ui';
@@ -24,11 +25,12 @@ export function AccessBadge({
   align?: 'left' | 'right';
 }) {
   const { t, i18n } = useTranslation();
+  const money = useMoney();
   const tone = colors.access[result.status];
   const label =
     result.status === 'paid'
       ? result.price
-        ? t('access.paid', { price: formatMoney(result.price, i18n.language) })
+        ? t('access.paid', { price: money(result.price) })
         : t('access.paidUnknown')
       : t(`access.${result.status}`);
   const end = align === 'right';

@@ -16,13 +16,15 @@ import { missingPrograms } from '@/domain/commercial';
 import { loungeAccess } from '@/domain/loungeStatus';
 import { getLounge, programCatalog } from '@/data/repository';
 import { useAsync } from '@/data/useAsync';
-import { formatDate, formatMoney, formatPrice } from '@/i18n';
+import { formatDate } from '@/i18n';
+import { useMoney } from '@/state/currency';
 import { programName } from '@/lib/programName';
 import { useWallet } from '@/state/useWallet';
 import { colors, font, space } from '@/theme/tokens';
 
 export default function LoungeScreen() {
   const { t, i18n } = useTranslation();
+  const money = useMoney();
   const { id = '' } = useLocalSearchParams<{ id: string }>();
   const { wallet, programs } = useWallet();
   const { data: lounge, loading } = useAsync(() => getLounge(id), [id]);
@@ -134,11 +136,11 @@ export default function LoungeScreen() {
                   >
                     {r.costEur === null
                       ? r.price
-                        ? formatMoney(r.price, i18n.language)
+                        ? money(r.price)
                         : t('access.unknown')
                       : r.costEur === 0
                         ? t('access.free')
-                        : formatPrice(r.costEur, i18n.language)}
+                        : money({ amount: r.costEur, currency: 'EUR' })}
                   </Text>
                 </View>
                 {expired && (
