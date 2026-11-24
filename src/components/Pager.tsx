@@ -1,3 +1,4 @@
+import { playSfx } from '@/lib/sound';
 import { useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { pageFromOffset } from '@/domain/dashboard';
@@ -22,6 +23,7 @@ export function Pager({ labels, children }: { labels: string[]; children: ReactN
     if (next !== page) setPage(next);
   };
   const go = (i: number) => {
+    if (i !== page) playSfx('tick');
     setPage(i);
     ref.current?.scrollTo({ x: i * width, animated: true });
   };

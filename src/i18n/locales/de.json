@@ -31,7 +31,8 @@
     "locationError_formal": "Standort konnte nicht ermittelt werden.",
     "noResults_formal": "Kein Flughafen gefunden. Versuchen Sie es mit dem Stadtnamen oder dem IATA-Code.",
     "title1_formal": "Wo Sie reinkommen.",
-    "title2_formal": "Was Sie erwartet."
+    "title2_formal": "Was Sie erwartet.",
+    "board": "Abflüge: {{airports}} Flughäfen, {{lounges}} geprüfte Lounges"
   },
   "airport": {
     "lounges": "Lounges",
@@ -863,5 +864,9 @@
     "orig": "Originalwährung",
     "note": "Umgerechnet zu EZB-Referenzkursen vom {{date}}: nur zur Orientierung. Bezahlt wird in der Originalwährung.",
     "noteNoRates": "Preise bleiben in der Originalwährung, bis die EZB-Kurse geladen sind."
+  },
+  "sound": {
+    "label": "Töne",
+    "hint": "Kleine Lounge-Töne bei wichtigen Aktionen. Nie Hintergrundmusik."
   }
 }

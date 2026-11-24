@@ -2,9 +2,10 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { playSfx, useSoundEnabled } from '@/lib/sound';
 import { isFormal, LANGUAGES, setFormal, setLanguage, supportsFormality } from '@/i18n';
 import { colors, radius, space } from '@/theme/tokens';
-import { Sheet, Text } from './ui';
+import { Sheet, Text, Toggle } from './ui';
 
 /** Pillola con il codice lingua (es. "IT"); al tocco apre il pannello di scelta lingua. */
 export function LanguageButton() {
@@ -36,6 +37,7 @@ export function LanguageButton() {
               <Pressable
                 key={l.code}
                 onPress={() => {
+                  playSfx('tick');
                   setLanguage(l.code);
                   setOpen(false);
                 }}
@@ -76,12 +78,37 @@ export function LanguageButton() {
             </View>
           </View>
         )}
+        <SoundRow />
       </Sheet>
     </>
   );
 }
 
+/** Suoni dell'interfaccia: acceso/spento, salvato sul dispositivo. */
+function SoundRow() {
+  const { t } = useTranslation();
+  const [on, setOn] = useSoundEnabled();
+  return (
+    <Pressable
+      onPress={() => setOn(!on)}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: on }}
+      accessibilityLabel={t('sound.label')}
+      style={({ pressed }) => [styles.soundRow, pressed && { opacity: 0.7 }]}
+    >
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 15 }}>{t('sound.label')}</Text>
+        <Text variant="caption" muted>
+          {t('sound.hint')}
+        </Text>
+      </View>
+      <Toggle on={on} />
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  soundRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, marginTop: space.xl, paddingTop: space.lg, borderTopWidth: 1, borderTopColor: colors.border },
   pill: {
     flexDirection: 'row',
     alignItems: 'center',

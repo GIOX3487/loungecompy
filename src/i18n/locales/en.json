@@ -25,7 +25,8 @@
     "title1": "Where you get in.",
     "title2": "What you find.",
     "titleEm": "What",
-    "footer": "Every price and access rule shows its source and verification date."
+    "footer": "Every price and access rule shows its source and verification date.",
+    "board": "Now departing: {{airports}} airports, {{lounges}} verified lounges"
   },
   "airport": {
     "lounges": "Lounges",
@@ -784,5 +785,9 @@
     "orig": "Original currency",
     "note": "Converted at ECB reference rates of {{date}}: indicative only. You pay in the original currency.",
     "noteNoRates": "Prices stay in the original currency until ECB rates are loaded."
+  },
+  "sound": {
+    "label": "Sounds",
+    "hint": "Small lounge sounds on key actions. Never background music."
   }
 }

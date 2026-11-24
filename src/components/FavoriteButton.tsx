@@ -1,3 +1,4 @@
+import { playSfx } from '@/lib/sound';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -32,7 +33,9 @@ export function FavoriteButton({ localKey, withLabel }: { localKey: string; with
     busy.current = true;
     setError(false);
     try {
+      const was = isFavorite(localKey);
       await toggle(localKey);
+      if (!was) playSfx('stamp');
     } catch {
       if (alive.current) setError(true);
     } finally {

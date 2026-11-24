@@ -68,7 +68,7 @@ export default function RootLayout() {
         <View style={{ flex: 1, backgroundColor: colors.bg }}>
           <DemoBanner />
           {/* Ogni schermata disegna la propria barra superiore (TopBar), quindi niente header nativo. */}
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'slide_from_right' }}>
             <Stack.Screen name="index" />
             <Stack.Screen name="airport/[iata]" />
             <Stack.Screen name="lounge/[id]" />

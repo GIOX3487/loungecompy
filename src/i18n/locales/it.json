@@ -31,7 +31,8 @@
     "locationError_formal": "Impossibile ottenere la posizione.",
     "noResults_formal": "Nessun aeroporto trovato. Provi con il nome della città o il codice IATA.",
     "title1_formal": "Dove entra.",
-    "title2_formal": "Cosa trova."
+    "title2_formal": "Cosa trova.",
+    "board": "In partenza: {{airports}} aeroporti, {{lounges}} lounge verificate"
   },
   "airport": {
     "lounges": "Lounge",
@@ -863,5 +864,9 @@
     "orig": "Valuta originale",
     "note": "Convertito con i tassi di riferimento BCE del {{date}}: indicativo. Si paga nella valuta originale.",
     "noteNoRates": "I prezzi restano nella valuta originale finché non scarichiamo i tassi BCE."
+  },
+  "sound": {
+    "label": "Suoni",
+    "hint": "Piccoli suoni da lounge su azioni chiave. Mai musica di sottofondo."
   }
 }
