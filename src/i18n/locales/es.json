@@ -31,7 +31,8 @@
     "locationError_formal": "No se pudo obtener su ubicación.",
     "noResults_formal": "No se encontró ningún aeropuerto. Pruebe con el nombre de la ciudad o el código IATA.",
     "title1_formal": "Dónde entra.",
-    "title2_formal": "Qué encuentra."
+    "title2_formal": "Qué encuentra.",
+    "board": "Salidas: {{airports}} aeropuertos, {{lounges}} salas verificadas"
   },
   "airport": {
     "lounges": "Salas VIP",
@@ -863,5 +864,9 @@
     "orig": "Moneda original",
     "note": "Convertido con los tipos de referencia del BCE del {{date}}: orientativo. Se paga en la moneda original.",
     "noteNoRates": "Los precios se muestran en la moneda original hasta cargar los tipos del BCE."
+  },
+  "sound": {
+    "label": "Sonidos",
+    "hint": "Pequeños sonidos de sala VIP en las acciones clave. Nunca música de fondo."
   }
 }

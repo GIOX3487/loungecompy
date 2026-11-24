@@ -1,3 +1,4 @@
+import { playSfx } from '@/lib/sound';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
@@ -166,6 +167,7 @@ function CommunityBody({ localKey, airportIata, loungeName }: { localKey: string
         setEditing(false);
         setJustCheckedIn(false);
         setThanks(true);
+        playSfx('clink');
         reloadAll();
       } else {
         setErrorKey(result.errorKey);

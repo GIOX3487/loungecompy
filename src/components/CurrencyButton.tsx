@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { CURRENCIES, type CurrencyChoice } from '@/domain/fx';
 import { formatDate } from '@/i18n';
+import { playSfx } from '@/lib/sound';
 import { useCurrency } from '@/state/currency';
 import { colors, radius, space } from '@/theme/tokens';
 import { Text } from './ui';
@@ -33,6 +34,7 @@ export function CurrencyButton() {
       setPos({ top: y + h + 6, left: Math.min(Math.max(space.sm, x + w - MENU_W), width - MENU_W - space.sm) }),
     );
   const pick = (c: CurrencyChoice) => {
+    playSfx('tick');
     setChoice(c);
     setPos(null);
   };

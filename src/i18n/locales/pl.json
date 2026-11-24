@@ -31,7 +31,8 @@
     "results": "Lotniska",
     "pilotAirports": "Lotniska",
     "noResults": "Nie znaleziono lotniska. Spróbuj nazwy miasta lub kodu IATA.",
-    "footer": "Każda cena i zasada dostępu pokazuje źródło i datę weryfikacji."
+    "footer": "Każda cena i zasada dostępu pokazuje źródło i datę weryfikacji.",
+    "board": "Odloty: {{airports}} lotnisk, {{lounges}} sprawdzonych saloników"
   },
   "airport": {
     "lounges": "Saloniki",
@@ -810,5 +811,9 @@
     "orig": "Waluta oryginalna",
     "note": "Przeliczono po kursach referencyjnych EBC z {{date}}: orientacyjnie. Płaci się w walucie oryginalnej.",
     "noteNoRates": "Ceny pozostają w walucie oryginalnej do czasu pobrania kursów EBC."
+  },
+  "sound": {
+    "label": "Dźwięki",
+    "hint": "Krótkie dźwięki salonika przy kluczowych akcjach. Nigdy muzyka w tle."
   }
 }

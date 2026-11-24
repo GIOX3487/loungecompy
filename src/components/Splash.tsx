@@ -3,6 +3,7 @@ import { Animated, Easing, Pressable, StyleSheet, Text as RNText, View, useWindo
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, contentMaxWidth, font, space } from '@/theme/tokens';
 import { L_LEN, MARK_VIEWBOX } from './brandGeometry';
+import { playSfx } from '@/lib/sound';
 import { LCMark } from './LCMark';
 
 /** Altezza del monogramma nella barra in alto della home: il punto d'arrivo dell'animazione. */
@@ -41,9 +42,11 @@ export function Splash({ onDone }: { onDone: () => void }) {
       Animated.delay(260),
       Animated.parallel([t(wv, 0, 200), t(mv, 1, 520, Easing.inOut(Easing.cubic))]),
     ]);
+    const sfx = setTimeout(() => playSfx('whoosh'), 1300);
     anim.start(({ finished }) => finished && onDone());
     return () => {
       anim.stop();
+      clearTimeout(sfx);
       vals.forEach((v) => v.removeAllListeners());
     };
   }, [onDone]);

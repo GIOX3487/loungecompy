@@ -2,6 +2,7 @@
  * Stato locale del dispositivo: wallet ospite + ultimi aeroporti cercati.
  * Il wallet ospite NON viene mai inviato al server (CLAUDE.md §9): carte, contatori e «Altra carta» restano qui.
  */
+import { playSfx } from '@/lib/sound';
 import { DEMO_RECENT_AIRPORTS, DEMO_WALLET } from '@/demo/fixtures';
 import { DEMO } from '@/demo/mode';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -154,7 +155,9 @@ export function LocalStateProvider({ children }: { children: ReactNode }) {
 
   const toggleProgram = useCallback((id: string) => {
     setWalletIds((prev) => {
-      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      const adding = !prev.includes(id);
+      if (adding) queueMicrotask(() => playSfx('chime'));
+      const next = adding ? [...prev, id] : prev.filter((x) => x !== id);
       write(WALLET_KEY, next);
       return next;
     });

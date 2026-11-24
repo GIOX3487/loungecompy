@@ -1,3 +1,4 @@
+import { enterStyle } from './motion';
 import type { ReactNode } from 'react';
 import {
   Modal,
@@ -25,7 +26,7 @@ export function Text({ variant = 'body', muted, style, ...rest }: TextProps & { 
 
 /** Contenitore pagina: colonna centrata a larghezza massima (mobile e web). */
 export function Screen({ children, scroll = true }: { children: ReactNode; scroll?: boolean }) {
-  const inner = <View style={styles.column}>{children}</View>;
+  const inner = <View style={[styles.column, enterStyle()]}>{children}</View>;
   return scroll ? (
     <ScrollView style={styles.screen} contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
       {inner}

@@ -31,7 +31,8 @@
     "locationError_formal": "Impossible d'obtenir votre position.",
     "noResults_formal": "Aucun aéroport trouvé. Essayez le nom de la ville ou le code IATA.",
     "title1_formal": "Où vous entrez.",
-    "title2_formal": "Ce que vous trouvez."
+    "title2_formal": "Ce que vous trouvez.",
+    "board": "Au départ : {{airports}} aéroports, {{lounges}} salons vérifiés"
   },
   "airport": {
     "lounges": "Salons",
@@ -863,5 +864,9 @@
     "orig": "Devise d'origine",
     "note": "Converti aux taux de référence BCE du {{date}} : indicatif. Le paiement se fait dans la devise d'origine.",
     "noteNoRates": "Les prix restent dans la devise d'origine tant que les taux BCE ne sont pas chargés."
+  },
+  "sound": {
+    "label": "Sons",
+    "hint": "De petits sons de salon sur les actions clés. Jamais de musique de fond."
   }
 }
