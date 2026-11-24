@@ -1,6 +1,6 @@
 {
   "airport": "OSL",
-  "fetched_on": "2026-11-17",
+  "fetched_on": "2026-11-24",
   "sources": [
     {
       "key": "s1",
@@ -13,6 +13,12 @@
       "type": "review",
       "url": "https://bestekredittkortet.com",
       "note": "bestekredittkortet.com (fonte secondaria) – letto 17/11/2026"
+    },
+    {
+      "key": "s3",
+      "type": "operator_site",
+      "url": "https://avinor.no",
+      "note": "OSL Lounge (Tone Simonsen, Unit Manager, SSP) – email del 24/11/2026 (conferma operatore)"
     }
   ],
   "lounges": [
@@ -20,187 +26,114 @@
       "key": "osl-osl-lounge-innland",
       "name": "OSL Lounge Innland",
       "terminal_code": null,
-      "operator": "Avinor",
+      "operator": "SSP (OSL Lounge)",
       "area": "schengen",
       "side": "airside",
-      "location_note": "Molo A · su per le scale vicino al gate A15 · airside · nazionale — Scale vicino al gate A15",
-      "opening_hours_note": "n.d.",
+      "location_note": "Molo A · gate A15 · airside · partenze nazionali (conferma operatore 24/11/2026)",
+      "opening_hours_note": "Lun–ven 07:00–20:00; sab 07:00–14:30; dom 09:00–22:00 (conferma operatore 24/11/2026)",
       "status": "active",
       "source_key": "s1",
       "amenities": {
-        "food": "n.d.",
-        "bar": "n.d.",
-        "beer": "n.d.",
-        "shower": "n.d.",
-        "other": "n.d."
-      }
+        "food": "Buffet per tutta la giornata: porridge, zuppa calda o stufato, tartine, focaccia, wrap con salmone o altri ripieni, frutta, biscotti, patatine, dolce",
+        "bar": "Caffè, tè, bibite, succhi, birra e vino inclusi",
+        "beer": "Sì, inclusa",
+        "shower": "Non indicata dall'operatore",
+        "other": "Wi-Fi incluso; under 18 solo se accompagnati da un genitore o tutore; accesso anche con Widerøe"
+      },
+      "verified_at": "2026-11-24"
     },
     {
       "key": "osl-osl-lounge-international",
       "name": "OSL Lounge International",
       "terminal_code": null,
-      "operator": "Avinor",
+      "operator": "SSP (OSL Lounge)",
       "area": null,
       "side": "airside",
-      "location_note": "Molo E · un piano sopra il gate E2 · airside · area internazionale — Un piano sopra il gate E2",
-      "opening_hours_note": "n.d.",
+      "location_note": "Molo E · un piano sopra il gate E2 · airside · area partenze internazionali — serve una carta d'imbarco per un volo internazionale in partenza da Oslo nello stesso giorno (conferma operatore 24/11/2026)",
+      "opening_hours_note": "Tutti i giorni 05:15–20:30 (conferma operatore 24/11/2026)",
       "status": "active",
       "source_key": "s1",
       "amenities": {
-        "food": "n.d.",
-        "bar": "n.d.",
-        "beer": "n.d.",
-        "shower": "n.d.",
-        "other": "n.d."
-      }
+        "food": "Colazione a buffet dalle 05:15 (pane e baguette appena sfornati, waffle o croissant, cereali, affettati, frutta, uova, verdure, porridge, yogurt); pranzo a buffet da circa le 11:30 (insalate, zuppa calda, proteine, pane, dolce). Il menu cambia di settimana in settimana",
+        "bar": "Caffè, tè, succhi, acqua minerale, birra, vino e prosecco inclusi",
+        "beer": "Sì, inclusa",
+        "shower": "Sì, a pagamento",
+        "other": "Wi-Fi incluso; sala riunioni a pagamento; under 18 solo se accompagnati da un genitore o tutore; accettati anche Lounge Pass e alcune compagnie aeree partner (Air France, British Airways, Emirates, Finnair, Icelandair, KLM, Qatar Airways, Turkish Airlines e altre)"
+      },
+      "verified_at": "2026-11-24"
     }
   ],
   "access_rules": [
     {
-      "lounge_key": "osl-osl-lounge-innland",
-      "program_id": "loungekey",
+      "lounge_key": "osl-osl-lounge-international",
+      "program_id": "dragonpass",
       "cost_eur": 0,
       "cost_note": null,
+      "conditions": [
+        "Soggetto a disponibilità",
+        "Ingresso da 3 ore prima del volo"
+      ],
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": [
-        "fonte secondaria"
-      ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s3",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "osl-osl-lounge-innland",
       "program_id": "dragonpass",
       "cost_eur": 0,
       "cost_note": null,
-      "guests_allowed": null,
-      "guest_cost_eur": null,
       "conditions": [
-        "fonte secondaria"
+        "Soggetto a disponibilità"
       ],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s1"
-    },
-    {
-      "lounge_key": "osl-osl-lounge-innland",
-      "program_id": "amex-platinum",
-      "cost_eur": 0,
-      "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": [
-        "fonte secondaria"
-      ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
-    },
-    {
-      "lounge_key": "osl-osl-lounge-innland",
-      "program_id": "diners-club",
-      "cost_eur": null,
-      "cost_note": null,
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s1",
-      "verified_at": "2026-11-17"
-    },
-    {
-      "lounge_key": "osl-osl-lounge-innland",
-      "program_id": "direct-OSL",
-      "cost_eur": null,
-      "cost_note": "≈ NOK 400 fino a 3 h, 650 per 3–5 h, 800 oltre 5 h (fonte secondaria)",
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s2"
-    },
-    {
-      "lounge_key": "osl-osl-lounge-international",
-      "program_id": "loungekey",
-      "cost_eur": 0,
-      "cost_note": null,
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [
-        "fonte secondaria",
-        "Accesso da 3 ore prima (Avinor, via blog)"
-      ],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s1"
-    },
-    {
-      "lounge_key": "osl-osl-lounge-international",
-      "program_id": "dragonpass",
-      "cost_eur": 0,
-      "cost_note": null,
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [
-        "fonte secondaria",
-        "Accesso da 3 ore prima (Avinor, via blog)"
-      ],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s1"
-    },
-    {
-      "lounge_key": "osl-osl-lounge-international",
-      "program_id": "amex-platinum",
-      "cost_eur": 0,
-      "cost_note": null,
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [
-        "fonte secondaria",
-        "Accesso da 3 ore prima (Avinor, via blog)"
-      ],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s1"
-    },
-    {
-      "lounge_key": "osl-osl-lounge-international",
-      "program_id": "diners-club",
-      "cost_eur": null,
-      "cost_note": null,
-      "guests_allowed": null,
-      "guest_cost_eur": null,
-      "conditions": [
-        "Accesso da 3 ore prima (Avinor, via blog)"
-      ],
-      "valid_from": null,
-      "valid_to": null,
-      "source_key": "s1",
-      "verified_at": "2026-11-17"
+      "source_key": "s3",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "osl-osl-lounge-international",
       "program_id": "direct-OSL",
       "cost_eur": null,
-      "cost_note": "≈ NOK 445, ingresso da 3 h prima del volo (fonte secondaria)",
+      "cost_note": "NOK 495 a persona, ingresso fino a 3 ore prima del volo; pagamento con carta alla reception (conferma operatore, 24/11/2026)",
+      "conditions": [
+        "Soggetto a disponibilità"
+      ],
       "guests_allowed": null,
       "guest_cost_eur": null,
-      "conditions": [
-        "Accesso da 3 ore prima (Avinor, via blog)"
-      ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s2"
+      "source_key": "s3",
+      "verified_at": "2026-11-24"
+    },
+    {
+      "lounge_key": "osl-osl-lounge-innland",
+      "program_id": "direct-OSL",
+      "cost_eur": null,
+      "cost_note": "NOK 445 fino a 3 ore prima del volo; NOK 700 da 3 a 5 ore; NOK 850 oltre 5 ore (conferma operatore, 24/11/2026)",
+      "conditions": [
+        "Soggetto a disponibilità"
+      ],
+      "guests_allowed": null,
+      "guest_cost_eur": null,
+      "valid_from": null,
+      "valid_to": null,
+      "source_key": "s3",
+      "verified_at": "2026-11-24"
     }
   ],
   "notes": {
     "osl-osl-lounge-international": [
-      "Nessuna lounge PP a Oslo (solo ristorante). LoungeKey tramite alcune carte (es. Revolut Ultra, blog)."
+      "Nessuna lounge Priority Pass a Oslo.",
+      "LoungeKey vale solo con carte emesse da alcune banche norvegesi; Amex solo Platinum e Centurion emesse in Norvegia, Svezia e Finlandia (conferma operatore 24/11/2026). Le carte LoungeKey e Amex emesse altrove non danno accesso.",
+      "Condizioni e costi tramite programmi terzi li stabilisce la banca, la compagnia o il programma."
+    ],
+    "osl-osl-lounge-innland": [
+      "LoungeKey vale solo con carte emesse da alcune banche norvegesi; Amex solo Platinum e Centurion emesse in Norvegia, Svezia e Finlandia (conferma operatore 24/11/2026). Le carte LoungeKey e Amex emesse altrove non danno accesso."
     ]
   },
   "new_programs": [
