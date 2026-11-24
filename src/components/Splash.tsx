@@ -1,93 +1,91 @@
 import { useEffect, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
-import { colors } from '@/theme/tokens';
-import { Wordmark } from './Logo';
+import { Animated, Easing, Pressable, StyleSheet, Text as RNText, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { colors, contentMaxWidth, font, space } from '@/theme/tokens';
+import { L_LEN, MARK_VIEWBOX } from './brandGeometry';
+import { LCMark } from './LCMark';
 
-const L_PATH = 'M70 22 L70 104 C70 116 61 120 55 115 C49 110 55 101 70 104 L104 104';
-const C_PATH = 'M178 52 C 162 30, 120 34, 118 70 C 116 104, 158 112, 178 92';
-const DASH = 420;
+/** Altezza del monogramma nella barra in alto della home: il punto d'arrivo dell'animazione. */
+export const HEADER_MARK_H = 34;
+const BIG_H = 150;
 
 /**
- * Splash d'avvio: la L (navy) e poi la C (oro) si disegnano a tratto continuo, compare il marchio, poi sfuma.
- * Si salta con un tocco. Dura ~2,6 s e viene mostrata una sola volta per avvio.
+ * Ingresso (~1,9 s): la L si disegna, l'aereo traccia la C lasciando la rotta tratteggiata, compare «LoungeCompy»;
+ * poi la scritta sfuma e il monogramma vola dal centro all'angolo in alto a sinistra, dove sta nella home. Si salta con un tocco.
  *
- * Le animazioni usano `Animated.Value` solo come "orologio" e ne copiano il valore nello stato: così non si usano
- * componenti `Animated.*`, che su web aggiungono `collapsable={false}` al DOM e fanno scattare un avviso di React.
+ * Le animazioni usano `Animated.Value` solo come orologio e copiano il valore nello stato (niente componenti
+ * `Animated.*`, che su web aggiungono `collapsable={false}` al DOM e fanno scattare un avviso di React).
  */
 export function Splash({ onDone }: { onDone: () => void }) {
-  const [lOffset, setLOffset] = useState(DASH);
-  const [cOffset, setCOffset] = useState(DASH);
-  const [wordOpacity, setWordOpacity] = useState(0);
-  const [outOpacity, setOutOpacity] = useState(1);
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const [l, setL] = useState(0);
+  const [c, setC] = useState(0);
+  const [word, setWord] = useState(0);
+  const [move, setMove] = useState(0);
 
   useEffect(() => {
-    const l = new Animated.Value(DASH);
-    const c = new Animated.Value(DASH);
-    const word = new Animated.Value(0);
-    const out = new Animated.Value(1);
-    const subs = [
-      () => l.removeAllListeners(),
-      () => c.removeAllListeners(),
-      () => word.removeAllListeners(),
-      () => out.removeAllListeners(),
-    ];
-    l.addListener(({ value }) => setLOffset(value));
-    c.addListener(({ value }) => setCOffset(value));
-    word.addListener(({ value }) => setWordOpacity(value));
-    out.addListener(({ value }) => setOutOpacity(value));
+    const vals = [new Animated.Value(0), new Animated.Value(0), new Animated.Value(0), new Animated.Value(0)];
+    const setters = [setL, setC, setWord, setMove];
+    vals.forEach((v, i) => v.addListener(({ value }) => setters[i](value)));
+    const [lv, cv, wv, mv] = vals;
+    const t = (v: Animated.Value, to: number, duration: number, easing = Easing.out(Easing.cubic)) =>
+      Animated.timing(v, { toValue: to, duration, easing, useNativeDriver: false });
 
     const anim = Animated.sequence([
       Animated.parallel([
-        Animated.timing(l, { toValue: 0, duration: 1300, easing: Easing.out(Easing.quad), useNativeDriver: false }),
-        Animated.sequence([
-          Animated.delay(600),
-          Animated.timing(c, { toValue: 0, duration: 1300, easing: Easing.out(Easing.quad), useNativeDriver: false }),
-        ]),
-        Animated.sequence([Animated.delay(1700), Animated.timing(word, { toValue: 1, duration: 700, useNativeDriver: false })]),
+        t(lv, 1, 520),
+        Animated.sequence([Animated.delay(280), t(cv, 1, 680, Easing.inOut(Easing.quad))]),
+        Animated.sequence([Animated.delay(760), t(wv, 1, 280)]),
       ]),
-      Animated.delay(300),
-      Animated.timing(out, { toValue: 0, duration: 600, useNativeDriver: false }),
+      Animated.delay(260),
+      Animated.parallel([t(wv, 0, 200), t(mv, 1, 520, Easing.inOut(Easing.cubic))]),
     ]);
     anim.start(({ finished }) => finished && onDone());
     return () => {
       anim.stop();
-      subs.forEach((s) => s());
+      vals.forEach((v) => v.removeAllListeners());
     };
   }, [onDone]);
 
+  // geometria: dal centro schermo al posto del monogramma nella barra della home
+  const bigW = (BIG_H * MARK_VIEWBOX.w) / MARK_VIEWBOX.h;
+  const innerW = Math.min(width - space.xl * 2, contentMaxWidth);
+  const endX = (width - innerW) / 2 + (HEADER_MARK_H * MARK_VIEWBOX.w) / MARK_VIEWBOX.h / 2;
+  const endY = insets.top + space.sm + 22;
+  const startX = width / 2;
+  const startY = height / 2 - 24;
+  const cx = startX + (endX - startX) * move;
+  const cy = startY + (endY - startY) * move;
+  const scale = 1 + (HEADER_MARK_H / BIG_H - 1) * move;
+  const bgOpacity = move < 0.75 ? 1 : 1 - (move - 0.75) / 0.25;
+
   return (
-    <View style={[styles.root, { opacity: outOpacity }]} pointerEvents="auto">
-      <Pressable style={styles.center} onPress={onDone} accessibilityRole="button" accessibilityLabel="LoungeCompy">
-        <Svg width={220} height={140} viewBox="0 0 240 160" style={{ overflow: 'visible' }}>
-          <Path
-            d={L_PATH}
-            fill="none"
-            stroke={colors.navy}
-            strokeWidth={1.3}
-            strokeLinecap="round"
-            strokeDasharray={DASH}
-            strokeDashoffset={lOffset}
-          />
-          <Path
-            d={C_PATH}
-            fill="none"
-            stroke={colors.gold}
-            strokeWidth={1.3}
-            strokeLinecap="round"
-            strokeDasharray={DASH}
-            strokeDashoffset={cOffset}
-          />
-        </Svg>
-        <View style={{ opacity: wordOpacity, marginTop: 4 }}>
-          <Wordmark size={30} />
-        </View>
-      </Pressable>
+    <View style={styles.root} pointerEvents={move > 0.6 ? 'none' : 'auto'}>
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: '#FFFFFF', opacity: bgOpacity }]} />
+      <Pressable style={StyleSheet.absoluteFill} onPress={onDone} accessibilityRole="button" accessibilityLabel="LoungeCompy" />
+      <View
+        pointerEvents="none"
+        style={{
+          position: 'absolute',
+          left: cx - bigW / 2,
+          top: cy - BIG_H / 2,
+          width: bigW,
+          height: BIG_H,
+          transform: [{ scale }],
+        }}
+      >
+        <LCMark height={BIG_H} stroke={5} lProgress={l} cProgress={c} lLen={L_LEN} />
+      </View>
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: startY + BIG_H / 2 + 6, alignItems: 'center', opacity: word }}>
+        <RNText style={{ fontFamily: font.medium, fontSize: 32, color: colors.navy, letterSpacing: 0.6 }}>
+          Lounge<RNText style={{ fontFamily: font.regular, fontStyle: 'italic', color: colors.gold }}>Compy</RNText>
+        </RNText>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { ...StyleSheet.absoluteFill, backgroundColor: '#FFFFFF', zIndex: 50 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  root: { ...StyleSheet.absoluteFill, zIndex: 50 },
 });

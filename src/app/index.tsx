@@ -7,7 +7,8 @@ import * as Location from 'expo-location';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { Field, SectionTitle, Screen, Text } from '@/components/ui';
-import { Wordmark } from '@/components/Logo';
+import { LCMark } from '@/components/LCMark';
+import { HEADER_MARK_H } from '@/components/Splash';
 import { AirportRow } from '@/components/AirportRow';
 import { CurrencyButton } from '@/components/CurrencyButton';
 import { HereNowOffers } from '@/components/HereNowOffers';
@@ -75,7 +76,7 @@ export default function Home() {
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <View style={[styles.top, { paddingTop: insets.top + space.sm }]}>
         <View style={styles.topInner}>
-          <Wordmark />
+          <LCMark height={HEADER_MARK_H} />
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.xs }}>
             <CurrencyButton />
             <LanguageButton />
