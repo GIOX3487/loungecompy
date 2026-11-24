@@ -49,4 +49,4 @@ export const type = {
 } as const;
 
 /** Larghezza massima del contenuto su web/tablet: l'app resta "a colonna" anche su desktop. */
-export const contentMaxWidth = 440;
+export const contentMaxWidth = 720;
