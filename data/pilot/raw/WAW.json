@@ -31,6 +31,12 @@
       "type": "review",
       "url": "https://loungepair.com",
       "note": "LoungePair"
+    },
+    {
+      "key": "s6",
+      "type": "operator_site",
+      "url": "https://www.lotnisko-chopina.pl/en/executive-lounges",
+      "note": "Executive Lounges, Lotnisko Chopina – email del 24/11/2026 (conferma operatore)"
     }
   ],
   "lounges": [
@@ -42,16 +48,17 @@
       "area": "schengen",
       "side": "airside",
       "location_note": "Terminal A · livello 0 · airside · Schengen — Livello 0 vicino ai gate 34-35",
-      "opening_hours_note": "05:00-22:00",
+      "opening_hours_note": "Tutti i giorni 05:00–22:00 (conferma operatore 24/11/2026)",
       "status": "active",
-      "source_key": "s1",
+      "source_key": "s6",
       "amenities": {
-        "food": "n.d.",
-        "bar": "n.d.",
-        "beer": "n.d.",
-        "shower": "n.d.",
+        "food": "Selezione di cibi inclusa nell'ingresso (dettaglio non indicato dall'operatore)",
+        "bar": "Bevande incluse nell'ingresso (dettaglio non indicato dall'operatore)",
+        "beer": "Non indicata dall'operatore",
+        "shower": "Sì, inclusa nell'ingresso; asciugamani e prodotti da bagno forniti",
         "other": "Area giochi bambini separata; bambini sotto 3 anni gratis"
-      }
+      },
+      "verified_at": "2026-11-24"
     },
     {
       "key": "waw-etiuda-executive-lounge",
@@ -61,16 +68,17 @@
       "area": "non_schengen",
       "side": "airside",
       "location_note": "Terminal A · livello 0 · airside · extra-Schengen — Livello 0 vicino ai gate 7-8",
-      "opening_hours_note": "06:30-22:00",
+      "opening_hours_note": "Tutti i giorni 06:30–22:00 (conferma operatore 24/11/2026)",
       "status": "active",
-      "source_key": "s1",
+      "source_key": "s6",
       "amenities": {
-        "food": "n.d.",
-        "bar": "n.d.",
-        "beer": "n.d.",
-        "shower": "n.d.",
+        "food": "Selezione di cibi inclusa nell'ingresso (dettaglio non indicato dall'operatore)",
+        "bar": "Bevande incluse nell'ingresso (dettaglio non indicato dall'operatore)",
+        "beer": "Non indicata dall'operatore",
+        "shower": "Sì, inclusa nell'ingresso; asciugamani e prodotti da bagno forniti",
         "other": "n.d."
-      }
+      },
+      "verified_at": "2026-11-24"
     }
   ],
   "access_rules": [
@@ -82,11 +90,13 @@
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Ingresso fino a 3 ore prima"
+        "Fino a 3 ore prima della partenza",
+        "Secondo le condizioni del programma"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-preludium-executive-lounge",
@@ -96,11 +106,13 @@
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Ingresso fino a 3 ore prima"
+        "Fino a 3 ore prima della partenza",
+        "Secondo le condizioni del programma"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s3"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-preludium-executive-lounge",
@@ -110,11 +122,13 @@
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Ingresso fino a 3 ore prima"
+        "Fino a 3 ore prima della partenza",
+        "Secondo le condizioni del programma"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s4"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-preludium-executive-lounge",
@@ -138,26 +152,28 @@
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "fonte secondaria",
-        "Ingresso fino a 3 ore prima"
+        "Fino a 3 ore prima della partenza",
+        "Secondo le condizioni del programma"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-preludium-executive-lounge",
       "program_id": "direct-WAW",
       "cost_eur": null,
-      "cost_note": "≈ €28–50 (rivenditori); listino ufficiale non trovato. Sotto i 3 anni gratis",
+      "cost_note": "PLN 210 online per una data precisa; PLN 230 online flessibile (valido un anno); PLN 230 alla reception. Permanenza fino a 3 ore prima della partenza (conferma operatore, 24/11/2026)",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Ingresso fino a 3 ore prima"
+        "Fino a 3 ore prima della partenza"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s5"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-etiuda-executive-lounge",
@@ -167,11 +183,13 @@
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Massimo 3 ore"
+        "Fino a 3 ore prima della partenza",
+        "Secondo le condizioni del programma"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-etiuda-executive-lounge",
@@ -181,11 +199,13 @@
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Massimo 3 ore"
+        "Fino a 3 ore prima della partenza",
+        "Secondo le condizioni del programma"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-etiuda-executive-lounge",
@@ -195,11 +215,13 @@
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Massimo 3 ore"
+        "Fino a 3 ore prima della partenza",
+        "Secondo le condizioni del programma"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-etiuda-executive-lounge",
@@ -218,34 +240,43 @@
     {
       "lounge_key": "waw-etiuda-executive-lounge",
       "program_id": "diners-club",
-      "cost_eur": null,
+      "cost_eur": 0,
       "cost_note": null,
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Massimo 3 ore"
+        "Fino a 3 ore prima della partenza",
+        "Secondo le condizioni del programma"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1",
-      "verified_at": "2026-11-17"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     },
     {
       "lounge_key": "waw-etiuda-executive-lounge",
       "program_id": "direct-WAW",
       "cost_eur": null,
-      "cost_note": "≈ €28 (rivenditori); listino ufficiale non trovato",
+      "cost_note": "PLN 210 online per una data precisa; PLN 230 online flessibile (valido un anno); PLN 230 alla reception. Permanenza fino a 3 ore prima della partenza (conferma operatore, 24/11/2026)",
       "guests_allowed": null,
       "guest_cost_eur": null,
       "conditions": [
-        "Massimo 3 ore"
+        "Fino a 3 ore prima della partenza"
       ],
       "valid_from": null,
       "valid_to": null,
-      "source_key": "s1"
+      "source_key": "s6",
+      "verified_at": "2026-11-24"
     }
   ],
-  "notes": {},
+  "notes": {
+    "waw-preludium-executive-lounge": [
+      "Prezzi, orari, docce e programmi accettati confermati dal gestore il 24/11/2026. Costi e condizioni tramite programmi terzi li stabilisce il programma."
+    ],
+    "waw-etiuda-executive-lounge": [
+      "Prezzi, orari, docce e programmi accettati confermati dal gestore il 24/11/2026. Costi e condizioni tramite programmi terzi li stabilisce il programma."
+    ]
+  },
   "new_programs": [
     {
       "id": "direct-WAW",

@@ -36,3 +36,13 @@ npx expo lint
 | `supabase/` | Schema (RLS inclusa) e seed anagrafico |
 | `docs/pilot/` | Kit Fase 0: procedura, template CSV, log costi |
 | `assets/brand/` | Da riempire con gli asset ufficiali del marchio |
+
+## Pagine per motori di ricerca e assistenti AI
+
+`npm run export:web` esporta l'app in `dist/` e poi lancia `scripts/build-seo.mjs`, che dagli stessi dati dell'app (`data/pilot/raw`, `data/programs.json`) genera:
+
+- `index.html`: shell dell'app con meta, Open Graph, JSON-LD e una vetrina leggibile senza JavaScript; `404.html` resta la shell pulita per le rotte dell'app.
+- `a/<IATA>.html`, `l/<id>.html`, `p/<id>.html`: schede aeroporto, lounge e programma, con fonte e data di verifica.
+- `sitemap.xml`, `robots.txt`, `llms.txt` e i redirect dai vecchi indirizzi `l/<iata>-<n>.html` (`data/seo/legacy-lounge-ids.json`).
+
+In pubblicazione vanno copiati anche `a/`, `l/`, `p/`, `404.html`, `sitemap.xml`, `robots.txt` e `llms.txt`.
