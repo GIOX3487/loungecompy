@@ -581,5 +581,37 @@
       }
     ],
     "caption": "3 errori in lounge che ti costano soldi ✈️ 1) Pagare alla porta: a Dublino €45 invece di €35 online, a Parigi CDG €110 invece di €95. 2) Arrivare troppo presto: molte lounge ti fanno entrare solo 3 ore prima del volo. 3) Scegliere la lounge dal lato sbagliato del controllo passaporti. Salva il video per il prossimo volo.\n\n3 lounge mistakes that cost you money. Save this for your next flight.\n\nLoungeCompy esce il 15.01. #LoungeCompy #traveltips #travelhacks #airportlounge #viaggi"
+  },
+  {
+    "id": "w1-waitlist",
+    "format": "Waiting list",
+    "iata": "LIST",
+    "flap": "LIST",
+    "kicker": "Out 15.01",
+    "headline": "Be first<br>at the gate.",
+    "hook": "Join the LoungeCompy <b>waitlist</b>.",
+    "scenes": [
+      {
+        "kicker": "What you get",
+        "bullets": [
+          "Which lounges your cards open, <b>free</b>",
+          "The <b>real price</b> of the others",
+          "Source and date on every price"
+        ],
+        "d": 4.0
+      },
+      {
+        "kicker": "On launch day",
+        "title": "We email you <span style=\"color:#F0A202\">first.</span><br>No spam, one email.",
+        "d": 3.2
+      },
+      {
+        "type": "qr",
+        "kicker": "Scan to join",
+        "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+        "d": 6.0
+      }
+    ],
+    "caption": "Sei dei nostri? 🛫 Entra nella waiting list di LoungeCompy: il 15 gennaio ti scriviamo per primo quando l'app esce. Scansiona il QR nel video (o fai uno screenshot e aprilo dalle foto), oppure link in bio: lounge-compy.com/waitlist\n\nJoin the LoungeCompy waitlist: scan the QR or go to lounge-compy.com/waitlist. We email you first on launch day, 15 January.\n\n#LoungeCompy #airportlounge #travelhacks #waitlist #prioritypass"
   }
 ]
