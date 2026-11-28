@@ -613,5 +613,77 @@
       }
     ],
     "caption": "Sei dei nostri? 🛫 Entra nella waiting list di LoungeCompy: il 15 gennaio ti scriviamo per primo quando l'app esce. Scansiona il QR nel video (o fai uno screenshot e aprilo dalle foto), oppure link in bio: lounge-compy.com/waitlist\n\nJoin the LoungeCompy waitlist: scan the QR or go to lounge-compy.com/waitlist. We email you first on launch day, 15 January.\n\n#LoungeCompy #airportlounge #travelhacks #waitlist #prioritypass"
+  },
+  {
+    "id": "w2-waitlist",
+    "format": "Waiting list",
+    "iata": "XMS",
+    "flap": "XMAS",
+    "kicker": "Flying home for Christmas?",
+    "headline": "Don't pay the door<br>if your card<br>gets you in.",
+    "hook": "",
+    "scenes": [
+      {
+        "kicker": "Same lounge, same day",
+        "rows": [
+          {
+            "name": "Dublin · Phoenix Lounge",
+            "small": "at the door / online",
+            "value": "€45"
+          },
+          {
+            "name": "With the right card",
+            "small": "if your plan includes visits",
+            "value": "€0"
+          }
+        ],
+        "note": "Door and online prices: Dublin Airport, 18.11.2026",
+        "d": 4.4
+      },
+      {
+        "kicker": "Out 15.01",
+        "title": "LoungeCompy checks <span style=\"color:#F0A202\">your cards</span><br>against every lounge.",
+        "d": 3.2
+      },
+      {
+        "type": "qr",
+        "kicker": "Scan to join",
+        "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+        "d": 6.0
+      }
+    ],
+    "caption": "Torni a casa per Natale? ✈️ Prima di pagare la lounge alla porta, controlla se la tua carta ti fa entrare gratis. LoungeCompy esce il 15 gennaio: entra nella waiting list, scansiona il QR nel video (o screenshot e aprilo dalle foto) oppure lounge-compy.com/waitlist\n\nFlying home for Christmas? Join the waitlist: scan the QR or go to lounge-compy.com/waitlist.\n\n#LoungeCompy #christmastravel #airportlounge #travelhacks #waitlist"
+  },
+  {
+    "id": "w3-waitlist",
+    "format": "Waiting list",
+    "iata": "T-3",
+    "flap": "T-3",
+    "kicker": "Countdown",
+    "headline": "3 days<br>to launch.",
+    "hook": "15 January. <b>iOS, Android, web.</b>",
+    "scenes": [
+      {
+        "kicker": "Waitlist first",
+        "bullets": [
+          "You get the email the moment it's live",
+          "Your cards, every lounge, real prices",
+          "Free"
+        ],
+        "d": 4.0
+      },
+      {
+        "kicker": "Last call",
+        "title": "Join before <span style=\"color:#F0A202\">15.01</span>.",
+        "d": 2.6
+      },
+      {
+        "type": "qr",
+        "kicker": "Scan to join",
+        "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+        "d": 6.0
+      }
+    ],
+    "caption": "Mancano 3 giorni ⏳ Il 15 gennaio LoungeCompy esce su iOS, Android e web. Chi è in waiting list riceve la mail per primo. Scansiona il QR nel video (o screenshot e aprilo dalle foto) oppure lounge-compy.com/waitlist\n\n3 days to launch. Join the waitlist: lounge-compy.com/waitlist\n\n#LoungeCompy #launch #airportlounge #travelapp #waitlist"
   }
 ]
