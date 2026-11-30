@@ -9,16 +9,13 @@ type Win = { location?: { search?: string; assign?: (u: string) => void }; local
 const win = () => globalThis as Win;
 
 function detect(): boolean {
+  // La demo pubblica è chiusa: si entra solo nell'app reale. Ripuliamo il flag di chi l'aveva attivata.
   try {
-    const { location: loc, localStorage: store } = win();
-    if (!loc || !store) return false; // app nativa o test: mai demo
-    const asked = new URLSearchParams(loc.search ?? '').get('demo');
-    if (asked === '1') store.setItem(FLAG, '1');
-    if (asked === '0') store.removeItem(FLAG);
-    return store.getItem(FLAG) === '1';
+    win().localStorage?.removeItem(FLAG);
   } catch {
-    return false;
+    // niente storage: niente da pulire
   }
+  return false;
 }
 
 /**
@@ -41,7 +38,7 @@ function switchTo(on: boolean): void {
 export const enterDemo = (): void => switchTo(true);
 export const exitDemo = (): void => switchTo(false);
 /** Solo il web può ospitare la demo: nell'app nativa la voce non compare. */
-export const demoAvailable = (): boolean => Boolean(win().localStorage && win().location);
+export const demoAvailable = (): boolean => false;
 
 /** Le scritture (voti, check-in, foto, preferiti sul server) in demo non partono mai. */
 export function demoBlocksWrite(): void {
