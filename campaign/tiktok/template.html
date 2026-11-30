@@ -174,10 +174,10 @@ function qr(s, local, out) {
     ${s.kicker ? `<div class="kicker" style="${enter(local, 0, out)}">${esc(s.kicker)}</div>` : ''}
     ${s.title ? `<div class="h" style="${enter(local, 1, out)};margin-bottom:50px">${s.title}</div>` : ''}
     <div class="qrcard" style="opacity:${(p * o).toFixed(3)};transform:scale(${(0.8 + 0.2 * p).toFixed(3)})">
-      <svg viewBox="0 0 33 33"><path d="${QR_PATH}" stroke="#0B2545" fill="none"/></svg>
+      <svg viewBox="0 0 ${s.qrSize||33} ${s.qrSize||33}"><path d="${s.qrPath||QR_PATH}" stroke="#0B2545" fill="none"/></svg>
       ${local > 0.7 ? `<div class="qrscan" style="top:${scanY.toFixed(0)}px;opacity:.85"></div>` : ''}
     </div>
-    <div class="qrurl" style="${enter(local, 4, out)}">lounge-compy.com/<span style="color:#F0A202">waitlist</span></div>
+    <div class="qrurl" style="${enter(local, 4, out)}">lounge-compy.com/<span style="color:#F0A202">${s.qrSlug||'waitlist'}</span></div>
     ${s.tip ? `<div class="qrtip" style="${enter(local, 5, out)}">${s.tip}</div>` : ''}
   </div>`;
 }
