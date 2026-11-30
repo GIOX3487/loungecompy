@@ -1,689 +1,977 @@
 [
-  {
-    "id": "01-vie",
-    "iata": "VIE",
-    "city": "Vienna",
-    "hook": "2 lounges.<br><b>Klimt</b> on the walls.",
-    "scenes": [
-      {
-        "kicker": "Walk-in price",
-        "rows": [
-          {
-            "name": "VIENNA Lounge",
-            "small": "04:30–22:00",
-            "value": "€59"
-          },
-          {
-            "name": "SKY Lounge",
-            "small": "04:30–23:00",
-            "value": "€49"
-          }
-        ],
-        "note": "Confirmed by the operator · 16.11.2026"
-      },
-      {
-        "kicker": "Included",
-        "bullets": [
-          "Breakfast from 04:30, hot lunch & dinner",
-          "Austrian wines & spirits",
-          "Showers with towels",
-          "Works by <b>Klimt & Schiele</b> (VIENNA Lounge)"
-        ],
-        "note": "Source: Vienna Airport · 16.11.2026",
-        "d": 4.0
-      },
-      {
-        "kicker": "Free entry with",
-        "chips": [
-          "Priority Pass",
-          "DragonPass",
-          "LoungeKey",
-          "Revolut Ultra",
-          "Amex Platinum",
-          "N26 Metal"
-        ],
-        "note": "Included visits depend on your plan. Check yours in the app."
-      }
+ {
+  "id": "01-vie",
+  "iata": "VIE",
+  "city": "Vienna",
+  "hook": "2 lounges.<br><b>Klimt</b> on the walls.",
+  "scenes": [
+   {
+    "kicker": "Walk-in price",
+    "rows": [
+     {
+      "name": "VIENNA Lounge",
+      "small": "04:30–22:00",
+      "value": "€59"
+     },
+     {
+      "name": "SKY Lounge",
+      "small": "04:30–23:00",
+      "value": "€49"
+     }
     ],
-    "caption": "Vienna 🇦🇹 2 lounge, e in una ci sono Klimt e Schiele alle pareti. VIENNA Lounge €59, SKY Lounge €49: prezzi confermati dal gestore. Docce, colazione dalle 4:30, vini austriaci inclusi.\n\nVienna: 2 lounges, Klimt on the walls, prices confirmed by the operator.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Vienna #airportlounge #prioritypass #travelhacks"
-  },
-  {
-    "id": "02-osl",
-    "iata": "OSL",
-    "city": "Oslo",
+    "note": "Confirmed by the operator · 16.11.2026"
+   },
+   {
+    "kicker": "Included",
+    "bullets": [
+     "Breakfast from 04:30, hot lunch & dinner",
+     "Austrian wines & spirits",
+     "Showers with towels",
+     "Works by <b>Klimt & Schiele</b> (VIENNA Lounge)"
+    ],
+    "note": "Source: Vienna Airport · 16.11.2026",
+    "d": 4.0
+   },
+   {
+    "kicker": "Free entry with",
+    "chips": [
+     "Priority Pass",
+     "DragonPass",
+     "LoungeKey",
+     "Revolut Ultra",
+     "Amex Platinum",
+     "N26 Metal"
+    ],
+    "note": "Included visits depend on your plan. Check yours in the app."
+   }
+  ],
+  "caption": "Vienna 🇦🇹 2 lounge, e in una ci sono Klimt e Schiele alle pareti. VIENNA Lounge €59, SKY Lounge €49: prezzi confermati dal gestore. Docce, colazione dalle 4:30, vini austriaci inclusi.\n\nVienna: 2 lounges, Klimt on the walls, prices confirmed by the operator.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Vienna #airportlounge #prioritypass #travelhacks"
+ },
+ {
+  "id": "02-osl",
+  "iata": "OSL",
+  "city": "Oslo",
+  "kicker": "Gate hack",
+  "hook": "Your <b>Priority Pass</b><br>won't open a lounge here.",
+  "scenes": [
+   {
+    "kicker": "Careful with your card",
+    "bullets": [
+     "No Priority Pass lounge at Oslo",
+     "LoungeKey: only cards from some Norwegian banks",
+     "Amex: only Platinum & Centurion issued in Norway, Sweden or Finland"
+    ],
+    "note": "Confirmed by the operator · 24.11.2026",
+    "d": 4.2
+   },
+   {
+    "kicker": "What works",
+    "chips": [
+     "DragonPass",
+     "N26 Metal",
+     "Finom Prime"
+    ],
+    "note": "Both OSL Lounges, domestic and international"
+   },
+   {
+    "kicker": "Or pay at the door",
+    "rows": [
+     {
+      "name": "International",
+      "small": "up to 3 h before your flight",
+      "value": "NOK 495"
+     },
+     {
+      "name": "Domestic",
+      "small": "up to 3 h · NOK 700 for 3–5 h",
+      "value": "NOK 445"
+     }
+    ],
+    "note": "Confirmed by the operator · 24.11.2026",
+    "d": 3.8
+   }
+  ],
+  "caption": "Oslo 🇳🇴 occhio alla carta: a Gardermoen nessuna lounge Priority Pass. LoungeKey e Amex valgono solo con carte emesse nei paesi nordici. Funziona DragonPass (anche via N26 Metal). Altrimenti NOK 495 alla porta. Tutto confermato dal gestore.\n\nOslo: no Priority Pass lounge. DragonPass works.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Oslo #airportlounge #dragonpass #travelhacks"
+ },
+ {
+  "id": "03-waw",
+  "iata": "WAW",
+  "city": "Warsaw",
+  "hook": "2 lounges.<br><b>Showers included.</b>",
+  "scenes": [
+   {
+    "kicker": "Pick by your gate",
+    "title": "Schengen? <span style=\"color:#F0A202\">Preludium.</span><br>Non-Schengen? <span style=\"color:#F0A202\">Etiuda.</span>",
+    "note": "Both airside, Terminal A · 05:00–22:00 and 06:30–22:00"
+   },
+   {
+    "kicker": "Walk-in price",
+    "rows": [
+     {
+      "name": "Online, fixed date",
+      "value": "PLN 210"
+     },
+     {
+      "name": "Flexible or at the desk",
+      "value": "PLN 230"
+     }
+    ],
+    "note": "Up to 3 h before departure · food, drinks & showers included · confirmed by the operator, 24.11.2026",
+    "d": 4.0
+   },
+   {
+    "kicker": "Free entry with",
+    "chips": [
+     "Priority Pass",
+     "LoungeKey",
+     "DragonPass",
+     "Diners Club",
+     "Revolut Ultra",
+     "Amex Platinum"
+    ],
+    "note": "Included visits depend on your plan. Check yours in the app."
+   }
+  ],
+  "caption": "Varsavia 🇵🇱 due lounge, una per Schengen (Preludium) e una per extra-Schengen (Etiuda). PLN 210 online, PLN 230 alla porta, docce incluse. Si entra con Priority Pass, LoungeKey, DragonPass e Diners. Confermato dal gestore.\n\nWarsaw: pick your lounge by your gate.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Warsaw #Varsavia #airportlounge #prioritypass"
+ },
+ {
+  "id": "04-nap",
+  "iata": "NAP",
+  "city": "Naples",
+  "hook": "One lounge.<br>Here's how you <b>get in</b>.",
+  "scenes": [
+   {
+    "kicker": "Pearl Lounge",
+    "big": "€44",
+    "bullets": [
+     "Open 05:00–21:00",
+     "Schengen, after security"
+    ],
+    "note": "Walk-in price · confirmed by the operator, 15.11.2026"
+   },
+   {
+    "kicker": "Inside",
+    "bullets": [
+     "Buffet that changes through the day",
+     "House wine, beer & barista coffee",
+     "Family area and relax chairs"
+    ],
+    "note": "Confirmed by the operator · 15.11.2026"
+   },
+   {
+    "kicker": "Free entry with",
+    "chips": [
+     "Priority Pass",
+     "LoungeKey",
+     "DragonPass",
+     "Revolut Ultra",
+     "N26 Metal",
+     "Amex Gold"
+    ],
+    "note": "Included visits depend on your plan. Check yours in the app."
+   }
+  ],
+  "caption": "Napoli 🇮🇹 una sola lounge a Capodichino, la Pearl Lounge: €44 alla porta, buffet che cambia durante il giorno, caffè da barista. Gratis con Priority Pass, LoungeKey, DragonPass, Revolut Ultra, N26 Metal, Amex Oro. Prezzo confermato dal gestore.\n\nNaples: one lounge, €44, or free with the right card.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Napoli #Naples #airportlounge #prioritypass"
+ },
+ {
+  "id": "05-cph",
+  "iata": "CPH",
+  "city": "Copenhagen",
+  "hook": "5 lounges.<br>Which one <b>opens for you</b>?",
+  "scenes": [
+   {
+    "kicker": "Walk-in price",
+    "rows": [
+     {
+      "name": "Carlsberg Aviator",
+      "small": "up to 3 h, if there's room",
+      "value": "DKK 229"
+     },
+     {
+      "name": "Aspire Lounge",
+      "small": "Schengen",
+      "value": "DKK 339"
+     },
+     {
+      "name": "Pearl Lounge",
+      "small": "non-Schengen · from 1.12",
+      "value": "DKK 350"
+     }
+    ],
+    "note": "Airport website 17.11.2026 · Pearl: confirmed by the operator 19.11.2026",
+    "d": 4.2
+   },
+   {
+    "kicker": "Flying outside Schengen?",
+    "title": "Pearl Lounge",
+    "bullets": [
+     "Showers included",
+     "Quiet zone, 180+ seats",
+     "Food & drinks included"
+    ],
+    "note": "Confirmed by the operator · 19.11.2026"
+   },
+   {
+    "kicker": "Free entry with",
+    "chips": [
+     "Priority Pass",
+     "LoungeKey",
+     "Revolut Ultra",
+     "Amex Gold",
+     "DragonPass"
+    ],
+    "note": "Up to 3 lounges each, depending on the program"
+   }
+  ],
+  "caption": "Copenaghen 🇩🇰 5 lounge a Kastrup. Alla porta: Carlsberg Aviator DKK 229, Aspire DKK 339, Pearl Lounge DKK 350 (solo extra-Schengen, docce incluse, confermato dal gestore). Con Priority Pass e LoungeKey ne apri 3.\n\nCopenhagen: 5 lounges, from DKK 229 at the door.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Copenhagen #Copenaghen #airportlounge #prioritypass"
+ },
+ {
+  "id": "06-fco",
+  "iata": "FCO",
+  "city": "Rome Fiumicino",
+  "hook": "11 lounges open.<br><b>Schengen or not</b><br>changes everything.",
+  "scenes": [
+   {
+    "kicker": "Schengen flights · T1",
+    "rows": [
+     {
+      "name": "Plaza Premium",
+      "small": "online · 04:30–21:30",
+      "value": "€44"
+     },
+     {
+      "name": "Primeclass",
+      "small": "online · 05:30–22:00",
+      "value": "€49"
+     }
+    ],
+    "note": "Plaza Premium website · 17.11.2026"
+   },
+   {
+    "kicker": "Non-Schengen · T3",
+    "rows": [
+     {
+      "name": "Prima Vista Portus",
+      "small": "05:45–22:45",
+      "value": "€40"
+     },
+     {
+      "name": "Plaza Premium",
+      "small": "05:00–22:30",
+      "value": "€53"
+     }
+    ],
+    "note": "Sources: ADR, Plaza Premium · 17.11.2026"
+   },
+   {
+    "kicker": "Free entry with",
+    "chips": [
+     "Priority Pass",
+     "LoungeKey",
+     "Revolut Ultra",
+     "Amex Gold",
+     "DragonPass",
+     "N26 Metal"
+    ],
+    "note": "Up to 5 lounges, depending on terminal and plan"
+   }
+  ],
+  "caption": "Roma Fiumicino 🇮🇹 11 lounge aperte, ma prima chiediti: volo Schengen o no? In T1 Plaza Premium €44 online, in T3 Prima Vista Portus €40. Con Priority Pass, LoungeKey, Revolut Ultra o Amex Oro ne apri fino a 5.\n\nRome FCO: Schengen or not decides your lounge.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Fiumicino #Roma #airportlounge #prioritypass"
+ },
+ {
+  "id": "07-mxp",
+  "iata": "MXP",
+  "city": "Milan Malpensa",
+  "hook": "8 lounges.<br>Your card opens <b>3 or 4</b>.",
+  "scenes": [
+   {
+    "kicker": "Free entry",
+    "rows": [
+     {
+      "name": "DragonPass",
+      "small": "also N26 Metal, Finom Prime",
+      "value": "4"
+     },
+     {
+      "name": "Priority Pass",
+      "small": "also Amex Gold",
+      "value": "3"
+     },
+     {
+      "name": "LoungeKey",
+      "small": "also Revolut Ultra",
+      "value": "3"
+     }
+    ],
+    "note": "Number of lounges · included visits depend on your plan",
+    "d": 4.0
+   },
+   {
+    "kicker": "Walk-in price",
+    "big": "€40",
+    "bullets": [
+     "Pergolesi & Alda Merini lounges",
+     "Online on the SEA shop, unlimited stay"
+    ],
+    "note": "SEA shop · 17.11.2026 · full price €49"
+   },
+   {
     "kicker": "Gate hack",
-    "hook": "Your <b>Priority Pass</b><br>won't open a lounge here.",
-    "scenes": [
-      {
-        "kicker": "Careful with your card",
-        "bullets": [
-          "No Priority Pass lounge at Oslo",
-          "LoungeKey: only cards from some Norwegian banks",
-          "Amex: only Platinum & Centurion issued in Norway, Sweden or Finland"
-        ],
-        "note": "Confirmed by the operator · 24.11.2026",
-        "d": 4.2
-      },
-      {
-        "kicker": "What works",
-        "chips": [
-          "DragonPass",
-          "N26 Metal",
-          "Finom Prime"
-        ],
-        "note": "Both OSL Lounges, domestic and international"
-      },
-      {
-        "kicker": "Or pay at the door",
-        "rows": [
-          {
-            "name": "International",
-            "small": "up to 3 h before your flight",
-            "value": "NOK 495"
-          },
-          {
-            "name": "Domestic",
-            "small": "up to 3 h · NOK 700 for 3–5 h",
-            "value": "NOK 445"
-          }
-        ],
-        "note": "Confirmed by the operator · 24.11.2026",
-        "d": 3.8
-      }
+    "title": "Online tickets <span style=\"color:#F0A202\">can sell out.</span><br>Book before you fly.",
+    "note": "On 17.11 several Malpensa lounges were sold out online on the dates we tried"
+   }
+  ],
+  "caption": "Malpensa 🇮🇹 8 lounge. Con DragonPass (anche N26 Metal) ne apri 4, con Priority Pass o LoungeKey 3. Senza carta: €40 online sullo shop SEA, permanenza illimitata. Ma occhio: online i posti finiscono.\n\nMilan MXP: 8 lounges, €40 online, book early.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Malpensa #Milano #airportlounge #dragonpass"
+ },
+ {
+  "id": "b1-quiz",
+  "format": "Entri o no?",
+  "iata": "GET",
+  "flap": "***",
+  "kicker": "Get in or not?",
+  "headline": "Guess before<br>the stamp.",
+  "hook": "3 cards. 3 lounges.<br>Comment your <b>score</b>.",
+  "scenes": [
+   {
+    "type": "quiz",
+    "round": 1,
+    "card": "Priority Pass",
+    "lounge": "OSL Lounge International",
+    "place": "Oslo · NOK 495 at the door",
+    "verdict": "no",
+    "reason": "No Priority Pass lounge at Oslo.",
+    "note": "Confirmed by the operator · 24.11.2026",
+    "d": 4.6
+   },
+   {
+    "type": "quiz",
+    "round": 2,
+    "card": "N26 Metal",
+    "lounge": "VIENNA Lounge",
+    "place": "Vienna · €59 at the door",
+    "verdict": "free",
+    "reason": "<b>1 free visit a year</b> through DragonPass.",
+    "note": "Vienna price confirmed by the operator · 16.11.2026",
+    "d": 4.6
+   },
+   {
+    "type": "quiz",
+    "round": 3,
+    "card": "Revolut Metal",
+    "lounge": "Montale Exclusive Lounge",
+    "place": "Milan Malpensa · non-Schengen",
+    "verdict": "paid",
+    "reason": "Discounted pass in the Revolut app.<br>With <b>Revolut Ultra</b>: free, unlimited.",
+    "note": "Through LoungeKey · terms checked 11.2026",
+    "d": 4.8
+   },
+   {
+    "kicker": "Your turn",
+    "title": "Comment your card.<br>We'll tell you <span style=\"color:#F0A202\">where you get in.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "Entri o no? 🟢🟡🔴 Tre carte, tre lounge. Indovina prima del timbro e scrivi nei commenti quante ne hai prese. Priority Pass a Oslo, N26 Metal a Vienna, Revolut Metal a Malpensa.\n\nGet in or not? Guess before the stamp, comment your score.\n\nScrivi la tua carta nei commenti: ti diciamo dove entri. LoungeCompy esce il 15.01. #LoungeCompy #prioritypass #revolut #n26 #airportlounge"
+ },
+ {
+  "id": "c1-top5",
+  "format": "Classifica",
+  "iata": "TOP",
+  "flap": "TOP5",
+  "kicker": "Walk in, no card needed",
+  "headline": "Europe's 5<br>cheapest lounges",
+  "hook": "Published price, no membership.<br>Out of 48 lounges in our database.",
+  "scenes": [
+   {
+    "type": "rank",
+    "n": 5,
+    "value": "€39",
+    "name": "LuxxLounge",
+    "place": "Frankfurt · up to 3 h",
+    "note": "Airport website · 13.11.2026 · tied with other lounges at €39",
+    "d": 2.9
+   },
+   {
+    "type": "rank",
+    "n": 4,
+    "value": "€39",
+    "name": "Diamond Lounge",
+    "place": "Brussels · up to 3 h",
+    "note": "Airport website · 17.11.2026",
+    "d": 2.9
+   },
+   {
+    "type": "rank",
+    "n": 3,
+    "value": "€37",
+    "name": "The Liffey Lounge",
+    "place": "Dublin · online, up to 2 h",
+    "note": "Airport website · 18.11.2026",
+    "d": 2.9
+   },
+   {
+    "type": "rank",
+    "n": 2,
+    "value": "€36",
+    "name": "BER Lounge Tegel",
+    "place": "Berlin · online",
+    "note": "Airport website · 17.11.2026",
+    "d": 2.9
+   },
+   {
+    "type": "rank",
+    "n": 1,
+    "value": "€35",
+    "color": "#F0A202",
+    "name": "The Phoenix Lounge",
+    "place": "Dublin · online, up to 2 h",
+    "note": "Airport website · 18.11.2026",
+    "d": 3.3
+   },
+   {
+    "kicker": "And the most expensive?",
+    "big": "€95",
+    "bullets": [
+     "Extime Lounge, Paris CDG",
+     "€110 at the door"
     ],
-    "caption": "Oslo 🇳🇴 occhio alla carta: a Gardermoen nessuna lounge Priority Pass. LoungeKey e Amex valgono solo con carte emesse nei paesi nordici. Funziona DragonPass (anche via N26 Metal). Altrimenti NOK 495 alla porta. Tutto confermato dal gestore.\n\nOslo: no Priority Pass lounge. DragonPass works.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Oslo #airportlounge #dragonpass #travelhacks"
-  },
-  {
-    "id": "03-waw",
-    "iata": "WAW",
-    "city": "Warsaw",
-    "hook": "2 lounges.<br><b>Showers included.</b>",
-    "scenes": [
-      {
-        "kicker": "Pick by your gate",
-        "title": "Schengen? <span style=\"color:#F0A202\">Preludium.</span><br>Non-Schengen? <span style=\"color:#F0A202\">Etiuda.</span>",
-        "note": "Both airside, Terminal A · 05:00–22:00 and 06:30–22:00"
-      },
-      {
-        "kicker": "Walk-in price",
-        "rows": [
-          {
-            "name": "Online, fixed date",
-            "value": "PLN 210"
-          },
-          {
-            "name": "Flexible or at the desk",
-            "value": "PLN 230"
-          }
-        ],
-        "note": "Up to 3 h before departure · food, drinks & showers included · confirmed by the operator, 24.11.2026",
-        "d": 4.0
-      },
-      {
-        "kicker": "Free entry with",
-        "chips": [
-          "Priority Pass",
-          "LoungeKey",
-          "DragonPass",
-          "Diners Club",
-          "Revolut Ultra",
-          "Amex Platinum"
-        ],
-        "note": "Included visits depend on your plan. Check yours in the app."
-      }
+    "note": "Online price · 17.11.2026",
+    "d": 3.6
+   }
+  ],
+  "caption": "Le 5 lounge più economiche dove entri pagando e basta, senza carte né membership, tra le 48 con prezzo in euro che abbiamo censito in Europa. Vince Dublino: The Phoenix Lounge a €35 online. E la più cara? Parigi CDG, €95. Prezzi pubblicati dagli aeroporti, con data di verifica.\n\nEurope's 5 cheapest walk-in lounges. Dublin wins at €35.\n\nLoungeCompy esce il 15.01. #LoungeCompy #airportlounge #travelhacks #Dublin #Paris"
+ },
+ {
+  "id": "e1-facts",
+  "format": "Did you know?",
+  "iata": "FACT",
+  "flap": "FACT",
+  "kicker": "Did you know?",
+  "headline": "3 lounge facts<br>you can check.",
+  "hook": "No rumours.<br>Each one has a <b>source</b>.",
+  "scenes": [
+   {
+    "kicker": "1 · Vienna",
+    "title": "A lounge with <span style=\"color:#F0A202\">Klimt and Schiele</span> on the walls.",
+    "note": "VIENNA Lounge, with the Leopold Museum · confirmed by the operator, 16.11.2026",
+    "d": 4.2
+   },
+   {
+    "kicker": "2 · Vienna",
+    "title": "Passport control <span style=\"color:#F0A202\">inside the lounge.</span>",
+    "bullets": [
+     "SKY Lounge, automated gates",
+     "Non-Schengen flights, EU passports"
     ],
-    "caption": "Varsavia 🇵🇱 due lounge, una per Schengen (Preludium) e una per extra-Schengen (Etiuda). PLN 210 online, PLN 230 alla porta, docce incluse. Si entra con Priority Pass, LoungeKey, DragonPass e Diners. Confermato dal gestore.\n\nWarsaw: pick your lounge by your gate.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Warsaw #Varsavia #airportlounge #prioritypass"
-  },
-  {
-    "id": "04-nap",
-    "iata": "NAP",
-    "city": "Naples",
-    "hook": "One lounge.<br>Here's how you <b>get in</b>.",
-    "scenes": [
-      {
-        "kicker": "Pearl Lounge",
-        "big": "€44",
-        "bullets": [
-          "Open 05:00–21:00",
-          "Schengen, after security"
-        ],
-        "note": "Walk-in price · confirmed by the operator, 15.11.2026"
-      },
-      {
-        "kicker": "Inside",
-        "bullets": [
-          "Buffet that changes through the day",
-          "House wine, beer & barista coffee",
-          "Family area and relax chairs"
-        ],
-        "note": "Confirmed by the operator · 15.11.2026"
-      },
-      {
-        "kicker": "Free entry with",
-        "chips": [
-          "Priority Pass",
-          "LoungeKey",
-          "DragonPass",
-          "Revolut Ultra",
-          "N26 Metal",
-          "Amex Gold"
-        ],
-        "note": "Included visits depend on your plan. Check yours in the app."
-      }
+    "note": "Confirmed by the operator · 16.11.2026",
+    "d": 4.6
+   },
+   {
+    "kicker": "3 · Rome Fiumicino",
+    "title": "A lounge for when you <span style=\"color:#F0A202\">land</span>, with rooms by the hour.",
+    "note": "HelloSky Arrival Lounge & Air Rooms, before security · source: ADR, 17.11.2026",
+    "d": 4.4
+   },
+   {
+    "kicker": "Your turn",
+    "title": "Seen something better in a lounge? <span style=\"color:#F0A202\">Comment it.</span><br>We'll verify it.",
+    "d": 3.0
+   }
+  ],
+  "caption": "Lo sapevi? 3 cose vere sulle lounge europee, ognuna con la fonte. A Vienna ci sono Klimt e Schiele alle pareti, e nella SKY Lounge il controllo passaporti si fa dentro la lounge. A Fiumicino c'è una lounge per quando atterri, con camere a ore.\n\n3 lounge facts you can check. Seen something better? Comment it, we'll verify.\n\nLoungeCompy esce il 15.01. #LoungeCompy #didyouknow #airportlounge #Vienna #Roma"
+ },
+ {
+  "id": "f1-amex-platino",
+  "format": "Carta premium",
+  "iata": "AMEX",
+  "flap": "CARD",
+  "kicker": "Card check · Italy",
+  "headline": "Amex Platinum<br>at the airport",
+  "hook": "What it really gives you.<br><b>Not sponsored.</b>",
+  "scenes": [
+   {
+    "kicker": "Lounges",
+    "title": "Priority Pass Prestige: <span style=\"color:#F0A202\">unlimited visits.</span>",
+    "bullets": [
+     "One guest free at every visit",
+     "The supplementary Platinum card gets it too"
     ],
-    "caption": "Napoli 🇮🇹 una sola lounge a Capodichino, la Pearl Lounge: €44 alla porta, buffet che cambia durante il giorno, caffè da barista. Gratis con Priority Pass, LoungeKey, DragonPass, Revolut Ultra, N26 Metal, Amex Oro. Prezzo confermato dal gestore.\n\nNaples: one lounge, €44, or free with the right card.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Napoli #Naples #airportlounge #prioritypass"
-  },
-  {
-    "id": "05-cph",
-    "iata": "CPH",
-    "city": "Copenhagen",
-    "hook": "5 lounges.<br>Which one <b>opens for you</b>?",
-    "scenes": [
-      {
-        "kicker": "Walk-in price",
-        "rows": [
-          {
-            "name": "Carlsberg Aviator",
-            "small": "up to 3 h, if there's room",
-            "value": "DKK 229"
-          },
-          {
-            "name": "Aspire Lounge",
-            "small": "Schengen",
-            "value": "DKK 339"
-          },
-          {
-            "name": "Pearl Lounge",
-            "small": "non-Schengen · from 1.12",
-            "value": "DKK 350"
-          }
-        ],
-        "note": "Airport website 17.11.2026 · Pearl: confirmed by the operator 19.11.2026",
-        "d": 4.2
-      },
-      {
-        "kicker": "Flying outside Schengen?",
-        "title": "Pearl Lounge",
-        "bullets": [
-          "Showers included",
-          "Quiet zone, 180+ seats",
-          "Food & drinks included"
-        ],
-        "note": "Confirmed by the operator · 19.11.2026"
-      },
-      {
-        "kicker": "Free entry with",
-        "chips": [
-          "Priority Pass",
-          "LoungeKey",
-          "Revolut Ultra",
-          "Amex Gold",
-          "DragonPass"
-        ],
-        "note": "Up to 3 lounges each, depending on the program"
-      }
+    "note": "Source: American Express Italy, card terms · read 26.11.2026",
+    "d": 4.6
+   },
+   {
+    "kicker": "Security",
+    "title": "<span style=\"color:#F0A202\">Fast Track</span> lane at the main Italian airports.",
+    "bullets": [
+     "Show the card with your boarding pass"
     ],
-    "caption": "Copenaghen 🇩🇰 5 lounge a Kastrup. Alla porta: Carlsberg Aviator DKK 229, Aspire DKK 339, Pearl Lounge DKK 350 (solo extra-Schengen, docce incluse, confermato dal gestore). Con Priority Pass e LoungeKey ne apri 3.\n\nCopenhagen: 5 lounges, from DKK 229 at the door.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Copenhagen #Copenaghen #airportlounge #prioritypass"
-  },
-  {
-    "id": "06-fco",
-    "iata": "FCO",
-    "city": "Rome Fiumicino",
-    "hook": "11 lounges open.<br><b>Schengen or not</b><br>changes everything.",
-    "scenes": [
-      {
-        "kicker": "Schengen flights · T1",
-        "rows": [
-          {
-            "name": "Plaza Premium",
-            "small": "online · 04:30–21:30",
-            "value": "€44"
-          },
-          {
-            "name": "Primeclass",
-            "small": "online · 05:30–22:00",
-            "value": "€49"
-          }
-        ],
-        "note": "Plaza Premium website · 17.11.2026"
-      },
-      {
-        "kicker": "Non-Schengen · T3",
-        "rows": [
-          {
-            "name": "Prima Vista Portus",
-            "small": "05:45–22:45",
-            "value": "€40"
-          },
-          {
-            "name": "Plaza Premium",
-            "small": "05:00–22:30",
-            "value": "€53"
-          }
-        ],
-        "note": "Sources: ADR, Plaza Premium · 17.11.2026"
-      },
-      {
-        "kicker": "Free entry with",
-        "chips": [
-          "Priority Pass",
-          "LoungeKey",
-          "Revolut Ultra",
-          "Amex Gold",
-          "DragonPass",
-          "N26 Metal"
-        ],
-        "note": "Up to 5 lounges, depending on terminal and plan"
-      }
+    "note": "Source: American Express Italy · airports listed on their Fast Track page",
+    "d": 4.2
+   },
+   {
+    "kicker": "Also in the fee",
+    "bullets": [
+     "Travel insurance for your trips",
+     "€150 travel voucher every year",
+     "Centurion Lounges, in Italy and abroad"
     ],
-    "caption": "Roma Fiumicino 🇮🇹 11 lounge aperte, ma prima chiediti: volo Schengen o no? In T1 Plaza Premium €44 online, in T3 Prima Vista Portus €40. Con Priority Pass, LoungeKey, Revolut Ultra o Amex Oro ne apri fino a 5.\n\nRome FCO: Schengen or not decides your lounge.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Fiumicino #Roma #airportlounge #prioritypass"
-  },
-  {
-    "id": "07-mxp",
-    "iata": "MXP",
-    "city": "Milan Malpensa",
-    "hook": "8 lounges.<br>Your card opens <b>3 or 4</b>.",
-    "scenes": [
-      {
-        "kicker": "Free entry",
-        "rows": [
-          {
-            "name": "DragonPass",
-            "small": "also N26 Metal, Finom Prime",
-            "value": "4"
-          },
-          {
-            "name": "Priority Pass",
-            "small": "also Amex Gold",
-            "value": "3"
-          },
-          {
-            "name": "LoungeKey",
-            "small": "also Revolut Ultra",
-            "value": "3"
-          }
-        ],
-        "note": "Number of lounges · included visits depend on your plan",
-        "d": 4.0
-      },
-      {
-        "kicker": "Walk-in price",
-        "big": "€40",
-        "bullets": [
-          "Pergolesi & Alda Merini lounges",
-          "Online on the SEA shop, unlimited stay"
-        ],
-        "note": "SEA shop · 17.11.2026 · full price €49"
-      },
-      {
-        "kicker": "Gate hack",
-        "title": "Online tickets <span style=\"color:#F0A202\">can sell out.</span><br>Book before you fly.",
-        "note": "On 17.11 several Malpensa lounges were sold out online on the dates we tried"
-      }
+    "note": "Source: American Express Italy, 2026 benefits sheet and lounge terms",
+    "d": 4.4
+   },
+   {
+    "kicker": "The catch",
+    "title": "Activate Priority Pass <span style=\"color:#F0A202\">before you fly.</span><br>It is a separate enrolment.",
+    "note": "Benefits can change: check the issuer's page. This is information, not advice.",
+    "d": 4.2
+   }
+  ],
+  "caption": "Amex Platino in aeroporto: cosa ti dà davvero 💳 Priority Pass Prestige con ingressi illimitati e un ospite gratis a ogni visita, Fast Track nei principali aeroporti italiani, assicurazione viaggi, voucher viaggi da €150 l'anno. Occhio: il Priority Pass va attivato prima di partire. Fonte: condizioni American Express Italia, lette il 26/11/2026. Non sponsorizzato.\n\nAmex Platinum Italy at the airport, from the issuer's own terms. Not sponsored.\n\nQuale carta vuoi nel prossimo video? LoungeCompy esce il 15.01. #LoungeCompy #amex #amexplatino #prioritypass #cartedicredito"
+ },
+ {
+  "id": "g1-tips",
+  "format": "Consiglio di viaggio",
+  "iata": "TIPS",
+  "flap": "TIPS",
+  "kicker": "Save money at the gate",
+  "headline": "3 lounge mistakes<br>that cost you",
+  "hook": "All three from <b>real price lists</b>.",
+  "scenes": [
+   {
+    "kicker": "Mistake 1",
+    "title": "Paying <span style=\"color:#F0A202\">at the door.</span>",
+    "rows": [
+     {
+      "name": "Dublin · Phoenix Lounge",
+      "small": "online €35",
+      "value": "€45"
+     },
+     {
+      "name": "Paris CDG · Extime",
+      "small": "online €95",
+      "value": "€110"
+     }
     ],
-    "caption": "Malpensa 🇮🇹 8 lounge. Con DragonPass (anche N26 Metal) ne apri 4, con Priority Pass o LoungeKey 3. Senza carta: €40 online sullo shop SEA, permanenza illimitata. Ma occhio: online i posti finiscono.\n\nMilan MXP: 8 lounges, €40 online, book early.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Malpensa #Milano #airportlounge #dragonpass"
-  },
-  {
-    "id": "b1-quiz",
-    "format": "Entri o no?",
-    "iata": "GET",
-    "flap": "***",
-    "kicker": "Get in or not?",
-    "headline": "Guess before<br>the stamp.",
-    "hook": "3 cards. 3 lounges.<br>Comment your <b>score</b>.",
-    "scenes": [
-      {
-        "type": "quiz",
-        "round": 1,
-        "card": "Priority Pass",
-        "lounge": "OSL Lounge International",
-        "place": "Oslo · NOK 495 at the door",
-        "verdict": "no",
-        "reason": "No Priority Pass lounge at Oslo.",
-        "note": "Confirmed by the operator · 24.11.2026",
-        "d": 4.6
-      },
-      {
-        "type": "quiz",
-        "round": 2,
-        "card": "N26 Metal",
-        "lounge": "VIENNA Lounge",
-        "place": "Vienna · €59 at the door",
-        "verdict": "free",
-        "reason": "<b>1 free visit a year</b> through DragonPass.",
-        "note": "Vienna price confirmed by the operator · 16.11.2026",
-        "d": 4.6
-      },
-      {
-        "type": "quiz",
-        "round": 3,
-        "card": "Revolut Metal",
-        "lounge": "Montale Exclusive Lounge",
-        "place": "Milan Malpensa · non-Schengen",
-        "verdict": "paid",
-        "reason": "Discounted pass in the Revolut app.<br>With <b>Revolut Ultra</b>: free, unlimited.",
-        "note": "Through LoungeKey · terms checked 11.2026",
-        "d": 4.8
-      },
-      {
-        "kicker": "Your turn",
-        "title": "Comment your card.<br>We'll tell you <span style=\"color:#F0A202\">where you get in.</span>",
-        "d": 3.0
-      }
+    "note": "Door price vs online · airport websites, 17–18.11.2026",
+    "d": 4.6
+   },
+   {
+    "kicker": "Mistake 2",
+    "title": "Showing up <span style=\"color:#F0A202\">too early.</span>",
+    "bullets": [
+     "Many lounges let you in only 3 hours before departure",
+     "Warsaw and Oslo both apply it"
     ],
-    "caption": "Entri o no? 🟢🟡🔴 Tre carte, tre lounge. Indovina prima del timbro e scrivi nei commenti quante ne hai prese. Priority Pass a Oslo, N26 Metal a Vienna, Revolut Metal a Malpensa.\n\nGet in or not? Guess before the stamp, comment your score.\n\nScrivi la tua carta nei commenti: ti diciamo dove entri. LoungeCompy esce il 15.01. #LoungeCompy #prioritypass #revolut #n26 #airportlounge"
-  },
-  {
-    "id": "c1-top5",
-    "format": "Classifica",
-    "iata": "TOP",
-    "flap": "TOP5",
-    "kicker": "Walk in, no card needed",
-    "headline": "Europe's 5<br>cheapest lounges",
-    "hook": "Published price, no membership.<br>Out of 48 lounges in our database.",
-    "scenes": [
-      {
-        "type": "rank",
-        "n": 5,
-        "value": "€39",
-        "name": "LuxxLounge",
-        "place": "Frankfurt · up to 3 h",
-        "note": "Airport website · 13.11.2026 · tied with other lounges at €39",
-        "d": 2.9
-      },
-      {
-        "type": "rank",
-        "n": 4,
-        "value": "€39",
-        "name": "Diamond Lounge",
-        "place": "Brussels · up to 3 h",
-        "note": "Airport website · 17.11.2026",
-        "d": 2.9
-      },
-      {
-        "type": "rank",
-        "n": 3,
-        "value": "€37",
-        "name": "The Liffey Lounge",
-        "place": "Dublin · online, up to 2 h",
-        "note": "Airport website · 18.11.2026",
-        "d": 2.9
-      },
-      {
-        "type": "rank",
-        "n": 2,
-        "value": "€36",
-        "name": "BER Lounge Tegel",
-        "place": "Berlin · online",
-        "note": "Airport website · 17.11.2026",
-        "d": 2.9
-      },
-      {
-        "type": "rank",
-        "n": 1,
-        "value": "€35",
-        "color": "#F0A202",
-        "name": "The Phoenix Lounge",
-        "place": "Dublin · online, up to 2 h",
-        "note": "Airport website · 18.11.2026",
-        "d": 3.3
-      },
-      {
-        "kicker": "And the most expensive?",
-        "big": "€95",
-        "bullets": [
-          "Extime Lounge, Paris CDG",
-          "€110 at the door"
-        ],
-        "note": "Online price · 17.11.2026",
-        "d": 3.6
-      }
+    "note": "Confirmed by the operators · 24.11.2026",
+    "d": 4.4
+   },
+   {
+    "kicker": "Mistake 3",
+    "title": "Picking the lounge <span style=\"color:#F0A202\">on the wrong side</span> of passport control.",
+    "bullets": [
+     "Schengen flight? Schengen lounge",
+     "Check it before you buy"
     ],
-    "caption": "Le 5 lounge più economiche dove entri pagando e basta, senza carte né membership, tra le 48 con prezzo in euro che abbiamo censito in Europa. Vince Dublino: The Phoenix Lounge a €35 online. E la più cara? Parigi CDG, €95. Prezzi pubblicati dagli aeroporti, con data di verifica.\n\nEurope's 5 cheapest walk-in lounges. Dublin wins at €35.\n\nLoungeCompy esce il 15.01. #LoungeCompy #airportlounge #travelhacks #Dublin #Paris"
-  },
-  {
-    "id": "e1-facts",
-    "format": "Did you know?",
-    "iata": "FACT",
-    "flap": "FACT",
-    "kicker": "Did you know?",
-    "headline": "3 lounge facts<br>you can check.",
-    "hook": "No rumours.<br>Each one has a <b>source</b>.",
-    "scenes": [
-      {
-        "kicker": "1 · Vienna",
-        "title": "A lounge with <span style=\"color:#F0A202\">Klimt and Schiele</span> on the walls.",
-        "note": "VIENNA Lounge, with the Leopold Museum · confirmed by the operator, 16.11.2026",
-        "d": 4.2
-      },
-      {
-        "kicker": "2 · Vienna",
-        "title": "Passport control <span style=\"color:#F0A202\">inside the lounge.</span>",
-        "bullets": [
-          "SKY Lounge, automated gates",
-          "Non-Schengen flights, EU passports"
-        ],
-        "note": "Confirmed by the operator · 16.11.2026",
-        "d": 4.6
-      },
-      {
-        "kicker": "3 · Rome Fiumicino",
-        "title": "A lounge for when you <span style=\"color:#F0A202\">land</span>, with rooms by the hour.",
-        "note": "HelloSky Arrival Lounge & Air Rooms, before security · source: ADR, 17.11.2026",
-        "d": 4.4
-      },
-      {
-        "kicker": "Your turn",
-        "title": "Seen something better in a lounge? <span style=\"color:#F0A202\">Comment it.</span><br>We'll verify it.",
-        "d": 3.0
-      }
+    "note": "In Warsaw: Preludium is Schengen, Etiuda is non-Schengen",
+    "d": 4.4
+   },
+   {
+    "kicker": "Save this",
+    "title": "Book online. Check the 3 hours.<br><span style=\"color:#F0A202\">Check your side.</span>",
+    "d": 3.2
+   }
+  ],
+  "caption": "3 errori in lounge che ti costano soldi ✈️ 1) Pagare alla porta: a Dublino €45 invece di €35 online, a Parigi CDG €110 invece di €95. 2) Arrivare troppo presto: molte lounge ti fanno entrare solo 3 ore prima del volo. 3) Scegliere la lounge dal lato sbagliato del controllo passaporti. Salva il video per il prossimo volo.\n\n3 lounge mistakes that cost you money. Save this for your next flight.\n\nLoungeCompy esce il 15.01. #LoungeCompy #traveltips #travelhacks #airportlounge #viaggi"
+ },
+ {
+  "id": "w1-waitlist",
+  "format": "Waiting list",
+  "iata": "LIST",
+  "flap": "LIST",
+  "kicker": "Out 15.01",
+  "headline": "Be first<br>at the gate.",
+  "hook": "Join the LoungeCompy <b>waitlist</b>.",
+  "scenes": [
+   {
+    "kicker": "What you get",
+    "bullets": [
+     "Which lounges your cards open, <b>free</b>",
+     "The <b>real price</b> of the others",
+     "Source and date on every price"
     ],
-    "caption": "Lo sapevi? 3 cose vere sulle lounge europee, ognuna con la fonte. A Vienna ci sono Klimt e Schiele alle pareti, e nella SKY Lounge il controllo passaporti si fa dentro la lounge. A Fiumicino c'è una lounge per quando atterri, con camere a ore.\n\n3 lounge facts you can check. Seen something better? Comment it, we'll verify.\n\nLoungeCompy esce il 15.01. #LoungeCompy #didyouknow #airportlounge #Vienna #Roma"
-  },
-  {
-    "id": "f1-amex-platino",
-    "format": "Carta premium",
-    "iata": "AMEX",
-    "flap": "CARD",
-    "kicker": "Card check · Italy",
-    "headline": "Amex Platinum<br>at the airport",
-    "hook": "What it really gives you.<br><b>Not sponsored.</b>",
-    "scenes": [
-      {
-        "kicker": "Lounges",
-        "title": "Priority Pass Prestige: <span style=\"color:#F0A202\">unlimited visits.</span>",
-        "bullets": [
-          "One guest free at every visit",
-          "The supplementary Platinum card gets it too"
-        ],
-        "note": "Source: American Express Italy, card terms · read 26.11.2026",
-        "d": 4.6
-      },
-      {
-        "kicker": "Security",
-        "title": "<span style=\"color:#F0A202\">Fast Track</span> lane at the main Italian airports.",
-        "bullets": [
-          "Show the card with your boarding pass"
-        ],
-        "note": "Source: American Express Italy · airports listed on their Fast Track page",
-        "d": 4.2
-      },
-      {
-        "kicker": "Also in the fee",
-        "bullets": [
-          "Travel insurance for your trips",
-          "€150 travel voucher every year",
-          "Centurion Lounges, in Italy and abroad"
-        ],
-        "note": "Source: American Express Italy, 2026 benefits sheet and lounge terms",
-        "d": 4.4
-      },
-      {
-        "kicker": "The catch",
-        "title": "Activate Priority Pass <span style=\"color:#F0A202\">before you fly.</span><br>It is a separate enrolment.",
-        "note": "Benefits can change: check the issuer's page. This is information, not advice.",
-        "d": 4.2
-      }
+    "d": 4.0
+   },
+   {
+    "kicker": "On launch day",
+    "title": "We email you <span style=\"color:#F0A202\">first.</span><br>No spam, one email.",
+    "d": 3.2
+   },
+   {
+    "type": "qr",
+    "kicker": "Scan to join",
+    "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+    "d": 6.0
+   }
+  ],
+  "caption": "Sei dei nostri? 🛫 Entra nella waiting list di LoungeCompy: il 15 gennaio ti scriviamo per primo quando l'app esce. Scansiona il QR nel video (o fai uno screenshot e aprilo dalle foto), oppure link in bio: lounge-compy.com/waitlist\n\nJoin the LoungeCompy waitlist: scan the QR or go to lounge-compy.com/waitlist. We email you first on launch day, 15 January.\n\n#LoungeCompy #airportlounge #travelhacks #waitlist #prioritypass"
+ },
+ {
+  "id": "w2-waitlist",
+  "format": "Waiting list",
+  "iata": "XMS",
+  "flap": "XMAS",
+  "kicker": "Flying home for Christmas?",
+  "headline": "Don't pay the door<br>if your card<br>gets you in.",
+  "hook": "",
+  "scenes": [
+   {
+    "kicker": "Same lounge, same day",
+    "rows": [
+     {
+      "name": "Dublin · Phoenix Lounge",
+      "small": "at the door / online",
+      "value": "€45"
+     },
+     {
+      "name": "With the right card",
+      "small": "if your plan includes visits",
+      "value": "€0"
+     }
     ],
-    "caption": "Amex Platino in aeroporto: cosa ti dà davvero 💳 Priority Pass Prestige con ingressi illimitati e un ospite gratis a ogni visita, Fast Track nei principali aeroporti italiani, assicurazione viaggi, voucher viaggi da €150 l'anno. Occhio: il Priority Pass va attivato prima di partire. Fonte: condizioni American Express Italia, lette il 26/11/2026. Non sponsorizzato.\n\nAmex Platinum Italy at the airport, from the issuer's own terms. Not sponsored.\n\nQuale carta vuoi nel prossimo video? LoungeCompy esce il 15.01. #LoungeCompy #amex #amexplatino #prioritypass #cartedicredito"
-  },
-  {
-    "id": "g1-tips",
-    "format": "Consiglio di viaggio",
-    "iata": "TIPS",
-    "flap": "TIPS",
-    "kicker": "Save money at the gate",
-    "headline": "3 lounge mistakes<br>that cost you",
-    "hook": "All three from <b>real price lists</b>.",
-    "scenes": [
-      {
-        "kicker": "Mistake 1",
-        "title": "Paying <span style=\"color:#F0A202\">at the door.</span>",
-        "rows": [
-          {
-            "name": "Dublin · Phoenix Lounge",
-            "small": "online €35",
-            "value": "€45"
-          },
-          {
-            "name": "Paris CDG · Extime",
-            "small": "online €95",
-            "value": "€110"
-          }
-        ],
-        "note": "Door price vs online · airport websites, 17–18.11.2026",
-        "d": 4.6
-      },
-      {
-        "kicker": "Mistake 2",
-        "title": "Showing up <span style=\"color:#F0A202\">too early.</span>",
-        "bullets": [
-          "Many lounges let you in only 3 hours before departure",
-          "Warsaw and Oslo both apply it"
-        ],
-        "note": "Confirmed by the operators · 24.11.2026",
-        "d": 4.4
-      },
-      {
-        "kicker": "Mistake 3",
-        "title": "Picking the lounge <span style=\"color:#F0A202\">on the wrong side</span> of passport control.",
-        "bullets": [
-          "Schengen flight? Schengen lounge",
-          "Check it before you buy"
-        ],
-        "note": "In Warsaw: Preludium is Schengen, Etiuda is non-Schengen",
-        "d": 4.4
-      },
-      {
-        "kicker": "Save this",
-        "title": "Book online. Check the 3 hours.<br><span style=\"color:#F0A202\">Check your side.</span>",
-        "d": 3.2
-      }
-    ],
-    "caption": "3 errori in lounge che ti costano soldi ✈️ 1) Pagare alla porta: a Dublino €45 invece di €35 online, a Parigi CDG €110 invece di €95. 2) Arrivare troppo presto: molte lounge ti fanno entrare solo 3 ore prima del volo. 3) Scegliere la lounge dal lato sbagliato del controllo passaporti. Salva il video per il prossimo volo.\n\n3 lounge mistakes that cost you money. Save this for your next flight.\n\nLoungeCompy esce il 15.01. #LoungeCompy #traveltips #travelhacks #airportlounge #viaggi"
-  },
-  {
-    "id": "w1-waitlist",
-    "format": "Waiting list",
-    "iata": "LIST",
-    "flap": "LIST",
+    "note": "Door and online prices: Dublin Airport, 18.11.2026",
+    "d": 4.4
+   },
+   {
     "kicker": "Out 15.01",
-    "headline": "Be first<br>at the gate.",
-    "hook": "Join the LoungeCompy <b>waitlist</b>.",
-    "scenes": [
-      {
-        "kicker": "What you get",
-        "bullets": [
-          "Which lounges your cards open, <b>free</b>",
-          "The <b>real price</b> of the others",
-          "Source and date on every price"
-        ],
-        "d": 4.0
-      },
-      {
-        "kicker": "On launch day",
-        "title": "We email you <span style=\"color:#F0A202\">first.</span><br>No spam, one email.",
-        "d": 3.2
-      },
-      {
-        "type": "qr",
-        "kicker": "Scan to join",
-        "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
-        "d": 6.0
-      }
+    "title": "LoungeCompy checks <span style=\"color:#F0A202\">your cards</span><br>against every lounge.",
+    "d": 3.2
+   },
+   {
+    "type": "qr",
+    "kicker": "Scan to join",
+    "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+    "d": 6.0
+   }
+  ],
+  "caption": "Torni a casa per Natale? ✈️ Prima di pagare la lounge alla porta, controlla se la tua carta ti fa entrare gratis. LoungeCompy esce il 15 gennaio: entra nella waiting list, scansiona il QR nel video (o screenshot e aprilo dalle foto) oppure lounge-compy.com/waitlist\n\nFlying home for Christmas? Join the waitlist: scan the QR or go to lounge-compy.com/waitlist.\n\n#LoungeCompy #christmastravel #airportlounge #travelhacks #waitlist"
+ },
+ {
+  "id": "w3-waitlist",
+  "format": "Waiting list",
+  "iata": "T-3",
+  "flap": "T-3",
+  "kicker": "Countdown",
+  "headline": "3 days<br>to launch.",
+  "hook": "15 January. <b>iOS, Android, web.</b>",
+  "scenes": [
+   {
+    "kicker": "Waitlist first",
+    "bullets": [
+     "You get the email the moment it's live",
+     "Your cards, every lounge, real prices",
+     "Free"
     ],
-    "caption": "Sei dei nostri? 🛫 Entra nella waiting list di LoungeCompy: il 15 gennaio ti scriviamo per primo quando l'app esce. Scansiona il QR nel video (o fai uno screenshot e aprilo dalle foto), oppure link in bio: lounge-compy.com/waitlist\n\nJoin the LoungeCompy waitlist: scan the QR or go to lounge-compy.com/waitlist. We email you first on launch day, 15 January.\n\n#LoungeCompy #airportlounge #travelhacks #waitlist #prioritypass"
-  },
-  {
-    "id": "w2-waitlist",
-    "format": "Waiting list",
-    "iata": "XMS",
-    "flap": "XMAS",
-    "kicker": "Flying home for Christmas?",
-    "headline": "Don't pay the door<br>if your card<br>gets you in.",
-    "hook": "",
-    "scenes": [
-      {
-        "kicker": "Same lounge, same day",
-        "rows": [
-          {
-            "name": "Dublin · Phoenix Lounge",
-            "small": "at the door / online",
-            "value": "€45"
-          },
-          {
-            "name": "With the right card",
-            "small": "if your plan includes visits",
-            "value": "€0"
-          }
-        ],
-        "note": "Door and online prices: Dublin Airport, 18.11.2026",
-        "d": 4.4
-      },
-      {
-        "kicker": "Out 15.01",
-        "title": "LoungeCompy checks <span style=\"color:#F0A202\">your cards</span><br>against every lounge.",
-        "d": 3.2
-      },
-      {
-        "type": "qr",
-        "kicker": "Scan to join",
-        "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
-        "d": 6.0
-      }
+    "d": 4.0
+   },
+   {
+    "kicker": "Last call",
+    "title": "Join before <span style=\"color:#F0A202\">15.01</span>.",
+    "d": 2.6
+   },
+   {
+    "type": "qr",
+    "kicker": "Scan to join",
+    "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+    "d": 6.0
+   }
+  ],
+  "caption": "Mancano 3 giorni ⏳ Il 15 gennaio LoungeCompy esce su iOS, Android e web. Chi è in waiting list riceve la mail per primo. Scansiona il QR nel video (o screenshot e aprilo dalle foto) oppure lounge-compy.com/waitlist\n\n3 days to launch. Join the waitlist: lounge-compy.com/waitlist\n\n#LoungeCompy #launch #airportlounge #travelapp #waitlist"
+ },
+ {
+  "id": "p1-fra",
+  "format": "Polemica",
+  "iata": "FRA",
+  "flap": "FRA",
+  "kicker": "Read the fine print",
+  "headline": "20 lounges.<br>Priority Pass opens 5.",
+  "hook": "Frankfurt. Your card says <b>“airport lounges”</b>.",
+  "scenes": [
+   {
+    "kicker": "Lounges in our database",
+    "rows": [
+     {
+      "name": "Frankfurt",
+      "small": "Priority Pass",
+      "value": "5 / 20"
+     },
+     {
+      "name": "Madrid",
+      "small": "Priority Pass",
+      "value": "5 / 11"
+     },
+     {
+      "name": "Rome Fiumicino",
+      "small": "Priority Pass",
+      "value": "5 / 11"
+     },
+     {
+      "name": "Oslo",
+      "small": "Priority Pass",
+      "value": "0 / 2"
+     }
     ],
-    "caption": "Torni a casa per Natale? ✈️ Prima di pagare la lounge alla porta, controlla se la tua carta ti fa entrare gratis. LoungeCompy esce il 15 gennaio: entra nella waiting list, scansiona il QR nel video (o screenshot e aprilo dalle foto) oppure lounge-compy.com/waitlist\n\nFlying home for Christmas? Join the waitlist: scan the QR or go to lounge-compy.com/waitlist.\n\n#LoungeCompy #christmastravel #airportlounge #travelhacks #waitlist"
-  },
-  {
-    "id": "w3-waitlist",
-    "format": "Waiting list",
-    "iata": "T-3",
-    "flap": "T-3",
-    "kicker": "Countdown",
-    "headline": "3 days<br>to launch.",
-    "hook": "15 January. <b>iOS, Android, web.</b>",
-    "scenes": [
-      {
-        "kicker": "Waitlist first",
-        "bullets": [
-          "You get the email the moment it's live",
-          "Your cards, every lounge, real prices",
-          "Free"
-        ],
-        "d": 4.0
-      },
-      {
-        "kicker": "Last call",
-        "title": "Join before <span style=\"color:#F0A202\">15.01</span>.",
-        "d": 2.6
-      },
-      {
-        "type": "qr",
-        "kicker": "Scan to join",
-        "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
-        "d": 6.0
-      }
+    "note": "LoungeCompy database · airport & operator sources · 30.11.2026",
+    "d": 4.8
+   },
+   {
+    "kicker": "Why?",
+    "title": "The big hubs belong to <span style=\"color:#F0A202\">the airlines.</span>",
+    "bullets": [
+     "Lufthansa in Frankfurt, Iberia in Madrid",
+     "There you need the ticket or the status, not the card"
     ],
-    "caption": "Mancano 3 giorni ⏳ Il 15 gennaio LoungeCompy esce su iOS, Android e web. Chi è in waiting list riceve la mail per primo. Scansiona il QR nel video (o screenshot e aprilo dalle foto) oppure lounge-compy.com/waitlist\n\n3 days to launch. Join the waitlist: lounge-compy.com/waitlist\n\n#LoungeCompy #launch #airportlounge #travelapp #waitlist"
-  }
+    "d": 4.6
+   },
+   {
+    "kicker": "So",
+    "title": "The card isn't lying.<br><span style=\"color:#F0A202\">It's just not telling you everything.</span>",
+    "d": 3.4
+   },
+   {
+    "kicker": "Your turn",
+    "title": "Which airport left you <span style=\"color:#F0A202\">outside the door?</span> Comment it.",
+    "d": 3.0
+   }
+  ],
+  "caption": "Francoforte ha 20 lounge. Con Priority Pass ne apri 5. A Madrid e Fiumicino 5 su 11, a Oslo zero. Non è colpa della carta: negli hub grandi le lounge sono delle compagnie aeree, e lì serve il biglietto o lo status. Dati del nostro database, con fonte e data.\n\nFrankfurt has 20 lounges. Priority Pass opens 5. Which airport left you outside the door?\n\nLoungeCompy esce il 15.01. #LoungeCompy #prioritypass #Frankfurt #airportlounge #travelhacks"
+ },
+ {
+  "id": "p2-nocard",
+  "format": "Polemica",
+  "iata": "NO",
+  "flap": "NOPE",
+  "kicker": "152 lounges checked",
+  "headline": "1 lounge in 5<br>ignores your card.",
+  "hook": "Gold, Platinum, Metal.<br><b>Doesn't matter.</b>",
+  "scenes": [
+   {
+    "kicker": "In our database",
+    "big": "33 / 152",
+    "bullets": [
+     "lounges that take no card network at all",
+     "no Priority Pass, LoungeKey or DragonPass"
+    ],
+    "note": "LoungeCompy database · 30.11.2026",
+    "d": 4.4
+   },
+   {
+    "kicker": "Who they are",
+    "bullets": [
+     "Airline lounges: Lufthansa, Iberia, SAS, TAP",
+     "Airport-run lounges like Extime in Paris",
+     "Some still sell a ticket at the door"
+    ],
+    "d": 4.6
+   },
+   {
+    "kicker": "The point",
+    "title": "“Lounge access” is not one thing.<br><span style=\"color:#F0A202\">It's lounge by lounge.</span>",
+    "d": 3.4
+   },
+   {
+    "kicker": "Your turn",
+    "title": "Which card do you travel with? <span style=\"color:#F0A202\">Comment it.</span><br>We'll tell you where it works.",
+    "d": 3.2
+   }
+  ],
+  "caption": "1 lounge europea su 5 non accetta nessuna carta: niente Priority Pass, LoungeKey o DragonPass. Nel nostro database sono 33 su 152: lounge delle compagnie aeree (Lufthansa, Iberia, SAS, TAP) e alcune gestite dagli aeroporti, come Extime a Parigi. \"Accesso lounge\" non vuol dire niente: va visto lounge per lounge.\n\n1 European lounge in 5 ignores your card. Which card do you travel with? Comment it.\n\nLoungeCompy esce il 15.01. #LoungeCompy #airportlounge #prioritypass #creditcard #travelhacks"
+ },
+ {
+  "id": "p3-clock",
+  "format": "Polemica",
+  "iata": "3H",
+  "flap": "3HRS",
+  "kicker": "“Free” lounge access",
+  "headline": "Free, yes.<br>With a timer.",
+  "hook": "Your flight is delayed 4 hours.<br>Your lounge visit <b>isn't</b>.",
+  "scenes": [
+   {
+    "kicker": "Priority Pass lounges in our database",
+    "rows": [
+     {
+      "name": "Max 3 hours",
+      "small": "",
+      "value": "59"
+     },
+     {
+      "name": "Max 2 hours",
+      "small": "",
+      "value": "19"
+     },
+     {
+      "name": "4 hours or more",
+      "small": "",
+      "value": "6"
+     }
+    ],
+    "note": "78 of 97 cap your stay at 2–3 h · LoungeCompy database · 30.11.2026",
+    "d": 4.8
+   },
+   {
+    "kicker": "And often",
+    "bullets": [
+     "Entry only 3 hours before departure",
+     "Showers and premium drinks charged apart"
+    ],
+    "note": "e.g. Warsaw, Oslo, Plaza Premium Helsinki · operator sources",
+    "d": 4.4
+   },
+   {
+    "kicker": "Save this",
+    "title": "Check the <span style=\"color:#F0A202\">stay limit</span> before you plan a long layover.",
+    "d": 3.2
+   }
+  ],
+  "caption": "Lounge \"gratis\" con la carta? Sì, ma col timer. Delle 97 lounge Priority Pass nel nostro database, 78 ti fanno restare al massimo 2 o 3 ore. E spesso entri solo 3 ore prima del volo, con docce e drink premium a parte. Se hai uno scalo lungo, controlla prima.\n\nFree lounge access, with a timer: 78 of 97 Priority Pass lounges cap your stay at 2-3 hours.\n\nLoungeCompy esce il 15.01. #LoungeCompy #prioritypass #layover #airportlounge #travelhacks"
+ },
+ {
+  "id": "g2-packing",
+  "format": "Consiglio di viaggio",
+  "iata": "BAG",
+  "flap": "PACK",
+  "kicker": "Carry-on only",
+  "headline": "Pack like a<br>lounge regular.",
+  "hook": "5 tricks.<br><b>Zero</b> checked bags.",
+  "scenes": [
+   {
+    "kicker": "1",
+    "title": "Roll, don't fold. <span style=\"color:#F0A202\">Then compress.</span>",
+    "bullets": [
+     "Packing cubes keep each day in one block"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "2",
+    "title": "Wear the heaviest pair of shoes <span style=\"color:#F0A202\">on the plane.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "3",
+    "title": "Liquids? <span style=\"color:#F0A202\">Go solid.</span>",
+    "bullets": [
+     "Shampoo bar, solid perfume, toothpaste tabs",
+     "Fewer bottles in the security tray"
+    ],
+    "d": 3.8
+   },
+   {
+    "kicker": "4",
+    "title": "One cable bag. <span style=\"color:#F0A202\">One adapter.</span>",
+    "bullets": [
+     "Find it in 3 seconds at the gate"
+    ],
+    "d": 3.4
+   },
+   {
+    "kicker": "5",
+    "title": "Leave <span style=\"color:#F0A202\">10% empty.</span>",
+    "bullets": [
+     "Space for what you bring home"
+    ],
+    "d": 3.0
+   },
+   {
+    "kicker": "Save this",
+    "title": "Light bag, quick security,<br><span style=\"color:#F0A202\">more time in the lounge.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "5 trucchi per viaggiare solo col bagaglio a mano 🧳 1) Arrotola e comprimi, con i packing cube. 2) Le scarpe più pesanti le indossi in volo. 3) Liquidi solidi: shampoo bar e dentifricio in pastiglie. 4) Un'unica pochette per cavi e adattatore. 5) Lascia il 10% vuoto per il ritorno. Meno tempo ai controlli, più tempo in lounge.\n\n5 carry-on tricks. Save this for your next trip.\n\nLoungeCompy esce il 15.01. #LoungeCompy #packingtips #carryon #traveltips #viaggi"
+ },
+ {
+  "id": "g3-myths",
+  "format": "Consiglio di viaggio",
+  "iata": "MYTH",
+  "flap": "MYTH",
+  "kicker": "Lounge myths",
+  "headline": "4 things you<br>believe about lounges.",
+  "hook": "All four are <b>wrong</b>.",
+  "scenes": [
+   {
+    "kicker": "Myth 1",
+    "title": "“Only for <span style=\"color:#F0A202\">business class.</span>”",
+    "bullets": [
+     "Many sell entry at the door",
+     "From €35 online in Dublin"
+    ],
+    "note": "Airport website · 18.11.2026",
+    "d": 4.0
+   },
+   {
+    "kicker": "Myth 2",
+    "title": "“You need to be a <span style=\"color:#F0A202\">frequent flyer.</span>”",
+    "bullets": [
+     "Many cards and bank accounts include visits",
+     "Revolut, Amex, N26 Metal, Priority Pass"
+    ],
+    "d": 4.0
+   },
+   {
+    "kicker": "Myth 3",
+    "title": "“You can stay <span style=\"color:#F0A202\">all day.</span>”",
+    "bullets": [
+     "Most cap your stay at 2–3 hours"
+    ],
+    "note": "78 of 97 Priority Pass lounges · our database",
+    "d": 3.8
+   },
+   {
+    "kicker": "Myth 4",
+    "title": "“Everything inside is <span style=\"color:#F0A202\">free.</span>”",
+    "bullets": [
+     "Showers and premium drinks are often extra"
+    ],
+    "note": "e.g. Plaza Premium Helsinki · operator website, 30.11.2026",
+    "d": 3.8
+   },
+   {
+    "kicker": "Your turn",
+    "title": "Which one did you believe? <span style=\"color:#F0A202\">Comment it.</span>",
+    "d": 2.8
+   }
+  ],
+  "caption": "4 cose che credi sulle lounge e che non sono vere. 1) Solo per la business: molte vendono l'ingresso, a Dublino da €35 online. 2) Serve essere frequent flyer: tante carte e conti includono ingressi. 3) Ci resti tutto il giorno: quasi sempre massimo 2-3 ore. 4) Dentro è tutto gratis: docce e drink premium spesso si pagano.\n\n4 lounge myths. Which one did you believe?\n\nLoungeCompy esce il 15.01. #LoungeCompy #airportlounge #travelmyths #traveltips #prioritypass"
+ },
+ {
+  "id": "l1-tomorrow",
+  "format": "Lancio",
+  "iata": "GO",
+  "flap": "1501",
+  "kicker": "Tomorrow",
+  "headline": "Tomorrow<br>we take off.",
+  "hook": "LoungeCompy is out <b>15.01</b>.",
+  "scenes": [
+   {
+    "kicker": "What you get",
+    "bullets": [
+     "37 airports, 150+ lounges in Europe",
+     "Which ones your cards open, <b>free</b>",
+     "The real price of the others, with source and date"
+    ],
+    "d": 4.6
+   },
+   {
+    "kicker": "Last call",
+    "title": "Join the waitlist tonight.<br><span style=\"color:#F0A202\">We email you first.</span>",
+    "d": 3.0
+   },
+   {
+    "type": "qr",
+    "kicker": "Scan to join",
+    "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+    "d": 6.0
+   }
+  ],
+  "caption": "Domani si parte ✈️ LoungeCompy esce il 15 gennaio: 37 aeroporti, oltre 150 lounge in Europa, quali apri gratis con le tue carte e quanto costano davvero le altre. Ultima chiamata per la waiting list: QR nel video o lounge-compy.com/waitlist\n\nTomorrow we take off. Last call for the waitlist.\n\n#LoungeCompy #airportlounge #travelhacks #launch #prioritypass"
+ }
 ]
