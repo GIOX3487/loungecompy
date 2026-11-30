@@ -282,7 +282,7 @@
   "id": "07-mxp",
   "iata": "MXP",
   "city": "Milan Malpensa",
-  "hook": "8 lounges.<br>Your card opens <b>3 or 4</b>.",
+  "hook": "8 lounges.<br>Your card opens <b>4 or 5</b>.",
   "scenes": [
    {
     "kicker": "Free entry",
@@ -290,20 +290,20 @@
      {
       "name": "DragonPass",
       "small": "also N26 Metal, Finom Prime",
-      "value": "4"
+      "value": "5"
      },
      {
       "name": "Priority Pass",
       "small": "also Amex Gold",
-      "value": "3"
+      "value": "4"
      },
      {
       "name": "LoungeKey",
       "small": "also Revolut Ultra",
-      "value": "3"
+      "value": "4"
      }
     ],
-    "note": "Number of lounges · included visits depend on your plan",
+    "note": "Number of lounges · LoungeCompy database, 30.11.2026",
     "d": 4.0
    },
    {
@@ -321,7 +321,7 @@
     "note": "On 17.11 several Malpensa lounges were sold out online on the dates we tried"
    }
   ],
-  "caption": "Malpensa 🇮🇹 8 lounge. Con DragonPass (anche N26 Metal) ne apri 4, con Priority Pass o LoungeKey 3. Senza carta: €40 online sullo shop SEA, permanenza illimitata. Ma occhio: online i posti finiscono.\n\nMilan MXP: 8 lounges, €40 online, book early.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Malpensa #Milano #airportlounge #dragonpass"
+  "caption": "Malpensa 🇮🇹 8 lounge. Con DragonPass (anche N26 Metal) ne apri 5, con Priority Pass o LoungeKey 4. Senza carta: €40 online sullo shop SEA, permanenza illimitata. Ma occhio: online i posti finiscono.\n\nMilan MXP: 8 lounges, €40 online, book early.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Malpensa #Milano #airportlounge #dragonpass"
  },
  {
   "id": "b1-quiz",
@@ -973,5 +973,920 @@
    }
   ],
   "caption": "Domani si parte ✈️ LoungeCompy esce il 15 gennaio: 37 aeroporti, oltre 150 lounge in Europa, quali apri gratis con le tue carte e quanto costano davvero le altre. Ultima chiamata per la waiting list: QR nel video o lounge-compy.com/waitlist\n\nTomorrow we take off. Last call for the waitlist.\n\n#LoungeCompy #airportlounge #travelhacks #launch #prioritypass"
+ },
+ {
+  "id": "t1-delay",
+  "format": "Consiglio di viaggio",
+  "iata": "3H",
+  "flap": "€600",
+  "kicker": "Flight delayed?",
+  "headline": "Your delay can<br>be worth €600.",
+  "hook": "EU rules. <b>Most people never claim.</b>",
+  "scenes": [
+   {
+    "kicker": "Arrive 3+ hours late",
+    "rows": [
+     {
+      "name": "Up to 1,500 km",
+      "small": "",
+      "value": "€250"
+     },
+     {
+      "name": "1,500 – 3,500 km",
+      "small": "",
+      "value": "€400"
+     },
+     {
+      "name": "Over 3,500 km",
+      "small": "",
+      "value": "€600"
+     }
+    ],
+    "note": "Regulation (EC) 261/2004 · rules in force today",
+    "d": 4.8
+   },
+   {
+    "kicker": "It applies when",
+    "bullets": [
+     "You depart from an EU airport, any airline",
+     "Or you land in the EU on an EU airline",
+     "Not for weather or other extraordinary events"
+    ],
+    "d": 4.6
+   },
+   {
+    "kicker": "While you wait",
+    "title": "The airline owes you <span style=\"color:#F0A202\">food and drinks.</span>",
+    "bullets": [
+     "Keep every receipt",
+     "Claim with the airline first, it's free"
+    ],
+    "d": 4.2
+   },
+   {
+    "kicker": "Save this",
+    "title": "3 hours late at arrival?<br><span style=\"color:#F0A202\">Ask for it.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "Volo in ritardo? Se arrivi con 3 ore o più di ritardo, le regole UE ti danno fino a €600: €250 sotto i 1.500 km, €400 fino a 3.500 km, €600 oltre. Vale se parti da un aeroporto UE, o se atterri in UE con una compagnia UE. Non vale per maltempo e altre circostanze straordinarie. Chiedilo prima alla compagnia: è gratis.\n\nFlight 3+ hours late? EU rules: up to €600. Save this.\n\nLoungeCompy esce il 15.01. #LoungeCompy #flightdelay #eu261 #traveltips #travelhacks"
+ },
+ {
+  "id": "t2-layover",
+  "format": "Consiglio di viaggio",
+  "iata": "LAY",
+  "flap": "LAY",
+  "kicker": "Long layover",
+  "headline": "4 hours to kill?<br>Do it right.",
+  "hook": "A layover plan in <b>5 moves</b>.",
+  "scenes": [
+   {
+    "kicker": "1",
+    "title": "Check <span style=\"color:#F0A202\">which side</span> your next gate is on.",
+    "bullets": [
+     "Schengen or non-Schengen decides everything"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "2",
+    "title": "Shower first. <span style=\"color:#F0A202\">Then eat.</span>",
+    "bullets": [
+     "Many lounges have showers, some charge extra"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "3",
+    "title": "Most lounges cap your stay at <span style=\"color:#F0A202\">2–3 hours.</span>",
+    "bullets": [
+     "Enter late, not early"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "4",
+    "title": "Charge everything <span style=\"color:#F0A202\">before boarding.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "5",
+    "title": "Set an alarm <span style=\"color:#F0A202\">45 minutes</span> before the gate closes.",
+    "d": 3.2
+   },
+   {
+    "kicker": "Save this",
+    "title": "A long layover is a gift.<br><span style=\"color:#F0A202\">If you plan it.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "Scalo di 4 ore? Piano in 5 mosse ✈️ 1) Controlla da che lato è il prossimo gate: Schengen o no. 2) Prima la doccia, poi mangi. 3) Quasi tutte le lounge ti tengono 2-3 ore: entra tardi, non presto. 4) Ricarica tutto prima dell'imbarco. 5) Sveglia 45 minuti prima della chiusura del gate.\n\nLong layover? 5 moves. Save this.\n\nLoungeCompy esce il 15.01. #LoungeCompy #layover #traveltips #airportlounge #viaggi"
+ },
+ {
+  "id": "t3-bag",
+  "format": "Consiglio di viaggio",
+  "iata": "BAG",
+  "flap": "BAG",
+  "kicker": "Under the seat",
+  "headline": "Your personal item<br>is doing too little.",
+  "hook": "One bag. <b>Everything you need</b> in flight.",
+  "scenes": [
+   {
+    "kicker": "1",
+    "title": "Check your airline's <span style=\"color:#F0A202\">under-seat size</span> before you buy the bag.",
+    "bullets": [
+     "It changes airline by airline"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "2",
+    "title": "Soft bag, <span style=\"color:#F0A202\">not rigid.</span>",
+    "bullets": [
+     "It has to fit the sizer at the gate"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "3",
+    "title": "Top pocket: passport, phone, <span style=\"color:#F0A202\">cable.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "4",
+    "title": "One change of clothes. <span style=\"color:#F0A202\">Always.</span>",
+    "bullets": [
+     "Lost luggage happens"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "5",
+    "title": "Empty water bottle, <span style=\"color:#F0A202\">fill it after security.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "Save this",
+    "title": "Pack the bag you can <span style=\"color:#F0A202\">reach</span> as if the other one won't arrive.",
+    "d": 3.0
+   }
+  ],
+  "caption": "La borsa sotto il sedile sta facendo troppo poco 🎒 1) Controlla la misura sotto-sedile della tua compagnia prima di comprarla. 2) Morbida, non rigida: deve entrare nel misuratore. 3) Tasca alta: passaporto, telefono, cavo. 4) Un cambio, sempre. 5) Borraccia vuota, la riempi dopo i controlli.\n\nYour personal item is doing too little. 5 fixes.\n\nLoungeCompy esce il 15.01. #LoungeCompy #packingtips #personalitem #traveltips #carryon"
+ },
+ {
+  "id": "t4-security",
+  "format": "Consiglio di viaggio",
+  "iata": "FAST",
+  "flap": "FAST",
+  "kicker": "Security line",
+  "headline": "Faster through<br>security.",
+  "hook": "5 habits of people who <b>never get stopped</b>.",
+  "scenes": [
+   {
+    "kicker": "1",
+    "title": "Liquids and laptop <span style=\"color:#F0A202\">on top</span> of the bag.",
+    "d": 3.2
+   },
+   {
+    "kicker": "2",
+    "title": "Empty your pockets <span style=\"color:#F0A202\">in the queue,</span> not at the tray.",
+    "d": 3.2
+   },
+   {
+    "kicker": "3",
+    "title": "Belt and watch <span style=\"color:#F0A202\">inside your jacket.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "4",
+    "title": "Slip-on shoes on <span style=\"color:#F0A202\">travel days.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "5",
+    "title": "Check if your card or ticket includes <span style=\"color:#F0A202\">fast track.</span>",
+    "bullets": [
+     "Some premium cards do"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "Save this",
+    "title": "Ten minutes saved here are<br><span style=\"color:#F0A202\">ten minutes in the lounge.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "Più veloce ai controlli: 5 abitudini di chi non viene mai fermato. 1) Liquidi e laptop in cima alla borsa. 2) Svuota le tasche in coda, non alla vaschetta. 3) Cintura e orologio dentro la giacca. 4) Scarpe senza lacci nei giorni di viaggio. 5) Controlla se la tua carta o il biglietto include il fast track.\n\nFaster through security: 5 habits.\n\nLoungeCompy esce il 15.01. #LoungeCompy #airporttips #security #traveltips #travelhacks"
+ },
+ {
+  "id": "t5-money",
+  "format": "Consiglio di viaggio",
+  "iata": "SAVE",
+  "flap": "SAVE",
+  "kicker": "Airport prices",
+  "headline": "Stop paying<br>airport prices.",
+  "hook": "5 ways to spend <b>less</b> before you board.",
+  "scenes": [
+   {
+    "kicker": "1",
+    "title": "Empty bottle, <span style=\"color:#F0A202\">free water</span> after security.",
+    "d": 3.2
+   },
+   {
+    "kicker": "2",
+    "title": "Never change money <span style=\"color:#F0A202\">at the airport.</span>",
+    "bullets": [
+     "Pay by card or withdraw in town"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "3",
+    "title": "Book parking <span style=\"color:#F0A202\">online, in advance.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "4",
+    "title": "Lounge entry: <span style=\"color:#F0A202\">online beats the door.</span>",
+    "bullets": [
+     "Dublin: €35 online, €45 at reception"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "5",
+    "title": "Check what your card <span style=\"color:#F0A202\">already includes.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "Save this",
+    "title": "The cheapest thing in an airport is<br><span style=\"color:#F0A202\">what you booked at home.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "Basta pagare i prezzi da aeroporto. 1) Borraccia vuota, acqua gratis dopo i controlli. 2) Mai cambiare soldi in aeroporto. 3) Parcheggio prenotato online, in anticipo. 4) Lounge: online costa meno che alla porta (a Dublino €35 contro €45, sito dell'aeroporto, 18/11/2026). 5) Controlla cosa include già la tua carta.\n\nStop paying airport prices: 5 moves.\n\nLoungeCompy esce il 15.01. #LoungeCompy #savemoney #airporttips #traveltips #viaggi"
+ },
+ {
+  "id": "t6-early",
+  "format": "Consiglio di viaggio",
+  "iata": "6AM",
+  "flap": "6AM",
+  "kicker": "Early flight",
+  "headline": "The 6 am flight<br>survival kit.",
+  "hook": "5 moves, the <b>night before</b>.",
+  "scenes": [
+   {
+    "kicker": "1",
+    "title": "Check in online and <span style=\"color:#F0A202\">screenshot</span> the boarding pass.",
+    "d": 3.2
+   },
+   {
+    "kicker": "2",
+    "title": "Pack and weigh <span style=\"color:#F0A202\">the night before.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "3",
+    "title": "Book the transfer, <span style=\"color:#F0A202\">don't hope for one.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "4",
+    "title": "Check when the lounge <span style=\"color:#F0A202\">opens.</span>",
+    "bullets": [
+     "Some open at 04:30, others much later"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "5",
+    "title": "Two alarms. <span style=\"color:#F0A202\">Two devices.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "Save this",
+    "title": "Early flights are won <span style=\"color:#F0A202\">the evening before.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "Volo alle 6 del mattino? Si vince la sera prima. 1) Check-in online e screenshot della carta d'imbarco. 2) Valigia fatta e pesata la sera. 3) Transfer prenotato, non sperato. 4) Controlla a che ora apre la lounge: alcune alle 4:30, altre molto dopo. 5) Due sveglie, due dispositivi.\n\nThe 6 am flight survival kit.\n\nLoungeCompy esce il 15.01. #LoungeCompy #earlyflight #traveltips #travelhacks #viaggi"
+ },
+ {
+  "id": "t7-etiquette",
+  "format": "Consiglio di viaggio",
+  "iata": "SHH",
+  "flap": "SHH",
+  "kicker": "Lounge etiquette",
+  "headline": "5 unwritten rules<br>of the lounge.",
+  "hook": "Nobody tells you. <b>Everybody notices.</b>",
+  "scenes": [
+   {
+    "kicker": "1",
+    "title": "Calls on <span style=\"color:#F0A202\">headphones.</span> Always.",
+    "d": 3.2
+   },
+   {
+    "kicker": "2",
+    "title": "One seat. <span style=\"color:#F0A202\">Not three</span> with your bags.",
+    "d": 3.2
+   },
+   {
+    "kicker": "3",
+    "title": "Take what you eat. <span style=\"color:#F0A202\">Go back for more.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "4",
+    "title": "The quiet zone is <span style=\"color:#F0A202\">quiet.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "5",
+    "title": "Watch the board. <span style=\"color:#F0A202\">Many lounges don't call flights.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "Save this",
+    "title": "A good lounge is made by<br><span style=\"color:#F0A202\">the people in it.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "5 regole non scritte della lounge. Nessuno te le dice, tutti le notano. 1) Chiamate con le cuffie, sempre. 2) Un posto, non tre con le borse. 3) Prendi quello che mangi, poi torni. 4) La zona silenzio è silenzio. 5) Guarda il tabellone: molte lounge non chiamano i voli.\n\n5 unwritten lounge rules. Which one do people break most?\n\nLoungeCompy esce il 15.01. #LoungeCompy #airportlounge #etiquette #traveltips #travel"
+ },
+ {
+  "id": "x1-xmas",
+  "format": "Consiglio di viaggio",
+  "iata": "XMAS",
+  "flap": "XMAS",
+  "kicker": "Flying for Christmas",
+  "headline": "Christmas flight<br>checklist.",
+  "hook": "The busiest week of the year. <b>Be ready.</b>",
+  "scenes": [
+   {
+    "kicker": "1",
+    "title": "Arrive <span style=\"color:#F0A202\">earlier than usual.</span>",
+    "bullets": [
+     "Queues are longer this week"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "2",
+    "title": "Gifts <span style=\"color:#F0A202\">unwrapped</span> in hand luggage.",
+    "bullets": [
+     "Security may need to open them"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "3",
+    "title": "Lounges fill up. <span style=\"color:#F0A202\">Book online</span> if you can.",
+    "d": 3.2
+   },
+   {
+    "kicker": "4",
+    "title": "Screenshot tickets and <span style=\"color:#F0A202\">bookings.</span>",
+    "d": 3.2
+   },
+   {
+    "kicker": "5",
+    "title": "Flight 3+ hours late? <span style=\"color:#F0A202\">Up to €600.</span>",
+    "bullets": [
+     "EU rules"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "Save this",
+    "title": "Travel light.<br><span style=\"color:#F0A202\">Arrive early. Merry Christmas.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "Voli per Natale? Checklist per la settimana più affollata dell'anno 🎄 1) Arriva prima del solito. 2) Regali non incartati nel bagaglio a mano. 3) Le lounge si riempiono: prenota online se puoi. 4) Screenshot di biglietti e prenotazioni. 5) Volo in ritardo di 3 ore o più? Fino a €600 con le regole UE.\n\nChristmas flight checklist. Save it.\n\nLoungeCompy esce il 15.01. #LoungeCompy #christmastravel #traveltips #airport #viaggi"
+ },
+ {
+  "id": "n1-networks",
+  "format": "Classifica",
+  "iata": "TOP",
+  "flap": "TOP3",
+  "kicker": "152 lounges checked",
+  "headline": "Which pass opens<br>the most doors?",
+  "hook": "Three networks.<br><b>One clear winner.</b>",
+  "scenes": [
+   {
+    "type": "rank",
+    "n": 3,
+    "value": "54",
+    "name": "LoungeKey",
+    "place": "free entry in 54 of 152 lounges",
+    "note": "LoungeCompy database · 30.11.2026",
+    "d": 3.0
+   },
+   {
+    "type": "rank",
+    "n": 2,
+    "value": "61",
+    "name": "DragonPass",
+    "place": "free entry in 61 of 152 lounges",
+    "note": "LoungeCompy database · 30.11.2026",
+    "d": 3.0
+   },
+   {
+    "type": "rank",
+    "n": 1,
+    "value": "90",
+    "color": "#F0A202",
+    "name": "Priority Pass",
+    "place": "free entry in 90 of 152 lounges",
+    "note": "LoungeCompy database · 30.11.2026",
+    "d": 3.4
+   },
+   {
+    "kicker": "But",
+    "title": "The winner changes <span style=\"color:#F0A202\">airport by airport.</span>",
+    "bullets": [
+     "Oslo: Priority Pass opens nothing",
+     "DragonPass does"
+    ],
+    "note": "Oslo confirmed by the operator · 24.11.2026",
+    "d": 4.0
+   },
+   {
+    "kicker": "Your turn",
+    "title": "Which one is in your wallet? <span style=\"color:#F0A202\">Comment it.</span>",
+    "d": 2.8
+   }
+  ],
+  "caption": "Quale network apre più lounge in Europa? Sulle 152 del nostro database: LoungeKey 54, DragonPass 61, Priority Pass 90. Ma il vincitore cambia aeroporto per aeroporto: a Oslo Priority Pass non apre niente, DragonPass sì.\n\nWhich pass opens the most doors? Priority Pass 90 of 152, but not everywhere.\n\nLoungeCompy esce il 15.01. #LoungeCompy #prioritypass #dragonpass #loungekey #airportlounge"
+ },
+ {
+  "id": "b2-quiz",
+  "format": "Entri o no?",
+  "iata": "GET",
+  "flap": "***",
+  "kicker": "Get in or not? #2",
+  "headline": "Guess before<br>the stamp.",
+  "hook": "3 more lounges.<br>Comment your <b>score</b>.",
+  "scenes": [
+   {
+    "type": "quiz",
+    "round": 1,
+    "card": "Priority Pass",
+    "lounge": "Lufthansa Senator Lounge",
+    "place": "Frankfurt",
+    "verdict": "no",
+    "reason": "Airline lounge: <b>ticket or status</b> only.",
+    "note": "LoungeCompy database · 30.11.2026",
+    "d": 4.6
+   },
+   {
+    "type": "quiz",
+    "round": 2,
+    "card": "Amex Platinum",
+    "lounge": "Plaza Premium Lounge (T1)",
+    "place": "Rome Fiumicino · from €44 online",
+    "verdict": "free",
+    "reason": "Free entry, <b>max 2 hours</b>.",
+    "note": "Sources: ADR, Plaza Premium · 11.2026",
+    "d": 4.6
+   },
+   {
+    "type": "quiz",
+    "round": 3,
+    "card": "No card at all",
+    "lounge": "The Phoenix Lounge",
+    "place": "Dublin",
+    "verdict": "paid",
+    "reason": "<b>€35 online</b>, €45 at reception.",
+    "note": "Airport website · 18.11.2026",
+    "d": 4.6
+   },
+   {
+    "kicker": "Your turn",
+    "title": "3 out of 3? <span style=\"color:#F0A202\">Comment your score.</span>",
+    "d": 2.8
+   }
+  ],
+  "caption": "Entri o no? #2 🟢🟡🔴 Priority Pass alla Lufthansa Senator di Francoforte, Amex Platino alla Plaza Premium di Fiumicino, nessuna carta alla Phoenix Lounge di Dublino. Indovina prima del timbro e scrivi il punteggio nei commenti.\n\nGet in or not? Round 2. Comment your score.\n\nLoungeCompy esce il 15.01. #LoungeCompy #prioritypass #amex #airportlounge #travelhacks"
+ },
+ {
+  "id": "f2-cards",
+  "format": "Carte",
+  "iata": "CARD",
+  "flap": "CARD",
+  "kicker": "Check your wallet",
+  "headline": "Your card has lounge<br>visits. How many?",
+  "hook": "Three Italian cards.<br><b>Three different answers.</b>",
+  "scenes": [
+   {
+    "kicker": "Free lounge visits a year",
+    "rows": [
+     {
+      "name": "Nexi Excellence",
+      "small": "via LoungeKey",
+      "value": "5"
+     },
+     {
+      "name": "Amex Oro",
+      "small": "via Priority Pass",
+      "value": "2"
+     },
+     {
+      "name": "Nexi Prestige",
+      "small": "every entry is paid",
+      "value": "0"
+     }
+    ],
+    "note": "Sources: nexi.it, americanexpress.com/it · read 18.11.2026",
+    "d": 5.0
+   },
+   {
+    "kicker": "The catch",
+    "title": "After the free visits, <span style=\"color:#F0A202\">you pay each entry.</span>",
+    "bullets": [
+     "And the pass must be activated before you fly"
+    ],
+    "d": 4.0
+   },
+   {
+    "kicker": "Not sponsored",
+    "title": "Which card should we check next? <span style=\"color:#F0A202\">Comment it.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "La tua carta ha ingressi lounge gratis. Sai quanti? Nexi Excellence 5 l'anno (LoungeKey), Amex Oro 2 l'anno (Priority Pass), Nexi Prestige zero: ogni ingresso si paga. Fonti: nexi.it e americanexpress.com/it, lette il 18/11/2026. Non sponsorizzato.\n\nYour card has lounge visits. Do you know how many?\n\nQuale carta controlliamo dopo? LoungeCompy esce il 15.01. #LoungeCompy #cartedicredito #amex #nexi #prioritypass"
+ },
+ {
+  "id": "e2-facts",
+  "format": "Did you know?",
+  "iata": "FACT",
+  "flap": "FACT",
+  "kicker": "Did you know? #2",
+  "headline": "3 more lounge facts<br>you can check.",
+  "hook": "No rumours.<br>Each one has a <b>source</b>.",
+  "scenes": [
+   {
+    "kicker": "1 · Helsinki",
+    "title": "A lounge with <span style=\"color:#F0A202\">sleeping pods</span> and a kids' play zone.",
+    "note": "Plaza Premium Lounge · source: Finavia, 30.11.2026",
+    "d": 4.2
+   },
+   {
+    "kicker": "2 · Milan Malpensa",
+    "title": "Lounges named after <span style=\"color:#F0A202\">poets and composers.</span>",
+    "bullets": [
+     "Montale, Alda Merini",
+     "Pergolesi, Monteverdi"
+    ],
+    "note": "Source: SEA Milan Airports",
+    "d": 4.4
+   },
+   {
+    "kicker": "3 · Vienna",
+    "title": "Breakfast from <span style=\"color:#F0A202\">04:30.</span>",
+    "bullets": [
+     "Both lounges open before the first flights"
+    ],
+    "note": "Confirmed by the operator · 16.11.2026",
+    "d": 4.0
+   },
+   {
+    "kicker": "Your turn",
+    "title": "Best thing you found in a lounge? <span style=\"color:#F0A202\">Comment it.</span>",
+    "d": 2.8
+   }
+  ],
+  "caption": "Lo sapevi? #2 Altre 3 cose vere sulle lounge europee. A Helsinki c'è una lounge con capsule per dormire e area giochi per bambini. A Malpensa le lounge portano nomi di poeti e compositori: Montale, Alda Merini, Pergolesi, Monteverdi. A Vienna la colazione parte alle 4:30.\n\n3 more lounge facts you can check.\n\nLoungeCompy esce il 15.01. #LoungeCompy #didyouknow #airportlounge #Helsinki #Milano"
+ },
+ {
+  "id": "s1-why",
+  "format": "Storia",
+  "iata": "WHY",
+  "flap": "WHY",
+  "kicker": "Why we built it",
+  "headline": "The best hour of a trip<br>is before the flight.",
+  "hook": "If you spend it <b>in the right place</b>.",
+  "scenes": [
+   {
+    "kicker": "The problem",
+    "title": "You have the card. <span style=\"color:#F0A202\">You don't know what it opens.</span>",
+    "d": 3.6
+   },
+   {
+    "kicker": "So you",
+    "bullets": [
+     "Pay at the door for a lounge that was free",
+     "Or sit at the gate with a card that worked",
+     "Or walk to the wrong side of passport control"
+    ],
+    "d": 4.6
+   },
+   {
+    "kicker": "What we do",
+    "title": "One airport. Your cards.<br><span style=\"color:#F0A202\">Green, gold or red.</span>",
+    "bullets": [
+     "Every price with its source and date"
+    ],
+    "d": 4.2
+   },
+   {
+    "kicker": "Why",
+    "title": "We love travelling well.<br><span style=\"color:#F0A202\">Every moment of it.</span>",
+    "d": 3.4
+   }
+  ],
+  "caption": "Perché LoungeCompy. L'ora più bella di un viaggio è quella prima del volo, se la passi nel posto giusto. Hai la carta ma non sai cosa apre: paghi alla porta una lounge che era gratis, o resti al gate con una carta che funzionava. Noi ti diciamo dove entri, quanto costa e da dove viene ogni prezzo.\n\nWhy we built LoungeCompy: we love travelling well, every moment of it.\n\nLoungeCompy esce il 15.01. #LoungeCompy #travel #airportlounge #startup #viaggi"
+ },
+ {
+  "id": "s2-how",
+  "format": "Storia",
+  "iata": "SRC",
+  "flap": "SRC",
+  "kicker": "How we check",
+  "headline": "We don't guess<br>lounge prices.",
+  "hook": "We <b>ask</b>.",
+  "scenes": [
+   {
+    "kicker": "Step 1",
+    "title": "We read the <span style=\"color:#F0A202\">official pages.</span>",
+    "bullets": [
+     "Airports, operators, networks"
+    ],
+    "d": 3.6
+   },
+   {
+    "kicker": "Step 2",
+    "title": "We <span style=\"color:#F0A202\">email the lounges.</span>",
+    "bullets": [
+     "Vienna, Warsaw, Oslo and Copenhagen answered",
+     "Their prices are marked as confirmed"
+    ],
+    "d": 4.6
+   },
+   {
+    "kicker": "Step 3",
+    "title": "Every price shows its <span style=\"color:#F0A202\">source and date.</span>",
+    "bullets": [
+     "If we're not sure, we say \"to be verified\""
+    ],
+    "d": 4.2
+   },
+   {
+    "kicker": "Run a lounge?",
+    "title": "Write to us. <span style=\"color:#F0A202\">We'll get your data right.</span>",
+    "d": 3.2
+   }
+  ],
+  "caption": "Noi i prezzi delle lounge non li indoviniamo: li chiediamo. Leggiamo le pagine ufficiali di aeroporti e gestori, scriviamo alle lounge (Vienna, Varsavia, Oslo e Copenaghen ci hanno risposto), e ogni prezzo mostra fonte e data. Se non siamo sicuri, scriviamo \"da verificare\".\n\nWe don't guess lounge prices. We ask. Run a lounge? Write to us.\n\nLoungeCompy esce il 15.01. #LoungeCompy #airportlounge #travel #Vienna #Warsaw"
+ },
+ {
+  "id": "w4-waitlist",
+  "format": "Waiting list",
+  "iata": "LIST",
+  "flap": "2027",
+  "kicker": "New year",
+  "headline": "2027: travel<br>better.",
+  "hook": "One resolution you'll <b>actually keep</b>.",
+  "scenes": [
+   {
+    "kicker": "15 January",
+    "bullets": [
+     "Which lounges your cards open, <b>free</b>",
+     "The <b>real price</b> of the others",
+     "37 airports across Europe"
+    ],
+    "d": 4.2
+   },
+   {
+    "type": "qr",
+    "kicker": "Scan to join",
+    "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+    "d": 6.0
+   }
+  ],
+  "caption": "Buon 2027 ✈️ Un proposito che manterrai davvero: viaggiare meglio. Il 15 gennaio esce LoungeCompy. Entra nella waiting list: QR nel video (o screenshot e aprilo dalle foto) oppure lounge-compy.com/waitlist\n\n2027: travel better. Join the waitlist.\n\n#LoungeCompy #newyear #airportlounge #travelhacks #waitlist"
+ },
+ {
+  "id": "w5-waitlist",
+  "format": "Waiting list",
+  "iata": "LIST",
+  "flap": "7DAY",
+  "kicker": "One week",
+  "headline": "7 days<br>to take-off.",
+  "hook": "LoungeCompy is out <b>15.01</b>.",
+  "scenes": [
+   {
+    "kicker": "On the list you get",
+    "bullets": [
+     "The launch email, <b>first</b>",
+     "No spam: one email"
+    ],
+    "d": 3.6
+   },
+   {
+    "type": "qr",
+    "kicker": "Scan to join",
+    "tip": "On your phone? Screenshot this,<br>then open the QR from your photos.",
+    "d": 6.0
+   }
+  ],
+  "caption": "Manca una settimana ⏳ Il 15 gennaio esce LoungeCompy. Chi è in waiting list riceve la mail per primo: QR nel video (o screenshot e aprilo dalle foto) oppure lounge-compy.com/waitlist\n\n7 days to take-off. Join the waitlist.\n\n#LoungeCompy #launch #airportlounge #travelapp #waitlist"
+ },
+ {
+  "id": "08-dub",
+  "iata": "DUB",
+  "city": "Dublin",
+  "hook": "5 lounges.<br>From <b>€35</b> if you book online.",
+  "scenes": [
+   {
+    "kicker": "Online price · up to 2 h",
+    "rows": [
+     {
+      "name": "The Phoenix Lounge",
+      "small": "€45 at reception",
+      "value": "€35"
+     },
+     {
+      "name": "The Liffey Lounge",
+      "small": "€40 at reception",
+      "value": "€37"
+     },
+     {
+      "name": "The Martello Lounge",
+      "small": "€55 at reception",
+      "value": "€39"
+     },
+     {
+      "name": "51st & Green",
+      "small": "€55 at reception",
+      "value": "€45"
+     }
+    ],
+    "note": "Airport website · 18.11.2026",
+    "d": 5.0
+   },
+   {
+    "kicker": "Accepted in all 5",
+    "chips": [
+     "Priority Pass",
+     "LoungeKey",
+     "DragonPass",
+     "Diners Club"
+    ],
+    "note": "Included visits depend on your plan. Check yours in the app.",
+    "d": 4.0
+   },
+   {
+    "kicker": "Gate hack",
+    "title": "Online saves you up to <span style=\"color:#F0A202\">€16</span> on the same door.",
+    "d": 3.2
+   }
+  ],
+  "caption": "Dublino 🇮🇪 5 lounge, e prenotando online spendi meno: Phoenix €35 (alla reception €45), Liffey €37, Martello €39 (alla reception €55), 51st & Green €45. Priority Pass, LoungeKey, DragonPass e Diners entrano in tutte e 5. Prezzi dal sito dell'aeroporto, 18/11/2026.\n\nDublin: 5 lounges, from €35 online.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Dublin #airportlounge #prioritypass #travelhacks"
+ },
+ {
+  "id": "09-bru",
+  "iata": "BRU",
+  "city": "Brussels",
+  "hook": "2 lounges.<br>One for <b>each pier</b>.",
+  "scenes": [
+   {
+    "kicker": "Airport lounge pass",
+    "rows": [
+     {
+      "name": "Diamond Lounge",
+      "small": "A gates",
+      "value": "€39"
+     },
+     {
+      "name": "The View Lounge",
+      "small": "B gates",
+      "value": "€45"
+     }
+    ],
+    "note": "Brussels Airport website · 17.11.2026 · VAT included",
+    "d": 4.4
+   },
+   {
+    "kicker": "Accepted in both",
+    "chips": [
+     "Priority Pass",
+     "LoungeKey",
+     "DragonPass",
+     "Diners Club"
+    ],
+    "note": "Included visits depend on your plan. Check yours in the app.",
+    "d": 4.0
+   },
+   {
+    "kicker": "Gate hack",
+    "title": "A gates or B gates?<br><span style=\"color:#F0A202\">Pick the lounge on your pier.</span>",
+    "d": 3.2
+   }
+  ],
+  "caption": "Bruxelles 🇧🇪 2 lounge, una per molo: Diamond Lounge (gate A) €39, The View (gate B) €45, IVA inclusa. Priority Pass, LoungeKey, DragonPass e Diners entrano in entrambe. Prezzi dal sito dell'aeroporto, 17/11/2026.\n\nBrussels: 2 lounges, pick the one on your pier.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Brussels #airportlounge #prioritypass #travelhacks"
+ },
+ {
+  "id": "10-mad",
+  "iata": "MAD",
+  "city": "Madrid",
+  "hook": "11 lounges.<br>Your pass opens <b>5 to 8</b>.",
+  "scenes": [
+   {
+    "kicker": "Lounges opened",
+    "rows": [
+     {
+      "name": "DragonPass",
+      "small": "",
+      "value": "8"
+     },
+     {
+      "name": "Diners Club",
+      "small": "",
+      "value": "8"
+     },
+     {
+      "name": "Priority Pass",
+      "small": "",
+      "value": "5"
+     },
+     {
+      "name": "LoungeKey",
+      "small": "",
+      "value": "5"
+     }
+    ],
+    "note": "LoungeCompy database · 30.11.2026",
+    "d": 4.6
+   },
+   {
+    "kicker": "Without a card",
+    "big": "from €48",
+    "bullets": [
+     "Aena VIP lounges, booked online",
+     "Under-6s free"
+    ],
+    "note": "Aena website · 17.11.2026",
+    "d": 4.0
+   },
+   {
+    "kicker": "The rest",
+    "title": "Iberia's premium lounges want <span style=\"color:#F0A202\">the ticket or the status.</span>",
+    "d": 3.4
+   }
+  ],
+  "caption": "Madrid 🇪🇸 11 lounge a Barajas. Con DragonPass o Diners ne apri 8, con Priority Pass o LoungeKey 5. Senza carta: da €48 online sul sito Aena, sotto i 6 anni gratis (17/11/2026). Le lounge premium Iberia vogliono il biglietto o lo status.\n\nMadrid: 11 lounges, your pass opens 5 to 8.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Madrid #airportlounge #prioritypass #dragonpass"
+ },
+ {
+  "id": "11-bcn",
+  "iata": "BCN",
+  "city": "Barcelona",
+  "hook": "5 lounges.<br>Your pass opens <b>all of them</b>.",
+  "scenes": [
+   {
+    "kicker": "Online price",
+    "rows": [
+     {
+      "name": "Sala VIP Pau Casals",
+      "small": "",
+      "value": "€48"
+     },
+     {
+      "name": "Sala VIP Colomer",
+      "small": "",
+      "value": "€48"
+     },
+     {
+      "name": "Sala VIP Canudas",
+      "small": "",
+      "value": "€48"
+     },
+     {
+      "name": "Sala VIP Joan Miró",
+      "small": "€51.26 exactly",
+      "value": "€51"
+     }
+    ],
+    "note": "Aena website · 17.11.2026 · under-6s free",
+    "d": 5.0
+   },
+   {
+    "kicker": "Accepted in all 5",
+    "chips": [
+     "Priority Pass",
+     "LoungeKey",
+     "DragonPass",
+     "Diners Club"
+    ],
+    "note": "Included visits depend on your plan. Check yours in the app.",
+    "d": 4.0
+   },
+   {
+    "kicker": "Did you notice?",
+    "title": "Lounges named after <span style=\"color:#F0A202\">Casals and Miró.</span>",
+    "d": 3.0
+   }
+  ],
+  "caption": "Barcellona 🇪🇸 5 lounge a El Prat, e Priority Pass, LoungeKey, DragonPass e Diners le aprono tutte. Senza carta: Pau Casals, Colomer e Canudas €48, Joan Miró €51,26, online sul sito Aena (17/11/2026), sotto i 6 anni gratis.\n\nBarcelona: 5 lounges, your pass opens all of them.\n\nLoungeCompy esce il 15.01. #LoungeCompy #Barcelona #airportlounge #prioritypass #travelhacks"
  }
 ]
