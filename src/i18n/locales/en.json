@@ -25,6 +25,9 @@
     "title1": "Where you get in.",
     "title2": "What you find.",
     "titleEm": "What",
+    "newsletterTitle": "The Travel Letter",
+    "newsletterText": "One lounge question answered properly, every Thursday: guests, passes, terminals, hours.",
+    "newsletterCta": "Subscribe",
     "footer": "Every price and access rule shows its source and verification date.",
     "board": "Now departing: {{airports}} airports, {{lounges}} verified lounges"
   },

@@ -1,12 +1,20 @@
 import { DEMO } from "@/demo/mode";
 import { useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  Linking,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+  type PressableProps,
+} from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as Location from "expo-location";
 import { Ionicons } from "@expo/vector-icons";
 import { useTranslation } from "react-i18next";
-import { Field, SectionTitle, Screen, Text } from "@/components/ui";
+import { Button, Card, Field, SectionTitle, Screen, Text } from "@/components/ui";
 import { LCMark } from "@/components/LCMark";
 import { pressFx, SplitFlap } from "@/components/motion";
 import { HEADER_MARK_H } from "@/components/Splash";
@@ -19,6 +27,7 @@ import { LanguageButton } from "@/components/LanguageButton";
 import { getAirports, loungeCatalog } from "@/data/repository";
 import { useAsync } from "@/data/useAsync";
 import { nearestAirport, searchAirports } from "@/lib/geo";
+import { NEWSLETTER_URL } from "@/lib/newsletter";
 import { useLocalState } from "@/state/local";
 import type { Airport } from "@/domain/types";
 import { colors, contentMaxWidth, font, radius, space } from "@/theme/tokens";
@@ -29,6 +38,15 @@ type GeoState =
   | { kind: "found"; airport: Airport; km: number }
   | { kind: "denied" }
   | { kind: "error" };
+
+// Sul web un vero <a> in nuova scheda (href/hrefAttrs di react-native-web), altrove il browser di sistema.
+const newsletterLink = Platform.select({
+  web: {
+    href: NEWSLETTER_URL,
+    hrefAttrs: { target: "_blank", rel: "noopener" },
+  },
+  default: { onPress: () => Linking.openURL(NEWSLETTER_URL).catch(() => {}) },
+}) as PressableProps;
 
 export default function Home() {
   const { t } = useTranslation();
@@ -399,6 +417,18 @@ export default function Home() {
             </View>
           </>
         )}
+
+        <Card style={{ marginTop: space.lg }}>
+          <Text variant="heading" accessibilityRole="header">
+            {t("home.newsletterTitle")}
+          </Text>
+          <Text muted>{t("home.newsletterText")}</Text>
+          <Button
+            label={t("home.newsletterCta")}
+            accessibilityRole="link"
+            {...newsletterLink}
+          />
+        </Card>
 
         <Text
           variant="caption"

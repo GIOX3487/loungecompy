@@ -78,3 +78,15 @@ test('home: la vetrina entra nella shell senza toccare gli script dell\'app', ()
 test('il CSS della vetrina è limitato al suo contenitore', () => {
   assert.equal(scopeCss('body{a:1}h1,p{b:2}@media(max-width:5px){h1{c:3}}', '#v'), '#v{a:1}#v h1,#v p{b:2}@media(max-width:5px){#v h1{c:3}}');
 });
+
+test('The Travel Letter: blocco nel footer delle pagine, in home prima del footer', async () => {
+  const { NEWSLETTER_URL } = await import('../src/lib/newsletter.ts');
+  const cta = `href="${NEWSLETTER_URL.replace(/&/g, '&amp;')}"`;
+  for (const u of site.urls.filter((x) => x.path !== '/')) {
+    const html = site.files.get(u.path.endsWith('/') ? `${u.path.slice(1)}index.html` : u.path.slice(1));
+    assert.equal(html.slice(html.indexOf('<footer>')).split(cta).length - 1, 1, u.path);
+  }
+  const [main, foot] = site.home.body.split('<footer>');
+  assert.equal(main.split(cta).length - 1, 1);
+  assert.equal(foot.split(cta).length - 1, 1);
+});
