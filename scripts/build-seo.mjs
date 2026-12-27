@@ -166,8 +166,17 @@ const faqLd = (faq) => ({
 const faqHtml = (faq) => `<h2>Domande frequenti</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`;
 const bcHtml = (items) => `<nav class="bc">${items.map(([n, p], i) => (i < items.length - 1 ? `<a href="${p}">${esc(n)}</a> › ` : esc(n))).join('')}</nav>`;
 
-const FOOT = (today) =>
-  `<footer><div class="w"><p><b>LoungeCompy</b> confronta le lounge aeroportuali e calcola se entri, e a che prezzo, con le carte e i conti che hai già. Ogni prezzo e regola d'accesso riporta la fonte e la data di verifica; quello che non è verificato è indicato come tale.</p><p>Pagina generata il ${date(today)} · <a href="/">Home</a> · <a href="/a/">Aeroporti</a> · <a href="/p/">Carte, conti e circuiti</a> · <a href="/privacy.html">Privacy</a> · <a href="/termini.html">Termini</a></p></div></footer>`;
+// The Travel Letter: blocco nel footer di ogni pagina; in home sta prima del footer, che tiene solo il link.
+const NL_URL = 'https://thetravelletter.substack.com/subscribe?utm_source=loungecompy&amp;utm_medium=site_block&amp;utm_campaign=travel_2027q1';
+const NL_TITLE = 'The Travel Letter';
+const NL_TEXT = 'One lounge question answered properly, every Thursday: guests, passes, terminals, hours.';
+const NL_BTN = `<a class="cta" href="${NL_URL}" target="_blank" rel="noopener">Subscribe</a>`;
+const NL_HOME = `<div class="box" lang="en"><h2 style="margin-top:0;padding-top:0">${NL_TITLE}</h2><p>${NL_TEXT}</p><p>${NL_BTN}</p></div>`;
+const NL_FOOT = `<div lang="en"><p><b>${NL_TITLE}</b><br>${NL_TEXT}</p><p>${NL_BTN}</p></div>`;
+const NL_LINK = ` · <a href="${NL_URL}" target="_blank" rel="noopener">${NL_TITLE}</a>`;
+
+const FOOT = (today, home = false) =>
+  `<footer><div class="w">${home ? '' : NL_FOOT}<p><b>LoungeCompy</b> confronta le lounge aeroportuali e calcola se entri, e a che prezzo, con le carte e i conti che hai già. Ogni prezzo e regola d'accesso riporta la fonte e la data di verifica; quello che non è verificato è indicato come tale.</p><p>Pagina generata il ${date(today)} · <a href="/">Home</a> · <a href="/a/">Aeroporti</a> · <a href="/p/">Carte, conti e circuiti</a> · <a href="/privacy.html">Privacy</a> · <a href="/termini.html">Termini</a>${home ? NL_LINK : ''}</p></div></footer>`;
 
 function page({ head, body, appPath, today }) {
   return `<!doctype html>
@@ -494,7 +503,8 @@ function homeParts(ctx, hub) {
 <h2>Aeroporti</h2><ul class="g">${hub.aItems}</ul>
 ${hub.pBody}
 ${faqHtml(faq)}
-</main>${FOOT(ctx.today)}`;
+${NL_HOME}
+</main>${FOOT(ctx.today, true)}`;
   return { title, desc, graph, body };
 }
 

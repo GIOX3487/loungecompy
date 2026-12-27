@@ -31,6 +31,9 @@
     "results": "Lotniska",
     "pilotAirports": "Lotniska",
     "noResults": "Nie znaleziono lotniska. Spróbuj nazwy miasta lub kodu IATA.",
+    "newsletterTitle": "The Travel Letter",
+    "newsletterText": "One lounge question answered properly, every Thursday: guests, passes, terminals, hours.",
+    "newsletterCta": "Subscribe",
     "footer": "Każda cena i zasada dostępu pokazuje źródło i datę weryfikacji.",
     "board": "Odloty: {{airports}} lotnisk, {{lounges}} sprawdzonych saloników"
   },
